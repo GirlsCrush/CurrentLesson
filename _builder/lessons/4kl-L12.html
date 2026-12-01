@@ -1,0 +1,434 @@
+<!--META
+{
+  "title": "Урок 12 • Програмне забезпечення комп’ютера (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 12: Програмне забезпечення",
+  "emojis": ["💿", "🪟", "🧩", "🎨", "🐱", "⊞", "🖥️", "🍄", "⚙️", "⭐"],
+  "topic": "nush4-urok12-prohramne-zabezpechennia",
+  "out": "4-klas/urok-12/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .win { background: #fff; border: 4px solid #1e293b; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 26px rgba(15,23,42,.2); }
+        .win .title { display: flex; align-items: center; gap: 8px; background: #c7d2fe; padding: 5px 8px 5px 12px; font-weight: 900; font-size: 1.05rem; color: #1e1b4b; }
+        .win .title .grow { flex: 1; }
+        .win .wb { width: 46px; height: 38px; border-radius: 8px; border: 2px solid #94a3b8; background: #fff; font-size: 1.15rem; font-weight: 900; font-family: inherit; cursor: pointer; }
+        .win .menubar { background: #f1f5f9; padding: 6px 12px; border-bottom: 2px solid #e2e8f0; font-weight: 900; }
+        .win .wbody { display: flex; height: clamp(110px, 20vh, 160px); }
+        .win .wwork { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 3.6rem; }
+        .win .wscroll { width: 20px; background: #e2e8f0; display: flex; justify-content: center; }
+        .win .wscroll i { display: block; width: 12px; height: 44px; background: #94a3b8; border-radius: 6px; margin-top: 8px; }
+        .wpart { cursor: pointer; border: 2.5px dashed transparent; border-radius: 8px; }
+        .wpart:hover { border-color: #6366f1; }
+        .wpart.seen { border-color: #10b981 !important; box-shadow: inset 0 0 0 999px rgba(16,185,129,.18); }
+        .ow { position: absolute; background: #fff; border: 3px solid #1e293b; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 26px rgba(0,0,0,.35); display: flex; flex-direction: column; min-width: 180px; min-height: 110px; }
+        .ow .otitle { display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; background: #94a3b8; color: #fff; font-weight: 900; cursor: grab; user-select: none; touch-action: none; }
+        .ow.active .otitle { background: #4f46e5; }
+        .ow .otitle span { flex: 1; white-space: nowrap; overflow: hidden; }
+        .ow .otitle button { width: 38px; height: 32px; border: none; border-radius: 6px; background: rgba(255,255,255,.9); font-weight: 900; font-size: 1.05rem; cursor: pointer; font-family: inherit; }
+        .ow .otitle button.x:hover { background: #ef4444; color: #fff; }
+        .ow .obody { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; background: #f8fafc; }
+        .ow .ograb { position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, #6366f1 50%); touch-action: none; }
+        #histOrder { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0 16px; align-items: start; }
+        #histOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
+        #histOrder .order-slot { min-height: 48px; padding: 4px 12px; font-size: 1.05rem; }
+        #histOrder .word-chip { font-size: 1rem; }
+        #histOrder .sort-status { grid-column: 1 / -1; }
+        .desk-sim .desk-taskbar { z-index: 500; }
+        .desk-taskbar button.on { border-color: #fbbf24; background: rgba(251,191,36,.25); }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">💿 Урок 12 • Програмне забезпечення</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">💿 🧩 🪟 ⚙️</div>
+              <h1 class="hero-title">Програмне забезпечення комп’ютера</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Для чого бувають програми? Які в них вікна і що з вікнами можна робити? Стаємо майстрами вікон!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🧩 Групи програм</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🪟 Операції з вікнами</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">⏳ Історія Windows</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🖱️</span><span>Що таке контекстне меню?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📋</span><span>Що таке буфер обміну?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔄</span><span>Копіювання чи переміщення?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🧩 Набір вказівок для комп’ютера, записаний у файлі</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 🪟 Прямокутна ділянка екрана, де видно роботу програми</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Групи програм -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Для чого програми</span>
+            <h2 class="slide-title">Розклади програми за призначенням</h2>
+            <p class="slide-subtitle">Натисни на програму, потім — на потрібну групу.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="progSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Об'єкти вікна -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🪟 Вікно програми</span>
+            <h2 class="slide-title">Пригадай об’єкти вікна</h2>
+          </div>
+          <span class="feedback-pill" id="wpCount" style="background:#d1fae5;color:#065f46;">Досліджено: 0 / 7</span>
+        </div>
+        <div class="slide-body">
+          <div class="win" id="winParts">
+            <div class="title wpart" data-info="🏷️ <b>Рядок заголовка</b> — значок, ім’я документа й назва програми. За нього вікно перетягують!">
+              <span>🎨</span><span class="grow">Літо — Paint</span>
+              <span class="wpart" data-info="🎛️ <b>Кнопки керування вікном</b>: — згорнути, ☐ розгорнути, ✕ закрити." style="display:flex;gap:6px;padding:2px;"><button class="wb">—</button><button class="wb">☐</button><button class="wb" style="background:#fee2e2;">✕</button></span>
+            </div>
+            <div class="menubar wpart" data-info="📋 <b>Рядок меню</b> — пункти з командами програми.">Файл &nbsp; Правка &nbsp; Вигляд &nbsp; Довідка</div>
+            <div class="wbody">
+              <div class="wwork wpart" data-info="🖼️ <b>Робоче поле</b> — тут видно роботу програми.">🏖️☀️⛵</div>
+              <div class="wscroll wpart" data-info="↕️ <b>Смуга прокручування</b> — гортає вміст, якщо він не вміщається."><i></i></div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;background:#f1f5f9;padding:2px 4px;"><span class="wpart" data-info="↘️ <b>Межа і кут вікна</b> — потягни, щоб змінити розмір вікна." style="font-weight:900;padding:0 6px;">◢</span></div>
+          </div>
+          <div class="def-box" id="wpInfo">👆 Натисни на частину вікна. <b>Вікно</b> — прямокутна ділянка екрана, у якій відображається робота програми.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Операції з вікном -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖱️ Операції з вікном</span>
+            <h2 class="slide-title">Керуй вікном!</h2>
+          </div>
+          <span class="feedback-pill" id="woCount" style="background:#e0e7ff;color:#3730a3;">Виконано: 0 / 6</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.45fr .55fr;gap:14px;">
+            <div class="desk-sim" id="woSim" style="height:clamp(270px,44vh,340px);">
+              <div class="desk-taskbar"><button>⊞</button><button id="woTask">🎨 Paint</button></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="mission-item sim-task" id="wo1" style="padding:6px 12px;font-size:.98rem;"><span>1️⃣</span><span><b>Перетягни</b> вікно за заголовок</span></div>
+              <div class="mission-item sim-task" id="wo2" style="padding:6px 12px;font-size:.98rem;"><span>2️⃣</span><span><b>Зміни розмір</b> за кут ◢</span></div>
+              <div class="mission-item sim-task" id="wo3" style="padding:6px 12px;font-size:.98rem;"><span>3️⃣</span><span><b>Згорни</b> вікно —</span></div>
+              <div class="mission-item sim-task" id="wo4" style="padding:6px 12px;font-size:.98rem;"><span>4️⃣</span><span><b>Віднови</b> з панелі завдань</span></div>
+              <div class="mission-item sim-task" id="wo5" style="padding:6px 12px;font-size:.98rem;"><span>5️⃣</span><span><b>Розгорни</b> на весь екран ☐</span></div>
+              <div class="mission-item sim-task" id="wo6" style="padding:6px 12px;font-size:.98rem;"><span>6️⃣</span><span><b>Закрий</b> програму ✕</span></div>
+              <div class="quiz-fb" id="woFb" style="font-size:.95rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Активне вікно -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎯 Активне вікно</span>
+            <h2 class="slide-title" id="acTask">Зроби активним вікно…</h2>
+            <p class="slide-subtitle">Вікно, з яким працюють, — <b>активне</b> (у нього яскравий заголовок). Клацни на вікно або на його кнопку на панелі завдань.</p>
+          </div>
+          <span class="feedback-pill" id="acCount" style="background:#fef3c7;color:#92400e;">Влучно: 0 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div class="desk-sim" id="acSim" style="height:clamp(270px,45vh,360px);">
+            <div class="desk-taskbar" id="acBar"><button>⊞</button></div>
+          </div>
+          <div class="quiz-fb" id="acFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Історія -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⏳ Скарбничка цікавого</span>
+            <h2 class="slide-title">Як з’явилися вікна? Розстав по порядку</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="histOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Фізкультхвилинка -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Дружно в ліс ми всі пішли</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Дружно в ліс ми всі пішли 🌲. Скільки тут грибів знайшли! 🍄<br>
+                В кошики ми їх збирали 🧺, доки повними не стали.<br>
+                Ще й побігали там трішки 🏃, натомили свої ніжки.<br>
+                Поверталися бадьорі 😊, а про це вже знали в школі!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Вікторина -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Перевір себе</span>
+            <h2 class="slide-title">Вікна й програми</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="winQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🧩</div><div class="ttl">На які 3 групи ділять програми?</div><button class="reveal-btn" data-answer="Для роботи комп’ютера, для практичної діяльності, для створення програм" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🪟</div><div class="ttl">Які операції можна виконати над вікном?</div><button class="reveal-btn" data-answer="Згорнути, розгорнути, відновити, закрити, змінити розмір, перетягнути" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">🎂</div><div class="ttl">Цікавинка: <b>20 листопада 1985</b> року — «день народження» вікна комп’ютерної програми (Windows 1.0)!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 55. Запустити 2–3 програми (Paint, Калькулятор, Блокнот), розташувати вікна поруч, змінити їхній розмір, перемикати активне вікно через панель завдань, згорнути / розгорнути / закрити. Гра «Мікрофон»: «Я тепер знаю… Я тепер умію… Я ціную…».</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 12 =====
+    const cw = [
+      buildRiddle('cw1', 'ПРОГРАМА', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'ВІКНО', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeSorter('progSorter', [
+      { t: '🪟 Windows', b: 'sys' }, { t: '🐧 Linux', b: 'sys' }, { t: '🛡️ Антивірус', b: 'sys' },
+      { t: '🎨 Paint', b: 'work' }, { t: '📊 PowerPoint', b: 'work' }, { t: '📝 Word', b: 'work' }, { t: '🧮 Калькулятор', b: 'work' },
+      { t: '🐱 Scratch', b: 'dev' }, { t: '🐢 Logo', b: 'dev' }
+    ], [
+      { id: 'sys', label: '⚙️ Для роботи комп’ютера', bg: '#f1f5f9', border: '#94a3b8', color: '#334155' },
+      { id: 'work', label: '🛠️ Для практичної діяльності', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'dev', label: '👩‍💻 Для створення програм', bg: '#fdf4ff', border: '#d946ef', color: '#a21caf' }
+    ]);
+
+    // ---- Об'єкти вікна ----
+    (() => {
+      const parts = [...$id('winParts').querySelectorAll('.wpart')];
+      parts.forEach(p => p.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundFX.click();
+        p.classList.add('seen');
+        $id('wpInfo').innerHTML = p.dataset.info;
+        const n = parts.filter(x => x.classList.contains('seen')).length;
+        $id('wpCount').textContent = `Досліджено: ${n} / ${parts.length}`;
+        if (n === parts.length) launchFireworksBurst(false);
+      }));
+      $id('wpCount').textContent = `Досліджено: 0 / ${parts.length}`;
+    })();
+
+    // ---- Спільне: вікно, яке можна тягати ----
+    function makeOW(sim, opts) {
+      const w = document.createElement('div');
+      w.className = 'ow';
+      Object.assign(w.style, { left: opts.x + 'px', top: opts.y + 'px', width: opts.w + 'px', height: opts.h + 'px' });
+      w.innerHTML = `<div class="otitle"><span>${opts.title}</span>${opts.buttons ? '<button class="mn">—</button><button class="mx">☐</button><button class="x">✕</button>' : ''}</div><div class="obody">${opts.body}</div>${opts.resize ? '<div class="ograb"></div>' : ''}`;
+      const bar = w.querySelector('.otitle');
+      let drag = null;
+      bar.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button') || e.button !== 0) return;
+        e.preventDefault();
+        bar.setPointerCapture(e.pointerId);
+        drag = { x: e.clientX, y: e.clientY, l: w.offsetLeft, t: w.offsetTop, moved: false };
+      });
+      bar.addEventListener('pointermove', (e) => {
+        if (!drag || w.dataset.max) return;
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.hypot(dx, dy) > 4) drag.moved = true;
+        w.style.left = Math.max(-w.offsetWidth + 80, Math.min(sim.clientWidth - 80, drag.l + dx)) + 'px';
+        w.style.top = Math.max(0, Math.min(sim.clientHeight - 80, drag.t + dy)) + 'px';
+      });
+      bar.addEventListener('pointerup', () => { if (drag && drag.moved && opts.onMove) opts.onMove(); drag = null; });
+      const g = w.querySelector('.ograb');
+      if (g) {
+        let rs = null;
+        g.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); g.setPointerCapture(e.pointerId); rs = { x: e.clientX, y: e.clientY, w: w.offsetWidth, h: w.offsetHeight }; });
+        g.addEventListener('pointermove', (e) => {
+          if (!rs || w.dataset.max) return;
+          w.style.width = Math.max(180, Math.min(sim.clientWidth - w.offsetLeft, rs.w + e.clientX - rs.x)) + 'px';
+          w.style.height = Math.max(110, Math.min(sim.clientHeight - 44 - w.offsetTop, rs.h + e.clientY - rs.y)) + 'px';
+        });
+        g.addEventListener('pointerup', () => { if (rs && opts.onResize && (Math.abs(w.offsetWidth - rs.w) > 10 || Math.abs(w.offsetHeight - rs.h) > 10)) opts.onResize(); rs = null; });
+      }
+      w.addEventListener('pointerdown', () => { if (opts.onFocus) opts.onFocus(w); });
+      sim.appendChild(w);
+      return w;
+    }
+
+    // ---- Операції з вікном ----
+    const WO = { done: new Set() };
+    function woTask(n, msg) {
+      if (n && !WO.done.has(n)) {
+        WO.done.add(n);
+        $id('wo' + n).classList.add('done');
+        $id('woCount').textContent = `Виконано: ${WO.done.size} / 6`;
+        SoundFX.success();
+        if (WO.done.size === 6) launchFireworksBurst(false);
+      }
+      $id('woFb').className = 'quiz-fb ok';
+      $id('woFb').innerHTML = msg;
+    }
+    function woOpen() {
+      const sim = $id('woSim');
+      if (WO.win) WO.win.remove();
+      const w = WO.win = makeOW(sim, { x: 130, y: 24, w: 330, h: 190, title: '🎨 Літо — Paint', body: '🏖️☀️⛵', buttons: true, resize: true,
+        onMove: () => woTask(1, '✅ Вікно перетягнуто за рядок заголовка!'),
+        onResize: () => woTask(2, '✅ Розмір вікна змінено!') });
+      w.classList.add('active');
+      $id('woTask').classList.add('on');
+      $id('woTask').style.display = '';
+      w.querySelector('.mn').onclick = () => { SoundFX.click(); w.style.display = 'none'; $id('woTask').classList.remove('on'); woTask(3, '✅ Вікно згорнуто! Кнопка програми лишилась на панелі завдань.'); };
+      w.querySelector('.mx').onclick = () => {
+        SoundFX.click();
+        if (w.dataset.max) {
+          Object.assign(w.style, JSON.parse(w.dataset.max)); delete w.dataset.max;
+          w.querySelector('.mx').textContent = '☐';
+          $id('woFb').className = 'quiz-fb'; $id('woFb').innerHTML = '🗗 Вікно відновлено до попереднього розміру.';
+        } else {
+          w.dataset.max = JSON.stringify({ left: w.style.left, top: w.style.top, width: w.style.width, height: w.style.height });
+          Object.assign(w.style, { left: '0px', top: '0px', width: sim.clientWidth + 'px', height: (sim.clientHeight - 44) + 'px' });
+          w.querySelector('.mx').textContent = '🗗';
+          woTask(5, '✅ Вікно розгорнуто на весь екран! Натисни 🗗, щоб відновити.');
+        }
+      };
+      w.querySelector('.x').onclick = () => {
+        SoundFX.pop(); w.remove(); WO.win = null; $id('woTask').style.display = 'none';
+        woTask(6, '✅ Програму закрито! Щоб запустити знову, двічі клацни значок Paint.');
+      };
+    }
+    (() => {
+      const sim = $id('woSim');
+      const ic = document.createElement('div');
+      ic.className = 'desk-icon2'; ic.style.left = '2%'; ic.style.top = '4%'; ic.style.cursor = 'pointer';
+      ic.innerHTML = '<span class="ic">🎨</span>Paint';
+      ic.ondblclick = () => { if (!WO.win) { SoundFX.click(); woOpen(); $id('woFb').className = 'quiz-fb'; $id('woFb').innerHTML = '🎨 Програму запущено.'; } };
+      sim.appendChild(ic);
+      $id('woTask').onclick = () => {
+        if (!WO.win) return;
+        SoundFX.click();
+        if (WO.win.style.display === 'none') { WO.win.style.display = ''; $id('woTask').classList.add('on'); woTask(4, '✅ Вікно відновлено з панелі завдань!'); }
+        else { WO.win.style.display = 'none'; $id('woTask').classList.remove('on'); $id('woFb').className = 'quiz-fb'; $id('woFb').innerHTML = '— Повторне натискання на кнопку теж згортає вікно.'; }
+      };
+      woOpen();
+    })();
+
+    // ---- Активне вікно ----
+    (() => {
+      const sim = $id('acSim');
+      const APPS = [['🎨 Paint', '🖌️', 30, 14], ['🧮 Калькулятор', '7 + 5 = 12', 250, 50], ['📝 Блокнот', '📃', 470, 20], ['🌐 Браузер', '🌍', 150, 95]];
+      const wins = {}, btns = {};
+      let z = 10, target = null, score = 0, round = 0;
+      const activate = (name) => {
+        Object.values(wins).forEach(w => w.classList.remove('active'));
+        Object.values(btns).forEach(b => b.classList.remove('on'));
+        wins[name].classList.add('active'); wins[name].style.zIndex = ++z; btns[name].classList.add('on');
+        if (!target) return;
+        if (name === target) {
+          score++; SoundFX.success();
+          $id('acCount').textContent = `Влучно: ${score} / 5`;
+          $id('acFb').className = 'quiz-fb ok'; $id('acFb').innerHTML = `✅ Вікно «${name}» тепер активне!`;
+          next();
+        } else { SoundFX.error(); $id('acFb').className = 'quiz-fb bad'; $id('acFb').innerHTML = `🤔 Це «${name}». Шукай «${target}»!`; }
+      };
+      APPS.forEach(([name, body, x, y]) => {
+        wins[name] = makeOW(sim, { x, y, w: 250, h: 120, title: name, body, onFocus: () => activate(name) });
+        const b = document.createElement('button');
+        b.textContent = name;
+        b.onclick = () => activate(name);
+        $id('acBar').appendChild(b);
+        btns[name] = b;
+      });
+      function next() {
+        round++;
+        if (score >= 5) { target = null; $id('acTask').textContent = '🎉 Ти — майстер вікон!'; launchFireworksBurst(false); return; }
+        const opts = APPS.map(a => a[0]).filter(n => !wins[n].classList.contains('active'));
+        target = opts[Math.floor(Math.random() * opts.length)];
+        $id('acTask').textContent = `Зроби активним вікно «${target}»`;
+      }
+      activate(APPS[3][0]);
+      next();
+    })();
+
+    makeOrder('histOrder', [
+      '⬛ 1980-ті: MS-DOS — лише текст, без миші',
+      '🪟 1985: Windows 1.0 — перші вікна й миша',
+      '🗂️ 1987: Windows 2.0 — вікна перекриваються',
+      '🎨 1992: Windows 3.1 — 256 кольорів',
+      '⊞ 1995: Windows 95 — «Пуск» і Панель завдань'
+    ]);
+
+    makeQuiz('winQuiz', [
+      { emoji: '✋', q: 'За що треба «взяти» вікно, щоб його перетягнути?', options: ['За рядок заголовка', 'За смугу прокручування', 'За робоче поле'], correct: 0, explain: 'Тягнемо за рядок заголовка з натиснутою лівою кнопкою.' },
+      { emoji: '🎯', q: 'Як зробити вікно <b>активним</b>?', options: ['Двічі клацнути Кошик', 'Клацнути на вікні або на його кнопці на панелі завдань', 'Натиснути Delete'], correct: 1, explain: 'Активне вікно — те, з яким працюють зараз.' },
+      { emoji: '—', q: 'Куди «ховається» згорнуте вікно?', options: ['У Кошик', 'Зникає назавжди', 'На панель завдань'], correct: 2, explain: 'Кнопка програми лишається на панелі завдань.' },
+      { emoji: '🧩', q: 'До якої групи належить <b>Scratch</b>?', options: ['Для створення програм', 'Для роботи комп’ютера', 'Антивіруси'], correct: 0, explain: 'У Scratch створюють власні ігри й програми.' }
+    ], { big: true });

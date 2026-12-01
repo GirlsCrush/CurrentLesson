@@ -1,0 +1,356 @@
+<!--META
+{
+  "title": "Урок 14 • Види об’єктів. Уведення символів (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 14: Уведення символів",
+  "emojis": ["⌨️", "🔤", "🔢", "❗", "📝", "¶", "🖼️", "🌳", "🚗", "⭐"],
+  "topic": "nush3-urok14-vvedennia-symvoliv",
+  "out": "3-klas/urok-14/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .anat { background: #fff; border: 3px solid #c7d2fe; border-radius: 18px; padding: 14px 20px; font-size: 1.25rem; line-height: 1.7; color: #1e293b; }
+        .anat p { margin: 0 0 6px; text-indent: 28px; }
+        .anat .hl { background: #fde047; border-radius: 4px; box-shadow: 0 0 0 2px #f59e0b; }
+        .anat .hlp { background: #dbeafe; border-radius: 8px; box-shadow: 0 0 0 3px #60a5fa; }
+        .anat .hll { background: linear-gradient(transparent 0, #bbf7d0 0); }
+        .anat-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .anat-btns .btn.seen { box-shadow: 0 0 0 4px #10b981; }
+        .fix-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff; border: 3px solid #e2e8f0; border-radius: 18px; padding: 8px 14px; }
+        .fix-row.ok { border-color: #10b981; background: #f0fdf4; }
+        .fix-row input { font-family: inherit; font-size: 1.45rem; font-weight: 800; border: 3px solid #cbd5e1; border-radius: 12px; padding: 8px 14px; width: 100%; user-select: text; color: #1e293b; }
+        .fix-row.ok input { border-color: #10b981; background: #ecfdf5; }
+        .fix-row .tgt { font-size: .95rem; font-weight: 800; color: #64748b; }
+        .kbd { display: inline-block; min-width: 34px; padding: 2px 10px; border-radius: 8px; border: 2px solid #94a3b8; border-bottom-width: 4px; background: #fff; font-weight: 900; font-size: .95em; text-align: center; }
+        #kbQuiz .quiz-emoji, #ruleQuiz .quiz-emoji { font-size: 2.6rem; }
+        #kbQuiz .quiz-opts { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+        #ruleQuiz .opt-btn { white-space: pre; font-family: Consolas, 'Courier New', monospace; font-size: 1.25rem; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">⌨️ Урок 14 • Види об’єктів. Уведення символів</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">🔤 🔢 ❗ ⌨️</div>
+              <h1 class="hero-title">Об’єкти текстового документа. Уводимо символи</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                З чого складається текст? Як увести кому чи лапки й виправити помилку? Сьогодні працюємо з клавіатурою!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🧩 Об’єкти</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">⌫ Backspace і Delete</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">📏 Правила</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📝</span><span>Що таке текстовий редактор?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🪟</span><span>Що є у вікні Word?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>|</span><span>Що показує курсор?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🔤 Складається з літер, а з нього — речення</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ ¶ Частина тексту, що починається з нового рядка</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Об'єкти навколо -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Об’єкти</span>
+            <h2 class="slide-title">Природні чи штучні?</h2>
+            <p class="slide-subtitle">Натисни на об’єкт, потім — на потрібний кошик.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="def-box">🧩 <b>Об’єкт</b> — частина світу, про яку говорять як про одне ціле. Кожен об’єкт має <b>ім’я</b> і <b>властивості</b>.</div>
+          <div id="objSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Об'єкти документа -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📄 Текстовий документ</span>
+            <h2 class="slide-title">З яких об’єктів складається документ?</h2>
+            <p class="slide-subtitle">Натисни на об’єкт, потім — на потрібний кошик.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="docSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Анатомія тексту -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔍 Розглядаємо текст</span>
+            <h2 class="slide-title">Де символ, слово, рядок, абзац?</h2>
+            <p class="slide-subtitle">Натискай кнопки — у тексті засвітиться потрібний об’єкт.</p>
+          </div>
+          <span class="feedback-pill" id="anCount" style="background:#d1fae5;color:#065f46;">Досліджено: 0 / 4</span>
+        </div>
+        <div class="slide-body">
+          <div class="anat-btns">
+            <button class="btn btn-primary" data-k="sym">🔤 Символ</button>
+            <button class="btn btn-primary" data-k="word">📝 Слово</button>
+            <button class="btn btn-primary" data-k="line">➖ Рядок</button>
+            <button class="btn btn-primary" data-k="par">¶ Абзац</button>
+          </div>
+          <div class="anat" id="anText"></div>
+          <div class="def-box" id="anInfo">👆 Обери кнопку</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Символи -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔣 Символи</span>
+            <h2 class="slide-title">Які бувають символи?</h2>
+            <p class="slide-subtitle"><b>Символ</b> — найменший об’єкт тексту. Розклади символи по кошиках.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="symSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Виправ помилки -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⌫ Редагуємо</span>
+            <h2 class="slide-title">Виправ помилки клавіатурою!</h2>
+            <p class="slide-subtitle">Клацни мишею біля помилки. <span class="kbd">⌫ Backspace</span> стирає символ <b>перед</b> курсором, <span class="kbd">Delete</span> — <b>після</b> курсору.</p>
+          </div>
+          <span class="feedback-pill" id="fxCount" style="background:#e0e7ff;color:#3730a3;">Виправлено: 0 / 3</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;" id="fxBox"></div>
+      </section>
+
+      <!-- SLIDE 8: Мова і Shift -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🌐 Мова введення</span>
+            <h2 class="slide-title">Перевір себе: мова та особливі символи</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="kbQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Ми — розділові знаки!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Учитель називає знак — діти показують його тілом:<br>
+                <b>.</b> <b>Крапка</b> — присядь, стань маленьким клубочком!<br>
+                <b>!</b> <b>Знак оклику</b> — стань рівно, руки вгору!<br>
+                <b>?</b> <b>Знак питання</b> — нахились і зігни руку гачком!<br>
+                <b>,</b> <b>Кома</b> — присядь і нахили голову!<br>
+                <b>—</b> <b>Тире</b> — руки в сторони!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Правила введення -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📏 Правила введення тексту</span>
+            <h2 class="slide-title">Де правильно поставлено пробіли?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="ruleQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">⌫</div><div class="ttl">Чим відрізняються Backspace і Delete?</div><button class="reveal-btn" data-answer="Backspace стирає перед курсором, Delete — після" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">↵</div><div class="ttl">Як почати новий абзац?</div><button class="reveal-btn" data-answer="Натиснути клавішу Enter" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">🎤</div><div class="ttl">Цікавинка: є програми, які перетворюють твій <b>голос</b> на текст. Диктуєш — а комп’ютер друкує!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 60. Запустити текстовий редактор і ввести за правилами: «Слово «традиція» означає звичаї, погляди, смаки, норми поведінки, що передаються з покоління в покоління. Поринути у світ минулого, пізнати культурні традиції нашого народу допомагають свята.» Зберегти: Файл → Зберегти як → Огляд → папка → ім’я → Зберегти. LearningApps: <a href="http://learningapps.org/view1669293" target="_blank" rel="noopener">Правила введення тексту</a>, <a href="http://learningapps.org/watch?v=px21wwh0k01" target="_blank" rel="noopener">Правопис</a>, <a href="http://learningapps.org/watch?v=p85vg25xc01" target="_blank" rel="noopener">Текстові документи</a>. Мультфільм «Світ чекає на відкриття», 23 серія: <a href="https://1plus1.video/video/embed/ptZfMDBt" target="_blank" rel="noopener">відкрити</a>.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 14 =====
+    const cw = [
+      buildRiddle('cw1', 'СЛОВО', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'АБЗАЦ', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeSorter('objSorter', [
+      { t: '🌳 Дерево', b: 'nat' }, { t: '🌻 Соняшник', b: 'nat' }, { t: '🐱 Кіт', b: 'nat' }, { t: '⛰️ Гора', b: 'nat' },
+      { t: '🚗 Автомобіль', b: 'art' }, { t: '💻 Комп’ютер', b: 'art' }, { t: '🏠 Будинок', b: 'art' }, { t: '✏️ Олівець', b: 'art' }
+    ], [
+      { id: 'nat', label: '🌿 Природні', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' },
+      { id: 'art', label: '🛠️ Штучні (зробила людина)', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' }
+    ]);
+
+    makeSorter('docSorter', [
+      { t: '🔤 Символ', b: 'txt' }, { t: '📝 Слово', b: 'txt' }, { t: '➖ Рядок', b: 'txt' }, { t: '¶ Абзац', b: 'txt' }, { t: '📄 Текст', b: 'txt' },
+      { t: '🖼️ Рисунок', b: 'gr' }, { t: '📷 Фотографія', b: 'gr' }, { t: '🗺️ Схема', b: 'gr' }, { t: '📊 Діаграма', b: 'gr' }, { t: '⭐ Фігура', b: 'gr' }
+    ], [
+      { id: 'txt', label: '🔤 Текстові об’єкти', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'gr', label: '🎨 Графічні об’єкти', bg: '#fdf2f8', border: '#f472b6', color: '#be185d' }
+    ]);
+
+    // ---- Анатомія тексту ----
+    (() => {
+      const P1 = 'Восени ліс стає різнокольоровим. Жовті, червоні та помаранчеві листочки кружляють у повітрі й тихо лягають на стежки. Під ногами весело шурхотить м’який килим з опалого листя.';
+      const P2 = 'Білочка поспішає заховати горішки на зиму.';
+      const box = $id('anText');
+      const wrapWords = (t, pi) => t.split(' ').map((w, wi) => `<span class="w" data-p="${pi}" data-w="${wi}">${w}</span>`).join(' ');
+      box.innerHTML = `<p id="anP1">${wrapWords(P1, 1)}</p><p id="anP2">${wrapWords(P2, 2)}</p>`;
+      const INFO = {
+        sym: '🔤 <b>Символ</b> — одна літера, цифра чи знак. Ось символ «В».',
+        word: '📝 <b>Слово</b> — символи між пробілами. Ось слово «листочки».',
+        line: '➖ <b>Рядок</b> — символи від лівого до правого краю. Підсвічено перший рядок.',
+        par: '¶ <b>Абзац</b> — частина тексту від одного <span class="kbd">Enter</span> до іншого. Підсвічено другий абзац.'
+      };
+      const clear = () => {
+        box.querySelectorAll('.hl,.hlp,.hll').forEach(e => e.classList.remove('hl', 'hlp', 'hll'));
+        box.querySelectorAll('.sym1').forEach(e => e.outerHTML = e.textContent);
+      };
+      const seen = new Set();
+      document.querySelectorAll('.anat-btns .btn').forEach(b => b.onclick = () => {
+        clear();
+        SoundFX.click();
+        const k = b.dataset.k;
+        if (k === 'sym') { const w = box.querySelector('.w'); w.innerHTML = '<span class="sym1 hl">В</span>' + w.textContent.slice(1); }
+        if (k === 'word') { [...box.querySelectorAll('.w')].find(w => w.textContent === 'листочки').classList.add('hl'); }
+        if (k === 'line') {
+          const ws = [...box.querySelectorAll('#anP1 .w')];
+          const top = ws[0].getBoundingClientRect().top;
+          ws.filter(w => Math.abs(w.getBoundingClientRect().top - top) < 5).forEach(w => w.classList.add('hll'));
+        }
+        if (k === 'par') $id('anP2').classList.add('hlp');
+        $id('anInfo').innerHTML = INFO[k];
+        b.classList.add('seen');
+        seen.add(k);
+        $id('anCount').textContent = `Досліджено: ${seen.size} / 4`;
+        if (seen.size === 4 && !b.dataset.fw) { b.dataset.fw = 1; launchFireworksBurst(false); }
+      });
+    })();
+
+    makeSorter('symSorter', [
+      { t: 'А', b: 'let' }, { t: 'ж', b: 'let' }, { t: 'Q', b: 'let' },
+      { t: '5', b: 'dig' }, { t: '7', b: 'dig' }, { t: '0', b: 'dig' },
+      { t: ',', b: 'pun' }, { t: '!', b: 'pun' }, { t: '?', b: 'pun' },
+      { t: '@', b: 'spe' }, { t: '#', b: 'spe' }, { t: '%', b: 'spe' }
+    ], [
+      { id: 'let', label: '🔤 Букви', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'dig', label: '🔢 Цифри', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' },
+      { id: 'pun', label: '❗ Розділові знаки', bg: '#fff7ed', border: '#fb923c', color: '#c2410c' },
+      { id: 'spe', label: '✳️ Спеціальні', bg: '#fdf4ff', border: '#d946ef', color: '#a21caf' }
+    ]);
+
+    // ---- Виправ помилки ----
+    (() => {
+      const FIX = [
+        ['Мааама миє раму.', 'Мама миє раму.'],
+        ['Котик спитть на дивані.', 'Котик спить на дивані.'],
+        ['Ми любимо інфорррматику!', 'Ми любимо інформатику!']
+      ];
+      const done = new Set();
+      FIX.forEach(([bad, good], i) => {
+        const row = document.createElement('div');
+        row.className = 'fix-row';
+        if (i) row.dataset.step = '1';
+        row.innerHTML = `<div><input value="${bad}" spellcheck="false" autocomplete="off"><div class="tgt">Має бути: ${good}</div></div><span style="font-size:2rem;">✏️</span>`;
+        const inp = row.querySelector('input');
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace' || e.key === 'Delete') SoundFX.click(); });
+        inp.addEventListener('input', () => {
+          const ok = inp.value.trim() === good;
+          row.classList.toggle('ok', ok);
+          row.lastElementChild.textContent = ok ? '✅' : '✏️';
+          if (ok && !done.has(i)) {
+            done.add(i);
+            SoundFX.success();
+            $id('fxCount').textContent = `Виправлено: ${done.size} / 3`;
+            if (done.size === 3) launchFireworksBurst(false);
+          }
+        });
+        $id('fxBox').appendChild(row);
+      });
+    })();
+
+    makeQuiz('kbQuiz', [
+      { emoji: '🌐', q: 'Що таке <b>мова введення</b>?', options: ['Режим клавіатури для певної мови', 'Мова, якою говорить комп’ютер', 'Назва програми'], correct: 0, explain: 'Наприклад, українська або англійська розкладка.' },
+      { emoji: '🔄', q: 'Як <b>перемкнути</b> мову введення?', options: ['Натиснути Enter', 'Alt + Shift або Ctrl + Shift', 'Двічі клацнути по тексту'], correct: 1, explain: 'Або клацнути мовну панель на Панелі завдань (УКР / ENG).' },
+      { emoji: '❝❞', q: 'Як увести <b>лапки</b> в українській розкладці?', options: ['Shift + 2', 'Ctrl + 2', 'Просто 2'], correct: 0, explain: 'Тримаємо Shift і, не відпускаючи, натискаємо 2.' },
+      { emoji: '⇧', q: 'Як надрукувати <b>велику</b> літеру?', options: ['Натиснути пробіл', 'Тримати Shift і натиснути літеру', 'Натиснути Delete'], correct: 1, explain: 'Shift робить літеру великою.' }
+    ], { label: 'Питання' });
+
+    makeQuiz('ruleQuiz', [
+      { emoji: '❗', q: 'Розділові знаки: пробіл <b>після</b> знака, а не перед ним.', options: ['Привіт , друже !', 'Привіт, друже!', 'Привіт ,друже!'], correct: 1, explain: 'Перед комою і знаком оклику пробіл не ставлять.' },
+      { emoji: '➖', q: '<b>Дефіс</b> пробілами не відокремлюють.', options: ['синьо-жовтий', 'синьо - жовтий', 'синьо -жовтий'], correct: 0, explain: 'Дефіс пишемо разом зі словами.' },
+      { emoji: '—', q: '<b>Тире</b> відокремлюють пробілами з обох боків.', options: ['Київ—столиця', 'Київ —столиця', 'Київ — столиця'], correct: 2, explain: 'Тире — з пробілами з двох боків.' },
+      { emoji: '( )', q: 'Між дужками й словом пробілів <b>немає</b>.', options: ['( так )', '(так)', '(так )'], correct: 1, explain: 'Дужки й лапки «притискаються» до слова.' }
+    ], { label: 'Правило' });

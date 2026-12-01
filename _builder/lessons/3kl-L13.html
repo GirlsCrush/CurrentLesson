@@ -1,0 +1,401 @@
+<!--META
+{
+  "title": "Урок 13 • Текстові редактори (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 13: Текстові редактори",
+  "emojis": ["📝", "📄", "⌨️", "🖨️", "✍️", "📜", "🔤", "💾", "📚", "⭐"],
+  "topic": "nush3-urok13-tekstovi-redaktory",
+  "out": "3-klas/urok-13/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .wd { background: #fff; border: 4px solid #1e293b; border-radius: 14px; overflow: hidden; font-size: .95rem; }
+        .wd .wtitle { display: flex; align-items: center; gap: 8px; background: #2b579a; color: #fff; padding: 5px 8px; font-weight: 900; }
+        .wd .wtitle .grow { flex: 1; text-align: center; }
+        .wd .wtabs { display: flex; gap: 2px; background: #2b579a; padding: 0 8px; }
+        .wd .wtabs span { color: #fff; padding: 5px 12px; font-weight: 800; }
+        .wd .wtabs span.cur { background: #f3f4f6; color: #1e293b; border-radius: 6px 6px 0 0; }
+        .wd .wribbon { display: flex; gap: 14px; background: #f3f4f6; padding: 6px 10px; border-bottom: 2px solid #d1d5db; align-items: center; }
+        .wd .wribbon .grp { display: flex; gap: 4px; padding: 2px 8px; border-right: 2px solid #d1d5db; font-weight: 900; }
+        .wd .wbody { display: flex; background: #e5e7eb; height: clamp(110px, 20vh, 160px); }
+        .wd .wpaper { flex: 1; margin: 8px 30px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.15); padding: 10px 16px; font-size: 1.05rem; }
+        .wd .wscroll { width: 18px; background: #d1d5db; display: flex; align-items: flex-start; justify-content: center; }
+        .wd .wscroll i { display: block; width: 10px; height: 40px; background: #9ca3af; border-radius: 6px; margin-top: 6px; }
+        .wd .wstatus { display: flex; justify-content: space-between; background: #2b579a; color: #fff; padding: 3px 10px; font-weight: 800; font-size: .85rem; }
+        .wd .cursor { display: inline-block; width: 3px; height: 1.2em; background: #111; vertical-align: middle; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        .wp { cursor: pointer; border: 2.5px dashed transparent; border-radius: 6px; }
+        .wp:hover { border-color: #f59e0b; }
+        .wp.seen { border-color: #10b981 !important; box-shadow: inset 0 0 0 999px rgba(16,185,129,.18); }
+        #histOrder { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0 16px; align-items: start; }
+        #histOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
+        #histOrder .sort-status { grid-column: 1 / -1; }
+        .tl-years { display: flex; justify-content: space-between; font-weight: 900; color: #6366f1; }
+        .builder-letters { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .builder-letters button { width: 62px; height: 66px; border-radius: 14px; border: 3px solid #818cf8; background: #fff; font-family: inherit; font-size: 1.8rem; font-weight: 900; color: #3730a3; cursor: pointer; box-shadow: 0 4px 0 #c7d2fe; }
+        .builder-letters button:disabled { opacity: .3; }
+        .builder-word { min-height: 60px; font-size: 2rem; font-weight: 900; letter-spacing: 6px; text-align: center; color: #1e1b4b; background: #eef2ff; border-radius: 14px; padding: 6px; }
+        .found-words { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 44px; }
+        .found-words span { background: #d1fae5; color: #065f46; border: 2px solid #10b981; border-radius: 999px; padding: 6px 14px; font-weight: 900; animation: popIn .3s; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">📝 Урок 13 • Текстові редактори</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📜 ✍️ ⌨️ 📝</div>
+              <h1 class="hero-title">Текстові редактори</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Від гусячого пера до комп’ютера! Дізнаємося, що таке електронний документ і в яких програмах працюють із текстом.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">📄 Документи</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📝 Word</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🔤 Гра зі словами</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📚</span><span>Що таке електронна бібліотека?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>©️</span><span>Що таке авторське право?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔖</span><span>Для чого потрібна закладка?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 📜 Папір, у якому записують важливі відомості (свідоцтво, табель…)</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ ✏️ Програма, у якій створюють і змінюють текст: текстовий …</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Документи -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📄 Документи</span>
+            <h2 class="slide-title">Які бувають документи?</h2>
+            <p class="slide-subtitle">У документах записують відомості, події, явища нашого життя.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="tile click" onclick="openTile(this)"><div class="em">👶📜</div><div class="ttl">Свідоцтво про народження</div><div class="tap">Натисни 👆</div><div class="why">Твій перший офіційний документ!</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">📊</div><div class="ttl">Табель успішності</div><div class="tap">Натисни 👆</div><div class="why">Показує, як ти навчаєшся</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎫</div><div class="ttl">Учнівський квиток</div><div class="tap">Натисни 👆</div><div class="why">Підтверджує, що ти учень</div></div>
+          </div>
+          <div class="def-box" data-step="1">📷🎞️ Документи бувають не лише паперові: є <b>фото-</b>, <b>кіно-</b> та <b>відеодокументи</b>.</div>
+          <div class="def-box" data-step="2" style="background:#fef3c7;border-color:#f59e0b;">💻 <b>Електронні документи</b> створюють і зберігають на комп’ютері. У них може бути текст, малюнки, звук і відео.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Історія -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⏳ Історія</span>
+            <h2 class="slide-title">Історія письма: розстав по порядку</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="histOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Текстові редактори -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Текстові редактори</span>
+            <h2 class="slide-title">Програми для роботи з текстом</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box">📝 <b>Текстовий редактор</b> — програма для <b>створення</b>, <b>опрацювання</b> і <b>зберігання</b> текстів.</div>
+          <div class="grid g5">
+            <div class="tile" data-step="1"><div class="em">🗒️</div><div class="ttl">Блокнот</div></div>
+            <div class="tile" data-step="1"><div class="em">📃</div><div class="ttl">WordPad</div></div>
+            <div class="tile" data-step="2"><div class="em" style="color:#2b579a;font-weight:900;">W</div><div class="ttl">Microsoft Word</div></div>
+            <div class="tile" data-step="2"><div class="em">🕊️</div><div class="ttl">LibreOffice Writer</div></div>
+            <div class="tile" data-step="2"><div class="em">🧒</div><div class="ttl">OOo4Kids</div></div>
+          </div>
+          <div class="def-box" data-step="3" style="background:#fef3c7;border-color:#f59e0b;">💡 LibreOffice Writer — <b>безкоштовний</b>: і вдома, і в школі.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Сортування -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧺 Сортування</span>
+            <h2 class="slide-title">Де можна написати текст?</h2>
+            <p class="slide-subtitle">Натисни на програму, потім — на потрібний кошик.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="progSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Вікно Word -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🪟 Вікно текстового редактора</span>
+            <h2 class="slide-title">Досліди вікно програми Word</h2>
+          </div>
+          <span class="feedback-pill" id="wdCount" style="background:#d1fae5;color:#065f46;">Досліджено: 0 / 8</span>
+        </div>
+        <div class="slide-body">
+          <div class="wd" id="wdParts">
+            <div class="wtitle"><span class="wp" data-info="⚡ <b>Панель швидкого доступу</b> — кнопки, якими користуються найчастіше: зберегти, скасувати.">💾 ↶ ↷</span><span class="grow">Документ1 — Word</span><span>— ☐ ✕</span></div>
+            <div class="wtabs"><span class="wp" data-info="📁 <b>Вкладка «Файл»</b> — створити, відкрити, зберегти, надрукувати документ.">Файл</span><span class="cur wp" data-info="🗂️ <b>Вкладки</b> — кожна вкладка відкриває свій набір інструментів.">Основне</span><span>Вставлення</span><span>Макет</span></div>
+            <div class="wribbon wp" data-info="🎀 <b>Стрічка</b> — інструменти, розкладені по групах: шрифт, абзац, стилі…"><span class="grp">✂️ 📋</span><span class="grp"><b>Ж</b> <i>К</i> <u>П</u> 🎨</span><span class="grp">≡ ≡ ≡</span></div>
+            <div class="wbody"><div class="wpaper wp" data-info="📄 <b>Робоча область</b> — «аркуш», на якому друкують текст.">Жила-була Буквочка<span class="wp cursor" data-info="| <b>Курсор</b> — миготлива риска, показує, де з’явиться наступна літера." style="width:6px;"></span></div><div class="wscroll wp" data-info="↕️ <b>Смуга прокручування</b> — щоб гортати довгий документ."><i></i></div></div>
+            <div class="wstatus"><span class="wp" data-info="ℹ️ <b>Рядок стану</b> — сторінка, кількість слів, мова.">Сторінка 1 з 1 · Слів: 3 · Українська</span><span>🔍 — ● — + 100%</span></div>
+          </div>
+          <div class="def-box" id="wdInfo">👆 Натисни на будь-яку частину вікна</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Запуск Word -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🚀 Запуск програми</span>
+            <h2 class="slide-title">Запусти Word трьома способами!</h2>
+          </div>
+          <span class="feedback-pill" id="lnCount" style="background:#e0e7ff;color:#3730a3;">Способів: 0 / 3</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.4fr .6fr;gap:14px;">
+            <div class="desk-sim" id="lnSim">
+              <div class="desk-taskbar"><button id="lnStart">⊞ Пуск</button></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="mission-item sim-task" id="ln1"><span>1️⃣</span><span><b>Пуск</b> → Word</span></div>
+              <div class="mission-item sim-task" id="ln2"><span>2️⃣</span><span>Двічі клацни <b>ярлик</b> Word</span></div>
+              <div class="mission-item sim-task" id="ln3"><span>3️⃣</span><span>Двічі клацни <b>файл</b> документа</span></div>
+              <div class="quiz-fb" id="lnFb" style="font-size:1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Друкарська машинка</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Ми — друкарські машинки! ⌨️<br>
+                Пальчики стукають по парті: тук-тук-тук! 👆<br>
+                Кінець рядка — «дзинь!» — руки вгору! 🙌<br>
+                Переводимо каретку — крок праворуч і ліворуч ↔️<br>
+                Аркуш готовий — присядь і встань тричі! 🧎<br>
+                А тепер струсни пальчики — відпочили! 👐
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Склади слова -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔤 Гра зі словами</span>
+            <h2 class="slide-title">Склади слова з літер слова РЕДАКТОР</h2>
+            <p class="slide-subtitle">Натискай на літери. Кожну літеру можна взяти лише один раз.</p>
+          </div>
+          <span class="feedback-pill" id="wbCount" style="background:#fef3c7;color:#92400e;">Слів: 0</span>
+        </div>
+        <div class="slide-body">
+          <div class="builder-letters" id="wbLetters"></div>
+          <div class="builder-word" id="wbWord"></div>
+          <div style="display:flex;gap:10px;justify-content:center;">
+            <button class="btn btn-sm btn-secondary" onclick="wbBack()">⌫ Стерти</button>
+            <button class="btn btn-sm btn-success" onclick="wbCheck()">✅ Перевірити</button>
+          </div>
+          <div class="found-words" id="wbFound"></div>
+          <div class="quiz-fb" id="wbFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">📝</div><div class="ttl">Для чого текстовий редактор?</div><button class="reveal-btn" data-answer="Щоб створювати, змінювати й зберігати тексти" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🪟</div><div class="ttl">Назви 3 об’єкти вікна Word</div><button class="reveal-btn" data-answer="Вкладки, стрічка, робоча область, курсор, рядок стану" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">⌨️</div><div class="ttl">Цікавинка: першу друкарську машинку придумали в Англії понад <b>300 років тому</b>!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 56. Запустити Word (або LibreOffice Writer) одним зі способів, створити новий документ (Файл → Створити), розглянути вікно. Логічні задачі з презентації: «На базар ідуть 7 жінок…» (відповідь: 7 людей); «Мисливець і два пастухи» (6 і 3 монети). Домашнє завдання: дізнатися, якими текстовими редакторами користуються близькі.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 13 =====
+    const cw = [
+      buildRiddle('cw1', 'ДОКУМЕНТ', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'РЕДАКТОР', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeOrder('histOrder', ['🪶 Писар переписує книжку від руки', '🖨️ Друкарський верстат', '⌨️ Друкарська машинка', '💻 Комп’ютер і текстовий редактор'], { onDone: () => { $id('histOrder').querySelector('.order-pool').innerHTML = `<div class="def-box" style="background:#fef3c7;border-color:#f59e0b;">📘 Перший український буквар надрукував <b>Іван Федоров</b> у Львові в <b>1574</b> році. А <b>1 березня</b> — День друкарської машинки!</div>`; } });
+
+    makeSorter('progSorter', [
+      { t: '📝 Word', b: 'txt' }, { t: '🗒️ Блокнот', b: 'txt' }, { t: '🕊️ LibreOffice Writer', b: 'txt' }, { t: '📃 WordPad', b: 'txt' },
+      { t: '🎨 Paint', b: 'other' }, { t: '🧮 Калькулятор', b: 'other' }, { t: '🐱 Scratch', b: 'other' }, { t: '🎵 Програвач музики', b: 'other' }
+    ], [
+      { id: 'txt', label: '📝 Текстові редактори', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'other', label: '🧩 Інші програми', bg: '#fdf4ff', border: '#d946ef', color: '#a21caf' }
+    ]);
+
+    // ---- Вікно Word ----
+    (() => {
+      const parts = $id('wdParts').querySelectorAll('.wp');
+      parts.forEach(p => p.addEventListener('click', (e) => {
+        e.stopPropagation();
+        SoundFX.click();
+        p.classList.add('seen');
+        $id('wdInfo').innerHTML = p.dataset.info;
+        const n = $id('wdParts').querySelectorAll('.wp.seen').length;
+        $id('wdCount').textContent = `Досліджено: ${n} / ${parts.length}`;
+        if (n === parts.length) launchFireworksBurst(false);
+      }));
+      $id('wdCount').textContent = `Досліджено: 0 / ${parts.length}`;
+    })();
+
+    // ---- Запуск Word ----
+    (() => {
+      const sim = $id('lnSim');
+      const done = new Set();
+      const task = (n, msg) => {
+        if (!done.has(n)) {
+          done.add(n);
+          $id('ln' + n).classList.add('done');
+          $id('lnCount').textContent = `Способів: ${done.size} / 3`;
+          if (done.size === 3) launchFireworksBurst(false);
+        }
+        SoundFX.success();
+        $id('lnFb').className = 'quiz-fb ok';
+        $id('lnFb').innerHTML = msg;
+      };
+      const openWord = (doc) => {
+        sim.querySelectorAll('.sim-window,.ctx-menu').forEach(w => w.remove());
+        const w = document.createElement('div');
+        w.className = 'sim-window';
+        w.style.left = '36%';
+        w.innerHTML = `<div class="bar" style="background:#2b579a;color:#fff;"><span>W ${doc} — Word</span><button class="cls">✕</button></div><div class="body" style="font-size:1.1rem;text-align:left;">${doc === 'Документ1' ? '<span style="color:#94a3b8;">Новий порожній документ |</span>' : 'Жила-була Буквочка…'}</div>`;
+        w.querySelector('.cls').onclick = () => { SoundFX.click(); w.remove(); };
+        sim.appendChild(w);
+      };
+      const icon = (ic, nm, x, y, fn) => {
+        const el = document.createElement('div');
+        el.className = 'desk-icon2';
+        el.style.left = x + '%'; el.style.top = y + '%'; el.style.cursor = 'pointer';
+        el.innerHTML = `<span class="ic">${ic}</span>${nm}`;
+        el.addEventListener('dblclick', fn);
+        el.addEventListener('click', () => { SoundFX.click(); $id('lnFb').className = 'quiz-fb'; $id('lnFb').innerHTML = '👆👆 Клацни <b>двічі</b>, щоб відкрити.'; });
+        sim.appendChild(el);
+      };
+      icon('<span style="display:inline-flex;width:46px;height:46px;border-radius:10px;background:#2b579a;color:#fff;font-weight:900;align-items:center;justify-content:center;font-size:1.8rem;">W</span>', 'Word', 3, 4, () => { openWord('Документ1'); task(2, '✅ Ярлик запустив Word з новим документом!'); });
+      icon('📄', 'Казка.docx', 3, 44, () => { openWord('Казка'); task(3, '✅ Відкрився документ «Казка» — разом із програмою Word!'); });
+      icon('🎨', 'Paint', 20, 4, () => { SoundFX.error(); $id('lnFb').className = 'quiz-fb bad'; $id('lnFb').innerHTML = '🎨 Це графічний редактор Paint, а нам потрібен текстовий!'; });
+      $id('lnStart').onclick = (e) => {
+        e.stopPropagation();
+        if ($id('lnMenu')) { $id('lnMenu').remove(); return; }
+        SoundFX.click();
+        const m = document.createElement('div');
+        m.className = 'ctx-menu'; m.id = 'lnMenu';
+        m.style.cssText = 'position:absolute;left:6px;bottom:48px;z-index:20;background:#fff;border-radius:12px;box-shadow:0 12px 28px rgba(0,0,0,.35);padding:6px;min-width:190px;';
+        m.innerHTML = ['🧮 Калькулятор', '🎨 Paint', 'W Word', '🌐 Браузер'].map(t => `<button style="display:block;width:100%;text-align:left;border:none;background:none;padding:9px 14px;border-radius:8px;font-family:inherit;font-weight:900;font-size:1.05rem;cursor:pointer;">${t}</button>`).join('');
+        m.querySelectorAll('button').forEach(b => b.onclick = (ev) => {
+          ev.stopPropagation();
+          m.remove();
+          if (b.textContent.includes('Word')) { openWord('Документ1'); task(1, '✅ Через меню Пуск запущено Word!'); }
+          else { SoundFX.error(); $id('lnFb').className = 'quiz-fb bad'; $id('lnFb').innerHTML = '🤔 Це не текстовий редактор. Шукай <b>Word</b>!'; }
+        });
+        sim.appendChild(m);
+      };
+      sim.addEventListener('click', () => { const m = $id('lnMenu'); if (m) m.remove(); });
+    })();
+
+    // ---- Склади слова ----
+    const WB_LET = 'РЕДАКТОР'.split('');
+    const WB_OK = ['АКТ', 'АКТОР', 'РОТ', 'РАК', 'КОРА', 'КОД', 'ДАР', 'ТАК', 'ТОР', 'ОДА', 'ЕРА', 'РАДО', 'ОРДА', 'КАДР', 'КЕДР', 'КОРТ', 'ТЕКА', 'ДЕКА', 'КАТЕР', 'ДЕКОР', 'ДОКЕР', 'ТЕРКА', 'ТОКАР', 'КРЕДО', 'КАТОД', 'РЕКТОР', 'КРАТЕР', 'РЕДАКТОР'];
+    let wbPick = [];
+    const wbFoundSet = new Set();
+    function wbRender() {
+      $id('wbWord').textContent = wbPick.map(i => WB_LET[i]).join('') || '…';
+      $id('wbLetters').querySelectorAll('button').forEach((b, i) => b.disabled = wbPick.includes(i));
+    }
+    WB_LET.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.textContent = l;
+      b.onclick = () => { SoundFX.click(); wbPick.push(i); wbRender(); };
+      $id('wbLetters').appendChild(b);
+    });
+    function wbBack() { wbPick.pop(); SoundFX.click(); wbRender(); }
+    function wbCheck() {
+      const w = wbPick.map(i => WB_LET[i]).join('');
+      if (!w) return;
+      if (wbFoundSet.has(w)) { SoundFX.error(); $id('wbFb').className = 'quiz-fb'; $id('wbFb').innerHTML = '🙂 Це слово вже є!'; }
+      else if (WB_OK.includes(w)) {
+        wbFoundSet.add(w);
+        SoundFX.success();
+        const s = document.createElement('span'); s.textContent = w.toLowerCase(); $id('wbFound').appendChild(s);
+        $id('wbCount').textContent = `Слів: ${wbFoundSet.size}`;
+        $id('wbFb').className = 'quiz-fb ok'; $id('wbFb').innerHTML = '✅ Є таке слово!';
+        if (wbFoundSet.size === 5) launchFireworksBurst(false);
+      } else { SoundFX.error(); $id('wbFb').className = 'quiz-fb bad'; $id('wbFb').innerHTML = '🤔 Такого слова немає в нашому списку. Спробуй інше!'; }
+      wbPick = []; wbRender();
+    }
+    wbRender();

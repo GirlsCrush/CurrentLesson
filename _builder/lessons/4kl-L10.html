@@ -1,0 +1,394 @@
+<!--META
+{
+  "title": "Урок 10 • Файли і папки. Шлях до файлу (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 10: Файли і папки",
+  "emojis": ["📁", "📂", "📄", "🖼️", "🎵", "🎬", "💾", "🌳", "🐧", "⭐"],
+  "topic": "nush4-urok10-faily-papky",
+  "out": "4-klas/urok-10/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .fname { display: inline-flex; align-items: flex-start; gap: 4px; font-size: 1.35rem; font-weight: 900; }
+        .fname .p1 { background: #dbeafe; color: #1d4ed8; border: 3px solid #60a5fa; border-radius: 14px; padding: 3px 12px; }
+        .fname .p2 { background: #fef3c7; color: #b45309; border: 3px solid #fbbf24; border-radius: 14px; padding: 3px 12px; }
+        .fname .lb { display: block; font-size: .78rem; text-align: center; margin-top: 2px; }
+        #extSorter .sort-buckets { margin-top: 6px !important; }
+        #extSorter .sort-status { margin-top: 4px !important; }
+        #extSorter .sort-bucket2 { min-height: 80px; }
+        #extSorter .word-chip.placed { font-size: .82rem; padding: 4px 9px; margin: 2px; }
+        #nameQuiz .quiz-emoji, #pathQuiz .quiz-emoji { font-size: 2.4rem; line-height: 1; }
+        #pathQuiz .opt-btn { font-size: 1.05rem; }
+        .exp { background: #fff; border: 4px solid #1e293b; border-radius: 14px; overflow: hidden; }
+        .exp .ebar { display: flex; gap: 6px; align-items: center; background: #fef3c7; padding: 6px 8px; }
+        .exp .ebtn { min-width: 52px; height: 46px; border-radius: 12px; border: 2.5px solid #f59e0b; background: #fff; font-family: inherit; font-weight: 900; font-size: 1.2rem; cursor: pointer; }
+        .exp .ebtn:disabled { opacity: .35; cursor: default; }
+        .exp .epath { flex: 1; height: 46px; display: flex; align-items: center; gap: 4px; padding: 0 14px; background: #fff; border: 2.5px solid #cbd5e1; border-radius: 12px; font-weight: 900; font-size: 1.1rem; color: #1e293b; overflow: hidden; white-space: nowrap; }
+        .exp .epath .sl { color: #f43f5e; font-size: 1.3rem; }
+        .exp .eview { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; min-height: clamp(150px, 26vh, 210px); align-content: flex-start; }
+        .exp .eitem { width: 130px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px; border-radius: 14px; border: 3px solid transparent; cursor: pointer; font-weight: 900; text-align: center; font-size: .95rem; }
+        .exp .eitem .ic { font-size: 2.8rem; line-height: 1; }
+        .exp .eitem:hover { background: #eef2ff; border-color: #a5b4fc; }
+        .exp .eitem.target { animation: spotPulse 1.6s infinite; }
+        .combo-pick { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .combo-pick button.on { background: #4f46e5; color: #fff; border-color: #3730a3; }
+        .combo-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .combo-list div { border: 3px dashed #c7d2fe; border-radius: 14px; padding: 8px; text-align: center; font-weight: 900; font-size: 1.15rem; color: #94a3b8; min-height: 48px; }
+        .combo-list div.filled { border-style: solid; border-color: #10b981; background: #f0fdf4; color: #065f46; animation: slidePop .35s; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">📁 Урок 10 • Файли і папки</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📄 📁 🌳 💾</div>
+              <h1 class="hero-title">Файли і папки. Шлях до файлу</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Як не загубити свої документи? Пригадаємо правила імен файлів, дізнаємося про дерево папок і шлях до файлу.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🏷️ Ім’я.розширення</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🌳 Дерево папок</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🧭 Шлях</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>💾</span><span>Навіщо зберігати документи?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📄</span><span>Що може зберігатися у файлі?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📁</span><span>Для чого потрібні папки?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Кросворд: пристрої комп’ютера</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🧠 Керує роботою всіх пристроїв комп’ютера</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 🖥️ Показує інформацію, з якою працює комп’ютер</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Імена файлів -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏷️ Імена файлів</span>
+            <h2 class="slide-title">Чи може бути таке ім’я файлу?</h2>
+            <p class="slide-subtitle">Заборонені символи: <b style="font-size:1.3rem;letter-spacing:4px;">\ / : * ? " &lt; &gt; |</b></p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="nameQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Розширення -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔑 Розширення</span>
+            <h2 class="slide-title">Розширення — «ключик» до файлу</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;">
+            <div class="fname"><div><span class="p1">Моя подорож</span><span class="lb" style="color:#1d4ed8;">дає користувач</span></div><span style="padding-top:6px;">.</span><div><span class="p2">pptx</span><span class="lb" style="color:#b45309;">додає програма</span></div></div>
+            <div class="def-box" style="max-width:520px;margin:0;padding:10px 16px;">За <b>розширенням</b> комп’ютер дізнається, яка програма відкриє файл і що в ньому.</div>
+          </div>
+          <div id="extSorter" data-step="1"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Дерево папок -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🌳 Дерево папок</span>
+            <h2 class="slide-title">Чому схему папок називають деревом?</h2>
+            <p class="slide-subtitle">Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.6rem;">💾</div><div style="font-weight:900;font-size:1.3rem;">Диск</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><div style="font-size:2.6rem;">🪵</div><b>Корінь</b> — з нього все починається</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.6rem;">📁</div><div style="font-weight:900;font-size:1.3rem;">Папки</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><div style="font-size:2.6rem;">🌿</div><b>Гілки</b> — у папці бувають вкладені папки</div>
+            </div></div>
+            <div class="flip-card" data-step="2" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.6rem;">📄</div><div style="font-weight:900;font-size:1.3rem;">Файли</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><div style="font-size:2.6rem;">🍃</div><b>Листочки</b> — на кінцях гілок</div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="3">📁 Папки ще називають <b>каталогами</b>, а схему — <b>деревом каталогів</b>. Папку в папці називають <b>вкладеною</b>.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Провідник -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧭 Шлях до файлу</span>
+            <h2 class="slide-title" id="expTask">Знайди файл Монітор.jpg</h2>
+            <p class="slide-subtitle">Двічі клацай папки. Стежи, як змінюється <b>шлях</b> у рядку зверху.</p>
+          </div>
+          <span class="feedback-pill" id="expCount" style="background:#d1fae5;color:#065f46;">Знайдено: 0 / 3</span>
+        </div>
+        <div class="slide-body">
+          <div class="exp">
+            <div class="ebar"><button class="ebtn" id="expUp" onclick="expUp()">⬆</button><div class="epath" id="expPath"></div></div>
+            <div class="eview" id="expView"></div>
+          </div>
+          <div class="quiz-fb" id="expFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Який шлях -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧭 Шлях до файлу</span>
+            <h2 class="slide-title">Обери правильний шлях</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box" style="font-size:1.05rem;">Шлях = <b style="color:#7c3aed;">ім’я диска</b> + <b style="color:#0369a1;">папки по порядку</b> + <b style="color:#b45309;">ім’я файлу</b>, через знак <b style="color:#f43f5e;">\</b>. Наприклад: <b>D:\Мої уроки\Інформатика\Монітор.jpg</b></div>
+          <div id="pathQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Логічна задача -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна задача</span>
+            <h2 class="slide-title">Скільки різних імен файлів можна скласти?</h2>
+            <p class="slide-subtitle">Ім’я: <b>cat</b> або <b>dog</b>. Розширення: <b>docx</b>, <b>pptx</b> або <b>jpg</b>. Обери ім’я і розширення!</p>
+          </div>
+          <span class="feedback-pill" id="cmbCount" style="background:#fef3c7;color:#92400e;">Складено: 0</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="combo-pick" id="cmbNames"></div>
+          <div class="combo-pick" id="cmbExts"></div>
+          <div class="combo-list" id="cmbList"></div>
+          <div class="quiz-fb" id="cmbFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Ми по вулиці ідем</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Ми по вулиці ідем 🚶, гарно всі себе ведем.<br>
+                Ось і «зебра», зупинись 🦓. Вліво, вправо подивись 👀.<br>
+                Вільно скрізь, машин нема — йду по «зебрі» прямо я.<br>
+                До театру ми прийшли 🎭, тихо в зал усі зайшли,<br>
+                Сіли на свої місця 🪑. Почалась вистава ця!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Розклади фото -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🗂️ Упорядковуємо</span>
+            <h2 class="slide-title">Розклади фото у вкладені папки</h2>
+            <p class="slide-subtitle">У папці <b>Фото</b> створено вкладені папки за темами.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="photoSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🔑</div><div class="ttl">На що вказує розширення файлу?</div><button class="reveal-btn" data-answer="Які дані у файлі та якою програмою його відкрити" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🧭</div><div class="ttl">Що таке шлях до файлу?</div><button class="reveal-btn" data-answer="Диск і послідовність папок, у які треба зайти" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">🐧</div><div class="ttl">Цікавинка: значок Linux — пінгвін <b>Tux</b>. Кажуть, творця Linux колись у зоопарку вкусив пінгвін!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 45–46. Вправа LearningApps «Файлова система» (відповідність елементів файлової системи й бібліотеки): <a href="http://learningapps.org/watch?v=phkf58wmn16" target="_blank" rel="noopener">відкрити</a>. Задача про окунів: Ганнуся — 2, Івасик — 5, Петрик — 8, Олесь — 11. Гра «Мікрофон»: «Я тепер знаю… Я тепер умію…».</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 10 =====
+    const cw = [
+      buildRiddle('cw1', 'ПРОЦЕСОР', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'МОНІТОР', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeQuiz('nameQuiz', [
+      { emoji: '📊', q: '<b>Мій край.pptx</b>', correct: 0, explain: 'Пробіл дозволений.' },
+      { emoji: '📝', q: '<b>Приклади+задачі.txt</b>', correct: 0, explain: 'Знак + не заборонений.' },
+      { emoji: '🖼️', q: '<b>**Світлини**.jpg</b>', correct: 1, explain: 'Зірочка * — заборонений символ!' },
+      { emoji: '🐶', q: '<b>Dogs-cats.bmp</b>', correct: 0, explain: 'Дефіс дозволений.' },
+      { emoji: '🏫', q: '<b>Клас:4-А.docx</b>', correct: 1, explain: 'Двокрапка : — заборонена!' },
+      { emoji: '🖨️', q: '<b>PRN</b> (без розширення)', correct: 1, explain: '«Зачароване» ім’я: PRN позначає принтер. Таке ім’я дати не можна!' }
+    ], { options: ['✅ Може', '🚫 Не може'], big: true, label: 'Ім’я' });
+
+    makeSorter('extSorter', [
+      { t: '📝 Вірш.docx', b: 'txt' }, { t: '📝 Нотатки.txt', b: 'txt' },
+      { t: '🖼️ Кіт.jpg', b: 'img' }, { t: '🖼️ Ялинка.bmp', b: 'img' }, { t: '🖼️ Логотип.png', b: 'img' },
+      { t: '🎵 Пісня.mp3', b: 'snd' }, { t: '🎵 Дзвоник.wav', b: 'snd' },
+      { t: '🎬 Мультик.mp4', b: 'vid' }, { t: '🎬 Свято.avi', b: 'vid' }
+    ], [
+      { id: 'txt', label: '📝 Текст', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'img', label: '🖼️ Зображення', bg: '#fdf2f8', border: '#f472b6', color: '#be185d' },
+      { id: 'snd', label: '🎵 Звук', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' },
+      { id: 'vid', label: '🎬 Відео', bg: '#fff7ed', border: '#fb923c', color: '#c2410c' }
+    ]);
+
+    // ---- Провідник ----
+    const FS = { name: 'D:', kids: [
+      { name: 'Мої уроки', kids: [
+        { name: 'Математика', kids: [{ name: 'Задачі.docx' }, { name: 'Таблиця множення.pptx' }] },
+        { name: 'Інформатика', kids: [{ name: 'Комп’ютер.pptx' }, { name: 'Монітор.jpg' }] }
+      ] },
+      { name: 'Ігри', kids: [{ name: 'Шахи' , kids: [{ name: 'Правила.txt' }] }, { name: 'Пазли.exe' }] },
+      { name: 'Музика', kids: [{ name: 'Колискова.mp3' }, { name: 'Гімн України.mp3' }] }
+    ] };
+    const EXP_TASKS = ['Монітор.jpg', 'Правила.txt', 'Колискова.mp3'];
+    let expStack = [FS], expT = 0;
+    const expIcon = (n) => n.kids ? '📁' : ({ jpg: '🖼️', txt: '📝', docx: '📝', pptx: '📊', mp3: '🎵', exe: '🎮' })[n.name.split('.').pop()] || '📄';
+    function expRender() {
+      const cur = expStack[expStack.length - 1];
+      $id('expPath').innerHTML = expStack.map((n, i) => `<span>${i === 0 ? '💾 ' + n.name : n.name}</span>`).join('<span class="sl">\\</span>') + (expStack.length === 1 ? '<span class="sl">\\</span>' : '');
+      $id('expUp').disabled = expStack.length === 1;
+      const v = $id('expView');
+      v.innerHTML = '';
+      cur.kids.forEach(k => {
+        const d = document.createElement('div');
+        d.className = 'eitem';
+        d.innerHTML = `<span class="ic">${expIcon(k)}</span>${k.name}`;
+        d.ondblclick = () => {
+          if (k.kids) { expStack.push(k); SoundFX.click(); expRender(); return; }
+          if (expT < EXP_TASKS.length && k.name === EXP_TASKS[expT]) {
+            SoundFX.success();
+            const path = expStack.map(n => n.name).join('\\') + '\\' + k.name;
+            $id('expFb').className = 'quiz-fb ok';
+            $id('expFb').innerHTML = `✅ Знайдено! Шлях: <b>${path}</b>`;
+            expT++;
+            $id('expCount').textContent = `Знайдено: ${expT} / ${EXP_TASKS.length}`;
+            if (expT === EXP_TASKS.length) { launchFireworksBurst(false); $id('expTask').textContent = '🎉 Усі файли знайдено!'; }
+            else setTimeout(() => { if (expT < EXP_TASKS.length) $id('expTask').textContent = 'Знайди файл ' + EXP_TASKS[expT]; }, 900);
+          } else {
+            SoundFX.pop();
+            $id('expFb').className = 'quiz-fb';
+            $id('expFb').innerHTML = `📄 Це файл <b>${k.name}</b>. Нам потрібен інший.`;
+          }
+        };
+        d.onclick = () => { if (!k.kids) return; $id('expFb').className = 'quiz-fb'; $id('expFb').innerHTML = '👆👆 Щоб відкрити папку, клацни <b>двічі</b>.'; };
+        v.appendChild(d);
+      });
+    }
+    function expUp() { if (expStack.length > 1) { expStack.pop(); SoundFX.click(); expRender(); } }
+    expRender();
+
+    makeQuiz('pathQuiz', [
+      { emoji: '🖼️', q: 'Файл <b>Монітор.jpg</b> лежить у папці <b>Інформатика</b>, а вона — у папці <b>Мої уроки</b> на диску <b>D:</b>',
+        options: ['D:\\Інформатика\\Мої уроки\\Монітор.jpg', 'D:\\Мої уроки\\Інформатика\\Монітор.jpg', 'Монітор.jpg\\Інформатика\\D:'], correct: 1, explain: 'Від диска — до папок по порядку — до файлу.' },
+      { emoji: '🎵', q: 'Пісня <b>Колискова.mp3</b> — у папці <b>Музика</b> на диску <b>D:</b>',
+        options: ['D:\\Музика\\Колискова.mp3', 'D:\\Колискова.mp3\\Музика', 'Музика\\D:\\Колискова.mp3'], correct: 0, explain: 'Диск → папка → файл.' },
+      { emoji: '📝', q: 'Що в шляху <b>C:\\Школа\\4-А\\Вірш.docx</b> є <b>вкладеною</b> папкою?',
+        options: ['C:', 'Школа', '4-А'], correct: 2, explain: 'Папка 4-А лежить у папці Школа — вона вкладена.' }
+    ], { label: 'Шлях' });
+
+    // ---- Комбінації імен ----
+    (() => {
+      let nm = null, ex = null;
+      const made = new Set();
+      for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.textContent = '?'; $id('cmbList').appendChild(d); }
+      const tryMake = () => {
+        if (!nm || !ex) return;
+        const f = nm + '.' + ex;
+        $id('cmbNames').querySelectorAll('button').forEach(b => b.classList.remove('on'));
+        $id('cmbExts').querySelectorAll('button').forEach(b => b.classList.remove('on'));
+        nm = ex = null;
+        if (made.has(f)) { SoundFX.error(); $id('cmbFb').className = 'quiz-fb bad'; $id('cmbFb').innerHTML = `🙂 Ім’я <b>${f}</b> вже є! Склади інше.`; return; }
+        made.add(f);
+        SoundFX.success();
+        const slot = $id('cmbList').children[made.size - 1];
+        slot.textContent = f; slot.classList.add('filled');
+        $id('cmbCount').textContent = `Складено: ${made.size}`;
+        if (made.size === 6) { launchFireworksBurst(false); $id('cmbFb').className = 'quiz-fb ok'; $id('cmbFb').innerHTML = '🎉 Усього <b>6</b> різних імен: 2 імені × 3 розширення = 6!'; }
+        else { $id('cmbFb').className = 'quiz-fb ok'; $id('cmbFb').innerHTML = `✅ ${f}`; }
+      };
+      const mk = (box, items, set) => items.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn big';
+        b.textContent = t;
+        b.onclick = () => { SoundFX.click(); box.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); set(t); tryMake(); };
+        box.appendChild(b);
+      });
+      mk($id('cmbNames'), ['🐱 cat', '🐶 dog'], t => nm = t.split(' ')[1]);
+      mk($id('cmbExts'), ['.docx', '.pptx', '.jpg'], t => ex = t.slice(1));
+    })();
+
+    makeSorter('photoSorter', [
+      { t: '🏞️ Гори.jpg', b: 'land' }, { t: '🌊 Море.jpg', b: 'land' },
+      { t: '👵 Бабуся.jpg', b: 'port' }, { t: '👦 Я в 4 класі.jpg', b: 'port' },
+      { t: '🐶 Рекс.jpg', b: 'pet' }, { t: '🐹 Хом’як.jpg', b: 'pet' },
+      { t: '🌷 Тюльпан.jpg', b: 'flow' }, { t: '🌻 Соняшник.jpg', b: 'flow' }
+    ], [
+      { id: 'land', label: '📁 Фото\\Пейзажі', bg: '#ecfeff', border: '#22d3ee', color: '#0e7490' },
+      { id: 'port', label: '📁 Фото\\Портрети', bg: '#fdf2f8', border: '#f472b6', color: '#be185d' },
+      { id: 'pet', label: '📁 Фото\\Тварини', bg: '#fff7ed', border: '#fb923c', color: '#c2410c' },
+      { id: 'flow', label: '📁 Фото\\Квіти', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' }
+    ]);

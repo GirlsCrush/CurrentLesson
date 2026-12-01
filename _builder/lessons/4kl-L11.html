@@ -1,0 +1,505 @@
+<!--META
+{
+  "title": "Урок 11 • Операції з файлами та папками (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 11: Операції з файлами",
+  "emojis": ["📁", "📄", "✂️", "📋", "🗑️", "✏️", "💾", "🖱️", "🔄", "⭐"],
+  "topic": "nush4-urok11-operatsii-z-failamy",
+  "out": "4-klas/urok-11/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .cp-wrap { display: grid; grid-template-columns: 1fr .8fr 1fr; gap: 14px; align-items: stretch; }
+        .cp-folder { background: #fffbeb; border: 4px solid #fbbf24; border-radius: 20px; padding: 10px; min-height: 150px; }
+        .cp-folder h4 { margin: 0 0 8px; font-size: 1.2rem; color: #92400e; }
+        .cp-clip { background: #eef2ff; border: 4px dashed #818cf8; border-radius: 20px; padding: 10px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .cp-file { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 3px solid #e2e8f0; border-radius: 14px; padding: 8px 14px; margin: 4px; font-weight: 900; font-size: 1.1rem; cursor: pointer; }
+        .cp-file.sel { border-color: #4f46e5; background: #e0e7ff; }
+        .cp-file.cut { opacity: .45; border-style: dashed; }
+        .cp-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .fm { background: #fff; border: 4px solid #1e293b; border-radius: 14px; overflow: hidden; position: relative; }
+        .fm .fbar { display: flex; gap: 6px; align-items: center; background: #fef3c7; padding: 6px 8px; }
+        .fm .fbtn { min-width: 50px; height: 44px; border-radius: 12px; border: 2.5px solid #f59e0b; background: #fff; font-family: inherit; font-weight: 900; font-size: 1.2rem; cursor: pointer; }
+        .fm .fbtn:disabled { opacity: .35; cursor: default; }
+        .fm .fpath { flex: 1; height: 44px; display: flex; align-items: center; padding: 0 14px; background: #fff; border: 2.5px solid #cbd5e1; border-radius: 12px; font-weight: 900; color: #1e293b; white-space: nowrap; overflow: hidden; }
+        .fm .fclip { font-weight: 900; font-size: .9rem; color: #4338ca; background: #eef2ff; border-radius: 10px; padding: 4px 10px; }
+        .fm .fview { position: relative; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px; height: clamp(220px, 38vh, 300px); align-content: flex-start; user-select: none; }
+        .fm .fitem { width: 118px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px; border-radius: 12px; border: 3px solid transparent; cursor: pointer; font-weight: 900; text-align: center; font-size: .92rem; word-break: break-word; }
+        .fm .fitem .ic { font-size: 2.6rem; line-height: 1; }
+        .fm .fitem:hover, .fm .fitem.sel { background: #eef2ff; border-color: #a5b4fc; }
+        .fm .fitem.cut { opacity: .45; }
+        .fm .fitem input { width: 108px; font-family: inherit; font-weight: 900; font-size: .9rem; text-align: center; border: 2px solid #f59e0b; border-radius: 6px; padding: 2px; user-select: text; }
+        .fm .cmenu { position: absolute; z-index: 20; background: #fff; border-radius: 12px; box-shadow: 0 12px 28px rgba(0,0,0,.35); padding: 6px; min-width: 200px; }
+        .fm .cmenu button { display: block; width: 100%; text-align: left; border: none; background: none; padding: 9px 14px; border-radius: 8px; font-family: inherit; font-weight: 900; font-size: 1.02rem; color: #1e293b; cursor: pointer; }
+        .fm .cmenu button:hover:not(:disabled) { background: #e0e7ff; }
+        .fm .cmenu button:disabled { color: #cbd5e1; cursor: default; }
+        .fm .confirm { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 25; background: #fff; border: 3px solid #f43f5e; border-radius: 16px; padding: 14px 18px; box-shadow: 0 14px 30px rgba(0,0,0,.35); text-align: center; font-weight: 900; }
+        #copyOrder { display: grid; grid-template-columns: 1.15fr .85fr; gap: 0 16px; align-items: start; }
+        #copyOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
+        #copyOrder .sort-status { grid-column: 1 / -1; }
+        .logic-tbl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .logic-tbl .who { background: #fff; border: 3px solid #c7d2fe; border-radius: 18px; padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">📁 Урок 11 • Операції з файлами та папками</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📁 ✂️ 📋 🗑️</div>
+              <h1 class="hero-title">Операції з файлами та папками</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Створюємо, перейменовуємо, видаляємо, копіюємо й переміщуємо — за допомогою контекстного меню!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🖱️ Контекстне меню</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📋 Буфер обміну</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🗂️ Провідник</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔑</span><span>На що вказує розширення?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🌳</span><span>Що таке дерево папок?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🧭</span><span>Що таке шлях до файлу?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Розклади предмети по папках!</h2>
+            <p class="slide-subtitle">Натисни на предмет, потім — на потрібну папку. Будь уважним з мишками 😉</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="warmSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Меню -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📋 Меню</span>
+            <h2 class="slide-title">Головне і контекстне меню</h2>
+            <p class="slide-subtitle"><b>Меню</b> — набір команд, серед яких можна вибирати. Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2" style="max-width:900px;margin:0 auto;width:100%;">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.6rem;">⊞</div><div style="font-weight:900;font-size:1.35rem;">Головне меню</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Відкривається кнопкою <b>Пуск</b>. Тут команди для керування комп’ютером і всі програми.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.6rem;">🖱️👉</div><div style="font-weight:900;font-size:1.35rem;">Контекстне меню</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Відкривається <b>правою кнопкою</b> миші на об’єкті. Містить команди саме для цього об’єкта.</div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="2">📄📁🔗🖥️ Своє контекстне меню мають <b>файл</b>, <b>папка</b>, <b>ярлик</b>, <b>робочий стіл</b>. З ним зручно створювати, видаляти, перейменовувати, копіювати.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Яку команду -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Команди</span>
+            <h2 class="slide-title">Яку команду обрати?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="cmdQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Копіювання і переміщення -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📋 Буфер обміну</span>
+            <h2 class="slide-title">Копіювання чи переміщення?</h2>
+            <p class="slide-subtitle">Обери файл, натисни команду, потім — «Вставити в папку Б».</p>
+          </div>
+          <span class="feedback-pill" id="cpCount" style="background:#e0e7ff;color:#3730a3;">Виконано: 0 / 2</span>
+        </div>
+        <div class="slide-body">
+          <div class="cp-wrap">
+            <div class="cp-folder"><h4>📂 Папка А</h4><div id="cpA"></div></div>
+            <div class="cp-clip"><div style="font-weight:900;color:#3730a3;">📋 Буфер обміну</div><div id="cpClip" style="font-weight:900;font-size:1.1rem;color:#64748b;">порожньо</div>
+              <div style="font-size:.85rem;color:#475569;font-weight:700;">ділянка пам’яті, де тимчасово «чекає» скопійований або вирізаний об’єкт</div></div>
+            <div class="cp-folder" style="background:#f0fdf4;border-color:#4ade80;"><h4 style="color:#166534;">📂 Папка Б</h4><div id="cpB"></div></div>
+          </div>
+          <div class="cp-btns">
+            <button class="btn btn-primary" onclick="cpDo('copy')">📄 Копіювати</button>
+            <button class="btn btn-accent" onclick="cpDo('cut')">✂️ Вирізати</button>
+            <button class="btn btn-success" onclick="cpPaste()">📋 Вставити в папку Б</button>
+            <button class="btn btn-secondary" onclick="cpReset()">🔄</button>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <div class="mission-item sim-task" id="cp1"><span>1️⃣</span><span><b>Скопіюй</b> Кіт.jpg у папку Б</span></div>
+            <div class="mission-item sim-task" id="cp2"><span>2️⃣</span><span><b>Перемісти</b> Пісня.mp3 у папку Б</span></div>
+          </div>
+          <div class="quiz-fb" id="cpFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Алгоритм -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔢 Алгоритм</span>
+            <h2 class="slide-title">Як скопіювати файл? Розстав кроки по порядку</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="copyOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Логічна задача -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна задача</span>
+            <h2 class="slide-title">Хто який файл скопіював?</h2>
+            <p class="slide-subtitle">Олег, Юля та Ігор скопіювали три файли: <b>Казка.docx</b>, <b>Казка.jpg</b>, <b>Казка.mp3</b>. Олег скопіював малюнок. Ігор не копіював файл зі звуком.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="logic-tbl">
+            <div class="who"><div style="font-size:3rem;">👦</div><b style="font-size:1.3rem;">Олег</b><select class="pick" data-ok="jpg"><option value="">— обери —</option><option value="docx">📝 Казка.docx</option><option value="jpg">🖼️ Казка.jpg</option><option value="mp3">🎵 Казка.mp3</option></select></div>
+            <div class="who"><div style="font-size:3rem;">👧</div><b style="font-size:1.3rem;">Юля</b><select class="pick" data-ok="mp3"><option value="">— обери —</option><option value="docx">📝 Казка.docx</option><option value="jpg">🖼️ Казка.jpg</option><option value="mp3">🎵 Казка.mp3</option></select></div>
+            <div class="who"><div style="font-size:3rem;">🧒</div><b style="font-size:1.3rem;">Ігор</b><select class="pick" data-ok="docx"><option value="">— обери —</option><option value="docx">📝 Казка.docx</option><option value="jpg">🖼️ Казка.jpg</option><option value="mp3">🎵 Казка.mp3</option></select></div>
+          </div>
+          <div class="quiz-fb" id="lgFb">Підказка: почни з Олега, потім подумай про Ігоря.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Фізкультхвилинка -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Раз, два — піднімається гора!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Раз, два — піднімається гора ⛰️,<br>
+                Три, чотири — це круті гірські схили,<br>
+                П’ять, шість — орли танець завели 🦅,<br>
+                Сім, вісім — смерічки похилилися до річки 🌲,<br>
+                Дев’ять, десять — вода з водоспаду витіка 💧.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Практикум -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🗂️ Практикум</span>
+            <h2 class="slide-title">Попрацюй у Провіднику!</h2>
+            <p class="slide-subtitle">Усе роби через <b>контекстне меню</b> (права кнопка миші).</p>
+          </div>
+          <span class="feedback-pill" id="fmCount" style="background:#e0e7ff;color:#3730a3;">Виконано: 0 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:14px;">
+            <div class="fm" id="fm">
+              <div class="fbar"><button class="fbtn" id="fmUp">⬆</button><div class="fpath" id="fmPath"></div><span class="fclip" id="fmClip">📋 —</span></div>
+              <div class="fview" id="fmView"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div class="mission-item sim-task" id="fm1" style="padding:9px 12px;font-size:1rem;"><span>1️⃣</span><span>Створи папку <b>Картинки</b></span></div>
+              <div class="mission-item sim-task" id="fm2" style="padding:9px 12px;font-size:1rem;"><span>2️⃣</span><span>Створи папки <b>Тексти</b> і <b>Фото</b></span></div>
+              <div class="mission-item sim-task" id="fm3" style="padding:9px 12px;font-size:1rem;"><span>3️⃣</span><span><b>Видали</b> папку Фото</span></div>
+              <div class="mission-item sim-task" id="fm4" style="padding:9px 12px;font-size:1rem;"><span>4️⃣</span><span><b>Перейменуй</b> Картинки → <b>Малюнки</b></span></div>
+              <div class="mission-item sim-task" id="fm5" style="padding:9px 12px;font-size:1rem;"><span>5️⃣</span><span><b>Скопіюй</b> Кіт.jpg у Малюнки</span></div>
+              <div class="quiz-fb" id="fmFb" style="font-size:.95rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🔄</div><div class="ttl">Чим копіювання відрізняється від переміщення?</div><button class="reveal-btn" data-answer="Після копіювання оригінал залишається, після переміщення — зникає з першої папки" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🗑️</div><div class="ttl">Куди потрапляють видалені об’єкти?</div><button class="reveal-btn" data-answer="До Кошика — звідти їх можна відновити" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">💾</div><div class="ttl">Цікавинка: <b>31 березня</b> — Міжнародний день резервного копіювання. Роби копії важливих файлів!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 50–51. Створити папку зі своїм прізвищем, у ній — Інформатика, у ній — Картинки, Тексти, Фото; видалити Фото; перейменувати Картинки на Малюнки; скопіювати 1 файл у Малюнки і 2 — у Тексти. Довідничок: група файлів виділяється клацанням з натиснутою <b>Ctrl</b>.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 11 =====
+    makeSorter('warmSorter', [
+      { t: '💻 Комп’ютер', b: 'el' }, { t: '📱 Телефон', b: 'el' }, { t: '🖱️ Комп’ютерна миша', b: 'el' },
+      { t: '🧸 Ведмедик', b: 'toy' }, { t: '🚗 Машинка', b: 'toy' }, { t: '🐭 Іграшкова миша', b: 'toy' },
+      { t: '🖊️ Ручка', b: 'st' }, { t: '✏️ Олівець', b: 'st' }, { t: '📏 Лінійка', b: 'st' }
+    ], [
+      { id: 'el', label: '📁 Електронні пристрої', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'toy', label: '📁 Іграшки', bg: '#fdf2f8', border: '#f472b6', color: '#be185d' },
+      { id: 'st', label: '📁 Канцтовари', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' }
+    ]);
+
+    makeQuiz('cmdQuiz', [
+      { emoji: '🗑️', q: 'Файл більше не потрібен. Яку команду обрати?', options: ['Перейменувати', 'Видалити', 'Копіювати'], correct: 1, explain: 'Видалений об’єкт потрапляє до Кошика.' },
+      { emoji: '✏️', q: 'Папка називається «Нова папка». Як дати їй гарне ім’я?', options: ['Перейменувати', 'Вирізати', 'Вставити'], correct: 0, explain: 'Команда Перейменувати.' },
+      { emoji: '💾', q: 'Хочу, щоб малюнок був і на комп’ютері, і на флешці.', options: ['Вирізати → Вставити', 'Видалити', 'Копіювати → Вставити'], correct: 2, explain: 'Копіювання залишає оригінал на місці.' },
+      { emoji: '🚚', q: 'Хочу перенести фото з однієї папки в іншу (щоб у першій його не стало).', options: ['Вирізати → Вставити', 'Копіювати → Вставити', 'Перейменувати'], correct: 0, explain: 'Це переміщення: Вирізати, потім Вставити.' }
+    ], { big: true, label: 'Ситуація' });
+
+    // ---- Буфер обміну ----
+    let cpState;
+    function cpReset() {
+      cpState = { A: ['🖼️ Кіт.jpg', '🎵 Пісня.mp3'], B: [], clip: null, mode: null, sel: null, cut: null, done: cpState ? cpState.done : new Set() };
+      $id('cpFb').className = 'quiz-fb'; $id('cpFb').innerHTML = '';
+      cpRender();
+    }
+    function cpRender() {
+      const draw = (box, list, side) => {
+        box.innerHTML = '';
+        list.forEach(f => {
+          const d = document.createElement('div');
+          d.className = 'cp-file' + (cpState.sel === f && side === 'A' ? ' sel' : '') + (cpState.cut === f && side === 'A' ? ' cut' : '');
+          d.textContent = f;
+          if (side === 'A') d.onclick = () => { cpState.sel = f; SoundFX.click(); cpRender(); };
+          box.appendChild(d);
+        });
+      };
+      draw($id('cpA'), cpState.A, 'A');
+      draw($id('cpB'), cpState.B, 'B');
+      $id('cpClip').innerHTML = cpState.clip ? `<span style="color:#1e1b4b;">${cpState.clip}</span><br><small>(${cpState.mode === 'copy' ? 'скопійовано' : 'вирізано'})</small>` : 'порожньо';
+    }
+    function cpDo(mode) {
+      if (!cpState.sel) { SoundFX.error(); $id('cpFb').className = 'quiz-fb bad'; $id('cpFb').innerHTML = '👆 Спочатку обери файл у папці А.'; return; }
+      cpState.clip = cpState.sel; cpState.mode = mode; cpState.cut = mode === 'cut' ? cpState.sel : null;
+      SoundFX.pop();
+      $id('cpFb').className = 'quiz-fb';
+      $id('cpFb').innerHTML = mode === 'copy' ? '📄 Копія файлу — у буфері обміну. Оригінал на місці.' : '✂️ Файл вирізано — він «чекає» в буфері. Тепер встав його!';
+      cpRender();
+    }
+    function cpPaste() {
+      if (!cpState.clip) { SoundFX.error(); $id('cpFb').className = 'quiz-fb bad'; $id('cpFb').innerHTML = '📋 Буфер порожній — спочатку Копіювати або Вирізати.'; return; }
+      const f = cpState.clip;
+      if (cpState.B.includes(f)) { SoundFX.error(); $id('cpFb').className = 'quiz-fb bad'; $id('cpFb').innerHTML = 'У папці Б такий файл уже є.'; return; }
+      cpState.B.push(f);
+      if (cpState.mode === 'cut') { cpState.A = cpState.A.filter(x => x !== f); cpState.clip = null; cpState.cut = null; cpState.sel = null; }
+      SoundFX.success();
+      const task = (n) => { if (!cpState.done.has(n)) { cpState.done.add(n); $id('cp' + n).classList.add('done'); $id('cpCount').textContent = `Виконано: ${cpState.done.size} / 2`; if (cpState.done.size === 2) launchFireworksBurst(false); } };
+      if (cpState.mode === 'copy') {
+        $id('cpFb').className = 'quiz-fb ok';
+        $id('cpFb').innerHTML = `✅ <b>Копіювання</b>: ${f} тепер і в папці А, і в папці Б!`;
+        if (f.includes('Кіт')) task(1);
+      } else {
+        $id('cpFb').className = 'quiz-fb ok';
+        $id('cpFb').innerHTML = `✅ <b>Переміщення</b>: ${f} зник з папки А й опинився в папці Б!`;
+        if (f.includes('Пісня')) task(2);
+      }
+      cpRender();
+    }
+    cpReset();
+
+    makeOrder('copyOrder', [
+      '📂 Відкрий папку, де лежить файл',
+      '👉 Права кнопка на файлі → <b>Копіювати</b>',
+      '📂 Відкрий папку, куди копіюєш',
+      '👉 Права кнопка на вільному місці → <b>Вставити</b>'
+    ]);
+
+    // ---- Логічна задача ----
+    (() => {
+      const sels = document.querySelectorAll('.logic-tbl select');
+      sels.forEach(s => s.addEventListener('change', () => {
+        SoundFX.click();
+        sels.forEach(x => x.className = 'pick' + (x.value ? (x.value === x.dataset.ok ? ' ok' : ' bad') : ''));
+        if ([...sels].every(x => x.value === x.dataset.ok)) {
+          SoundFX.success(); launchFireworksBurst(false);
+          $id('lgFb').className = 'quiz-fb ok';
+          $id('lgFb').innerHTML = '🎉 Олег — малюнок (jpg). Ігор не брав звук, тож у нього текст (docx). Юлі лишився звук (mp3)!';
+        }
+      }));
+    })();
+
+    // ---- Провідник ----
+    (() => {
+      const root = { name: 'Мої документи', kids: [{ name: 'Кіт.jpg' }, { name: 'Казка.docx' }, { name: 'Вірш.docx' }] };
+      let stack = [root], clip = null, clipMode = null, sel = null;
+      const done = new Set(), seen = { photoHad: false };
+      const view = $id('fmView');
+      const icon = (n) => n.kids ? (n.kids.length ? '📂' : '📁') : ({ jpg: '🖼️', docx: '📝' })[n.name.split('.').pop()] || '📄';
+      const cur = () => stack[stack.length - 1];
+      const fb = (msg, ok) => { $id('fmFb').className = 'quiz-fb' + (ok === true ? ' ok' : ok === false ? ' bad' : ''); $id('fmFb').innerHTML = msg; };
+      const has = (folder, name, isDir) => folder.kids.find(k => k.name === name && !!k.kids === !!isDir);
+      const check = () => {
+        const mark = (n) => { if (!done.has(n)) { done.add(n); $id('fm' + n).classList.add('done'); $id('fmCount').textContent = `Виконано: ${done.size} / 5`; SoundFX.success(); if (done.size === 5) launchFireworksBurst(false); } };
+        if (has(root, 'Картинки', true)) mark(1);
+        if (has(root, 'Тексти', true) && has(root, 'Фото', true)) { seen.photoHad = true; mark(2); }
+        if (seen.photoHad && !has(root, 'Фото', true)) mark(3);
+        if (done.has(1) && has(root, 'Малюнки', true) && !has(root, 'Картинки', true)) mark(4);
+        const m = has(root, 'Малюнки', true);
+        if (m && has(m, 'Кіт.jpg') && has(root, 'Кіт.jpg')) mark(5);
+      };
+      const closeMenu = () => view.querySelectorAll('.cmenu').forEach(m => m.remove());
+      const clone = (n) => n.kids ? { name: n.name, kids: n.kids.map(clone) } : { name: n.name };
+      const uniq = (base) => { let n = base, i = 2; while (cur().kids.some(k => k.name === n)) n = `${base} (${i++})`; return n; };
+      function startRename(node, el) {
+        const inp = document.createElement('input');
+        inp.value = node.name;
+        el.querySelector('.nm').replaceWith(inp);
+        inp.focus(); inp.select();
+        let fin = false;
+        const commit = () => {
+          if (fin) return;
+          const v = inp.value.trim();
+          if (!v) { fin = true; render(); return; }
+          if (/[\\/:*?"<>|]/.test(v)) { fb('🚫 Заборонені символи: \\ / : * ? " &lt; &gt; |', false); SoundFX.error(); inp.focus(); return; }
+          if (v !== node.name && cur().kids.some(k => k.name === v)) { fb('🤔 Об’єкт з таким ім’ям уже є.', false); SoundFX.error(); inp.focus(); return; }
+          fin = true;
+          const old = node.name; node.name = v;
+          SoundFX.click();
+          render();
+          if (old !== v) fb(`✏️ Назва: <b>${v}</b>`, true);
+          check();
+        };
+        inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') commit(); if (e.key === 'Escape') { fin = true; render(); } });
+        inp.addEventListener('blur', () => setTimeout(commit, 0));
+        inp.addEventListener('pointerdown', e => e.stopPropagation());
+      }
+      function menu(x, y, items) {
+        closeMenu();
+        const m = document.createElement('div');
+        m.className = 'cmenu';
+        const r = view.getBoundingClientRect();
+        m.style.left = Math.max(4, Math.min(x - r.left, r.width - 210)) + 'px';
+        m.style.top = Math.max(4, Math.min(y - r.top, r.height - items.length * 44 - 16)) + 'px';
+        items.forEach(([label, fn, dis]) => {
+          const b = document.createElement('button');
+          b.innerHTML = label; b.disabled = !!dis;
+          b.onclick = (e) => { e.stopPropagation(); closeMenu(); SoundFX.click(); fn(); };
+          m.appendChild(b);
+        });
+        m.addEventListener('pointerdown', e => e.stopPropagation());
+        view.appendChild(m);
+      }
+      function confirmDel(node) {
+        const c = document.createElement('div');
+        c.className = 'confirm';
+        c.innerHTML = `🗑️ Видалити <b>${node.name}</b>?${node.kids && node.kids.length ? '<br><small>Разом з усім, що в ній!</small>' : ''}<div style="display:flex;gap:10px;justify-content:center;margin-top:10px;"><button class="btn btn-sm btn-primary">Так</button><button class="btn btn-sm btn-secondary">Ні</button></div>`;
+        const [yes, no] = c.querySelectorAll('button');
+        yes.onclick = () => { cur().kids = cur().kids.filter(k => k !== node); c.remove(); SoundFX.pop(); fb(`🗑️ <b>${node.name}</b> переміщено до Кошика.`, true); render(); check(); };
+        no.onclick = () => { c.remove(); SoundFX.click(); };
+        $id('fm').appendChild(c);
+      }
+      function paste() {
+        if (!clip) return;
+        if (clipMode === 'cut') {
+          if (clip.parent === cur() ) { fb('🙂 Файл уже тут.'); return; }
+          clip.parent.kids = clip.parent.kids.filter(k => k !== clip.node);
+          clip.node.name = uniq(clip.node.name);
+          cur().kids.push(clip.node);
+          fb(`🚚 <b>${clip.node.name}</b> переміщено сюди.`, true);
+          clip = null; clipMode = null;
+        } else {
+          const c = clone(clip.node); c.name = uniq(c.name);
+          cur().kids.push(c);
+          fb(`📋 Вставлено копію <b>${c.name}</b>.`, true);
+        }
+        render(); check();
+      }
+      function render() {
+        closeMenu();
+        $id('fmPath').innerHTML = '💾 D:\\' + stack.map(n => n.name).join('\\');
+        $id('fmUp').disabled = stack.length === 1;
+        $id('fmClip').textContent = clip ? `📋 ${clipMode === 'cut' ? '✂️' : ''}${clip.node.name}` : '📋 —';
+        view.innerHTML = '';
+        cur().kids.forEach(k => {
+          const d = document.createElement('div');
+          d.className = 'fitem' + (sel === k ? ' sel' : '') + (clip && clipMode === 'cut' && clip.node === k ? ' cut' : '');
+          d.innerHTML = `<span class="ic">${icon(k)}</span><span class="nm">${k.name}</span>`;
+          d.addEventListener('pointerdown', (e) => { if (e.button === 0) { sel = k; view.querySelectorAll('.fitem').forEach(x => x.classList.toggle('sel', x === d)); } });
+          d.addEventListener('dblclick', () => {
+            if (k.kids) { stack.push(k); sel = null; SoundFX.click(); render(); fb(`📂 Відкрито папку <b>${k.name}</b>. Назад — кнопка ⬆.`); }
+            else fb(`📄 Файл <b>${k.name}</b> відкрився б у своїй програмі.`);
+          });
+          d.addEventListener('contextmenu', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            sel = k; view.querySelectorAll('.fitem').forEach(x => x.classList.toggle('sel', x === d));
+            SoundFX.click();
+            menu(e.clientX, e.clientY, [
+              ...(k.kids ? [['📂 Відкрити', () => { stack.push(k); sel = null; render(); }]] : []),
+              ['✂️ Вирізати', () => { clip = { node: k, parent: cur() }; clipMode = 'cut'; render(); fb(`✂️ <b>${k.name}</b> у буфері. Відкрий іншу папку й обери «Вставити».`); }],
+              ['📄 Копіювати', () => { clip = { node: k, parent: cur() }; clipMode = 'copy'; render(); fb(`📄 Копія <b>${k.name}</b> у буфері. Відкрий папку й обери «Вставити».`); }],
+              ['✏️ Перейменувати', () => startRename(k, d)],
+              ['🗑️ Видалити', () => confirmDel(k)]
+            ]);
+          });
+          view.appendChild(d);
+        });
+      }
+      view.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        if (e.target.closest('.fitem,.cmenu')) return;
+        SoundFX.click();
+        menu(e.clientX, e.clientY, [
+          ['✨ Створити папку', () => {
+            const n = { name: uniq('Нова папка'), kids: [] };
+            cur().kids.push(n);
+            render();
+            const el = [...view.querySelectorAll('.fitem')].pop();
+            fb('⌨️ Введи назву й натисни <b>Enter</b>.');
+            startRename(n, el);
+          }],
+          ['📋 Вставити', paste, !clip],
+          ['🔄 Оновити', () => render()]
+        ]);
+      });
+      view.addEventListener('pointerdown', (e) => { if (!e.target.closest('.cmenu')) closeMenu(); if (e.target === view) { sel = null; view.querySelectorAll('.fitem').forEach(x => x.classList.remove('sel')); } });
+      $id('fmUp').onclick = () => { if (stack.length > 1) { stack.pop(); SoundFX.click(); render(); } };
+      render();
+      fb('👉 Клацни <b>правою</b> кнопкою на вільному місці.');
+    })();

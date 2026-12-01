@@ -1,0 +1,440 @@
+<!--META
+{
+  "title": "Урок 12 • Авторське право (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 12: Авторське право",
+  "emojis": ["©️", "📚", "📖", "🔤", "✍️", "🎨", "🎵", "🔖", "🌐", "⭐"],
+  "topic": "nush3-urok12-avtorske-pravo",
+  "out": "3-klas/urok-12/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .reader { background: #fff; border: 4px solid #1e293b; border-radius: 16px; overflow: hidden; }
+        .reader .rbar { display: flex; gap: 6px; align-items: center; background: #e0e7ff; padding: 6px 8px; flex-wrap: wrap; }
+        .reader .rbar .grow { flex: 1; font-weight: 900; color: #1e1b4b; }
+        .reader .rbtn { min-width: 52px; height: 46px; border-radius: 12px; border: 2.5px solid #818cf8; background: #fff; font-family: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; }
+        .reader .rbtn:hover { background: #eef2ff; }
+        .reader .rbtn.on { background: #fde68a; border-color: #f59e0b; }
+        .reader .rpage { padding: 12px 20px; height: clamp(150px, 26vh, 210px); overflow: hidden; line-height: 1.5; color: #1e293b; position: relative; }
+        .reader .rpage mark { background: #fde047; border-radius: 4px; padding: 0 2px; }
+        .reader .rfoot { display: flex; justify-content: space-between; align-items: center; padding: 4px 12px; background: #f8fafc; font-weight: 800; color: #64748b; }
+        .reader .bm { position: absolute; right: 14px; top: -4px; font-size: 2.2rem; display: none; }
+        .reader .bm.show { display: block; animation: popIn .3s; }
+        .dict { background: #fff; border: 4px solid #0ea5e9; border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+        .dict input { font-family: inherit; font-size: 1.3rem; font-weight: 800; padding: 10px 16px; border-radius: 14px; border: 3px solid #7dd3fc; width: 100%; user-select: text; }
+        .dict .letters { display: flex; gap: 6px; flex-wrap: wrap; }
+        .dict .letters button { min-width: 46px; height: 46px; border-radius: 12px; border: 2.5px solid #7dd3fc; background: #f0f9ff; font-family: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; color: #0369a1; }
+        .dict .letters button.found { background: #bbf7d0; border-color: #22c55e; color: #166534; }
+        .dict .art { min-height: 96px; background: #f0f9ff; border-radius: 12px; padding: 10px 14px; font-size: 1.1rem; }
+        .odd-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; background: #fff; border: 2.5px solid #e2e8f0; border-radius: 18px; padding: 8px; }
+        .odd-row.solved { border-color: #10b981; background: #f0fdf4; }
+        .found-card { background: #fff7ed; border: 3px dashed #fb923c; border-radius: 18px; padding: 10px 16px; font-size: 1.1rem; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">©️ Урок 12 • Авторське право</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📚 🌐 ©️ ✍️</div>
+              <h1 class="hero-title">Навчаємося в Інтернеті. Авторське право</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                В Інтернеті є бібліотеки, енциклопедії й словники. Дізнаємося, як ними користуватися й чому треба поважати працю авторів!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">📚 Е-бібліотека</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🔤 Словник</span>
+                <span class="feedback-pill" style="background:#fee2e2;color:#991b1b;">©️ Авторське право</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔗</span><span>Що таке гіперпосилання?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔑</span><span>Кому можна казати пароль?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🦠</span><span>Як захиститися від вірусів?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 📘 Електронна «книжка» в Інтернеті, де міститься різна інформація</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 💬 Програма, щоб листуватися з багатьма людьми одразу</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Освітні ресурси -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎓 Навчаємося в Інтернеті</span>
+            <h2 class="slide-title">Електронні освітні ресурси</h2>
+            <p class="slide-subtitle">Натискай на картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="tile click" onclick="openTile(this)"><div class="em">📚</div><div class="ttl">Електронна бібліотека</div><div class="tap">Натисни 👆</div><div class="why">Книжки, статті, відео й фото в електронному вигляді</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">📖</div><div class="ttl">Енциклопедія</div><div class="tap">Натисни 👆</div><div class="why">Довідник з різних наук: про тварин, планети, історію…</div></div>
+            <div class="tile click" data-step="1" onclick="openTile(this)"><div class="em">🔤</div><div class="ttl">Словник</div><div class="tap">Натисни 👆</div><div class="why">Пояснює слова й показує, як їх правильно писати</div></div>
+            <div class="tile click" data-step="1" onclick="openTile(this)"><div class="em">🎬</div><div class="ttl">Відеоуроки</div><div class="tap">Натисни 👆</div><div class="why">Пояснення вчителів, яке можна переглянути ще раз</div></div>
+          </div>
+          <div class="def-box" data-step="2" style="background:#fef3c7;border-color:#f59e0b;">🌍 <b>Вікіпедія</b> — одна з найпопулярніших енциклопедій світу. Але її може редагувати кожен, тому інформацію варто <b>перевіряти</b>!</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Електронна книжка -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📚 Електронна бібліотека</span>
+            <h2 class="slide-title">Читаємо електронну книжку</h2>
+          </div>
+          <span class="feedback-pill" id="rdCount" style="background:#e0e7ff;color:#3730a3;">Виконано: 0 / 4</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:14px;">
+            <div class="reader">
+              <div class="rbar">
+                <span class="grow">📖 Казки про Інформатика</span>
+                <button class="rbtn" onclick="rdFont(-1)">A−</button><button class="rbtn" onclick="rdFont(1)">A+</button>
+                <button class="rbtn" id="rdFindBtn" onclick="rdFind()">🔍 «кіт»</button>
+                <button class="rbtn" id="rdBmBtn" onclick="rdBookmark()">🔖</button>
+              </div>
+              <div class="rpage" id="rdPage"><span class="bm" id="rdBm">🔖</span><div id="rdText"></div></div>
+              <div class="rfoot"><button class="rbtn" onclick="rdGo(-1)">◀</button><span id="rdNum">Сторінка 1 з 3</span><button class="rbtn" onclick="rdGo(1)">▶</button></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="mission-item sim-task" id="rd1"><span>1️⃣</span><span>Збільш текст: <b>A+</b></span></div>
+              <div class="mission-item sim-task" id="rd2"><span>2️⃣</span><span>Перейди на <b>стор. 2</b> ▶</span></div>
+              <div class="mission-item sim-task" id="rd3"><span>3️⃣</span><span>Знайди слово «кіт» 🔍</span></div>
+              <div class="mission-item sim-task" id="rd4"><span>4️⃣</span><span>Зроби <b>закладку</b> 🔖 на стор. 3</span></div>
+              <div class="quiz-fb" id="rdFb" style="font-size:1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Електронний словник -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔤 Електронний словник</span>
+            <h2 class="slide-title">Знайди значення слова</h2>
+            <p class="slide-subtitle">Введи слово в рядок пошуку або натисни на літеру.</p>
+          </div>
+          <span class="feedback-pill" id="dcCount" style="background:#d1fae5;color:#065f46;">Знайдено: 0 / 3</span>
+        </div>
+        <div class="slide-body">
+          <div class="dict">
+            <input id="dcIn" placeholder="🔍 Введи слово: браузер, вірус, піксель…" autocomplete="off">
+            <div class="letters" id="dcLetters"></div>
+            <div class="art" id="dcArt">📘 Тут з’явиться пояснення слова.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Хто автор -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✍️ Авторське право</span>
+            <h2 class="slide-title">Усе в Інтернеті хтось створив!</h2>
+            <p class="slide-subtitle">Хто автор? Натискай на картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="tile click" onclick="openTile(this)"><div class="em">📝</div><div class="ttl">Вірш, казка</div><div class="tap">Хто автор? 👆</div><div class="why">✍️ Письменник, поет</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🖼️</div><div class="ttl">Малюнок</div><div class="tap">Хто автор? 👆</div><div class="why">🎨 Художник</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎵</div><div class="ttl">Пісня</div><div class="tap">Хто автор? 👆</div><div class="why">🎼 Композитор</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">📷</div><div class="ttl">Фото, відео</div><div class="tap">Хто автор? 👆</div><div class="why">🎥 Фотограф, режисер</div></div>
+          </div>
+          <div class="def-box" data-step="1">©️ Право автора на його твір захищає <b>закон</b>. Брати чужу роботу <b>без згоди автора</b> — порушення авторського права.</div>
+          <div class="def-box" data-step="2" style="background:#fef3c7;border-color:#f59e0b;"><span style="font-size:1.6rem;font-weight:900;">©</span> — міжнародний знак охорони авторського права, «копірайт».</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Чесно / нечесно -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⚖️ Поважаємо авторів</span>
+            <h2 class="slide-title">Чесно чи нечесно?</h2>
+            <p class="slide-subtitle">Натисни на вчинок, потім — на потрібний кошик.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="fairSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Посилання на джерело -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔗 Посилання на джерело</span>
+            <h2 class="slide-title">Склади посилання на знайдену саморобку</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:.8fr 1.2fr;gap:16px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="found-card">🦉 Ти знайшов(-ла) в Інтернеті інструкцію «<b>Сова з ниток</b>». Її автор — <b>Оксана Мельник</b>, розміщено на сайті <b>pustunchik.ua</b>.<br><b>Розстав частини посилання по порядку →</b></div>
+              <div class="def-box" data-step="1">📋 Посилання пишуть завжди, коли беруть чужі матеріали. Кілька посилань разом — це <b>список джерел</b>.</div>
+            </div>
+            <div id="refOrder"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Покажи, хто автор!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Учитель називає автора — діти показують рухами:<br>
+                🎨 <b>Художник</b> — малюй у повітрі великий круг!<br>
+                🎼 <b>Композитор</b> — диригуй обома руками!<br>
+                ✍️ <b>Письменник</b> — «пиши» пальцем на долоні!<br>
+                📷 <b>Фотограф</b> — присядь і «клацни» фото!<br>
+                💃 <b>Танцюрист</b> — покружляй на місці!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Знайди зайве -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна задача</span>
+            <h2 class="slide-title">Знайди зайве слово в кожному рядку</h2>
+          </div>
+          <span class="feedback-pill" id="oddCount" style="background:#fef3c7;color:#92400e;">Знайдено: 0 / 4</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;" id="oddBox"></div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">©️</div><div class="ttl">Що таке авторське право?</div><button class="reveal-btn" data-answer="Право автора на свій твір, яке захищає закон" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🔗</div><div class="ttl">Що треба вказати, якщо береш матеріал з Інтернету?</div><button class="reveal-btn" data-answer="Автора, назву і сайт" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">📚</div><div class="ttl">Цікавинка: електронна книжка, на відміну від паперової, може містити <b>відео, звук і анімацію</b>!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: с. 53 — сайт «Пустунчик» (Творчість → Саморобки → З бісеру): зберегти інструкцію, зробити закладку. Мультфільм «Пригоди Тимура. Авторське право»: <a href="https://www.youtube.com/watch?v=HfxYFqZrCYI" target="_blank" rel="noopener">відкрити</a>.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 12 =====
+    const cw = [
+      buildRiddle('cw1', 'САЙТ', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'ЧАТ', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    // ---- Електронна книжка ----
+    const RD_PAGES = [
+      'Жив-був у комп’ютерному місті хлопчик Інформатик. Щоранку він вмикав свій ноутбук і перевіряв пошту. Одного разу прийшов лист без підпису…',
+      'Інформатик не відкрив невідомий файл, а показав лист мамі. Поруч на підвіконні сидів рудий кіт Байт і уважно дивився на екран.',
+      'Кіт Байт натиснув лапкою на антивірус — і той знищив вірус! «Ось хто справжній захисник!» — засміявся Інформатик. Кінець.'
+    ];
+    let rdP = 0, rdSize = 1.05, rdMark = false, rdBmPage = -1;
+    const rdDone = new Set();
+    function rdTask(n, msg) {
+      if (n && !rdDone.has(n)) {
+        rdDone.add(n);
+        $id('rd' + n).classList.add('done');
+        $id('rdCount').textContent = `Виконано: ${rdDone.size} / 4`;
+        SoundFX.success();
+        if (rdDone.size === 4) launchFireworksBurst(false);
+      }
+      $id('rdFb').className = 'quiz-fb ok';
+      $id('rdFb').innerHTML = msg;
+    }
+    function rdRender() {
+      let t = RD_PAGES[rdP];
+      if (rdMark) t = t.replace(/(кіт)/gi, '<mark>$1</mark>');
+      $id('rdText').innerHTML = t;
+      $id('rdText').style.fontSize = rdSize + 'rem';
+      $id('rdNum').textContent = `Сторінка ${rdP + 1} з ${RD_PAGES.length}`;
+      $id('rdBm').classList.toggle('show', rdBmPage === rdP);
+      $id('rdBmBtn').classList.toggle('on', rdBmPage === rdP);
+    }
+    function rdFont(d) {
+      rdSize = Math.max(0.9, Math.min(1.6, rdSize + d * 0.15));
+      SoundFX.click();
+      rdRender();
+      if (d > 0) rdTask(1, '✅ Текст став більшим — читати зручніше!');
+    }
+    function rdGo(d) {
+      const n = rdP + d;
+      if (n < 0 || n >= RD_PAGES.length) { SoundFX.error(); return; }
+      rdP = n; SoundFX.click(); rdRender();
+      if (rdP === 1) rdTask(2, '✅ Це сторінка 2!');
+    }
+    function rdFind() {
+      rdMark = !rdMark;
+      $id('rdFindBtn').classList.toggle('on', rdMark);
+      SoundFX.click();
+      rdRender();
+      if (rdMark && /кіт/i.test(RD_PAGES[rdP])) rdTask(3, '✅ Пошук підсвітив слово «кіт»!');
+      else if (rdMark) { $id('rdFb').className = 'quiz-fb'; $id('rdFb').innerHTML = '🔍 На цій сторінці «кота» немає. Перегорни!'; }
+    }
+    function rdBookmark() {
+      rdBmPage = rdBmPage === rdP ? -1 : rdP;
+      SoundFX.pop();
+      rdRender();
+      if (rdBmPage === 2) rdTask(4, '✅ Закладку зроблено! Тепер легко повернутися до цього місця.');
+      else if (rdBmPage >= 0) { $id('rdFb').className = 'quiz-fb'; $id('rdFb').innerHTML = '🔖 Закладка є. А для завдання потрібна сторінка 3.'; }
+    }
+    rdRender();
+
+    // ---- Словник ----
+    (() => {
+      const DICT = {
+        'БРАУЗЕР': '🧭 <b>Браузер</b> — програма для перегляду вебсторінок.',
+        'ВІРУС': '🦠 <b>Вірус</b> — шкідлива програма, що псує файли.',
+        'ГІПЕРПОСИЛАННЯ': '🔗 <b>Гіперпосилання</b> — «дверцята» до іншої сторінки чи файлу.',
+        'ЕНЦИКЛОПЕДІЯ': '📖 <b>Енциклопедія</b> — довідник з різних галузей знань.',
+        'ПАРОЛЬ': '🔑 <b>Пароль</b> — таємне слово для входу. Нікому його не кажи!',
+        'ПІКСЕЛЬ': '🟥 <b>Піксель</b> — крихітна крапочка, з яких складається зображення на екрані.',
+        'САЙТ': '🌐 <b>Сайт</b> — кілька вебсторінок, об’єднаних спільною темою.',
+        'ФАЙЛ': '📄 <b>Файл</b> — дані з власним іменем, що зберігаються в комп’ютері.'
+      };
+      const found = new Set();
+      const show = (w) => {
+        $id('dcArt').innerHTML = DICT[w];
+        SoundFX.success();
+        if (!found.has(w)) {
+          found.add(w);
+          $id('dcLetters').querySelectorAll('button').forEach(b => { if (w.startsWith(b.dataset.l) && [...found].some(x => x[0] === b.dataset.l)) b.classList.add('found'); });
+          $id('dcCount').textContent = `Знайдено: ${Math.min(found.size, 3)} / 3`;
+          if (found.size === 3) launchFireworksBurst(false);
+        }
+      };
+      $id('dcIn').addEventListener('input', () => {
+        const v = $id('dcIn').value.trim().toUpperCase().replace(/[’']/g, '');
+        if (DICT[v]) show(v);
+        else if (v.length >= 2) {
+          const opts = Object.keys(DICT).filter(k => k.startsWith(v));
+          $id('dcArt').innerHTML = opts.length ? '💡 Можливо: ' + opts.map(k => `<b>${k.toLowerCase()}</b>`).join(', ') : '🤷 Такого слова в словнику немає. Спробуй інше!';
+        }
+      });
+      [...new Set(Object.keys(DICT).map(k => k[0]))].forEach(l => {
+        const b = document.createElement('button');
+        b.textContent = l;
+        b.dataset.l = l;
+        b.onclick = () => {
+          SoundFX.click();
+          const ws = Object.keys(DICT).filter(k => k[0] === l);
+          $id('dcArt').innerHTML = `Слова на «${l}»: ` + ws.map(w => `<button class="btn btn-sm btn-secondary" style="margin:3px;" data-w="${w}">${w.toLowerCase()}</button>`).join('');
+          $id('dcArt').querySelectorAll('button').forEach(x => x.onclick = () => show(x.dataset.w));
+        };
+        $id('dcLetters').appendChild(b);
+      });
+    })();
+
+    makeSorter('fairSorter', [
+      { t: '🙋 Попросити дозволу автора', b: 'yes' }, { t: '🔗 Вказати автора і сайт', b: 'yes' },
+      { t: '🎨 Намалювати свій малюнок', b: 'yes' }, { t: '📚 Прочитати книжку онлайн', b: 'yes' },
+      { t: '🖼️ Видати чужий малюнок за свій', b: 'no' }, { t: '📝 Списати чужий вірш на конкурс', b: 'no' },
+      { t: '💰 Продавати чужі фото', b: 'no' }, { t: '✂️ Прибрати ім’я автора', b: 'no' }
+    ], [
+      { id: 'yes', label: '😊 Чесно', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' },
+      { id: 'no', label: '🚫 Нечесно', bg: '#fef2f2', border: '#f87171', color: '#b91c1c' }
+    ]);
+
+    makeOrder('refOrder', ['👤 Автор: Оксана Мельник', '📄 Назва: «Сова з ниток»', '🌐 Сайт: pustunchik.ua']);
+
+    // ---- Знайди зайве ----
+    (() => {
+      const ROWS = [
+        [['Інтернет', 'сайт', 'клавіатура', 'браузер', 'посилання'], 2, 'Клавіатура — пристрій, решта — про Інтернет'],
+        [['куртка', 'туфлі', 'сорочка', 'м’яч', 'капелюх'], 3, 'М’яч — іграшка, решта — одяг і взуття'],
+        [['клен', 'тополя', 'опеньки', 'сосна', 'ялинка'], 2, 'Опеньки — гриби, решта — дерева'],
+        [['пилка', 'молоток', 'цвях', 'виделка', 'рубанок'], 3, 'Виделка — посуд, решта — для майстра']
+      ];
+      let n = 0;
+      ROWS.forEach(([words, odd, why], r) => {
+        const row = document.createElement('div');
+        row.className = 'odd-row';
+        if (r >= 2) row.dataset.step = '1';
+        words.forEach((w, i) => {
+          const b = document.createElement('button');
+          b.className = 'word-chip';
+          b.textContent = w;
+          b.onclick = () => {
+            if (row.classList.contains('solved')) return;
+            if (i === odd) {
+              SoundFX.success();
+              b.classList.add('wrong');
+              b.style.textDecoration = 'line-through';
+              row.classList.add('solved');
+              const s = document.createElement('span');
+              s.style.cssText = 'font-weight:800;color:#065f46;';
+              s.textContent = '✅ ' + why;
+              row.appendChild(s);
+              n++;
+              $id('oddCount').textContent = `Знайдено: ${n} / 4`;
+              if (n === 4) launchFireworksBurst(false);
+            } else {
+              SoundFX.error();
+              b.classList.add('shake');
+              setTimeout(() => b.classList.remove('shake'), 420);
+            }
+          };
+          row.appendChild(b);
+        });
+        $id('oddBox').appendChild(row);
+      });
+    })();

@@ -1,0 +1,477 @@
+<!--META
+{
+  "title": "Урок 13 • Комп’ютерна програма. Меню програми (2 клас НУШ)",
+  "pill": "НУШ • 2 КЛАС",
+  "brand": "Урок 13: Комп’ютерна програма. Меню",
+  "emojis": ["🧩", "🪟", "📋", "🎨", "👩‍💻", "🖱️", "✕", "☀️", "🌳", "⭐"],
+  "topic": "nush2-urok13-prohrama-meniu",
+  "out": "2-klas/urok-13/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .win { background: #fff; border: 4px solid #1e293b; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 26px rgba(15,23,42,.2); }
+        .win .title { display: flex; align-items: center; gap: 8px; background: #c7d2fe; padding: 6px 8px 6px 12px; font-weight: 900; font-size: 1.1rem; color: #1e1b4b; }
+        .win .title .grow { flex: 1; }
+        .win .wbtn { width: 48px; height: 40px; border-radius: 8px; border: 2px solid #94a3b8; background: #fff; font-size: 1.2rem; font-weight: 900; font-family: inherit; cursor: pointer; }
+        .win .menubar { display: flex; gap: 4px; background: #f1f5f9; padding: 4px 8px; border-bottom: 2px solid #e2e8f0; position: relative; }
+        .win .menubar > div { position: relative; }
+        .win .mitem { padding: 8px 16px; border-radius: 8px; font-weight: 900; font-size: 1.05rem; cursor: pointer; border: 2px solid transparent; background: none; font-family: inherit; color: #1e293b; }
+        .win .mitem:hover, .win .mitem.open { background: #e0e7ff; border-color: #a5b4fc; }
+        .win .drop { position: absolute; top: 100%; left: 0; z-index: 10; background: #fff; border-radius: 12px; box-shadow: 0 12px 26px rgba(0,0,0,.3); padding: 6px; min-width: 190px; display: none; }
+        .win .drop.show { display: block; }
+        .win .drop button { display: block; width: 100%; text-align: left; border: none; background: none; padding: 9px 14px; border-radius: 8px; font-family: inherit; font-weight: 900; font-size: 1.05rem; cursor: pointer; color: #1e293b; }
+        .win .drop button:hover { background: #e0e7ff; }
+        .win .work { position: relative; height: clamp(170px, 30vh, 250px); background: #fff; transition: background .3s; overflow: hidden; }
+        .win .work .stamp { position: absolute; font-size: 3.4rem; transform: translate(-50%, -50%); animation: popIn .3s; }
+        .wpart { cursor: pointer; border: 2.5px dashed transparent; border-radius: 8px; padding: 2px 4px; }
+        .wpart:hover { border-color: #6366f1; }
+        .wpart.seen { border-color: #10b981 !important; background: #d1fae5 !important; }
+        .menu-kind { background: #fff; border: 3px solid #c7d2fe; border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+        .menu-kind .mk-list { width: 100%; background: #f8fafc; border-radius: 10px; padding: 6px 10px; font-weight: 800; line-height: 1.7; }
+        .menu-kind .mk-icons { font-size: 2rem; letter-spacing: 6px; }
+        .menu-kind .mk-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+        .menu-kind .mk-btns span { background: #4f46e5; color: #fff; border-radius: 10px; padding: 6px 12px; font-weight: 900; }
+        .arrow-grid { background: #fff; border: 3px solid #c7d2fe; border-radius: 18px; }
+        .arrow-pad { display: grid; grid-template-columns: repeat(3, 70px); grid-template-rows: repeat(2, 58px); gap: 8px; justify-content: center; }
+        .arrow-pad button { font-size: 2rem; border-radius: 16px; border: 3px solid #4338ca; background: #e0e7ff; cursor: pointer; box-shadow: 0 5px 0 #4338ca; font-weight: 900; }
+        .arrow-pad button:active { transform: translateY(4px); box-shadow: 0 1px 0 #4338ca; }
+        .code-line { font-weight: 900; font-size: 1.35rem; color: #3730a3; background: #eef2ff; border-radius: 12px; padding: 4px 12px; min-height: 1.6em; letter-spacing: 1px; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🧩 Урок 13 • Комп’ютерна програма</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">💻 🧩 🪟 📋</div>
+              <h1 class="hero-title">Комп’ютерна програма. Меню програми</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Комп’ютер і програми — нерозлучні друзі! Дізнаємося, яке в програми вікно і як користуватися меню.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🪟 Вікно</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📋 Меню</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">➡️ Гра зі стрілками</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>👈</span><span>Для чого ліва кнопка миші?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>👆👆</span><span>Як запустити програму?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>✊</span><span>Як перетягнути значок?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Відгадай і впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🪟 Є в будинку і на екрані: крізь нього видно роботу програми</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 🍽️ Є в кафе і в програмі: список, з якого обирають</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Що таке програма -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Що таке програма</span>
+            <h2 class="slide-title">Хто керує комп’ютером, коли ти…</h2>
+            <p class="slide-subtitle">Натискай на картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎬</div><div class="ttl">…дивишся мультик?</div><div class="tap">Натисни 👆</div><div class="why">Програма-відеопрогравач</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎵</div><div class="ttl">…слухаєш музику?</div><div class="tap">Натисни 👆</div><div class="why">Програма-аудіопрогравач</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎨</div><div class="ttl">…малюєш?</div><div class="tap">Натисни 👆</div><div class="why">Графічний редактор</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎮</div><div class="ttl">…граєш?</div><div class="tap">Натисни 👆</div><div class="why">Програма-гра</div></div>
+          </div>
+          <div class="def-box" data-step="1">🧩 <b>Програма</b> — це завдання для комп’ютера. Комп’ютер завжди працює під керуванням програм!</div>
+          <div class="def-box" data-step="2" style="background:#fef3c7;border-color:#f59e0b;">👩‍💻 Програми пише <b>програміст</b> спеціальною мовою, зрозумілою комп’ютеру, — <b>мовою програмування</b>.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Вікно програми -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🪟 Вікно програми</span>
+            <h2 class="slide-title">З чого складається вікно програми?</h2>
+            <p class="slide-subtitle">Натисни на кожну частину вікна.</p>
+          </div>
+          <span class="feedback-pill" id="wpCount" style="background:#d1fae5;color:#065f46;">Досліджено: 0 / 8</span>
+        </div>
+        <div class="slide-body">
+          <div class="win" id="winParts">
+            <div class="title">
+              <span class="wpart" data-info="🎨 <b>Значок програми</b> — маленька картинка, за якою програму легко впізнати.">🎨</span>
+              <span class="wpart" data-info="📄 <b>Ім’я документа</b> — як називається малюнок чи текст, з яким працюємо.">Котик</span>
+              <span>—</span>
+              <span class="wpart grow" data-info="🏷️ <b>Назва програми</b> — яка програма зараз працює.">Paint</span>
+              <button class="wbtn wpart" data-info="➖ <b>Згорнути</b> — ховає вікно на Панель завдань.">—</button>
+              <button class="wbtn wpart" data-info="⬜ <b>Розгорнути</b> — робить вікно на весь екран.">☐</button>
+              <button class="wbtn wpart" data-info="✕ <b>Закрити</b> — завершує роботу програми." style="background:#fee2e2;">✕</button>
+            </div>
+            <div class="menubar"><span class="wpart" data-info="📋 <b>Меню</b> — список команд для роботи з програмою." style="font-weight:900;padding:6px 10px;">Файл &nbsp; Правка &nbsp; Вигляд &nbsp; Довідка</span></div>
+            <div class="wpart" data-info="🖼️ <b>Робоча область</b> — тут видно роботу програми: наш малюнок." style="height:clamp(110px,20vh,170px);display:flex;align-items:center;justify-content:center;font-size:4.5rem;border-radius:0;">🐱🌷</div>
+          </div>
+          <div class="def-box" id="wpInfo">👆 Натисни на будь-яку частину вікна. <b>Вікно</b> — прямокутна частина екрана з рамкою, де видно роботу програми.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Що таке меню -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📋 Меню</span>
+            <h2 class="slide-title">Якими бувають меню?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box">🍽️ У кафе <b>меню</b> — список страв. У програмі <b>меню</b> — список <b>команд</b>, з яких можна вибирати. Кожен рядок меню — це <b>пункт</b>.</div>
+          <div class="grid g3">
+            <div class="menu-kind" data-step="1"><div style="font-weight:900;font-size:1.2rem;">📜 Списком</div><div class="mk-list">📄 Новий<br>💾 Зберегти<br>✕ Вихід</div></div>
+            <div class="menu-kind" data-step="2"><div style="font-weight:900;font-size:1.2rem;">🖼️ Значками</div><div class="mk-icons">✏️🪣🔤⬛</div></div>
+            <div class="menu-kind" data-step="3"><div style="font-weight:900;font-size:1.2rem;">🔘 Кнопками</div><div class="mk-btns"><span>Грати</span><span>Налаштування</span><span>Вийти</span></div></div>
+          </div>
+          <div class="def-box" data-step="4" style="background:#fef3c7;border-color:#f59e0b;">🖱️⌨️ Пункт меню вибирають <b>мишею</b> або <b>клавіатурою</b>.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Програма з меню -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎨 Працюємо з меню</span>
+            <h2 class="slide-title">Чарівна малювалка</h2>
+            <p class="slide-subtitle">Усе роби лише через <b>меню</b>!</p>
+          </div>
+          <span class="feedback-pill" id="mnCount" style="background:#e0e7ff;color:#3730a3;">Виконано: 0 / 4</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.35fr .65fr;gap:14px;">
+            <div class="win" id="painter">
+              <div class="title"><span>🎨</span><span class="grow">Мій малюнок — Малювалка</span><button class="wbtn">—</button><button class="wbtn">☐</button><button class="wbtn" style="background:#fee2e2;">✕</button></div>
+              <div class="menubar">
+                <div><button class="mitem" data-m="file">Файл ▾</button><div class="drop" id="m-file"><button data-a="new">📄 Новий малюнок</button><button data-a="exit">✕ Вийти</button></div></div>
+                <div><button class="mitem" data-m="color">Фон ▾</button><div class="drop" id="m-color"><button data-a="c:#fecaca">🔴 Червоний</button><button data-a="c:#bbf7d0">🟢 Зелений</button><button data-a="c:#bfdbfe">🔵 Синій</button><button data-a="c:#fef08a">🟡 Жовтий</button></div></div>
+                <div><button class="mitem" data-m="pic">Малюнок ▾</button><div class="drop" id="m-pic"><button data-a="p:☀️">☀️ Сонце</button><button data-a="p:🏠">🏠 Будинок</button><button data-a="p:🌳">🌳 Дерево</button><button data-a="p:🐱">🐱 Кіт</button></div></div>
+              </div>
+              <div class="work" id="pWork"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="mission-item sim-task" id="mn1"><span>1️⃣</span><span>Меню <b>Фон</b> → <b>Синій</b></span></div>
+              <div class="mission-item sim-task" id="mn2"><span>2️⃣</span><span>Меню <b>Малюнок</b> → <b>Сонце</b></span></div>
+              <div class="mission-item sim-task" id="mn3"><span>3️⃣</span><span>Додай <b>будинок</b> і <b>дерево</b></span></div>
+              <div class="mission-item sim-task" id="mn4"><span>4️⃣</span><span>Меню <b>Файл</b> → <b>Новий малюнок</b></span></div>
+              <div class="quiz-fb" id="mnFb" style="font-size:1rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Завершення роботи -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✕ Завершуємо роботу</span>
+            <h2 class="slide-title">Перевір себе!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="progQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Фізкультхвилинка -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Сірі зайчики маленькі</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.55;">
+                Сірі зайчики маленькі 🐰,<br>
+                Вушка є у них довгенькі 👂.<br>
+                В лісі грались, веселились 🌲,<br>
+                Працювати вже втомились.<br>
+                А щоб добре працювати —<br>
+                Треба трішки пострибати! 🦘
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Гра зі стрілками -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">➡️ Гра</span>
+            <h2 class="slide-title">Намалюй фігуру стрілками!</h2>
+            <p class="slide-subtitle">Олівець ✏️ ходить по клітинках. Повтори фігуру зі зразка.</p>
+          </div>
+          <span class="feedback-pill" id="arTitle" style="background:#fef3c7;color:#92400e;">Фігура 1 з 3</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start;">
+            <svg class="arrow-grid" id="arSvg" viewBox="0 0 400 260" style="width:100%;height:clamp(200px,34vh,270px);"></svg>
+            <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+              <div style="display:flex;gap:10px;align-items:center;font-weight:900;">Зразок: <svg id="arSample" viewBox="0 0 400 260" style="width:150px;height:98px;background:#f8fafc;border:2px solid #cbd5e1;border-radius:10px;"></svg></div>
+              <div class="arrow-pad">
+                <span></span><button onclick="arMove(0,-1)">⬆</button><span></span>
+                <button onclick="arMove(-1,0)">⬅</button><button onclick="arMove(0,1)">⬇</button><button onclick="arMove(1,0)">➡</button>
+              </div>
+              <div class="code-line" id="arCode" style="width:100%;text-align:center;"></div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm btn-secondary" onclick="arReset()">🔄 Спочатку</button>
+                <button class="btn btn-sm btn-primary" onclick="arNext()">Наступна ➡</button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-fb" id="arFb"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Логічні задачі -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічні задачі</span>
+            <h2 class="slide-title">Поміркуй!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+            <div class="tile" style="gap:12px;">
+              <div class="em">🔢</div>
+              <div class="ttl">Продовж послідовність:</div>
+              <div style="display:flex;gap:8px;align-items:center;font-size:1.6rem;font-weight:900;flex-wrap:wrap;justify-content:center;">
+                2; 4; 7; 9; 12; <input class="num-input" id="sq1" inputmode="numeric" maxlength="2">; <input class="num-input" id="sq2" inputmode="numeric" maxlength="2">
+              </div>
+              <div class="quiz-fb" id="sqFb" style="font-size:1rem;">Підказка: +2, +3, +2, +3…</div>
+            </div>
+            <div class="tile" data-step="1" style="gap:12px;">
+              <div class="em">🦔🍎🦔</div>
+              <div class="ttl">У двох їжачків було 7 яблук. Чи може в одного бути на 6 яблук більше, ніж у другого?</div>
+              <button class="reveal-btn" data-answer="Не може! Перевір: 0 і 6 — разом 6; 1 і 7 — разом 8. Сімки не виходить!" onclick="reveal(this)">Перевірити</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🧩</div><div class="ttl">Що таке програма?</div><button class="reveal-btn" data-answer="Завдання для комп’ютера" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">📋</div><div class="ttl">Що таке меню?</div><button class="reveal-btn" data-answer="Список команд, з яких вибирають" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">👩‍💻</div><div class="ttl">Цікавинка: першою в світі програмісткою вважають Аду Лавлейс. Вона написала програму ще <b>понад 180 років тому</b>!</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 39. За комп’ютерами: відкрити Головне меню (Пуск) і контекстне меню (права кнопка), запустити й закрити програму (✕ або Alt + F4). GCompris: вправа зі стрілками — відтворити розташування об’єктів на лівому полі.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 2 клас, урок 13 =====
+    const cw = [
+      buildRiddle('cw1', 'ВІКНО', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'МЕНЮ', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    // ---- Частини вікна ----
+    (() => {
+      const parts = $id('winParts').querySelectorAll('.wpart');
+      parts.forEach(p => p.addEventListener('click', () => {
+        SoundFX.click();
+        p.classList.add('seen');
+        $id('wpInfo').innerHTML = p.dataset.info;
+        const n = $id('winParts').querySelectorAll('.wpart.seen').length;
+        $id('wpCount').textContent = `Досліджено: ${n} / ${parts.length}`;
+        if (n === parts.length) launchFireworksBurst(false);
+      }));
+    })();
+
+    // ---- Малювалка з меню ----
+    (() => {
+      const done = new Set();
+      const work = $id('pWork');
+      let bg = '#ffffff';
+      const task = (n, msg, ok = true) => {
+        if (ok && n && !done.has(n)) {
+          done.add(n);
+          $id('mn' + n).classList.add('done');
+          $id('mnCount').textContent = `Виконано: ${done.size} / 4`;
+          if (done.size === 4) launchFireworksBurst(false);
+        }
+        $id('mnFb').className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
+        $id('mnFb').innerHTML = msg;
+      };
+      const closeAll = () => {
+        $id('painter').querySelectorAll('.drop').forEach(d => d.classList.remove('show'));
+        $id('painter').querySelectorAll('.mitem').forEach(d => d.classList.remove('open'));
+      };
+      $id('painter').querySelectorAll('.mitem').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        const d = $id('m-' + b.dataset.m);
+        const was = d.classList.contains('show');
+        closeAll();
+        if (!was) { d.classList.add('show'); b.classList.add('open'); SoundFX.click(); }
+      });
+      const has = (em) => [...work.querySelectorAll('.stamp')].some(s => s.textContent === em);
+      $id('painter').querySelectorAll('.drop button').forEach(b => b.onclick = (e) => {
+        e.stopPropagation();
+        closeAll();
+        const a = b.dataset.a;
+        if (a.startsWith('c:')) {
+          bg = a.slice(2);
+          work.style.background = bg;
+          SoundFX.pop();
+          if (bg === '#bfdbfe') task(1, '✅ Фон став синім — як небо!');
+          else task(0, '🎨 Фон змінено. А для завдання потрібен <b>синій</b>.', true);
+        } else if (a.startsWith('p:')) {
+          const em = a.slice(2);
+          const s = document.createElement('div');
+          s.className = 'stamp';
+          s.textContent = em;
+          const pos = { '☀️': [85, 22], '🏠': [30, 62], '🌳': [58, 60], '🐱': [44, 78] }[em];
+          s.style.left = (pos[0] + (has(em) ? Math.random() * 10 - 5 : 0)) + '%';
+          s.style.top = pos[1] + '%';
+          work.appendChild(s);
+          SoundFX.pop();
+          if (em === '☀️') task(2, '✅ Засяяло сонечко!');
+          else if (has('🏠') && has('🌳')) task(3, '✅ Будинок і дерево на місці!');
+          else task(0, `👍 Додано ${em}.`, true);
+        } else if (a === 'new') {
+          if (!work.querySelector('.stamp') && bg === '#ffffff') { task(0, '🤔 Спочатку щось намалюй!', false); return; }
+          work.innerHTML = '';
+          bg = '#ffffff';
+          work.style.background = bg;
+          SoundFX.click();
+          if (done.has(2) && done.has(3)) task(4, '✅ Новий чистий аркуш! Ти вмієш працювати з меню!');
+          else task(0, '📄 Аркуш чистий. Спершу виконай завдання 1–3.', true);
+        } else if (a === 'exit') {
+          task(0, '🙂 Програму поки не закриваємо — ще малюємо!', true);
+        }
+      });
+      document.addEventListener('click', closeAll);
+    })();
+
+    makeQuiz('progQuiz', [
+      { emoji: '🪟', q: 'Що з’являється на екрані після запуску програми?', options: ['🗑️ Кошик', '🪟 Вікно програми', '🌑 Нічого'], correct: 1, explain: 'У вікні видно роботу програми.' },
+      { emoji: '✕', q: 'Яка кнопка <b>закриває</b> програму?', options: ['✕', '—', '☐'], correct: 0, explain: '✕ — Закрити, — — Згорнути, ☐ — Розгорнути.' },
+      { emoji: '⌨️', q: 'Якими клавішами можна закрити програму?', options: ['Enter', 'Пробіл', 'Alt + F4'], correct: 2, explain: 'Alt + F4 закриває вікно програми.' },
+      { emoji: '📋', q: 'Як називаються рядки меню?', options: ['Пункти', 'Значки', 'Вікна'], correct: 0, explain: 'Кожен рядок меню — це пункт з командою.' }
+    ], { big: true });
+
+    // ---- Гра зі стрілками ----
+    const AR_SHAPES = [
+      { name: 'Квадрат', start: [2, 1], path: 'RRRDDDLLLUUU' },
+      { name: 'Сходинки', start: [1, 4], path: 'URURURDDD' + 'LLL' },
+      { name: 'Літера П', start: [2, 5], path: 'UUUURRRDDDD' }
+    ];
+    let arI = 0, arPos = null, arSegs = new Set(), arTrail = [];
+    const AR_D = { R: [1, 0], L: [-1, 0], U: [0, -1], D: [0, 1] };
+    const AR_ARROW = { R: '➡', L: '⬅', U: '⬆', D: '⬇' };
+    const segKey = (a, b) => [a, b].sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p.join(',')).join('-');
+    function arTarget(sh) {
+      const set = new Set(); let p = sh.start.slice();
+      for (const c of sh.path) { const n = [p[0] + AR_D[c][0], p[1] + AR_D[c][1]]; set.add(segKey(p, n)); p = n; }
+      return set;
+    }
+    function arDrawGrid(svg, segs, pos, start) {
+      let h = '';
+      for (let x = 0; x <= 8; x++) for (let y = 0; y <= 5; y++) h += `<circle cx="${40 + x * 45}" cy="${20 + y * 45}" r="3.5" fill="#c7d2fe"/>`;
+      segs.forEach(k => {
+        const [a, b] = k.split('-').map(s => s.split(',').map(Number));
+        h += `<line x1="${40 + a[0] * 45}" y1="${20 + a[1] * 45}" x2="${40 + b[0] * 45}" y2="${20 + b[1] * 45}" stroke="#4f46e5" stroke-width="7" stroke-linecap="round"/>`;
+      });
+      if (start) h += `<circle cx="${40 + start[0] * 45}" cy="${20 + start[1] * 45}" r="9" fill="#f43f5e"/>`;
+      if (pos) h += `<text x="${40 + pos[0] * 45}" y="${20 + pos[1] * 45}" font-size="34" text-anchor="start" dominant-baseline="auto">✏️</text>`;
+      svg.innerHTML = h;
+    }
+    function arRender() {
+      const sh = AR_SHAPES[arI];
+      $id('arTitle').textContent = `Фігура ${arI + 1} з ${AR_SHAPES.length}: ${sh.name}`;
+      arDrawGrid($id('arSvg'), arSegs, arPos, sh.start);
+      arDrawGrid($id('arSample'), arTarget(sh), null, sh.start);
+      const groups = [];
+      arTrail.forEach(c => { if (groups.length && groups[groups.length - 1][0] === c) groups[groups.length - 1][1]++; else groups.push([c, 1]); });
+      $id('arCode').textContent = groups.length ? groups.map(([c, n]) => AR_ARROW[c] + n).join('  ') : 'Тут з’явиться запис: ➡3 ⬇3 …';
+    }
+    function arReset() {
+      arPos = AR_SHAPES[arI].start.slice(); arSegs = new Set(); arTrail = [];
+      $id('arFb').className = 'quiz-fb'; $id('arFb').innerHTML = '';
+      arRender();
+    }
+    function arNext() { arI = (arI + 1) % AR_SHAPES.length; SoundFX.click(); arReset(); }
+    function arMove(dx, dy) {
+      const n = [arPos[0] + dx, arPos[1] + dy];
+      if (n[0] < 0 || n[0] > 8 || n[1] < 0 || n[1] > 5) { SoundFX.error(); $id('arFb').className = 'quiz-fb bad'; $id('arFb').innerHTML = '🚧 Далі край аркуша!'; return; }
+      arSegs.add(segKey(arPos, n));
+      arTrail.push(dx === 1 ? 'R' : dx === -1 ? 'L' : dy === 1 ? 'D' : 'U');
+      arPos = n;
+      SoundFX.click();
+      const tgt = arTarget(AR_SHAPES[arI]);
+      const extra = [...arSegs].some(k => !tgt.has(k));
+      if (extra) { $id('arFb').className = 'quiz-fb bad'; $id('arFb').innerHTML = '🤔 Ця лінія зайва. Натисни «🔄 Спочатку».'; }
+      else if (arSegs.size === tgt.size) { SoundFX.success(); launchFireworksBurst(false); $id('arFb').className = 'quiz-fb ok'; $id('arFb').innerHTML = '🎉 Фігура готова! Подивись на запис стрілками й цифрами.'; }
+      else { $id('arFb').className = 'quiz-fb'; $id('arFb').innerHTML = ''; }
+      arRender();
+    }
+    arReset();
+
+    // ---- Послідовність ----
+    (() => {
+      const chk = () => {
+        const a = $id('sq1').value.trim(), b = $id('sq2').value.trim();
+        $id('sq1').className = 'num-input' + (a ? (a === '14' ? ' ok' : ' bad') : '');
+        $id('sq2').className = 'num-input' + (b ? (b === '17' ? ' ok' : ' bad') : '');
+        if (a === '14' && b === '17') { SoundFX.success(); launchFireworksBurst(false); $id('sqFb').className = 'quiz-fb ok'; $id('sqFb').innerHTML = '🎉 Правильно: 14 і 17!'; }
+      };
+      $id('sq1').addEventListener('input', chk);
+      $id('sq2').addEventListener('input', chk);
+    })();
