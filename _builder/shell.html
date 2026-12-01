@@ -170,6 +170,14 @@
     let loadedTeacherLesson = null;
     let loadedStudentLesson = null;
     let wantControl = isTeacher && location.hash === '#control';
+    // Версія уроків (з lessons.json, завжди свіжого): додається до адреси уроку в iframe,
+    // інакше браузер до 10 хв показує стару копію уроку з кешу GitHub Pages
+    let VER = '';
+    let verLoaded = isTeacher;
+    function withV(url, q) {
+      const parts = [q, VER ? 'v=' + VER : ''].filter(Boolean);
+      return url + (parts.length ? '?' + parts.join('&') : '');
+    }
 
     function applyCurrent(data) {
       if (!data || typeof data.ts !== 'number' || data.ts < current.ts) return;
@@ -246,12 +254,13 @@
     }
 
     function renderStudent() {
+      if (!verLoaded) return; // спершу дізнаємося версію уроків
       const frame = document.getElementById('studentFrame');
       const wait = document.getElementById('waitScreen');
       if (current.lesson) {
         if (loadedStudentLesson !== current.lesson) {
           loadedStudentLesson = current.lesson;
-          frame.src = current.lesson;
+          frame.src = withV(current.lesson, '');
         }
         frame.classList.remove('hidden');
         wait.classList.add('hidden');
@@ -328,7 +337,7 @@
         }
         const pv = document.createElement('a');
         pv.className = 'btn btn-sm btn-secondary';
-        pv.href = l.path + '?role=teacher&preview=1';
+        pv.href = withV(l.path, 'role=teacher&preview=1');
         pv.target = '_blank';
         pv.rel = 'noopener';
         pv.textContent = '👁 Переглянути';
@@ -376,7 +385,7 @@
       if (loadedTeacherLesson !== current.lesson || fresh === true) {
         loadedTeacherLesson = current.lesson;
         // setup=1 — урок починається з екрана підготовки (вибір слайдів)
-        document.getElementById('teacherFrame').src = current.lesson + '?role=teacher' + (fresh === true ? '&setup=1' : '');
+        document.getElementById('teacherFrame').src = withV(current.lesson, 'role=teacher' + (fresh === true ? '&setup=1' : ''));
       }
       document.getElementById('ctrlTitle').textContent = `${current.cls} • ${current.title}`;
       document.getElementById('catalogView').classList.add('hidden');
@@ -418,6 +427,7 @@
         .then(r => r.json())
         .then(m => {
           manifest = m;
+          VER = m.version || '';
           let saved = null;
           try { saved = localStorage.getItem('shell_class'); } catch (e) {}
           activeClass = (m.classes.find(c => c.id === saved) || m.classes[0] || {}).id;
@@ -433,7 +443,9 @@
       // Запасний варіант: ?lesson=2-klas/urok-01/ відкриває конкретний урок без вчителя
       const direct = params.get('lesson');
       if (direct && /^[\w\-\/]+\/$/.test(direct)) applyCurrent({ lesson: direct, title: 'Урок', ts: 1 });
-      renderStudent();
+      const verDone = () => { verLoaded = true; renderStudent(); };
+      fetch('lessons.json', { cache: 'no-store' }).then(r => r.json()).then(m => { VER = m.version || ''; verDone(); }).catch(verDone);
+      setTimeout(() => { if (!verLoaded) verDone(); }, 4000);
     }
   </script>
 </body>

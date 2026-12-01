@@ -4,7 +4,7 @@
          py build.py L01 L02    -> лише вказані
 Кожен файл уроку має блоки <!--META {...json...} -->, <!--SLIDES--> і <!--SCRIPT-->.
 """
-import json, os, re, sys
+import hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from patches import patch_nush3, patch_nush4, patch_run  # noqa: E402
@@ -89,6 +89,7 @@ def clean_title(t):
 def build_manifest():
     """Сканує CurrentLesson/<N>-klas/urok-<NN>/index.html і пише lessons.json."""
     classes = []
+    digest = hashlib.sha1()
     for cdir in sorted(os.listdir(REPO), key=lambda d: int(re.match(r'(\d+)', d).group(1)) if re.match(r'\d+-klas$', d) else 99):
         m = re.match(r'(\d+)-klas$', cdir)
         if not m:
@@ -100,6 +101,7 @@ def build_manifest():
             if not lm or not os.path.isfile(f):
                 continue
             src = open(f, encoding='utf8').read()
+            digest.update(src.encode('utf8'))
             title = re.search(r'<title>(.*?)</title>', src, re.S)
             lessons.append({
                 'num': int(lm.group(1)),
@@ -110,7 +112,9 @@ def build_manifest():
         lessons.sort(key=lambda l: l['num'])
         classes.append({'id': cdir, 'name': f'{m.group(1)} клас', 'lessons': lessons})
     with open(os.path.join(REPO, 'lessons.json'), 'w', encoding='utf8', newline='\n') as f:
-        json.dump({'classes': classes}, f, ensure_ascii=False, indent=2)
+        # version — відбиток усіх уроків: головна сторінка додає ?v=… до адреси уроку,
+        # щоб після оновлення браузер не показував стару копію з кешу (GitHub Pages кешує на 10 хв)
+        json.dump({'version': digest.hexdigest()[:10], 'classes': classes}, f, ensure_ascii=False, indent=2)
     print('OK  lessons.json: ' + ', '.join(f"{c['name']} — {len(c['lessons'])}" for c in classes))
 
 

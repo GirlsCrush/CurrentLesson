@@ -196,3 +196,6 @@ py -I -m http.server 8765 --bind 127.0.0.1      # з кореня репозит
   `git -c user.name="GirlsCrush" -c user.email="32222494+GirlsCrush@users.noreply.github.com" commit ...`
 - Пушити **лише з дозволу** користувачки (або якщо вона прямо сказала «одразу пуш»).
 - Після пушу GitHub Pages оновлюється за 1–2 хв; у браузері — Ctrl+F5.
+- GitHub Pages віддає файли з `max-age=600`, а урок відкривається в iframe головної сторінки — Ctrl+F5 оновлює
+  лише головну. Тому `lessons.json` має `version` (відбиток усіх уроків, рахує build.py), і головна додає
+  `?v=<version>` до адреси уроку (вчитель, учень, «Переглянути»). lessons.json читається з `cache: 'no-store'`.
