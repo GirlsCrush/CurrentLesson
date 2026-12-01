@@ -34,10 +34,13 @@ def build(path):
         '__PILL__': meta['pill'],
         '__BRAND__': meta['brand'],
         '__NSLIDES__': str(n_slides),
-        '/*__CSS__*/': read('engine.css') + '\n' + read('widgets.css') + '\n' + read('steps.css') + '\n' + read('lessonrun.css'),
+        '/*__CSS__*/': read('engine.css') + '\n' + read('widgets.css') + '\n' + read('steps.css') + '\n' + read('lessonrun.css')
+                       + '\n' + read('student.css'),
         '<!--__SLIDES__-->': slides,
-        '/*__JS__*/': read('steps.js') + '\n' + engine_js + '\n' + read('lessonrun.js') + '\n' + read('widgets.js') + '\n' + script
-                      + '\n    LessonRun.init();\n    renderSlide(1, true);\n',
+        '/*__JS__*/': read('steps.js') + '\n' + engine_js + '\n' + read('student.js') + '\n' + read('lessonrun.js') + '\n'
+                      + read('widgets.js') + '\n' + script
+                      + '\n    LessonRun.init();\n    renderSlide(1, true);\n'
+                      + "    if (!isTeacher) document.getElementById('kbSlot').appendChild(KbLang.badge());\n",
     }.items():
         html = html.replace(key, val)
     out = os.path.join(REPO, meta['out'])
@@ -71,6 +74,7 @@ def build_shell():
     start = engine.index('const QRCanvas = (() => {')
     end = engine.index('// Teacher Share Modal handlers')
     html = read('shell.html').replace('/*__QR__*/', engine[start:end])
+    html = html.replace('/*__STUDENT_CSS__*/', read('student.css')).replace('/*__STUDENT_JS__*/', read('student.js'))
     with open(os.path.join(REPO, 'index.html'), 'w', encoding='utf8', newline='\n') as f:
         f.write(html)
     print('OK  головна сторінка -> index.html')

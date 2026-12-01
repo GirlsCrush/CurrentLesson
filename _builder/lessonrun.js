@@ -21,6 +21,7 @@
       const MAX_AGE = 8 * 3600 * 1000;
 
       let run = null, phase = 'live', hidden = [], ungraded = [], resets = {};
+      let previewing = 0, prevBack = null, prevStart = false; // попередній перегляд слайда в підготовці
       const tests = new Map(); // id -> { id, max, rebuild, slide }
       let shownResultFor = '';
 
@@ -47,7 +48,7 @@
         return null;
       }
       function fixSlide(n) {
-        if (!isHidden(n)) return n;
+        if (previewing || !isHidden(n)) return n;
         return nextVisible(n, 1) || nextVisible(n, -1) || n;
       }
       function label(n) {
@@ -150,9 +151,21 @@
       /* ---------- Оцінка ---------- */
       function grade(got, max) {
         if (!max) return null;
-        const g = Math.max(1, Math.min(12, Math.round(got / max * 12)));
+        // Будь-яка кількість балів (5, 12, 37…) зводиться до 12-бальної шкали: оцінка = округлення(бали × 12 / максимум).
+        // Множимо ДО ділення: так 5 з 24 дає рівно 2,5 → 3 (а не 2,4999… → 2 через похибку дробів).
+        const g = Math.max(1, Math.min(12, Math.round(got * 12 / max)));
         const lv = g <= 3 ? ['П', 'Початковий'] : g <= 6 ? ['С', 'Середній'] : g <= 9 ? ['Д', 'Достатній'] : ['В', 'Високий'];
         return { g, code: lv[0], name: lv[1] };
+      }
+      // Скільки балів потрібно на кожну оцінку при цьому максимумі: [{g, from, to}]
+      function gradeTable(max) {
+        const t = [];
+        for (let p = 0; p <= max; p++) {
+          const g = grade(p, max).g;
+          const last = t[t.length - 1];
+          if (last && last.g === g) last.to = p; else t.push({ g, from: p, to: p });
+        }
+        return t;
       }
       function summary() {
         const rows = [];
@@ -227,30 +240,47 @@
         if (isTeacher) return;
         if (p === 'setup') {
           const o = overlay('lrWait');
-          o.innerHTML = `<div class="lr-card lr-center"><div class="lr-big">🧑‍🏫</div>
-            <h2>Урок скоро почнеться</h2><p>Учитель готує урок. Зачекай трошки!</p></div>`;
-          o.classList.add('open');
+          if (!o.classList.contains('open')) {
+            o.innerHTML = '<div class="lr-card lr-center"></div>';
+            StudentID.mount(o.firstChild, { wait: '🧑‍🏫 Учитель готує урок. Зачекай трошки — урок почнеться сам!' });
+            o.classList.add('open');
+          }
         } else closeOverlay('lrWait');
+        if (p === 'live' && !StudentID.get()) askName();
         if (p === 'done') showStudentResult();
         else { closeOverlay('lrDone'); shownResultFor = ''; }
       }
 
+      // Учень зайшов, коли урок уже йде, і ще не назвався
+      function askName() {
+        const o = overlay('lrName');
+        if (o.classList.contains('open')) return;
+        o.innerHTML = '<div class="lr-card lr-center"></div>';
+        StudentID.mount(o.firstChild, { force: true, onDone: () => closeOverlay('lrName') });
+        o.classList.add('open');
+      }
+
+      const balyWord = (g) => (g === 1 ? 'бал' : g >= 2 && g <= 4 ? 'бали' : 'балів');
+
       function gradeHtml(s) {
         if (!s.grade) return `<p class="lr-muted">На цьому уроці не було завдань на оцінку.</p>`;
-        return `<div class="lr-points">Правильних відповідей: <b>${s.got} з ${s.max}</b></div>
+        return `<div class="lr-points">Бали за завдання: <b>${s.got} з ${s.max}</b></div>
           <div class="lr-grade lv-${s.grade.code}">
-            <div class="lr-grade-num">${s.grade.g}<span> / 12</span></div>
+            <div class="lr-grade-cap">Оцінка НУШ (з 12)</div>
+            <div class="lr-grade-num">${s.grade.g}<span> ${balyWord(s.grade.g)}</span></div>
             <div class="lr-grade-lv">${s.grade.name} рівень (${s.grade.code})</div>
-          </div>`;
+          </div>
+          ${scaleHtml(s.grade.code)}`;
       }
 
       function showStudentResult() {
         const s = summary();
+        const nm = StudentID.get();
         const o = overlay('lrDone');
         o.innerHTML = `<div class="lr-card lr-center">
           <div class="lr-big">🏁</div>
           <h2>Урок завершено!</h2>
-          <p>Твоя оцінка за урок:</p>
+          <p>${nm ? `<b>${esc(nm)}</b>, твоя` : 'Твоя'} оцінка за урок:</p>
           ${gradeHtml(s)}
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>${r.got} з ${r.max}</b></div>`).join('')}</div>` : ''}
           <p class="lr-muted">Дякуємо за урок! 🌟</p></div>`;
@@ -259,10 +289,9 @@
         if (shownResultFor !== key) { shownResultFor = key; if (s.grade && s.grade.g >= 7) launchFireworksBurst(false); }
       }
 
-      function scaleHtml() {
-        return `<div class="lr-scale">
-          <span class="lv-П">П — 1–3</span><span class="lv-С">С — 4–6</span>
-          <span class="lv-Д">Д — 7–9</span><span class="lv-В">В — 10–12</span></div>`;
+      function scaleHtml(cur) {
+        const L = [['П', 'Початковий', '1–3'], ['С', 'Середній', '4–6'], ['Д', 'Достатній', '7–9'], ['В', 'Високий', '10–12']];
+        return `<div class="lr-scale">${L.map(l => `<span class="lv-${l[0]}${cur && cur !== l[0] ? ' dim' : ''}">${l[0]} — ${l[1]}: ${l[2]}</span>`).join('')}</div>`;
       }
 
       function showTeacherDone() {
@@ -273,7 +302,9 @@
           <h2>Урок завершено</h2>
           <p>Кожен учень зараз бачить на своєму екрані свої бали й оцінку.</p>
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>макс. ${r.max} б.</b></div>`).join('')}
-            <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
+            <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>
+            <p class="lr-muted">Бали учня зводяться до 12-бальної шкали: оцінка = бали × 12 : ${s.max}, округлено (не менше 1).</p>
+            <div class="lr-gtable">${gradeTable(s.max).map(r => `<span class="lv-${grade(r.to, s.max).code}"><b>${r.g}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
           ${scaleHtml()}
           <div class="lr-actions">
             <button class="btn btn-secondary" type="button" id="lrResume">↩ Повернутися до слайдів</button>
@@ -305,7 +336,9 @@
             tests.forEach(t => { if (t.slide === n) ts.push(t); });
             cards += `<div class="lr-slide${off ? ' off' : ''}" data-n="${n}">
               <button class="lr-check" type="button" data-n="${n}" title="Показувати цей слайд">${off ? '' : '✓'}</button>
-              <div class="lr-slide-txt"><div class="lr-slide-num">Слайд ${n}</div><div class="lr-slide-ttl">${esc(slideTitle(n))}</div>
+              <div class="lr-slide-txt"><div class="lr-slide-num">Слайд ${n}
+                <button class="lr-eye" type="button" data-p="${n}" title="Подивитися слайд повністю">👁 Перегляд</button></div>
+                <div class="lr-slide-ttl">${esc(slideTitle(n))}</div>
               ${ts.map(t => `<button class="lr-test${ungraded.indexOf(t.id) === -1 ? ' on' : ''}" type="button" data-t="${t.id}" ${off ? 'disabled' : ''}>
                  ${ungraded.indexOf(t.id) === -1 ? '📝 На оцінку' : '🎲 Без оцінки'} • ${t.max} б.</button>`).join('')}
               </div></div>`;
@@ -335,6 +368,7 @@
             SoundFX.click();
             draw();
           });
+          o.querySelectorAll('.lr-eye').forEach(b => b.onclick = () => { SoundFX.click(); openPreview(+b.dataset.p, isStart); });
           o.querySelector('#lrAll').onclick = () => { hidden = []; SoundFX.click(); draw(); };
           o.querySelector('#lrGo').onclick = () => (isStart ? start() : apply());
           const c = o.querySelector('#lrClose');
@@ -343,6 +377,68 @@
         draw();
         o.classList.add('open');
       }
+
+      /* ---------- Попередній перегляд слайда (вчитель, під час підготовки) ----------
+         Слайд показується одразу повністю (усі кроки), учням нічого не надсилається.
+         ⬅ ➡ — гортати всі слайди (і прибрані), кнопка — увімкнути/прибрати слайд. */
+      function openPreview(n, isStart) {
+        if (!previewing) { prevBack = { slide: currentSlide, step: currentStep }; prevStart = !!isStart; }
+        previewing = n;
+        closeOverlay('lrSetup');
+        document.body.classList.add('lr-previewing');
+        renderSlide(n, true, 999);
+        const bar = overlay('lrPrevBar');
+        bar.className = 'lr-pbar open';
+        const ts = [];
+        tests.forEach(t => { if (t.slide === n) ts.push(t); });
+        const off = isHidden(n);
+        document.body.classList.toggle('lr-prev-off', off);
+        bar.innerHTML = `<div class="lr-pbar-in">
+          <span class="lr-pbar-ttl">👁 Перегляд: <b>слайд ${n} з ${totalSlides}</b></span>
+          <button class="btn btn-secondary" type="button" id="lrPPrev" ${n <= 1 ? 'disabled' : ''}>⬅ Назад</button>
+          <button class="btn btn-secondary" type="button" id="lrPNext" ${n >= totalSlides ? 'disabled' : ''}>Далі ➡</button>
+          <button class="btn ${off ? 'btn-secondary' : 'btn-success'} lr-ptoggle" type="button" id="lrPToggle">${off ? '✕ Прибрано — увімкнути' : '✓ У уроці — прибрати'}</button>
+          ${ts.map(t => `<button class="lr-test${ungraded.indexOf(t.id) === -1 ? ' on' : ''}" type="button" data-t="${t.id}" ${off ? 'disabled' : ''}>
+             ${ungraded.indexOf(t.id) === -1 ? '📝 На оцінку' : '🎲 Без оцінки'} • ${t.max} б.</button>`).join('')}
+          <button class="btn btn-primary" type="button" id="lrPBack">↩ До списку слайдів</button></div>`;
+        bar.querySelector('#lrPPrev').onclick = () => { SoundFX.click(); openPreview(n - 1); };
+        bar.querySelector('#lrPNext').onclick = () => { SoundFX.click(); openPreview(n + 1); };
+        bar.querySelector('#lrPToggle').onclick = () => {
+          if (isHidden(n)) hidden = hidden.filter(x => x !== n);
+          else if (visibleList().length > 1) hidden = hidden.concat([n]).sort((a, c) => a - c);
+          SoundFX.click();
+          openPreview(n);
+        };
+        bar.querySelectorAll('.lr-test').forEach(b => b.onclick = () => {
+          const id = b.dataset.t;
+          ungraded = ungraded.indexOf(id) === -1 ? ungraded.concat([id]) : ungraded.filter(x => x !== id);
+          SoundFX.click();
+          rebuild(id);
+          openPreview(n);
+        });
+        bar.querySelector('#lrPBack').onclick = closePreview;
+      }
+      function closePreview() {
+        if (!previewing) return;
+        previewing = 0;
+        closeOverlay('lrPrevBar');
+        document.body.classList.remove('lr-previewing', 'lr-prev-off');
+        const b = prevBack || { slide: 1, step: 0 };
+        renderSlide(fixSlide(b.slide), true, b.step);
+        SoundFX.click();
+        openSetup(prevStart);
+      }
+      // Стрілки на клавіатурі під час перегляду гортають усі слайди, Esc — назад до списку
+      document.addEventListener('keydown', (e) => {
+        if (!previewing) return;
+        if (e.key === 'Escape') { e.stopImmediatePropagation(); closePreview(); return; }
+        const d = (e.key === 'ArrowRight' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'PageUp') ? -1 : 0;
+        if (!d || (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const n = previewing + d;
+        if (n >= 1 && n <= totalSlides) { SoundFX.click(); openPreview(n); }
+      }, true);
 
       function apply() {
         closeOverlay('lrSetup');
@@ -405,7 +501,7 @@
       return {
         init, begin, onState, statePart, finish, openSetup,
         nextVisible, fixSlide, label, progress, summary, grade,
-        get noPublish() { return PREVIEW; },
+        get noPublish() { return PREVIEW || !!previewing; },
         get phase() { return phase; }
       };
     })();

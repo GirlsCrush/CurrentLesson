@@ -1132,6 +1132,73 @@
     .lr-scale span { color: #fff; font-weight: 900; font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
     .order-slot.missed { border-color: #f43f5e !important; background: #ffe4e6 !important; }
 
+    /* Оцінка НУШ, таблиця балів */
+    .lr-grade-cap { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; opacity: .9; }
+    .lr-grade-num span { font-size: 1.6rem; opacity: .9; }
+    .lr-scale span.dim { opacity: .35; }
+    .lr-gtable { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; }
+    .lr-gtable span { color: #fff; font-weight: 800; font-size: .8rem; padding: 3px 8px; border-radius: 8px; }
+    .lr-gtable b { font-size: .95rem; }
+
+    /* Попередній перегляд слайда в підготовці */
+    .lr-eye { margin-left: 6px; border: 2px solid #a5b4fc; background: #eef2ff; color: #3730a3; border-radius: 999px; padding: 1px 9px;
+      font-family: inherit; font-weight: 900; font-size: .78rem; cursor: pointer; vertical-align: middle; }
+    .lr-eye:hover { background: #6366f1; color: #fff; border-color: #6366f1; }
+    .lr-pbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; display: none; justify-content: center; padding: 8px 10px;
+      background: rgba(30, 27, 75, .96); box-shadow: 0 -8px 24px rgba(30, 27, 75, .25); }
+    .lr-pbar.open { display: flex; }
+    .lr-pbar-in { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .lr-pbar-ttl { color: #e0e7ff; font-weight: 800; font-size: 1.05rem; }
+    .lr-pbar .btn { min-height: 48px; }
+    .lr-pbar .btn:disabled { opacity: .4; }
+    .lr-pbar .lr-test { padding: 8px 14px; font-size: .95rem; }
+    body.lr-previewing .bottom-nav { visibility: hidden; }
+    body.lr-prev-off .slides-stage { opacity: .55; filter: grayscale(.7); }
+
+    /* ===== Учень: ім’я та мова клавіатури ===== */
+    .kb-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 12px; font-family: inherit;
+      font-weight: 900; font-size: .95rem; border: 2.5px solid; cursor: pointer; line-height: 1.1; white-space: nowrap; }
+    .kb-badge span { letter-spacing: .5px; }
+    .kb-UA { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .kb-EN { background: #ffedd5; border-color: #f97316; color: #9a3412; animation: kbPulse 1.4s ease-in-out infinite; }
+    .kb-RU { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; animation: kbPulse 1.4s ease-in-out infinite; }
+    .kb-X { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
+    @keyframes kbPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+    .kbh-overlay { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(15, 23, 42, .45); }
+    .kbh-overlay.open { display: flex; }
+    .kbh-card { background: #fff; border: 3px solid #c7d2fe; border-radius: 26px; padding: 18px 22px; width: 100%; max-width: 720px;
+      max-height: calc(100vh - 28px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; text-align: left;
+      box-shadow: 0 20px 50px rgba(49, 46, 129, .25); }
+    .kbh-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .kbh-head h3 { font-weight: 900; font-size: 1.4rem; color: #1e1b4b; }
+    .kbh-now { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; color: #334155; font-size: 1.05rem; }
+    .kbv { display: flex; flex-direction: column; gap: 5px; align-items: center; background: #e2e8f0; border-radius: 16px; padding: 10px; }
+    .kbv-row { display: flex; gap: 5px; }
+    .kbv-key { min-width: 38px; height: 40px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      background: #fff; border-radius: 8px; box-shadow: 0 3px 0 #94a3b8; font-weight: 800; color: #94a3b8; font-size: .9rem; }
+    .kbv-wide { min-width: 96px; } .kbv-mid { min-width: 58px; } .kbv-space { min-width: 220px; }
+    .kbv-hot { background: #fde047; color: #713f12; box-shadow: 0 3px 0 #ca8a04, 0 0 0 4px #f59e0b; animation: kbPulse 1.2s ease-in-out infinite; }
+    .kbv-hot b { background: #dc2626; color: #fff; border-radius: 999px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; }
+    .kbh-steps { padding-left: 24px; display: flex; flex-direction: column; gap: 4px; font-weight: 700; color: #334155; font-size: 1.05rem; }
+    .kbh-k { display: inline-block; background: #fde047; border-radius: 6px; padding: 0 8px; font-weight: 900; color: #713f12; box-shadow: 0 2px 0 #ca8a04; }
+    .kbh-note { font-weight: 700; color: #475569; font-size: .95rem; }
+    .kbh-ok { align-self: center; min-height: 52px; padding: 10px 26px; font-size: 1.1rem; }
+
+    .sid-form, .sid-hello { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; width: 100%; max-width: 560px; margin: 0 auto; }
+    .sid-big { font-size: 4rem; line-height: 1; }
+    .sid-form h2, .sid-hello h2 { font-weight: 900; color: #1e1b4b; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .sid-form p, .sid-hello p { font-weight: 700; color: #475569; font-size: 1.1rem; }
+    .sid-lang { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #334155; }
+    .sid-input { width: 100%; font-family: inherit; font-size: 1.5rem; font-weight: 800; padding: 12px 18px; border-radius: 18px;
+      border: 3px solid #a5b4fc; outline: none; text-align: center; color: #1e1b4b; background: #fff; }
+    .sid-input:focus { border-color: #6366f1; box-shadow: 0 0 0 5px rgba(99, 102, 241, .2); }
+    .sid-msg { min-height: 1.4em; font-weight: 800; color: #b45309; }
+    .sid-msg button, .sid-how { font-family: inherit; font-weight: 900; border: 2px solid #f59e0b; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+    .sid-go { min-height: 60px; font-size: 1.25rem; padding: 12px 34px; }
+    .sid-change { font-family: inherit; font-weight: 800; font-size: .95rem; background: none; border: none; color: #6366f1; text-decoration: underline; cursor: pointer; }
+
   </style>
 </head>
 <body>
@@ -1157,6 +1224,7 @@
       </div>
 
       <div class="top-controls">
+        <span id="kbSlot"></span>
         <div class="status-chip" id="syncStatusChip">
           <span class="status-dot" id="syncDot"></span>
           <span id="syncText">Готово до роботи</span>
@@ -2463,6 +2531,184 @@
 
 
     /* =====================================================================
+       УЧЕНЬ: ім’я та мова клавіатури (спільне для уроків і головної сторінки)
+       ---------------------------------------------------------------------
+       StudentID — ім’я учня в localStorage ('student_name'); форма введення.
+       KbLang    — значок «⌨️ УКР / ENG / РУС» з поточною мовою клавіатури
+                   (navigator.keyboard.getLayoutMap + натиснуті клавіші) і
+                   підказка, як змінити мову (Shift + Alt).
+       ===================================================================== */
+    var KbLang = (() => {
+      let lang = '';          // 'UA' | 'EN' | 'RU' | ''
+      let lastMap = '';       // що востаннє показав navigator.keyboard.getLayoutMap()
+      const badges = [];
+      const NAMES = { UA: 'УКР', EN: 'ENG', RU: 'РУС', '': '?' };
+      const FULL = { UA: 'українська', EN: 'англійська', RU: 'російська', '': 'невідома' };
+
+      // Українська і російська розкладки відрізняються кількома клавішами
+      function fromChar(code, ch) {
+        if (!ch || ch.length !== 1) return '';
+        const c = ch.toLowerCase();
+        if (/[a-z]/.test(c)) return 'EN';
+        if (/[іїєґ]/.test(c)) return 'UA';
+        if (/[ыэъё]/.test(c)) return 'RU';
+        if (/[а-яʼ']/.test(c)) return lang === 'RU' ? 'RU' : (/[а-я]/.test(c) ? 'UA' : '');
+        return '';
+      }
+      function set(l) {
+        if (!l || l === lang) return;
+        lang = l;
+        badges.forEach(paint);
+        const m = document.getElementById('kbHelp');
+        if (m && m.classList.contains('open')) paintHelp(m);
+      }
+      async function query() {
+        try {
+          if (!navigator.keyboard || !navigator.keyboard.getLayoutMap) return;
+          const map = await navigator.keyboard.getLayoutMap();
+          const l = fromChar('KeyS', map.get('KeyS')) || fromChar('KeyQ', map.get('KeyQ'));
+          // Беремо мову з розкладки лише коли вона змінилась: якщо браузер не помітив перемикання,
+          // мова, визначена за натиснутими літерами, не перезаписується старою
+          if (l && l !== lastMap) { lastMap = l; set(l); }
+        } catch (e) {}
+      }
+      document.addEventListener('keydown', (e) => {
+        if (/^Key[A-Z]$|^Quote$|^Bracket|^Backquote$|^Semicolon$/.test(e.code || '') && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          const l = fromChar(e.code, e.key);
+          if (l) set(l);
+        }
+      }, true);
+      document.addEventListener('keyup', (e) => { if (e.key === 'Shift' || e.key === 'Alt' || e.key === 'Meta') setTimeout(query, 120); }, true);
+      window.addEventListener('focus', query);
+      setInterval(() => { if (!document.hidden) query(); }, 1500);
+      query();
+
+      function paint(b) {
+        b.className = 'kb-badge kb-' + (lang || 'X');
+        b.innerHTML = `⌨️ <span>${NAMES[lang]}</span>`;
+        b.title = lang ? `Зараз мова клавіатури: ${FULL[lang]}. Натисни, щоб дізнатися, як змінити мову.`
+          : 'Натисни, щоб дізнатися, як змінити мову клавіатури';
+      }
+      // Значок мови; натискання відкриває підказку
+      function badge() {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = (e) => { e.stopPropagation(); help(); };
+        badges.push(b);
+        paint(b);
+        return b;
+      }
+
+      function keysHtml() {
+        const row = (keys) => `<div class="kbv-row">${keys.map(k => {
+          const [t, cls] = Array.isArray(k) ? k : [k, ''];
+          return `<span class="kbv-key ${cls}">${t}</span>`;
+        }).join('')}</div>`;
+        return `<div class="kbv">
+          ${row(['Й', 'Ц', 'У', 'К', 'Е', 'Н', 'Г', 'Ш', 'Щ', 'З', 'Х', 'Ї'])}
+          ${row(['Ф', 'І', 'В', 'А', 'П', 'Р', 'О', 'Л', 'Д', 'Ж', 'Є'])}
+          ${row([['<b>1</b> Shift', 'kbv-wide kbv-hot'], 'Я', 'Ч', 'С', 'М', 'И', 'Т', 'Ь', 'Б', 'Ю', ['Shift', 'kbv-wide']])}
+          ${row([['Ctrl', 'kbv-mid'], ['⊞', ''], ['<b>2</b> Alt', 'kbv-mid kbv-hot'], ['', 'kbv-space'], ['Alt', 'kbv-mid'], ['Ctrl', 'kbv-mid']])}
+        </div>`;
+      }
+      function paintHelp(m) {
+        const st = m.querySelector('.kbh-now');
+        if (st) st.innerHTML = `Зараз: <span class="kb-badge kb-${lang || 'X'}">⌨️ <span>${NAMES[lang]}</span></span>
+          ${lang === 'UA' ? '✅ Українська — усе добре!' : lang ? '❗ Потрібно змінити на українську (УКР)' : 'Натисни будь-яку літеру — і побачиш мову'}`;
+      }
+      function help() {
+        let m = document.getElementById('kbHelp');
+        if (!m) {
+          m = document.createElement('div');
+          m.id = 'kbHelp';
+          m.className = 'kbh-overlay';
+          m.innerHTML = `<div class="kbh-card" role="dialog" aria-label="Як змінити мову">
+            <div class="kbh-head"><h3>⌨️ Як змінити мову клавіатури</h3>
+              <button type="button" class="btn btn-sm btn-secondary kbh-x">✕</button></div>
+            <div class="kbh-now"></div>
+            ${keysHtml()}
+            <ol class="kbh-steps">
+              <li><b>Натисни й тримай</b> клавішу <span class="kbh-k">Shift</span> (ліворуч унизу).</li>
+              <li><b>Не відпускаючи</b> Shift, натисни <span class="kbh-k">Alt</span>.</li>
+              <li>Відпусти обидві клавіші. Подивись на значок мови: має бути <b>УКР</b>. Якщо ні — повтори ще раз.</li>
+            </ol>
+            <p class="kbh-note">💡 Мову видно і в правому нижньому куточку екрана комп’ютера (біля годинника): <b>УКР</b> або <b>ENG</b>.</p>
+            <button type="button" class="btn btn-primary kbh-ok">Зрозуміло 👍</button></div>`;
+          document.body.appendChild(m);
+          const close = () => m.classList.remove('open');
+          m.onclick = (e) => { if (e.target === m) close(); };
+          m.querySelector('.kbh-x').onclick = close;
+          m.querySelector('.kbh-ok').onclick = close;
+        }
+        paintHelp(m);
+        m.classList.add('open');
+        query();
+      }
+      return { badge, help, get lang() { return lang; } };
+    })();
+
+    var StudentID = (() => {
+      const KEY = 'student_name';
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+      function get() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
+      function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
+      // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
+      // opts: { wait: 'текст під привітанням', onDone(name), force: показати форму навіть коли ім’я є }
+      function mount(box, opts) {
+        opts = opts || {};
+        const name = get();
+        if (name && !opts.force) {
+          box.innerHTML = `<div class="sid-hello">
+            <div class="sid-big">👋</div>
+            <h2>Привіт, ${esc(name)}!</h2>
+            ${opts.wait ? `<p>${opts.wait}</p>` : ''}
+            <button type="button" class="sid-change">✏️ Це не я — змінити ім’я</button></div>`;
+          box.querySelector('.sid-change').onclick = () => mount(box, Object.assign({}, opts, { force: true }));
+          return;
+        }
+        box.innerHTML = `<form class="sid-form" autocomplete="off">
+          <div class="sid-big">🙋</div>
+          <h2>Як тебе звати?</h2>
+          <p>Напиши своє <b>ім’я та прізвище</b> українською.</p>
+          <div class="sid-lang"></div>
+          <input class="sid-input" type="text" maxlength="40" placeholder="Наприклад: Оксана Петренко" value="${esc(name)}" />
+          <div class="sid-msg"></div>
+          <button type="submit" class="btn btn-primary sid-go">✅ Готово</button></form>`;
+        const f = box.querySelector('form');
+        const inp = f.querySelector('.sid-input');
+        const msg = f.querySelector('.sid-msg');
+        const lb = f.querySelector('.sid-lang');
+        lb.append('Мова клавіатури: ', KbLang.badge());
+        const check = () => {
+          const v = inp.value;
+          if (/[a-z]/i.test(v)) {
+            msg.innerHTML = '❗ Здається, пишеш англійськими літерами. Зміни мову: <b>Shift + Alt</b>. <button type="button" class="sid-how">Як? 👆</button>';
+            msg.querySelector('.sid-how').onclick = () => KbLang.help();
+            return false;
+          }
+          msg.textContent = '';
+          return true;
+        };
+        inp.addEventListener('input', check);
+        f.onsubmit = (e) => {
+          e.preventDefault();
+          const v = clean(inp.value);
+          if (!check()) return;
+          if (v.replace(/[^А-Яа-яІіЇїЄєҐґ]/g, '').length < 2) { msg.textContent = '✍️ Напиши ім’я, будь ласка.'; inp.focus(); return; }
+          set(v);
+          if (typeof SoundFX !== 'undefined') try { SoundFX.success(); } catch (err) {}
+          if (opts.onDone) opts.onDone(v);
+          else mount(box, Object.assign({}, opts, { force: false }));
+        };
+        setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50);
+      }
+      return { get, set, mount };
+    })();
+
+
+    /* =====================================================================
        7. ПРОВЕДЕННЯ УРОКУ: підготовка (вибір слайдів), завдання на оцінку,
           завершення уроку з оцінкою за 12-бальною шкалою
        ---------------------------------------------------------------------
@@ -2484,6 +2730,7 @@
       const MAX_AGE = 8 * 3600 * 1000;
 
       let run = null, phase = 'live', hidden = [], ungraded = [], resets = {};
+      let previewing = 0, prevBack = null, prevStart = false; // попередній перегляд слайда в підготовці
       const tests = new Map(); // id -> { id, max, rebuild, slide }
       let shownResultFor = '';
 
@@ -2510,7 +2757,7 @@
         return null;
       }
       function fixSlide(n) {
-        if (!isHidden(n)) return n;
+        if (previewing || !isHidden(n)) return n;
         return nextVisible(n, 1) || nextVisible(n, -1) || n;
       }
       function label(n) {
@@ -2613,9 +2860,21 @@
       /* ---------- Оцінка ---------- */
       function grade(got, max) {
         if (!max) return null;
-        const g = Math.max(1, Math.min(12, Math.round(got / max * 12)));
+        // Будь-яка кількість балів (5, 12, 37…) зводиться до 12-бальної шкали: оцінка = округлення(бали × 12 / максимум).
+        // Множимо ДО ділення: так 5 з 24 дає рівно 2,5 → 3 (а не 2,4999… → 2 через похибку дробів).
+        const g = Math.max(1, Math.min(12, Math.round(got * 12 / max)));
         const lv = g <= 3 ? ['П', 'Початковий'] : g <= 6 ? ['С', 'Середній'] : g <= 9 ? ['Д', 'Достатній'] : ['В', 'Високий'];
         return { g, code: lv[0], name: lv[1] };
+      }
+      // Скільки балів потрібно на кожну оцінку при цьому максимумі: [{g, from, to}]
+      function gradeTable(max) {
+        const t = [];
+        for (let p = 0; p <= max; p++) {
+          const g = grade(p, max).g;
+          const last = t[t.length - 1];
+          if (last && last.g === g) last.to = p; else t.push({ g, from: p, to: p });
+        }
+        return t;
       }
       function summary() {
         const rows = [];
@@ -2690,30 +2949,47 @@
         if (isTeacher) return;
         if (p === 'setup') {
           const o = overlay('lrWait');
-          o.innerHTML = `<div class="lr-card lr-center"><div class="lr-big">🧑‍🏫</div>
-            <h2>Урок скоро почнеться</h2><p>Учитель готує урок. Зачекай трошки!</p></div>`;
-          o.classList.add('open');
+          if (!o.classList.contains('open')) {
+            o.innerHTML = '<div class="lr-card lr-center"></div>';
+            StudentID.mount(o.firstChild, { wait: '🧑‍🏫 Учитель готує урок. Зачекай трошки — урок почнеться сам!' });
+            o.classList.add('open');
+          }
         } else closeOverlay('lrWait');
+        if (p === 'live' && !StudentID.get()) askName();
         if (p === 'done') showStudentResult();
         else { closeOverlay('lrDone'); shownResultFor = ''; }
       }
 
+      // Учень зайшов, коли урок уже йде, і ще не назвався
+      function askName() {
+        const o = overlay('lrName');
+        if (o.classList.contains('open')) return;
+        o.innerHTML = '<div class="lr-card lr-center"></div>';
+        StudentID.mount(o.firstChild, { force: true, onDone: () => closeOverlay('lrName') });
+        o.classList.add('open');
+      }
+
+      const balyWord = (g) => (g === 1 ? 'бал' : g >= 2 && g <= 4 ? 'бали' : 'балів');
+
       function gradeHtml(s) {
         if (!s.grade) return `<p class="lr-muted">На цьому уроці не було завдань на оцінку.</p>`;
-        return `<div class="lr-points">Правильних відповідей: <b>${s.got} з ${s.max}</b></div>
+        return `<div class="lr-points">Бали за завдання: <b>${s.got} з ${s.max}</b></div>
           <div class="lr-grade lv-${s.grade.code}">
-            <div class="lr-grade-num">${s.grade.g}<span> / 12</span></div>
+            <div class="lr-grade-cap">Оцінка НУШ (з 12)</div>
+            <div class="lr-grade-num">${s.grade.g}<span> ${balyWord(s.grade.g)}</span></div>
             <div class="lr-grade-lv">${s.grade.name} рівень (${s.grade.code})</div>
-          </div>`;
+          </div>
+          ${scaleHtml(s.grade.code)}`;
       }
 
       function showStudentResult() {
         const s = summary();
+        const nm = StudentID.get();
         const o = overlay('lrDone');
         o.innerHTML = `<div class="lr-card lr-center">
           <div class="lr-big">🏁</div>
           <h2>Урок завершено!</h2>
-          <p>Твоя оцінка за урок:</p>
+          <p>${nm ? `<b>${esc(nm)}</b>, твоя` : 'Твоя'} оцінка за урок:</p>
           ${gradeHtml(s)}
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>${r.got} з ${r.max}</b></div>`).join('')}</div>` : ''}
           <p class="lr-muted">Дякуємо за урок! 🌟</p></div>`;
@@ -2722,10 +2998,9 @@
         if (shownResultFor !== key) { shownResultFor = key; if (s.grade && s.grade.g >= 7) launchFireworksBurst(false); }
       }
 
-      function scaleHtml() {
-        return `<div class="lr-scale">
-          <span class="lv-П">П — 1–3</span><span class="lv-С">С — 4–6</span>
-          <span class="lv-Д">Д — 7–9</span><span class="lv-В">В — 10–12</span></div>`;
+      function scaleHtml(cur) {
+        const L = [['П', 'Початковий', '1–3'], ['С', 'Середній', '4–6'], ['Д', 'Достатній', '7–9'], ['В', 'Високий', '10–12']];
+        return `<div class="lr-scale">${L.map(l => `<span class="lv-${l[0]}${cur && cur !== l[0] ? ' dim' : ''}">${l[0]} — ${l[1]}: ${l[2]}</span>`).join('')}</div>`;
       }
 
       function showTeacherDone() {
@@ -2736,7 +3011,9 @@
           <h2>Урок завершено</h2>
           <p>Кожен учень зараз бачить на своєму екрані свої бали й оцінку.</p>
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>макс. ${r.max} б.</b></div>`).join('')}
-            <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
+            <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>
+            <p class="lr-muted">Бали учня зводяться до 12-бальної шкали: оцінка = бали × 12 : ${s.max}, округлено (не менше 1).</p>
+            <div class="lr-gtable">${gradeTable(s.max).map(r => `<span class="lv-${grade(r.to, s.max).code}"><b>${r.g}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
           ${scaleHtml()}
           <div class="lr-actions">
             <button class="btn btn-secondary" type="button" id="lrResume">↩ Повернутися до слайдів</button>
@@ -2768,7 +3045,9 @@
             tests.forEach(t => { if (t.slide === n) ts.push(t); });
             cards += `<div class="lr-slide${off ? ' off' : ''}" data-n="${n}">
               <button class="lr-check" type="button" data-n="${n}" title="Показувати цей слайд">${off ? '' : '✓'}</button>
-              <div class="lr-slide-txt"><div class="lr-slide-num">Слайд ${n}</div><div class="lr-slide-ttl">${esc(slideTitle(n))}</div>
+              <div class="lr-slide-txt"><div class="lr-slide-num">Слайд ${n}
+                <button class="lr-eye" type="button" data-p="${n}" title="Подивитися слайд повністю">👁 Перегляд</button></div>
+                <div class="lr-slide-ttl">${esc(slideTitle(n))}</div>
               ${ts.map(t => `<button class="lr-test${ungraded.indexOf(t.id) === -1 ? ' on' : ''}" type="button" data-t="${t.id}" ${off ? 'disabled' : ''}>
                  ${ungraded.indexOf(t.id) === -1 ? '📝 На оцінку' : '🎲 Без оцінки'} • ${t.max} б.</button>`).join('')}
               </div></div>`;
@@ -2798,6 +3077,7 @@
             SoundFX.click();
             draw();
           });
+          o.querySelectorAll('.lr-eye').forEach(b => b.onclick = () => { SoundFX.click(); openPreview(+b.dataset.p, isStart); });
           o.querySelector('#lrAll').onclick = () => { hidden = []; SoundFX.click(); draw(); };
           o.querySelector('#lrGo').onclick = () => (isStart ? start() : apply());
           const c = o.querySelector('#lrClose');
@@ -2806,6 +3086,68 @@
         draw();
         o.classList.add('open');
       }
+
+      /* ---------- Попередній перегляд слайда (вчитель, під час підготовки) ----------
+         Слайд показується одразу повністю (усі кроки), учням нічого не надсилається.
+         ⬅ ➡ — гортати всі слайди (і прибрані), кнопка — увімкнути/прибрати слайд. */
+      function openPreview(n, isStart) {
+        if (!previewing) { prevBack = { slide: currentSlide, step: currentStep }; prevStart = !!isStart; }
+        previewing = n;
+        closeOverlay('lrSetup');
+        document.body.classList.add('lr-previewing');
+        renderSlide(n, true, 999);
+        const bar = overlay('lrPrevBar');
+        bar.className = 'lr-pbar open';
+        const ts = [];
+        tests.forEach(t => { if (t.slide === n) ts.push(t); });
+        const off = isHidden(n);
+        document.body.classList.toggle('lr-prev-off', off);
+        bar.innerHTML = `<div class="lr-pbar-in">
+          <span class="lr-pbar-ttl">👁 Перегляд: <b>слайд ${n} з ${totalSlides}</b></span>
+          <button class="btn btn-secondary" type="button" id="lrPPrev" ${n <= 1 ? 'disabled' : ''}>⬅ Назад</button>
+          <button class="btn btn-secondary" type="button" id="lrPNext" ${n >= totalSlides ? 'disabled' : ''}>Далі ➡</button>
+          <button class="btn ${off ? 'btn-secondary' : 'btn-success'} lr-ptoggle" type="button" id="lrPToggle">${off ? '✕ Прибрано — увімкнути' : '✓ У уроці — прибрати'}</button>
+          ${ts.map(t => `<button class="lr-test${ungraded.indexOf(t.id) === -1 ? ' on' : ''}" type="button" data-t="${t.id}" ${off ? 'disabled' : ''}>
+             ${ungraded.indexOf(t.id) === -1 ? '📝 На оцінку' : '🎲 Без оцінки'} • ${t.max} б.</button>`).join('')}
+          <button class="btn btn-primary" type="button" id="lrPBack">↩ До списку слайдів</button></div>`;
+        bar.querySelector('#lrPPrev').onclick = () => { SoundFX.click(); openPreview(n - 1); };
+        bar.querySelector('#lrPNext').onclick = () => { SoundFX.click(); openPreview(n + 1); };
+        bar.querySelector('#lrPToggle').onclick = () => {
+          if (isHidden(n)) hidden = hidden.filter(x => x !== n);
+          else if (visibleList().length > 1) hidden = hidden.concat([n]).sort((a, c) => a - c);
+          SoundFX.click();
+          openPreview(n);
+        };
+        bar.querySelectorAll('.lr-test').forEach(b => b.onclick = () => {
+          const id = b.dataset.t;
+          ungraded = ungraded.indexOf(id) === -1 ? ungraded.concat([id]) : ungraded.filter(x => x !== id);
+          SoundFX.click();
+          rebuild(id);
+          openPreview(n);
+        });
+        bar.querySelector('#lrPBack').onclick = closePreview;
+      }
+      function closePreview() {
+        if (!previewing) return;
+        previewing = 0;
+        closeOverlay('lrPrevBar');
+        document.body.classList.remove('lr-previewing', 'lr-prev-off');
+        const b = prevBack || { slide: 1, step: 0 };
+        renderSlide(fixSlide(b.slide), true, b.step);
+        SoundFX.click();
+        openSetup(prevStart);
+      }
+      // Стрілки на клавіатурі під час перегляду гортають усі слайди, Esc — назад до списку
+      document.addEventListener('keydown', (e) => {
+        if (!previewing) return;
+        if (e.key === 'Escape') { e.stopImmediatePropagation(); closePreview(); return; }
+        const d = (e.key === 'ArrowRight' || e.key === 'PageDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'PageUp') ? -1 : 0;
+        if (!d || (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName))) return;
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        const n = previewing + d;
+        if (n >= 1 && n <= totalSlides) { SoundFX.click(); openPreview(n); }
+      }, true);
 
       function apply() {
         closeOverlay('lrSetup');
@@ -2868,7 +3210,7 @@
       return {
         init, begin, onState, statePart, finish, openSetup,
         nextVisible, fixSlide, label, progress, summary, grade,
-        get noPublish() { return PREVIEW; },
+        get noPublish() { return PREVIEW || !!previewing; },
         get phase() { return phase; }
       };
     })();
@@ -3479,6 +3821,7 @@
 
     LessonRun.init();
     renderSlide(1, true);
+    if (!isTeacher) document.getElementById('kbSlot').appendChild(KbLang.badge());
 
   </script>
 </body>
