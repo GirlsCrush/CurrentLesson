@@ -51,7 +51,16 @@
         if (previewing || !isHidden(n)) return n;
         return nextVisible(n, 1) || nextVisible(n, -1) || n;
       }
+      // Картка «Прочитай завдання» не має виходити за слайд: якщо не вміщається — компактніший вигляд
+      function fitIntros() {
+        const s = slides[currentSlide - 1];
+        const b = s && s.querySelector('.slide-body');
+        if (!b || !s.querySelector('.task-intro')) return;
+        s.querySelectorAll('.task-intro').forEach(c => c.classList.remove('ti-tight'));
+        if (b.scrollHeight > b.clientHeight + 1) s.querySelectorAll('.task-intro').forEach(c => c.classList.add('ti-tight'));
+      }
       function label(n) {
+        requestAnimationFrame(fitIntros);
         const v = visibleList();
         const idx = v.indexOf(n) + 1 || n;
         return `Слайд ${idx} / ${v.length}`;
@@ -102,6 +111,47 @@
         if (b) b.remove();
       }
 
+      /* ---------- Картка «Прочитай завдання» перед завданням на оцінку ----------
+         Велика картка по центру з назвою та умовою (із заголовка слайда) і кнопкою
+         «Я прочитав(-ла) завдання і готовий(-а)!». Доки її не натиснуто, завдання сховане. */
+      const readyMem = new Set();
+      const readyKey = (id) => 'lr_ready_' + LESSON_TOPIC + '_' + (run || 'solo') + '_' + id + '_' + resetN(id);
+      const isReady = (id) => readyMem.has(readyKey(id)) || (!isTeacher && safeStorageGet(readyKey(id), '') === '1');
+      function removeIntro(id, root) {
+        const c = document.querySelector(`.task-intro[data-for="${id}"]`);
+        if (c) c.remove();
+        if (root) root.classList.remove('lr-gated');
+      }
+      function intro(id, root, max) {
+        removeIntro(id, root);
+        if (isReady(id)) return;
+        const sl = root.closest('section.slide');
+        const ttl = sl && sl.querySelector('.slide-title');
+        const sub = sl && sl.querySelector('.slide-subtitle');
+        const c = document.createElement('div');
+        c.className = 'task-intro';
+        c.dataset.for = id;
+        // Кроки (data-step): картка з’являється разом із завданням
+        if (root.dataset.step) {
+          c.dataset.step = root.dataset.step;
+          if (root.classList.contains('step-hidden')) c.classList.add('step-hidden');
+        }
+        c.innerHTML = `<div class="ti-badge">📝 Завдання на оцінку</div>
+          ${ttl ? `<div class="ti-title">${ttl.innerHTML}</div>` : ''}
+          ${sub ? `<div class="ti-text">${sub.innerHTML}</div>` : ''}
+          <div class="ti-warn">⚠️ Виконати можна лише <b>один раз</b>. Прочитай завдання уважно!</div>
+          <button class="btn ti-go" type="button">✅ Я прочитав(-ла) завдання і готовий(-а)!</button>`;
+        root.parentNode.insertBefore(c, root);
+        root.classList.add('lr-gated');
+        c.querySelector('.ti-go').onclick = () => {
+          readyMem.add(readyKey(id));
+          if (!isTeacher) safeStorageSet(readyKey(id), '1');
+          SoundFX.click();
+          removeIntro(id, root);
+          root.classList.add('step-in');
+        };
+      }
+
       // Викликається віджетом. Повертає:
       //   null      — звичайна вправа (не на оцінку): поводиться як раніше
       //   'locked'  — учень уже виконував це завдання: показано результат, віджет не будується
@@ -112,11 +162,12 @@
         if (!root) return null;
         const slideEl = root.closest('section.slide');
         tests.set(id, { id, max, rebuild, slide: slides.indexOf(slideEl) + 1 });
-        if (ungraded.indexOf(id) !== -1) { removeBanner(id); return null; }
+        if (ungraded.indexOf(id) !== -1) { removeBanner(id); removeIntro(id, root); return null; }
         banner(id, root);
-        if (isTeacher) return { point() {}, done() {}, teacher: true };
+        if (isTeacher) { intro(id, root, max); return { point() {}, done() {}, teacher: true }; }
         const rec = validRec(id);
-        if (rec) { renderLocked(root, rec); return 'locked'; }
+        if (rec) { removeIntro(id, root); renderLocked(root, rec); return 'locked'; }
+        intro(id, root, max);
         const cur = { got: 0, answered: 0, max, done: false, r: resetN(id) };
         return {
           teacher: false,
