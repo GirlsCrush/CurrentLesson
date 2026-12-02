@@ -1,0 +1,412 @@
+<!--META
+{
+  "title": "Unit 1.6 • Part 1 • Roles in making computer programs (Cambridge 5)",
+  "pill": "CAMBRIDGE • 5-С",
+  "brand": "Unit 1.6: Who makes a program?",
+  "emojis": ["👩‍💻", "🎨", "🧪", "📋", "🔍", "🎵", "💡", "🖥️", "⭐", "🧩"],
+  "topic": "cam5-unit16-part1-roles",
+  "out": "5c-klas/urok-16-1/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .ua { font-size: .8em; color: #64748b; font-weight: 700; }
+        .code-box { background: #fff7ed; border: 3px solid #fdba74; border-radius: 16px; padding: 6px 12px; font-family: Consolas, 'Courier New', monospace; font-size: .92rem; line-height: 1.28; }
+        .code-box h4 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 1.05rem; margin-bottom: 2px; color: #9a3412; }
+        .code-box .ln { display: flex; gap: 8px; }
+        .code-box .ln b { color: #dc2626; min-width: 1.4em; text-align: right; }
+        .code-box .cm { color: #15803d; font-style: italic; }
+        .code-box .i1 { padding-left: 1.1em; } .code-box .i2 { padding-left: 2.2em; }
+        .try-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; font-family: Nunito, sans-serif; font-weight: 800; }
+        .try-row input { width: 64px; height: 44px; font-size: 1.2rem; font-weight: 900; text-align: center; border: 3px solid #818cf8; border-radius: 10px; font-family: inherit; }
+        .q-list { display: flex; flex-direction: column; gap: 10px; }
+        .q-list .tile { padding: 6px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+        .q-list .tile .ttl { font-size: 1rem; }
+        .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 62%; font-size: .92rem; }
+        .q-list .reveal-btn.revealed { flex-shrink: 1; }
+        .word-grid .tile { padding: 8px 10px; gap: 4px; min-height: 0; }
+        .word-grid .tile .em { font-size: 2rem; }
+        .word-grid .tile .ttl { font-size: 1.15rem; }
+        .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .role-grid .flip-card { height: clamp(230px, 46vh, 330px); }
+        .role-grid .flip-front .em { font-size: 3.6rem; line-height: 1.1; }
+        .role-grid .flip-front .nm { font-weight: 900; font-size: 1.3rem; color: #1e1b4b; margin-top: 6px; }
+        .role-grid .flip-back { font-size: 1.02rem; }
+        .role-grid .flip-back b { color: #fde68a; }
+        .tap-hint { font-size: .85rem; font-weight: 800; color: #fff; background: #4f46e5; border-radius: 999px; padding: 4px 12px; margin-top: 8px; }
+        .iv-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: #f8fafc; border: 2.5px solid #e2e8f0; border-radius: 14px; padding: 2px 10px; font-weight: 800; font-size: 1rem; }
+        .iv-row.answered { border-color: #a5b4fc; background: #eef2ff; }
+        .iv-row .yn { display: flex; gap: 6px; }
+        .iv-row .yn button { min-width: 84px; min-height: 48px; font-size: 1.05rem; }
+        .iv-row .yn button.on-yes { background: #10b981; color: #fff; border-color: #059669; }
+        .iv-row .yn button.on-no { background: #f87171; color: #fff; border-color: #dc2626; }
+        .iv-result { background: linear-gradient(135deg, #eef2ff, #fdf4ff); border: 3px solid #a78bfa; border-radius: 18px; padding: 12px 14px; font-weight: 800; font-size: 1.05rem; }
+        .iv-result .big-role { font-size: 1.5rem; font-weight: 900; color: #6d28d9; }
+        .move-card { background: #fff; border: 3px solid #c7d2fe; border-radius: 16px; padding: 5px 12px; display: flex; gap: 12px; align-items: center; font-weight: 800; font-size: 1.05rem; }
+        .move-card .em { font-size: 2.2rem; }
+        #roleSorter .sort-bucket2 { min-height: 120px; }
+        #roleSorter .word-chip { font-size: .98rem; }
+      </style>
+
+      <!-- SLIDE 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">💻 Unit 1.6 • Creating user-friendly programs</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Click the falling emojis!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3rem;line-height:1;">👩‍💻 🎨 🧪 📋</div>
+              <h1 class="hero-title">Who makes a computer program?</h1>
+              <p class="slide-subtitle" style="font-size:1.2rem;margin-bottom:12px;">
+                <b>We are going to:</b> identify the different <b>roles</b> and <b>skills</b> of people involved in creating a program.
+                <span class="ua">(ролі та вміння людей, які створюють програми)</span>
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🧑‍🤝‍🧑 8 roles</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🎤 Interview a partner</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">📝 Who am I? quiz</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 What do you already know?</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Click if you remember:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🧩</span><span>Before programming, we <b>break down</b> a problem into smaller parts.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>💬</span><span>Programmers use <b>comments</b> to make code easier to understand.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🏷️</span><span>Programmers use <b>meaningful variable names</b>.</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Algorithm A vs B -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔍 Now try this!</span>
+            <h2 class="slide-title">Compare two algorithms</h2>
+            <p class="slide-subtitle">In pairs, read Algorithm A and Algorithm B. Then answer the questions.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:.8fr 1.5fr;gap:12px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="code-box">
+              <h4>Algorithm A</h4>
+              <div class="ln"><b>1</b><span>set X to USER INPUT</span></div>
+              <div class="ln"><b>2</b><span>set Y to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span>IF X is equal to Y</span></div>
+              <div class="ln"><b>4</b><span class="i1">THEN set Z to X + Y</span></div>
+              <div class="ln"><b>5</b><span>ELSE</span></div>
+              <div class="ln"><b>6</b><span class="i1">set Z to X − Y</span></div>
+              <div class="ln"><b>7</b><span>DISPLAY Z</span></div>
+            </div>
+              <div class="tile" data-step="3" style="background:#eef2ff;padding:8px 10px;gap:4px;">
+                <div class="ttl">▶ Run it! <span class="ua">Спробуй</span></div>
+                <div class="try-row"><input id="abN1" type="number" value="5" aria-label="Number1"> and <input id="abN2" type="number" value="5" aria-label="Number2">
+                  <button class="btn btn-sm btn-primary" onclick="runAB()">▶ Run</button></div>
+                <div id="abOut" style="font-weight:900;font-size:1.05rem;color:#4338ca;"></div>
+              </div>
+            </div>
+            <div class="code-box">
+              <h4>Algorithm B</h4>
+              <div class="ln"><b>1</b><span class="cm">//Gets two user inputs of different numbers and assigns them to variables</span></div>
+              <div class="ln"><b>2</b><span class="i1">set Number1 to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span class="i1">set Number2 to USER INPUT</span></div>
+              <div class="ln"><b>4</b><span class="cm">//Checks if the numbers input by the user are the same</span></div>
+              <div class="ln"><b>5</b><span class="i1">IF Number1 is equal to Number2</span></div>
+              <div class="ln"><b>6</b><span class="cm">//If the numbers are equal, they are added together</span></div>
+              <div class="ln"><b>7</b><span class="i2">THEN set Result to Number1 + Number2</span></div>
+              <div class="ln"><b>8</b><span class="i1">ELSE</span></div>
+              <div class="ln"><b>9</b><span class="cm">//If the numbers are not equal, they are subtracted</span></div>
+              <div class="ln"><b>10</b><span class="i2">set Result to Number1 − Number2</span></div>
+              <div class="ln"><b>11</b><span class="cm">//The result is displayed to the user</span></div>
+              <div class="ln"><b>12</b><span class="i1">DISPLAY Result</span></div>
+            </div>
+          </div>
+          <div class="grid g3 q-list" style="display:grid;">
+            <div class="tile"><div class="ttl">1️⃣ What do the algorithms do?</div><button class="reveal-btn" data-answer="Take two numbers: equal → add them, not equal → subtract. Show the result." onclick="reveal(this)">Check</button></div>
+            <div class="tile" data-step="1"><div class="ttl">2️⃣ How are they different?</div><button class="reveal-btn" data-answer="Same job, but B has comments and better variable names." onclick="reveal(this)">Check</button></div>
+            <div class="tile" data-step="2"><div class="ttl">3️⃣ Two things that make B easier?</div><button class="reveal-btn" data-answer="💬 Comments and 🏷️ meaningful variable names" onclick="reveal(this)">Check</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Key words -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📖 Key words</span>
+            <h2 class="slide-title">Words for today</h2>
+            <p class="slide-subtitle">Click a word to see what it means. <span class="ua">Натисни на слово — побачиш переклад і значення.</span></p>
+          </div>
+          <span class="feedback-pill" id="kwCount" style="background:#d1fae5;color:#065f46;">Opened: 0 / 6</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3 word-grid" id="kwGrid">
+            <div class="tile click" onclick="openKW(this)"><div class="em">🙋</div><div class="ttl">end user</div><div class="tap">👆 Click</div><div class="why">кінцевий користувач — the person who uses the finished program</div></div>
+            <div class="tile click" onclick="openKW(this)"><div class="em">📏</div><div class="ttl">criteria</div><div class="tap">👆 Click</div><div class="why">критерії — standards used to judge if a program is successful</div></div>
+            <div class="tile click" onclick="openKW(this)"><div class="em">🖼️</div><div class="ttl">content</div><div class="tap">👆 Click</div><div class="why">вміст — the information in a program: text, images, videos, sounds, music</div></div>
+            <div class="tile click" onclick="openKW(this)"><div class="em">🔍</div><div class="ttl">analysis</div><div class="tap">👆 Click</div><div class="why">аналіз — studying something in detail to understand it better</div></div>
+            <div class="tile click" onclick="openKW(this)"><div class="em">✏️</div><div class="ttl">design</div><div class="tap">👆 Click</div><div class="why">дизайн, проєктування — a plan for how the program will look and work</div></div>
+            <div class="tile click" onclick="openKW(this)"><div class="em">🛠️</div><div class="ttl">development</div><div class="tap">👆 Click</div><div class="why">розроблення — the making part of a program (writing code)</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Roles 1–4 -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (1)</span>
+            <h2 class="slide-title">A program is made by a team!</h2>
+            <p class="slide-subtitle">Some programs are made by teams of <b>hundreds</b> of people. Click a card to flip it.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="role-grid">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">🙋</div><div class="nm">End user</div><div class="ua">кінцевий користувач</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">The people who <b>use</b> the program when it is finished — a teacher, parent, learner or teenager. We must know who they are and <b>understand their needs</b>.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">🔍</div><div class="nm">Analyst</div><div class="ua">аналітик</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Gathers information to turn an idea into a great program. <b>Interviews</b> the end user and helps to create <b>criteria</b> — specific and measurable.</div>
+            </div></div>
+            <div class="flip-card" data-step="2" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">📐</div><div class="nm">UX designer</div><div class="ua">дизайнер користувацького досвіду</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Makes programs <b>user-friendly</b>. Draws designs for menus, buttons and where content goes. If you can use a program <b>without reading instructions</b> — the UX designer did a good job!</div>
+            </div></div>
+            <div class="flip-card" data-step="3" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">🎵</div><div class="nm">Content creator</div><div class="ua">творець вмісту</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Creates the <b>content</b>: text, images, videos, sounds or music. For example, the description of a website or the sound effects for a video game.</div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Roles 5–8 -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (2)</span>
+            <h2 class="slide-title">More team members</h2>
+            <p class="slide-subtitle">Click a card to flip it.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="role-grid">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">🎨</div><div class="nm">Graphic designer</div><div class="ua">графічний дизайнер</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Shows the ideas and content in a <b>visual</b> way. Creates digital images using <b>design software</b>.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">👩‍💻</div><div class="nm">Software developer</div><div class="ua">розробник програм</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Development is the <b>making</b> part. Developers plan a solution using <b>algorithms</b>, then create the program by <b>writing code</b>.</div>
+            </div></div>
+            <div class="flip-card" data-step="2" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">🧪</div><div class="nm">Product tester</div><div class="ua">тестувальник</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Uses the program <b>a lot</b> during and after development to check it works. <b>Reports problems</b> so they are fixed before the program is released.</div>
+            </div></div>
+            <div class="flip-card" data-step="3" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div class="em">📋</div><div class="nm">Project manager</div><div class="ua">менеджер проєкту</div><div class="tap-hint">👆 Flip</div></div>
+              <div class="flip-back">Keeps track of all the work, sets <b>deadlines</b> and gives tasks to the team. Sets the <b>success criteria</b> with the analyst and makes sure the program meets them.</div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Graded quiz Who am I -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">Who am I?</h2>
+            <p class="slide-subtitle">Read what the person says and choose their role.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="whoQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Break -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Brain break</span>
+            <h2 class="slide-title">Show the role!</h2>
+            <p class="slide-subtitle">The teacher says a role — everybody shows the move.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">SECONDS</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Start</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Pause</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Reset</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="move-card"><span class="em">👩‍💻</span><span><b>Developer</b> — type super fast on an air keyboard!</span></div>
+              <div class="move-card"><span class="em">🎨</span><span><b>Graphic designer</b> — draw a big circle in the air!</span></div>
+              <div class="move-card"><span class="em">🔍</span><span><b>Analyst</b> — look through a magnifying glass, left and right!</span></div>
+              <div class="move-card"><span class="em">🧪</span><span><b>Tester</b> — press 5 buttons and jump if you find a bug!</span></div>
+              <div class="move-card"><span class="em">📋</span><span><b>Project manager</b> — point at the clock: “Deadline!”</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Unplugged activity 2 — interview -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎤 Unplugged activity 2</span>
+            <h2 class="slide-title">Interview your partner</h2>
+            <p class="slide-subtitle">You need team members for a new app. Ask your partner and click their answers.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.35fr .9fr;gap:14px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:7px;" id="ivList"></div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="iv-result" id="ivResult">👆 Answer all 6 questions to find out which role suits your partner.</div>
+              <div class="def-box" data-step="1"><b>Part B.</b> Write 2–3 sentences:<br><i>“I think my partner would be a good … because they are good at … and they enjoy …”</i></div>
+              <button class="btn btn-sm btn-secondary" onclick="ivReset()">🔄 New interview</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Graded sorter -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Who does this job?</span>
+            <h2 class="slide-title">Sort the tasks by role</h2>
+            <p class="slide-subtitle">Click a task, then click the role that does it.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="roleSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Summary -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Look what I can do!</span>
+            <h2 class="slide-title">Summary</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🧑‍🤝‍🧑</div><div class="ttl">Name 4 roles in a programming team.</div><button class="reveal-btn" data-answer="Analyst, UX designer, content creator, graphic designer, software developer, product tester, project manager (and the end user!)" onclick="reveal(this)">Check</button></div>
+            <div class="tile" data-step="1"><div class="em">🙋</div><div class="ttl">Why must we know who the end user is?</div><button class="reveal-btn" data-answer="To understand their needs — the program is made for them!" onclick="reveal(this)">Check</button></div>
+            <div class="tile" data-step="2"><div class="em">📐</div><div class="ttl">How do you know the UX designer did a good job?</div><button class="reveal-btn" data-answer="You can use the program without reading the instructions." onclick="reveal(this)">Check</button></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 I can identify the different roles and skills of people involved in creating a program.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Yes, I can!')">🚀 Yes, I can!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Almost!')">😊 Almost!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 I need more practice')">🤔 Need practice</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Activity 1 (Learner’s Book p. 96): learners create a simple digital presentation about the roles — a title, an image and a short description for each role (PowerPoint / Google Slides / Canva). Can be homework. Unplugged activity 2 Part B — written in notebooks.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== Cambridge 5, Unit 1.6, Part 1 =====
+    function runAB() {
+      const a = Number($id('abN1').value), b = Number($id('abN2').value);
+      SoundFX.click();
+      $id('abOut').innerHTML = a === b
+        ? `Equal → ${a} + ${b} = <b>${a + b}</b>`
+        : `Not equal → ${a} − ${b} = <b>${a - b}</b>`;
+    }
+
+    function openKW(tile) {
+      openTile(tile);
+      const n = $id('kwGrid').querySelectorAll('.tile.open').length;
+      const all = $id('kwGrid').querySelectorAll('.tile').length;
+      $id('kwCount').textContent = `Opened: ${n} / ${all}`;
+      if (n === all) launchFireworksBurst(false);
+    }
+
+    makeQuiz('whoQuiz', [
+      { emoji: '🎨', q: '“I create digital images for the program using design software.”', options: ['Graphic designer', 'Project manager', 'Product tester'], correct: 0, explain: 'Graphic designers show ideas in a visual way.' },
+      { emoji: '🧪', q: '“I use the program a lot and report any problems so they can be fixed.”', options: ['Content creator', 'Product tester', 'Analyst'], correct: 1, explain: 'Testers find bugs before the program is released.' },
+      { emoji: '👩‍💻', q: '“I plan the solution with algorithms and then write the code.”', options: ['UX designer', 'End user', 'Software developer'], correct: 2, explain: 'Development is the making part of a program.' },
+      { emoji: '🔍', q: '“I interview the end user to understand what they need and like.”', options: ['Analyst', 'Graphic designer', 'Software developer'], correct: 0, explain: 'Analysts gather information and help to create criteria.' },
+      { emoji: '📋', q: '“I set deadlines and give tasks to the team members.”', options: ['Product tester', 'Project manager', 'Content creator'], correct: 1, explain: 'The project manager keeps track of all the work.' },
+      { emoji: '📐', q: '“I draw designs for the menus and buttons so the program is easy to use.”', options: ['End user', 'Analyst', 'UX designer'], correct: 2, explain: 'UX designers make programs user-friendly.' },
+      { emoji: '🎵', q: '“I write the text and record the sound effects for a game.”', options: ['Content creator', 'Project manager', 'Product tester'], correct: 0, explain: 'Content is text, images, videos, sounds or music.' },
+      { emoji: '🙋', q: '“I use the program when it is finished.”', options: ['Software developer', 'End user', 'Analyst'], correct: 1, explain: 'The end user is who the program is made for.' }
+    ], { big: true, label: 'Question' });
+
+    // ---- Unplugged activity 2: interview ----
+    const IV = [
+      { q: 'Are you really organised, and do you get on well with people?', role: 'pm' },
+      { q: 'Are you good at paying attention to details?', role: 'test' },
+      { q: 'Do you love programming?', role: 'dev' },
+      { q: 'Are you good at drawing, writing or making music?', role: 'art' },
+      { q: 'Do you like finding simpler ways to do things?', role: 'ux' },
+      { q: 'Do you like asking questions and solving problems?', role: 'an' }
+    ];
+    const IV_ROLES = {
+      pm: ['📋 Project manager', 'organised and good with people'],
+      test: ['🧪 Product tester', 'good at paying attention to details'],
+      dev: ['👩‍💻 Software developer', 'loves programming'],
+      art: ['🎨 Graphic designer or 🎵 content creator', 'good at drawing, writing or music'],
+      ux: ['📐 UX designer', 'likes finding simpler ways to do things'],
+      an: ['🔍 Analyst', 'likes asking questions and solving problems']
+    };
+    let ivAns = {};
+    function ivRender() {
+      const box = $id('ivList');
+      box.innerHTML = '';
+      IV.forEach((it, k) => {
+        const row = document.createElement('div');
+        row.className = 'iv-row' + (k in ivAns ? ' answered' : '');
+        row.innerHTML = `<span>${k + 1}. ${it.q}</span><span class="yn"><button class="btn btn-sm btn-secondary">👍 Yes</button><button class="btn btn-sm btn-secondary">👎 No</button></span>`;
+        const [y, n] = row.querySelectorAll('button');
+        if (ivAns[k] === true) y.classList.add('on-yes');
+        if (ivAns[k] === false) n.classList.add('on-no');
+        y.onclick = () => { ivAns[k] = true; SoundFX.click(); ivRender(); };
+        n.onclick = () => { ivAns[k] = false; SoundFX.click(); ivRender(); };
+        box.appendChild(row);
+      });
+      const done = Object.keys(ivAns).length;
+      const res = $id('ivResult');
+      if (done < IV.length) { res.innerHTML = `👆 Answered: <b>${done} / ${IV.length}</b>. Answer all questions to find out which role suits your partner.`; return; }
+      const yes = IV.filter((it, k) => ivAns[k]).map(it => IV_ROLES[it.role]);
+      if (!yes.length) { res.innerHTML = '🙂 No “yes” answers? Everyone is an <b>end user</b>! Try again and think about what your partner enjoys.'; return; }
+      const one = yes.length === 1;
+      res.innerHTML = `Your partner could be a great…<div class="${one ? 'big-role' : ''}" style="${one ? '' : 'display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;'}">${yes.map(r => one ? r[0] : `<span class="feedback-pill" style="background:#ede9fe;color:#5b21b6;font-size:.9rem;">${r[0]}</span>`).join('')}</div>
+        ${one ? `<div style="margin-top:6px;">because they are ${yes[0][1]}.</div>` : '<div style="margin-top:4px;font-size:.95rem;">Many talents! Which role would they enjoy most?</div>'}`;
+      SoundFX.success();
+      launchFireworksBurst(false);
+    }
+    function ivReset() { ivAns = {}; SoundFX.click(); ivRender(); }
+    ivRender();
+
+    makeSorter('roleSorter', [
+      { t: '🎤 Interview the end users', b: 'an' }, { t: '📏 Help to write the criteria', b: 'an' },
+      { t: '📐 Draw where the buttons go', b: 'ux' }, { t: '🧭 Plan an easy-to-use menu', b: 'ux' },
+      { t: '⌨️ Write the code', b: 'dev' }, { t: '🧩 Plan algorithms', b: 'dev' },
+      { t: '🐞 Find bugs and report them', b: 'test' }, { t: '🔁 Try every feature many times', b: 'test' }
+    ], [
+      { id: 'an', label: '🔍 Analyst', bg: '#fef3c7', border: '#f59e0b', color: '#92400e' },
+      { id: 'ux', label: '📐 UX designer', bg: '#fdf4ff', border: '#d946ef', color: '#a21caf' },
+      { id: 'dev', label: '👩‍💻 Software developer', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'test', label: '🧪 Product tester', bg: '#ecfdf5', border: '#10b981', color: '#065f46' }
+    ]);

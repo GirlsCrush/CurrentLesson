@@ -1,0 +1,578 @@
+<!--META
+{
+  "title": "Unit 1.6 • Part 2 • Project life cycle and criteria (Cambridge 5)",
+  "pill": "CAMBRIDGE • 5-С",
+  "brand": "Unit 1.6: Project life cycle",
+  "emojis": ["🔍", "✏️", "🛠️", "🧪", "⭐", "♻️", "🦜", "✅", "❌", "📏"],
+  "topic": "cam5-unit16-part2-lifecycle",
+  "out": "5c-klas/urok-16-2/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .ua { font-size: .8em; color: #64748b; font-weight: 700; }
+        /* life cycle */
+        .cycle { position: relative; width: min(100%, 560px); aspect-ratio: 1.3; margin: 0 auto; }
+        .cycle .ring { position: absolute; inset: 14% 18%; border: 6px dashed #c7d2fe; border-radius: 50%; }
+        .cycle .ring::after { content: '🔄'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 3rem; }
+        .stage-btn { position: absolute; transform: translate(-50%, -50%); min-width: 150px; min-height: 64px; border-radius: 18px; border: 3px solid; font-family: inherit; font-weight: 900; font-size: 1.12rem; cursor: pointer; box-shadow: 0 6px 0 rgba(15,23,42,.18); transition: transform .15s; display: flex; align-items: center; gap: 6px; justify-content: center; padding: 6px 12px; white-space: nowrap; }
+        .stage-btn:hover { transform: translate(-50%, -54%); }
+        .stage-btn.seen { outline: 4px solid #10b981; outline-offset: 2px; }
+        .stage-btn .n { background: #fff; border-radius: 50%; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; }
+        /* scratch blocks */
+        .sb { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .98rem; margin: 1px 0; }
+        .sb .in { background: #fff; color: #334155; border-radius: 999px; padding: 2px 10px; }
+        .sb.ev { background: #eab308; border-radius: 16px 16px 8px 8px; } .sb.var { background: #f97316; } .sb.sense { background: #3b82f6; } .sb.ctl { background: #f59e0b; } .sb.op { background: #22c55e; border-radius: 999px; } .sb.look { background: #8b5cf6; }
+        .sb-col { display: flex; flex-direction: column; align-items: flex-start; }
+        .sb-ind { margin-left: 22px; }
+        .bubble { background: #fff; border: 3px solid; border-radius: 22px; padding: 8px 14px; font-weight: 800; font-size: 1.05rem; }
+        /* Toco stage */
+        .toco { position: relative; background: linear-gradient(#7f1d1d 0 9%, #1f2937 9% 64%, #92400e 64%); border: 4px solid #1e293b; border-radius: 16px; overflow: hidden; height: clamp(250px, 44vh, 330px); }
+        .toco::before, .toco::after { content: ''; position: absolute; top: 9%; width: 16%; height: 55%; background: repeating-linear-gradient(90deg, #b91c1c 0 14px, #991b1b 14px 22px); }
+        .toco::before { left: 0; } .toco::after { right: 0; }
+        .toco .score { position: absolute; left: 10px; top: 8px; background: #fff; border-radius: 8px; padding: 2px 8px; font-weight: 900; font-size: .95rem; z-index: 2; }
+        .toco .score b { background: #f97316; color: #fff; border-radius: 6px; padding: 0 8px; margin-left: 4px; }
+        .toco .bird { position: absolute; left: 22%; bottom: 8%; font-size: 6rem; line-height: 1; z-index: 2; }
+        .toco .say { position: absolute; left: 42%; top: 18%; max-width: 50%; background: #fff; border: 3px solid #334155; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-size: 1.05rem; z-index: 3; display: none; }
+        .toco .say.show { display: block; animation: slidePop .25s; }
+        .toco .ask { position: absolute; left: 3%; right: 3%; bottom: 4%; background: #fff; border: 3px solid #3b82f6; border-radius: 14px; padding: 6px; display: none; gap: 6px; z-index: 4; }
+        .toco .ask.show { display: flex; }
+        .toco .ask input { flex: 1; height: 46px; font-size: 1.15rem; font-weight: 800; border: 2px solid #93c5fd; border-radius: 10px; padding: 0 10px; font-family: inherit; }
+        .toco .flag { position: absolute; right: 10px; top: 8px; z-index: 5; }
+        /* criteria evaluation */
+        .crit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+        .crit { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; background: #f8fafc; border: 2.5px solid #e2e8f0; border-radius: 12px; padding: 4px 8px; font-weight: 800; font-size: .95rem; }
+        .crit .no { background: #4f46e5; color: #fff; border-radius: 8px; min-width: 30px; text-align: center; padding: 2px 0; }
+        .crit .tc { display: flex; gap: 4px; }
+        .crit .tc button { width: 50px; height: 44px; font-size: 1.25rem; border-radius: 10px; border: 2.5px solid #cbd5e1; background: #fff; cursor: pointer; }
+        .crit .tc button.pick-y { background: #10b981; border-color: #059669; }
+        .crit .tc button.pick-n { background: #f87171; border-color: #dc2626; }
+        .crit.good { border-color: #10b981; background: #f0fdf4; } .crit.diff { border-color: #f59e0b; background: #fffbeb; }
+        .crit .why { display: none; }
+        .crit.checked { cursor: pointer; }
+        .crit.checked .no::after { content: ' ℹ️'; }
+        /* question planner */
+        .plan { width: 100%; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+        .plan th:nth-child(1) { width: 11%; } .plan th:nth-child(2) { width: 20%; }
+        .plan th { background: #4f46e5; color: #fff; padding: 4px 8px; border-radius: 8px; font-size: .95rem; }
+        .plan td:first-child { font-weight: 900; font-size: .95rem; color: #312e81; white-space: nowrap; }
+        .plan td { vertical-align: middle; }
+        .plan .q1 { background: #eef2ff; border-radius: 8px; padding: 4px 8px; font-weight: 700; font-size: .9rem; }
+        .plan input { width: 100%; height: 42px; font-size: 1rem; font-weight: 700; border: 2.5px solid #c7d2fe; border-radius: 10px; padding: 0 8px; font-family: inherit; }
+        .plan input:focus { outline: none; border-color: #6366f1; }
+        .chk { display: flex; gap: 6px; flex-wrap: wrap; }
+        .chk span { border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: .88rem; background: #f1f5f9; color: #64748b; }
+        .chk span.ok { background: #d1fae5; color: #065f46; } .chk span.bad { background: #fee2e2; color: #991b1b; }
+        #stageSorter .sort-bucket2 { min-height: 110px; }
+        #stageSorter .bucket-title { font-size: .98rem; }
+        #stageSorter .word-chip { font-size: .92rem; padding: 6px 10px; }
+        #cycleOrder { display: grid; grid-template-columns: 1.1fr .9fr; gap: 0 16px; align-items: start; }
+        #cycleOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
+        #cycleOrder .order-slot { min-height: 48px; padding: 4px 12px; font-size: 1.05rem; }
+        #cycleOrder .word-chip { font-size: 1rem; }
+        #cycleOrder .sort-status { grid-column: 1 / -1; }
+        .sum-list .mission-item { padding: 4px 12px; font-size: 1rem; }
+      </style>
+
+      <!-- SLIDE 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">💻 Unit 1.6 • Creating user-friendly programs</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Click the falling emojis!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3rem;line-height:1;">🔍 ✏️ 🛠️ 🧪 ⭐</div>
+              <h1 class="hero-title">The project life cycle</h1>
+              <p class="slide-subtitle" style="font-size:1.15rem;margin-bottom:12px;">
+                <b>We are going to:</b> understand the stages of the <b>project life cycle</b>, why clear <b>criteria</b> are important, and judge how good a program is.
+                <span class="ua">(життєвий цикл проєкту, критерії оцінювання)</span>
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🔄 5 stages</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">♻️ Recycling app</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🦜 Quiz Master Toco</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Remember the roles?</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Click if you can explain:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔍</span><span>What does an <b>analyst</b> do?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🧪</span><span>What does a <b>product tester</b> do?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🙋</span><span>Who is the <b>end user</b>?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Life cycle explorer -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔄 The stages of making a program</span>
+            <h2 class="slide-title">Project life cycle <span class="ua">— життєвий цикл проєкту</span></h2>
+            <p class="slide-subtitle">We decompose making a program into stages. Click each stage.</p>
+          </div>
+          <span class="feedback-pill" id="stCount" style="background:#d1fae5;color:#065f46;">Explored: 0 / 5</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:center;">
+            <div class="cycle" id="cycle">
+              <div class="ring"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="def-box" id="stInfo" style="font-size:1.05rem;min-height:150px;">👆 Click a stage to see what happens there.</div>
+              <div class="t-only teacher-note" style="font-size:.85rem;">Unplugged activity 3 (next slide): after sorting, ask pairs which roles work at each stage — the “Who” line here shows the answers.</div>
+              <div class="def-box" data-step="1" style="background:#fef3c7;border-color:#fcd34d;font-size:.98rem;">🔁 <b>Why a cycle?</b> There is no set end point. After evaluation we can improve the program or add new features — so we <b>analyse again</b> and update the criteria.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Order (graded) -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">Put the stages in order</h2>
+            <p class="slide-subtitle">Click the stages of the project life cycle in the correct order, starting with the first one.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="cycleOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Recycling app sorter (graded) -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">♻️ Unplugged activity 3 • Recycling app</span>
+            <h2 class="slide-title">At which stage do we do this?</h2>
+            <p class="slide-subtitle">You have an idea for an app that teaches classmates to recycle more. Click a task, then click its stage.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="stageSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Setting clear criteria -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📏 Setting clear criteria</span>
+            <h2 class="slide-title">Is this a good quiz program?</h2>
+            <p class="slide-subtitle">Imagine you wrote this script in Scratch. Discuss with a partner.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start;">
+            <div style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
+              <div class="sb-col">
+                <span class="sb ev">when 🏁 clicked</span>
+                <span class="sb var">set Score ▾ to <span class="in">0</span></span>
+                <span class="sb sense">ask <span class="in">What do you use to store values that can change in a program?</span> and wait</span>
+                <span class="sb ctl">if <span class="sb op" style="padding:2px 8px;"><span class="in" style="background:#93c5fd;color:#fff;">answer</span> = <span class="in">variable</span></span> then</span>
+                <span class="sb var sb-ind">set Score ▾ to <span class="in" style="background:#fdba74;color:#fff;">Score</span> + <span class="in">1</span></span>
+                <span class="sb ctl" style="padding:3px 40px;">&nbsp;</span>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                <div class="bubble" style="border-color:#ec4899;">🧒 “It asks a question and checks the answer — a good quiz!”</div>
+                <div class="bubble" style="border-color:#ef4444;" data-step="1">👧 “It works, but it is <b>not very user-friendly</b>.”</div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="def-box" data-step="2">❗ It is hard to decide if the program is good because there were <b>no clear criteria</b>. Criteria should be created <b>at the start</b> — at the <b>analysis</b> stage.</div>
+              <div data-step="3" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="bubble" style="border-color:#22c55e;">❓ How many questions should the quiz have?</div>
+                <div class="bubble" style="border-color:#f97316;">❓ Is there a score?</div>
+                <div class="bubble" style="border-color:#3b82f6;">❓ What happens if the user gets a question right?</div>
+                <div class="bubble" style="border-color:#a855f7;">❓ What happens if the user gets it wrong?</div>
+              </div>
+              <div class="def-box" data-step="4" style="background:#ecfdf5;border-color:#6ee7b7;">✅ If a program meets its criteria, it is <b>fit for purpose</b>. <span class="ua">відповідає призначенню</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Toco — play -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖥️ Programming task 1</span>
+            <h2 class="slide-title">Run Quiz Master Toco</h2>
+            <p class="slide-subtitle">The team made a quiz in Scratch. Run it, play it and watch carefully — next you will evaluate it!</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.5fr .8fr;gap:14px;align-items:start;">
+            <div class="toco" id="toco1">
+              <div class="score">Score<b>0</b></div>
+              <button class="btn btn-success btn-sm flag">🏁 Start</button>
+              <div class="bird">🦜</div>
+              <div class="say"></div>
+              <div class="ask"><input type="text" placeholder="Type your answer…" autocomplete="off"><button class="btn btn-sm btn-primary">✔</button></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="def-box">👀 While you play, think:<br>• Does Toco say hello?<br>• Is there a score?<br>• How many questions are there?<br>• What happens at the end?</div>
+              <div class="def-box" style="background:#fef3c7;border-color:#fcd34d;font-size:.95rem;">💡 Play twice: once with the <b>right</b> answer and once with a <b>wrong</b> answer.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Evaluate Toco -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⭐ Evaluation</span>
+            <h2 class="slide-title">Does Toco meet the criteria?</h2>
+            <p class="slide-subtitle">An analyst wrote these criteria. Click ✅ if a criterion is met, ❌ if it is not.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+            <span class="feedback-pill" id="critCount" style="background:#e0e7ff;color:#3730a3;">Marked: 0 / 12</span>
+            <button class="btn btn-primary btn-sm" id="critCheck" onclick="critCheck()">🔎 Compare with the teacher</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="crit-grid" id="critGrid"></div>
+          <div id="critFb" style="font-weight:800;min-height:1.4em;"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Break -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Brain break</span>
+            <h2 class="slide-title">Move through the life cycle!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">SECONDS</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Start</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Pause</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Reset</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;font-weight:800;font-size:1.15rem;line-height:1.7;">
+              🔍 <b>Analysis</b> — look around with a magnifying glass!<br>
+              ✏️ <b>Design</b> — draw a big square in the air!<br>
+              🛠️ <b>Development</b> — type fast on an air keyboard!<br>
+              🧪 <b>Testing</b> — jump 3 times to test the floor!<br>
+              ⭐ <b>Evaluation</b> — thumbs up or thumbs down!<br>
+              🔄 …and back to <b>Analysis</b>! Faster!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Plan questions -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✍️ Unplugged activity 4 • Content creator</span>
+            <h2 class="slide-title">Plan three more questions</h2>
+            <p class="slide-subtitle">Toco has only one question (criterion 11 ❌). Plan Q2–Q4. Each question must be about programming and have a <b>one-word</b> answer.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <table class="plan" id="planTbl">
+            <tr><th>Structure</th><th>Q1 (example)</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+            <tr><td>Ask question</td><td class="q1">What do you use to store values that can change in a program?</td></tr>
+            <tr><td>IF answer = </td><td class="q1">variable</td></tr>
+            <tr><td>THEN say</td><td class="q1">Yes! That is correct. You get a point.</td></tr>
+            <tr><td>ELSE say</td><td class="q1">Oh, no. The correct answer is: variable.</td></tr>
+            <tr><td>Criteria ✔</td><td class="q1">6 ✅ 7 ✅ 8 ✅ 10 ✅</td></tr>
+          </table>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-secondary" onclick="planExample()">💡 Need ideas?</button>
+            <span class="ua" style="font-size:.95rem;">Criteria: 6 — about programming, 7 — one-word answer, 8 — message if correct, 10 — message if wrong.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Play own quiz + partner evaluation -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖥️ Programming task 2</span>
+            <h2 class="slide-title">Play your new quiz!</h2>
+            <p class="slide-subtitle">Toco now asks your questions too. Swap with a partner, play their quiz and evaluate it.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.4fr .9fr;gap:14px;align-items:start;">
+            <div class="toco" id="toco2">
+              <div class="score">Score<b>0</b></div>
+              <button class="btn btn-success btn-sm flag">🏁 Start</button>
+              <div class="bird">🦜</div>
+              <div class="say"></div>
+              <div class="ask"><input type="text" placeholder="Type your answer…" autocomplete="off"><button class="btn btn-sm btn-primary">✔</button></div>
+            </div>
+            <div class="mission-box" style="padding:12px;">
+              <div style="font-weight:900;font-size:1.1rem;color:#312e81;">🤝 How are we doing?</div>
+              <div class="mission-item" onclick="toggleMission(this)" style="font-size:.95rem;"><span>1️⃣</span><span>The sprite asks <b>four or more</b> questions about programming.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)" style="font-size:.95rem;"><span>2️⃣</span><span>An appropriate response is shown if the answer is <b>right or wrong</b>.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)" style="font-size:.95rem;"><span>3️⃣</span><span>The <b>correct score</b> is shown at the end.</span></div>
+              <div class="mission-status" style="margin-top:8px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+          <div class="t-only teacher-note">In Scratch (source file 1.8_quiz_master_Toco): right-click the IF ELSE block → Duplicate, edit the question, answer and messages, and insert each block before the final “say join You scored: Score”. Learners can also add a final message (criterion 12).</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Final quiz (graded) -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">Life cycle and criteria</h2>
+            <p class="slide-subtitle">Choose the correct answer for each question.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="finalQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Summary -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Look what I can do!</span>
+            <h2 class="slide-title">Summary</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
+        </div>
+        <div class="slide-body">
+          <div class="mission-box sum-list" style="padding:10px 16px;">
+            <div class="mission-item" onclick="toggleMission(this)"><span>🧑‍🤝‍🧑</span><span>I can identify the different roles and skills of people involved in creating a program.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🔄</span><span>I understand the five stages of the project life cycle.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>📏</span><span>I understand why creating clear criteria at the start of a project is important.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>⭐</span><span>I can evaluate how successful a final program is based on criteria.</span></div>
+            <div class="mission-status" style="margin-top:8px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 4</div>
+          </div>
+          <div data-step="1" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border-radius:16px;padding:12px 16px;font-weight:900;font-size:1.15rem;">
+            💬 How can you use what you have learnt in this topic to make your future Scratch programs better?
+            <button class="reveal-btn" style="margin-left:8px;" data-answer="Write clear criteria first, think about the end user, plan and test my program, then evaluate it against the criteria!" onclick="reveal(this)">Idea</button>
+          </div>
+          <div data-step="2" class="def-box" style="background:#fef3c7;border-color:#fcd34d;font-size:.95rem;">♻️ <b>Did you know?</b> By 2030 there may be <b>74.7 million tonnes</b> of e-waste — as heavy as 10 million elephants! Recycle, reuse and buy fewer new devices.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== Cambridge 5, Unit 1.6, Part 2 =====
+    const STAGES = [
+      { n: 'Analysis', em: '🔍', bg: '#fef3c7', bd: '#f59e0b', x: 22, y: 22, ua: 'аналіз',
+        t: 'Studying the problem in detail. The idea, the <b>criteria</b> and the main features of the program are decided here.', who: 'Analyst, project manager, end user' },
+      { n: 'Design', em: '✏️', bg: '#fdf4ff', bd: '#d946ef', x: 30, y: 84, ua: 'проєктування',
+        t: 'A plan of what the program will <b>look like</b> and how it will <b>work</b>: drawings of the screens and <b>algorithms</b>.', who: 'UX designer, graphic designer, developer' },
+      { n: 'Development', em: '🛠️', bg: '#eff6ff', bd: '#60a5fa', x: 72, y: 84, ua: 'розроблення',
+        t: 'The program is <b>written in code</b> from the algorithms. Content (text, images, sounds) is created.', who: 'Software developer, content creator, graphic designer' },
+      { n: 'Testing', em: '🧪', bg: '#ecfdf5', bd: '#10b981', x: 80, y: 22, ua: 'тестування',
+        t: 'Running the program and checking it works against the <b>success criteria</b>. If something does not work, it is redeveloped.', who: 'Product tester' },
+      { n: 'Evaluation', em: '⭐', bg: '#fff1f2', bd: '#fb7185', x: 51, y: 6, ua: 'оцінювання',
+        t: 'Judging the <b>quality</b> of the program by checking its features against the original <b>criteria</b>.', who: 'Project manager, analyst, end user' }
+    ];
+    (() => {
+      const box = $id('cycle');
+      const seen = new Set();
+      STAGES.forEach((s, k) => {
+        const b = document.createElement('button');
+        b.className = 'stage-btn';
+        Object.assign(b.style, { left: s.x + '%', top: s.y + '%', background: s.bg, borderColor: s.bd });
+        b.innerHTML = `<span class="n">${k + 1}</span>${s.em} ${s.n}`;
+        b.onclick = () => {
+          SoundFX.click();
+          seen.add(k); b.classList.add('seen');
+          $id('stInfo').innerHTML = `<div style="font-weight:900;font-size:1.3rem;">${s.em} ${k + 1}. ${s.n} <span class="ua">${s.ua}</span></div><div style="margin-top:4px;">${s.t}</div><div style="margin-top:6px;font-size:.95rem;color:#4338ca;">👥 Who: ${s.who}</div>`;
+          $id('stCount').textContent = `Explored: ${seen.size} / 5`;
+          if (seen.size === 5) launchFireworksBurst(false);
+        };
+        box.appendChild(b);
+      });
+    })();
+
+    makeOrder('cycleOrder', [
+      '🔍 Analysis — decide the idea and the criteria',
+      '✏️ Design — draw the screens and plan algorithms',
+      '🛠️ Development — write the code and create content',
+      '🧪 Testing — check that everything works',
+      '⭐ Evaluation — compare the program with the criteria'
+    ]);
+
+    makeSorter('stageSorter', [
+      { t: '📚 Research recycling', b: 'an' }, { t: '🎤 Interview classmates', b: 'an' }, { t: '📏 Create success criteria', b: 'an' },
+      { t: '🧭 Design menus and buttons', b: 'de' }, { t: '🧩 Plan algorithms', b: 'de' }, { t: '🙋 Think how users will use it easily', b: 'de' },
+      { t: '⌨️ Write the code', b: 'dev' }, { t: '🎬 Make video tutorials', b: 'dev' }, { t: '🖼️ Make the app pages', b: 'dev' },
+      { t: '🔁 Try every feature', b: 'te' }, { t: '🐞 Fix bugs', b: 'te' },
+      { t: '✅ Check it meets the criteria', b: 'ev' }, { t: '💡 Decide on improvements', b: 'ev' }
+    ], [
+      { id: 'an', label: '🔍 Analysis', bg: '#fef3c7', border: '#f59e0b', color: '#92400e' },
+      { id: 'de', label: '✏️ Design', bg: '#fdf4ff', border: '#d946ef', color: '#a21caf' },
+      { id: 'dev', label: '🛠️ Development', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'te', label: '🧪 Testing', bg: '#ecfdf5', border: '#10b981', color: '#065f46' },
+      { id: 'ev', label: '⭐ Evaluation', bg: '#fff1f2', border: '#fb7185', color: '#9f1239' }
+    ]);
+
+    // ---- Toco quiz simulator ----
+    const TOCO_Q1 = { q: 'What do you use to store values that can change in a program?', a: 'variable',
+      yes: 'Yes! That is correct. You get a point.', no: 'Oh, no. The correct answer is: variable.' };
+    function makeToco(id, getQuestions) {
+      const root = $id(id);
+      const say = root.querySelector('.say'), ask = root.querySelector('.ask'), inp = ask.querySelector('input');
+      const scoreEl = root.querySelector('.score b'), flag = root.querySelector('.flag');
+      let run = 0;
+      const wait = (ms, r) => new Promise(res => setTimeout(() => res(r === run), ms));
+      const speak = (t) => { say.textContent = t; say.classList.add('show'); };
+      const askQ = (t) => new Promise(res => {
+        speak(t); inp.value = ''; ask.classList.add('show'); inp.focus();
+        const go = () => { const v = inp.value.trim(); if (!v) return; ask.classList.remove('show'); ask.querySelector('button').onclick = null; inp.onkeydown = null; SoundFX.click(); res(v); };
+        ask.querySelector('button').onclick = go;
+        inp.onkeydown = (e) => { if (e.key === 'Enter') go(); };
+      });
+      flag.onclick = async () => {
+        const r = ++run;
+        SoundFX.pop();
+        let score = 0; scoreEl.textContent = '0';
+        ask.classList.remove('show');
+        speak("Hello! I'm Quiz Master Toco and welcome to my Computer Science Quiz!");
+        if (!await wait(3000, r)) return;
+        for (const q of getQuestions()) {
+          const ans = await askQ(q.q);
+          if (r !== run) return;
+          if (ans.toLowerCase() === q.a.trim().toLowerCase()) {
+            score++; scoreEl.textContent = score; SoundFX.success(); speak(q.yes || 'Correct!');
+          } else { SoundFX.error(); speak(q.no || ('The correct answer is: ' + q.a)); }
+          if (!await wait(2200, r)) return;
+        }
+        speak('You scored: ' + score);
+        if (score > 0) launchFireworksBurst(false);
+      };
+    }
+    makeToco('toco1', () => [TOCO_Q1]);
+    makeToco('toco2', () => [TOCO_Q1, ...planQuestions()]);
+
+    // ---- Evaluate Toco against 12 criteria ----
+    const CRIT = [
+      ['A sprite welcomes the user at the start of the quiz.', 'y', 'Toco says hello at the start.'],
+      ['The sprite is a character most of your classmates would like.', '?', 'This is an opinion — ask your classmates!'],
+      ['A sprite displays the question to the user for 5 seconds.', 'n', 'The question stays until you answer — there is no 5-second timer.'],
+      ['There is a score set to 0 at the start of the quiz.', 'y', 'Score = 0 when you click Start.'],
+      ['The sprite asks the user a question and waits for an answer.', 'y', 'It uses “ask … and wait”.'],
+      ['The question is about programming.', 'y', 'It is about variables.'],
+      ['The question has a one-word answer.', 'y', 'The answer is “variable”.'],
+      ['An appropriate message is displayed if the answer is correct.', 'y', '“Yes! That is correct. You get a point.”'],
+      ['The score increases by one if the user answers correctly.', 'y', 'Score goes from 0 to 1.'],
+      ['An appropriate message is displayed if the user answers incorrectly.', 'y', '“Oh, no. The correct answer is: variable.”'],
+      ['The quiz has four computer science questions.', 'n', 'There is only ONE question!'],
+      ['At the end, the user’s score and an appropriate message are displayed.', 'n', 'Only “You scored: …” — there is no message like “Well done!”.']
+    ];
+    const critPick = {};
+    (() => {
+      const g = $id('critGrid');
+      CRIT.forEach(([t], k) => {
+        const d = document.createElement('div');
+        d.className = 'crit';
+        d.innerHTML = `<span class="no">${k + 1}</span><span>${t}</span><span class="tc"><button>✅</button><button>❌</button></span><span class="why"></span>`;
+        const [y, n] = d.querySelectorAll('.tc button');
+        const pick = (v) => {
+          critPick[k] = v; SoundFX.click();
+          y.classList.toggle('pick-y', v === 'y'); n.classList.toggle('pick-n', v === 'n');
+          d.classList.remove('checked', 'good', 'diff');
+          $id('critCount').textContent = `Marked: ${Object.keys(critPick).length} / 12`;
+        };
+        y.onclick = () => pick('y'); n.onclick = () => pick('n');
+        g.appendChild(d);
+      });
+    })();
+    function critCheck() {
+      const rows = $id('critGrid').children;
+      if (Object.keys(critPick).length < CRIT.length) {
+        SoundFX.error();
+        $id('critFb').innerHTML = `🤔 Mark all 12 criteria first (${Object.keys(critPick).length} / 12).`;
+        return;
+      }
+      let same = 0;
+      CRIT.forEach(([, key, why], k) => {
+        const ok = key === '?' || critPick[k] === key;
+        if (ok) same++;
+        rows[k].classList.add('checked', ok ? 'good' : 'diff');
+        rows[k].onclick = (e) => {
+          if (e.target.closest('.tc')) return;
+          SoundFX.click();
+          $id('critFb').innerHTML = `<b>${k + 1}.</b> ` + (key === 'y' ? '✅ Met. ' : key === 'n' ? '❌ Not met. ' : '💭 ') + why;
+        };
+      });
+      SoundFX.success();
+      $id('critFb').innerHTML = `You agree with the teacher on <b>${same} / 12</b>. Orange rows — discuss! Click a criterion to see why.`;
+      if (same >= 10) launchFireworksBurst(false);
+    }
+
+    // ---- Plan Q2–Q4 ----
+    (() => {
+      const rows = $id('planTbl').rows;
+      const keys = ['q', 'a', 'yes', 'no'];
+      for (let c = 0; c < 3; c++) {
+        keys.forEach((key, r) => {
+          const td = rows[r + 1].insertCell();
+          const inp = document.createElement('input');
+          inp.dataset.q = c; inp.dataset.k = key;
+          inp.placeholder = { q: 'Question…', a: 'one word', yes: 'Correct message…', no: 'Wrong message…' }[key];
+          inp.addEventListener('input', planCheck);
+          td.appendChild(inp);
+        });
+        const td = rows[5].insertCell();
+        td.innerHTML = `<div class="chk" id="chk${c}"></div>`;
+      }
+      planCheck();
+    })();
+    function planData(c) {
+      const o = {};
+      document.querySelectorAll(`#planTbl input[data-q="${c}"]`).forEach(i => { o[i.dataset.k] = i.value.trim(); });
+      return o;
+    }
+    function planCheck() {
+      for (let c = 0; c < 3; c++) {
+        const d = planData(c);
+        const words = d.a ? d.a.split(/\s+/).length : 0;
+        const items = [
+          ['6', d.q.length > 5 ? (/\?$/.test(d.q) ? 'ok' : '') : ''],
+          ['7', d.a ? (words === 1 ? 'ok' : 'bad') : ''],
+          ['8', d.yes ? 'ok' : ''],
+          ['10', d.no ? 'ok' : '']
+        ];
+        $id('chk' + c).innerHTML = items.map(([n, s]) => `<span class="${s}">${n} ${s === 'ok' ? '✅' : s === 'bad' ? '❌' : '…'}</span>`).join('');
+      }
+    }
+    function planQuestions() {
+      const out = [];
+      for (let c = 0; c < 3; c++) { const d = planData(c); if (d.q && d.a) out.push(d); }
+      return out;
+    }
+    function planExample() {
+      const ex = [
+        ['What do we call a set of instructions in order?', 'algorithm', 'Yes! Well done. You get a point.', 'Oh, no. The correct answer is: algorithm.'],
+        ['What do we call a mistake in a program?', 'bug', 'Correct! You get a point.', 'Not quite. The correct answer is: bug.'],
+        ['Which block repeats code: repeat or say?', 'repeat', 'Great! You get a point.', 'Oh, no. The correct answer is: repeat.']
+      ];
+      const c = [0, 1, 2].find(i => !planData(i).q);
+      if (c === undefined) { SoundFX.error(); return; }
+      SoundFX.pop();
+      ['q', 'a', 'yes', 'no'].forEach((k, r) => { document.querySelector(`#planTbl input[data-q="${c}"][data-k="${k}"]`).value = ex[c][r]; });
+      planCheck();
+    }
+
+    makeQuiz('finalQuiz', [
+      { emoji: '🔄', q: 'Which stage comes <b>first</b> in the project life cycle?', options: ['Testing', 'Analysis', 'Development'], correct: 1, explain: 'Analysis: the idea and the criteria are decided first.' },
+      { emoji: '📏', q: 'What are <b>criteria</b>?', options: ['Standards used to judge if a program is successful', 'Pictures in a program', 'Mistakes in the code'], correct: 0, explain: 'Criteria must be specific and measurable.' },
+      { emoji: '✏️', q: 'At which stage are drawings of the screens and algorithms made?', options: ['Evaluation', 'Testing', 'Design'], correct: 2, explain: 'Design is the plan of how the program looks and works.' },
+      { emoji: '⭐', q: 'What happens at the <b>evaluation</b> stage?', options: ['The code is written', 'The program is checked against the original criteria', 'Users are interviewed'], correct: 1, explain: 'We judge the quality of the program.' },
+      { emoji: '🔁', q: 'Why is it called a <b>cycle</b>?', options: ['Because it is round', 'Because programs are about bikes', 'There is no set end point — we can improve the program again'], correct: 2, explain: 'After evaluation we can analyse again and add new features.' }
+    ], { big: true, label: 'Question' });

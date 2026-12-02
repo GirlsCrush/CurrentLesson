@@ -80,7 +80,18 @@ def build_shell():
     print('OK  головна сторінка -> index.html')
 
 
+# Класи з особливою назвою (папка → назва в каталозі вчителя)
+CLASS_NAMES = {'5c-klas': '5-С (Cambridge)'}
+
+
+def lesson_label(t):
+    """Cambridge-уроки: «Unit 1.6 • Part 1 • …» → підпис «Unit 1.6 • Part 1» замість «Урок N»."""
+    m = re.match(r'\s*(Unit\s*[\d.]+(?:\s*•\s*Part\s*\d+)?)\s*•', t)
+    return m.group(1) if m else None
+
+
 def clean_title(t):
+    t = re.sub(r'^\s*Unit\s*[\d.]+\s*•\s*(Part\s*\d+\s*•\s*)?', '', t)
     t = re.sub(r'^\s*Урок\s*\d+\s*[.•:]\s*', '', t)
     t = re.split(r'\s+—\s+|\s+\(', t)[0]
     return t.strip()
@@ -90,8 +101,8 @@ def build_manifest():
     """Сканує CurrentLesson/<N>-klas/urok-<NN>/index.html і пише lessons.json."""
     classes = []
     digest = hashlib.sha1()
-    for cdir in sorted(os.listdir(REPO), key=lambda d: int(re.match(r'(\d+)', d).group(1)) if re.match(r'\d+-klas$', d) else 99):
-        m = re.match(r'(\d+)-klas$', cdir)
+    for cdir in sorted(os.listdir(REPO), key=lambda d: (int(re.match(r'(\d+)', d).group(1)), d) if re.match(r'\d+[a-z]?-klas$', d) else (99, d)):
+        m = re.match(r'(\d+)[a-z]?-klas$', cdir)
         if not m:
             continue
         lessons = []
@@ -103,14 +114,18 @@ def build_manifest():
             src = open(f, encoding='utf8').read()
             digest.update(src.encode('utf8'))
             title = re.search(r'<title>(.*?)</title>', src, re.S)
-            lessons.append({
+            item = {
                 'num': int(lm.group(1)),
                 'title': clean_title(title.group(1)) if title else ldir,
                 'path': f'{cdir}/{ldir}/',
                 'slides': len(re.findall(r'<section class="slide', src)),
-            })
-        lessons.sort(key=lambda l: l['num'])
-        classes.append({'id': cdir, 'name': f'{m.group(1)} клас', 'lessons': lessons})
+            }
+            label = lesson_label(title.group(1)) if title else None
+            if label:
+                item['label'] = label
+            lessons.append(item)
+        lessons.sort(key=lambda l: (l['num'], l['path']))
+        classes.append({'id': cdir, 'name': CLASS_NAMES.get(cdir, f'{m.group(1)} клас'), 'lessons': lessons})
     with open(os.path.join(REPO, 'lessons.json'), 'w', encoding='utf8', newline='\n') as f:
         # version — відбиток усіх уроків: головна сторінка додає ?v=… до адреси уроку,
         # щоб після оновлення браузер не показував стару копію з кешу (GitHub Pages кешує на 10 хв)

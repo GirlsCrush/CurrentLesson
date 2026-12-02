@@ -1,5 +1,5 @@
 {
-  "version": "8fbd1174c6",
+  "version": "9a5b9c5274",
   "classes": [
     {
       "id": "2-klas",
@@ -142,6 +142,26 @@
           "title": "Програмне забезпечення комп’ютера",
           "path": "4-klas/urok-12/",
           "slides": 10
+        }
+      ]
+    },
+    {
+      "id": "5c-klas",
+      "name": "5-С (Cambridge)",
+      "lessons": [
+        {
+          "num": 16,
+          "title": "Roles in making computer programs",
+          "path": "5c-klas/urok-16-1/",
+          "slides": 10,
+          "label": "Unit 1.6 • Part 1"
+        },
+        {
+          "num": 16,
+          "title": "Project life cycle and criteria",
+          "path": "5c-klas/urok-16-2/",
+          "slides": 12,
+          "label": "Unit 1.6 • Part 2"
         }
       ]
     }

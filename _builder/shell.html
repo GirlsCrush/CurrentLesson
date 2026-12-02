@@ -324,7 +324,7 @@
         const isCur = current.lesson === l.path;
         const d = document.createElement('div');
         d.className = 'card' + (isCur ? ' current' : '');
-        d.innerHTML = `<div class="num">УРОК ${l.num}${isCur ? ' • <span style="color:#ef4444;">🔴 ЗАРАЗ ІДЕ</span>' : ''}</div>
+        d.innerHTML = `<div class="num">${l.label ? esc(l.label).toUpperCase() : 'УРОК ' + l.num}${isCur ? ' • <span style="color:#ef4444;">🔴 ЗАРАЗ ІДЕ</span>' : ''}</div>
           <div class="title">${esc(l.title)}</div>
           <div class="meta">${l.slides ? `🖼️ Слайдів: ${l.slides}` : ''}</div>
           <div class="actions"></div>`;
@@ -357,7 +357,7 @@
     function makeCurrent(cls, l) {
       if (current.lesson && current.lesson !== l.path &&
           !confirm(`Зараз у класі йде «${current.title}». Перемкнути учнів на «${l.title}»?`)) return;
-      current = { lesson: l.path, title: `Урок ${l.num}: ${l.title}`, cls: cls.name, ts: Date.now() };
+      current = { lesson: l.path, title: `${l.label || 'Урок ' + l.num}: ${l.title}`, cls: cls.name, ts: Date.now() };
       ownState = true;
       publish();
       openControl(true);
