@@ -594,6 +594,7 @@
           <button class="btn ${off ? 'btn-secondary' : 'btn-success'} lr-ptoggle" type="button" id="lrPToggle">${off ? '✕ Прибрано — увімкнути' : '✓ У уроці — прибрати'}</button>
           ${ts.map(t => `<button class="lr-test${ungraded.indexOf(t.id) === -1 ? ' on' : ''}" type="button" data-t="${t.id}" ${off ? 'disabled' : ''}>
              ${ungraded.indexOf(t.id) === -1 ? '📝 На оцінку' : '🎲 Без оцінки'} • ${t.max} б.</button>`).join('')}
+          <button class="btn btn-accent" type="button" id="lrPNote">📝 Нотатка</button>
           <button class="btn btn-primary" type="button" id="lrPBack">↩ До списку слайдів</button></div>`;
         bar.querySelector('#lrPPrev').onclick = () => { SoundFX.click(); openPreview(n - 1); };
         bar.querySelector('#lrPNext').onclick = () => { SoundFX.click(); openPreview(n + 1); };
@@ -610,6 +611,7 @@
           rebuild(id);
           openPreview(n);
         });
+        bar.querySelector('#lrPNote').onclick = (e) => { e.currentTarget.blur(); TeacherNotes.open(); };
         bar.querySelector('#lrPBack').onclick = closePreview;
       }
       function closePreview() {

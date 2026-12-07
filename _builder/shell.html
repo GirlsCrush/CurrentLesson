@@ -81,6 +81,16 @@
       margin: 12px 0; user-select: all; }
     .sid-card { background: #fff; border: 3px solid #c7d2fe; border-radius: 28px; padding: 22px 26px; width: 100%; max-width: 620px;
       box-shadow: 0 20px 50px rgba(49, 46, 129, .14); }
+    /* ===== Нотатки вчителя ===== */
+    .notes-card { max-width: 860px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .notes-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .notes-head h3 { font-weight: 900; color: #1e1b4b; }
+    #notesList { overflow-y: auto; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    .note { border: 2px solid #fde68a; background: #fffbeb; border-radius: 16px; padding: 10px 14px; }
+    .note-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .note-when { font-size: .85rem; font-weight: 900; color: #92400e; }
+    .note-where { font-size: .9rem; font-weight: 800; color: #3730a3; margin-top: 4px; }
+    .note-text { font-weight: 700; color: #1e293b; margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 /*__STUDENT_CSS__*/
   </style>
 </head>
@@ -102,6 +112,7 @@
         <div class="brand"><span class="pill">ВЧИТЕЛЬ</span> Інформатика • Панель уроків</div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <span class="chip"><span class="dot" id="tNetDot"></span><span id="tNetText">Підключаємося…</span></span>
+          <button class="btn btn-sm btn-accent" onclick="openNotes()">📒 Переглянути нотатки <span id="notesCount"></span></button>
           <button class="btn btn-sm btn-secondary" onclick="openQR()">📲 Посилання для учнів</button>
         </div>
       </div>
@@ -126,6 +137,20 @@
       <button class="btn btn-sm btn-danger" onclick="endLesson()" title="Учні побачать екран очікування">⏹ Закрити урок</button>
     </div>
     <div id="teacherFrameWrap"><iframe id="teacherFrame" class="lesson-frame" title="Керування уроком" allow="fullscreen; autoplay"></iframe></div>
+  </div>
+
+  <div class="modal" id="notesModal" onclick="if(event.target===this)closeNotes()">
+    <div class="modal-card notes-card">
+      <div class="notes-head">
+        <h3>📒 Мої нотатки</h3>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-sm btn-primary" id="notesCopy" onclick="copyNotes()">📋 Копіювати всі</button>
+          <button class="btn btn-sm btn-secondary" onclick="closeNotes()">✕</button>
+        </div>
+      </div>
+      <div class="hint">Нотатки зберігаються лише в цьому браузері на цьому комп’ютері. Нова нотатка — кнопка «📝 Нотатка» внизу уроку.</div>
+      <div id="notesList"></div>
+    </div>
   </div>
 
   <div class="modal" id="qrModal" onclick="if(event.target===this)closeQR()">
@@ -428,6 +453,66 @@
       renderTeacher();
     }
 
+    /* ---------- Нотатки вчителя (записуються в уроках, notes.js) ---------- */
+    const notesNewestFirst = () => TeacherNotes.all().sort((a, b) => b.ts - a.ts);
+    function noteWhen(n) {
+      const d = new Date(n.ts);
+      return d.toLocaleDateString('uk-UA', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' }) +
+        ' о ' + d.toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
+    }
+    function noteWhere(n) {
+      const f = findLesson(n.path);
+      const lesson = f ? `${f.cls.name} • ${f.lesson.label || 'Урок ' + f.lesson.num}: ${f.lesson.title}` : (n.lesson || n.path);
+      return { lesson, slide: `Слайд ${n.slide}${n.slideTitle ? ' — ' + n.slideTitle : ''}` };
+    }
+    function updateNotesCount() {
+      const c = TeacherNotes.all().length;
+      document.getElementById('notesCount').textContent = c ? `(${c})` : '';
+    }
+    function drawNotes() {
+      const box = document.getElementById('notesList');
+      const list = notesNewestFirst();
+      box.innerHTML = list.length ? '' : '<div class="empty">Нотаток ще немає</div>';
+      document.getElementById('notesCopy').disabled = !list.length;
+      list.forEach(n => {
+        const w = noteWhere(n);
+        const d = document.createElement('div');
+        d.className = 'note';
+        d.innerHTML = `<div class="note-top"><span class="note-when">🕒 ${esc(noteWhen(n))}</span></div>
+          <div class="note-where">${esc(w.lesson)}<br>${esc(w.slide)}</div>
+          <div class="note-text">${esc(n.text)}</div>`;
+        d.querySelector('.note-top').appendChild(mkBtn('🗑 Видалити', 'btn btn-sm btn-danger', () => {
+          if (!confirm('Видалити цю нотатку? Повернути її не вийде.')) return;
+          TeacherNotes.remove(n.id);
+          drawNotes();
+          updateNotesCount();
+        }));
+        box.appendChild(d);
+      });
+    }
+    function openNotes() {
+      document.getElementById('notesCopy').textContent = '📋 Копіювати всі';
+      drawNotes();
+      document.getElementById('notesModal').classList.add('open');
+    }
+    function closeNotes() { document.getElementById('notesModal').classList.remove('open'); }
+    function copyNotes() {
+      const text = notesNewestFirst().map(n => {
+        const w = noteWhere(n);
+        return `${noteWhen(n)}\n${w.lesson} (${n.path})\n${w.slide}\n${n.text}`;
+      }).join('\n\n');
+      const b = document.getElementById('notesCopy');
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+        .then(() => b.textContent = '✅ Скопійовано')
+        .catch(() => b.textContent = '⚠️ Не вдалося — виділіть текст і Ctrl+C');
+    }
+    // Нотатку записали в уроці (рамка або інша вкладка) — оновлюємо лічильник і відкритий список
+    window.addEventListener('storage', (e) => {
+      if (!isTeacher || (e.key && e.key !== 'teacher_notes')) return;
+      updateNotesCount();
+      if (document.getElementById('notesModal').classList.contains('open')) drawNotes();
+    });
+
     /* ---------- QR ---------- */
 /*__QR__*/
 
@@ -448,6 +533,7 @@
     /* ---------- Старт ---------- */
     if (isTeacher) {
       document.getElementById('catalogView').classList.remove('hidden');
+      updateNotesCount();
       fetch('lessons.json', { cache: 'no-store' })
         .then(r => r.json())
         .then(m => {
