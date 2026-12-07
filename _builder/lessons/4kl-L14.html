@@ -1,0 +1,383 @@
+<!--META
+{
+  "title": "Урок 14 • Алгоритми та способи їх подання (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 14: Алгоритми",
+  "emojis": ["🤖", "📜", "➡️", "🐱", "🧩", "⭐", "🔁", "📋", "🏁", "💡"],
+  "topic": "nush4-urok14-alhorytmy",
+  "out": "4-klas/urok-14/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        #beanOrder { display: grid; }
+        #guestOrder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+        #guestOrder .order-pool { margin-top: 0 !important; }
+        #guestOrder .sort-status, #guestOrder .lr-errs { grid-column: 1 / -1; }
+        .rb-wrap { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: start; justify-content: center; }
+        .rb-grid { display: grid; grid-template-columns: repeat(6, 62px); grid-template-rows: repeat(4, 62px); gap: 4px; background: #cbd5e1; padding: 4px; border-radius: 14px; }
+        .rb-grid div { background: #f8fafc; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 2rem; position: relative; }
+        .rb-grid div.wall { background: #475569; }
+        .rb-grid div.path { background: #dbeafe; }
+        .rb-grid div.bump { background: #fecaca; }
+        .rb-side { display: flex; flex-direction: column; gap: 10px; min-width: 360px; max-width: 470px; }
+        .rb-cmds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .rb-cmds .btn { font-size: 1.6rem; padding: 6px 0; min-height: 56px; }
+        .rb-prog { min-height: 64px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; background: #fff; border: 3px dashed #a5b4fc; border-radius: 14px; padding: 8px; }
+        .rb-prog span { width: 40px; height: 40px; border-radius: 10px; background: #e0e7ff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 900; }
+        .rb-prog span.cur { background: #fde047; box-shadow: 0 0 0 3px #f59e0b; }
+        .rb-prog .empty { color: #94a3b8; font-weight: 800; align-self: center; }
+        .rb-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+        .stage-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .stage-list div { background: #fff; border: 3px solid #c7d2fe; border-radius: 16px; padding: 10px 14px; font-weight: 800; font-size: 1.05rem; display: flex; gap: 10px; align-items: center; }
+        .stage-list b { background: #6366f1; color: #fff; border-radius: 50%; width: 34px; height: 34px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🤖 Урок 14 • Алгоритми та способи їх подання</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">🤖 📜 🧩 🐱</div>
+              <h1 class="hero-title">Алгоритми та способи їх подання</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Команди, виконавці, алгоритми… Пригадаємо, що це, дізнаємося, як можна записати алгоритм, і складемо програму для робота!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">📢 Команди</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📜 Способи подання</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🐱 Скретч</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔍</span><span>Що таке модель?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🧸</span><span>Які бувають моделі?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🤖</span><span>Хто такий виконавець?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка — гості -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна розминка</span>
+            <h2 class="slide-title">Хто прийшов до Ганнусі першим?</h2>
+            <p class="slide-subtitle">Олесь прийшов раніше за Мудрунчика. Петрик — пізніше від Елзіка. Мудрунчик — раніше, ніж Елзік. Дідусь — пізніше від Петрика. Розстав гостей за часом приходу.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="guestOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Команди -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📢 Команди</span>
+            <h2 class="slide-title">Команда чи ні?</h2>
+            <p class="slide-subtitle"><b>Команда</b> — вказівка виконати певну дію. Розклади речення по кошиках.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="cmdSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Виконавці -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤖 Виконавці</span>
+            <h2 class="slide-title">Хто може виконувати команди?</h2>
+            <p class="slide-subtitle"><b>Виконавець</b> розуміє і виконує команди. Набір усіх його команд — <b>система команд виконавця</b>, а місце, де він працює, — <b>середовище</b>. Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.2rem;">🧑‍🍳</div><div style="font-weight:900;font-size:1.2rem;">Кухар</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Команди: наріж, звари, посоли. Середовище: кухня.</div>
+            </div></div>
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.2rem;">🐕</div><div style="font-weight:900;font-size:1.2rem;">Собака</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Команди: сидіти, лежати, дай лапу. Середовище: двір, парк.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.2rem;">🧹</div><div style="font-weight:900;font-size:1.2rem;">Робот-пилосос</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Команди: почати прибирання, повернутися на базу. Середовище: підлога кімнати.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.2rem;">🐱</div><div style="font-weight:900;font-size:1.2rem;">Рудий кіт у Скретч</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Команди: перемістити, поворот, сказати. Середовище: сцена Скретч.</div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Алгоритм -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📜 Алгоритм</span>
+            <h2 class="slide-title">Склади алгоритм: як посадити квасолю</h2>
+            <p class="slide-subtitle"><b>Алгоритм</b> — послідовність команд, яка визначає, які дії і в якому порядку виконати. Натискай кроки по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="beanOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Способи подання -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📋 Способи подання</span>
+            <h2 class="slide-title">Як записано цей алгоритм?</h2>
+            <p class="slide-subtitle"><b>Словесний</b> — словами; <b>графічний</b> — малюнками, схемами, блок-схемами; <b>програмний</b> — мовою програмування для комп’ютера.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="waySorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Робот -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤖 Програма для робота</span>
+            <h2 class="slide-title">Доведи робота до зірочки!</h2>
+            <p class="slide-subtitle">Склади програму зі стрілок і натисни <b>▶ Виконати</b>. Сірі клітинки — стіни.</p>
+          </div>
+          <span class="feedback-pill" id="rbLevel" style="background:#e0e7ff;color:#3730a3;">Рівень 1 з 2</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rb-wrap">
+            <div class="rb-grid" id="rbGrid"></div>
+            <div class="rb-side">
+              <div class="rb-cmds">
+                <button class="btn btn-primary" onclick="rbAdd('U')" title="Вгору">⬆️</button>
+                <button class="btn btn-primary" onclick="rbAdd('D')" title="Вниз">⬇️</button>
+                <button class="btn btn-primary" onclick="rbAdd('L')" title="Ліворуч">⬅️</button>
+                <button class="btn btn-primary" onclick="rbAdd('R')" title="Праворуч">➡️</button>
+              </div>
+              <div class="rb-prog" id="rbProg"></div>
+              <div class="rb-acts">
+                <button class="btn btn-success" onclick="rbRun()">▶ Виконати</button>
+                <button class="btn btn-sm btn-secondary" onclick="rbBack()">⌫ Остання</button>
+                <button class="btn btn-sm btn-secondary" onclick="rbClear()">🗑 Очистити</button>
+              </div>
+              <div class="quiz-fb" id="rbFb" style="min-height:1.5em;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Етапи розв'язування задачі -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💻 Задача на комп’ютері</span>
+            <h2 class="slide-title">Етапи розв’язування задачі за допомогою комп’ютера</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="stage-list">
+            <div><b>1</b>🔎 Аналіз задачі: що дано, який результат потрібен</div>
+            <div data-step="1"><b>2</b>📊 Створення інформаційної моделі</div>
+            <div data-step="2"><b>3</b>🤖 Вибір виконавця: його команди й середовище</div>
+            <div data-step="3"><b>4</b>📜 Складання алгоритму</div>
+            <div data-step="4"><b>5</b>🐱 Створення програми в середовищі програмування</div>
+            <div data-step="5"><b>6</b>✅ Перевірка роботи програми</div>
+          </div>
+          <div class="def-box" data-step="6" style="background:#fef3c7;border-color:#fcd34d;">👩‍💻 Українська програмістка <b>Катерина Ющенко</b> створила одну з перших у світі мов програмування — для першого вітчизняного комп’ютера МЕСМ.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Ми по вулиці ідем!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.2rem;line-height:1.6;">
+                Ми по вулиці ідем 🚶, гарно всі себе ведем.<br>
+                Ось і «зебра», зупинись 🦓. Вліво, вправо подивись 👀.<br>
+                Вільно скрізь, машин нема. Йду по «зебрі» прямо я.<br>
+                До театру ми прийшли 🎭, тихо в зал усі зайшли,<br>
+                Сіли на свої місця 🪑. Почалась вистава ця!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Скретч -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🐱 Середовище Скретч</span>
+            <h2 class="slide-title">Слова Скретчу</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="scratchQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Гра «Мікрофон»: я тепер знаю, що…</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">📜</div><div class="ttl">Що таке алгоритм?</div><button class="reveal-btn" data-answer="Послідовність команд для виконавця, що визначає, які дії і в якому порядку виконати" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">📋</div><div class="ttl">Як можна подати алгоритм?</div><button class="reveal-btn" data-answer="Словесно, графічно (малюнки, блок-схеми), програмою" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2"><div class="em">💻</div><div class="ttl">Що таке програма?</div><button class="reveal-btn" data-answer="Алгоритм, записаний мовою програмування для комп’ютера" onclick="reveal(this)">Перевірити</button></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🎤 Закінчи речення:</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🧠 Я тепер знаю способи подання алгоритмів!')">🧠 Я тепер знаю…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤖 Я тепер умію складати програму для робота!')">🤖 Я тепер умію…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '💖 Я ціную нові знання!')">💖 Я ціную…</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 63 (§ 14). Скретч: <a href="https://scratch.mit.edu/projects/editor/?tutorial=getStarted" target="_blank" rel="noopener">відкрити редактор</a>. Завдання: програма, за якою спрайт обходить прямокутну сцену вздовж краю й каже «Привіт!» перед кожним поворотом (зразок «Привіт.sb3» — у папці матеріалів уроку). Додаткові задачі з презентації: Борис (1993 р.), 3 хлопчики і 2 дівчинки.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 14 =====
+    makeOrder('guestOrder', ['🧒 Олесь', '🦉 Мудрунчик', '🤖 Елзік', '👦 Петрик', '👴 Дідусь'], { graded: false });
+
+    makeSorter('cmdSorter', [
+      { t: '📖 Відкрийте зошити.', b: 'cmd' }, { t: '✍️ Запишіть умову задачі.', b: 'cmd' }, { t: '🚪 Зачини двері.', b: 'cmd' }, { t: '💡 Увімкни світло.', b: 'cmd' },
+      { t: '☀️ Сьогодні сонячно.', b: 'no' }, { t: '🐱 Кіт спить на дивані.', b: 'no' }, { t: '❓ Котра година?', b: 'no' }, { t: '🍎 Яблуко червоне.', b: 'no' }
+    ], [
+      { id: 'cmd', label: '📢 Команда (вказівка до дії)', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'no', label: '💬 Не команда', bg: '#f8fafc', border: '#94a3b8', color: '#475569' }
+    ]);
+
+    makeOrder('beanOrder', ['🪴 Насипати землю в горщик', '👆 Зробити пальцем ямку', '🫘 Покласти квасолину в ямку', '🌱 Присипати землею', '💧 Полити водою']);
+
+    makeSorter('waySorter', [
+      { t: '🍲 Рецепт борщу в кулінарній книжці', b: 'word' }, { t: '🗣️ Мама пояснює, як дійти до школи', b: 'word' },
+      { t: '🧱 Інструкція з малюнками до конструктора', b: 'graph' }, { t: '🔷 Блок-схема', b: 'graph' }, { t: '🗺️ Схема евакуації', b: 'graph' },
+      { t: '🐱 Скрипт у Скретчі', b: 'prog' }, { t: '💻 Комп’ютерна програма', b: 'prog' }
+    ], [
+      { id: 'word', label: '🗣️ Словесний', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'graph', label: '🖼️ Графічний', bg: '#fdf2f8', border: '#f472b6', color: '#be185d' },
+      { id: 'prog', label: '💻 Програмний', bg: '#f0fdf4', border: '#4ade80', color: '#15803d' }
+    ]);
+
+    makeQuiz('scratchQuiz', [
+      { emoji: '🐱', q: 'Як у Скретчі називають <b>виконавця</b>?', options: ['Спрайт', 'Сцена', 'Проєкт'], correct: 0, explain: 'Спрайт — персонаж, який виконує команди.' },
+      { emoji: '🧩', q: 'Як називають <b>програму</b> для спрайта?', options: ['Тло', 'Скрипт', 'Палітра'], correct: 1, explain: 'Скрипт складають із блоків-команд.' },
+      { emoji: '📦', q: 'Набір скриптів для розв’язання задачі — це…', options: ['Проєкт', 'Сцена', 'Костюм'], correct: 0, explain: 'Проєкт можна зберегти й поділитися ним.' },
+      { emoji: '🎭', q: 'Де виконує команди спрайт?', options: ['У полі команд', 'На сцені', 'У меню'], correct: 1, explain: 'Сцена — середовище виконавця.' }
+    ], { graded: false, label: 'Питання' });
+
+    // ---- Робот на клітинках ----
+    const RB_LEVELS = [
+      { start: [0, 3], star: [5, 0], walls: [[2, 3], [2, 2], [4, 1], [4, 0]] },
+      { start: [0, 0], star: [5, 3], walls: [[1, 0], [1, 1], [3, 3], [3, 2], [3, 1], [5, 2]] }
+    ];
+    const RB_ICON = { U: '⬆️', D: '⬇️', L: '⬅️', R: '➡️' };
+    const RB_D = { U: [0, -1], D: [0, 1], L: [-1, 0], R: [1, 0] };
+    let rbLv = 0, rbProg = [], rbBusy = false, rbDone = false, rbPos = null;
+    function rbDraw(path, bump) {
+      const L = RB_LEVELS[rbLv], g = $id('rbGrid');
+      g.innerHTML = '';
+      for (let y = 0; y < 4; y++) for (let x = 0; x < 6; x++) {
+        const c = document.createElement('div');
+        const wall = L.walls.some(([wx, wy]) => wx === x && wy === y);
+        if (wall) c.className = 'wall';
+        else if (bump && bump[0] === x && bump[1] === y) c.className = 'bump';
+        else if (path && path.some(([px, py]) => px === x && py === y)) c.className = 'path';
+        const p = rbPos || L.start;
+        if (p[0] === x && p[1] === y) c.textContent = '🤖';
+        else if (L.star[0] === x && L.star[1] === y) c.textContent = '⭐';
+        g.appendChild(c);
+      }
+    }
+    function rbShowProg(cur) {
+      const box = $id('rbProg');
+      box.innerHTML = rbProg.length ? rbProg.map((k, i) => `<span class="${i === cur ? 'cur' : ''}">${RB_ICON[k]}</span>`).join('') : '<span class="empty">Програма порожня — натискай стрілки ⬆️⬇️⬅️➡️</span>';
+    }
+    function rbAdd(k) { if (rbBusy || rbProg.length >= 16) return; rbProg.push(k); SoundFX.click(); rbPos = null; rbDraw(); rbShowProg(); }
+    function rbBack() { if (rbBusy) return; rbProg.pop(); SoundFX.click(); rbPos = null; rbDraw(); rbShowProg(); }
+    function rbClear() { if (rbBusy) return; rbProg = []; SoundFX.click(); rbPos = null; rbDraw(); rbShowProg(); $id('rbFb').className = 'quiz-fb'; $id('rbFb').textContent = ''; }
+    function rbRun() {
+      if (rbBusy || !rbProg.length) return;
+      const L = RB_LEVELS[rbLv], fb = $id('rbFb');
+      rbBusy = true;
+      let [x, y] = L.start, i = 0;
+      const path = [[x, y]];
+      rbPos = [x, y]; rbDraw(path);
+      fb.className = 'quiz-fb'; fb.textContent = '🤖 Виконую…';
+      const step = () => {
+        if (i >= rbProg.length) {
+          rbBusy = false;
+          rbShowProg();
+          if (x === L.star[0] && y === L.star[1]) {
+            SoundFX.success();
+            if (rbLv + 1 < RB_LEVELS.length) {
+              fb.className = 'quiz-fb ok'; fb.textContent = '⭐ Є! Робот дійшов. Наступний рівень — складніший!';
+              setTimeout(() => { rbLv++; rbProg = []; rbPos = null; $id('rbLevel').textContent = `Рівень ${rbLv + 1} з ${RB_LEVELS.length}`; rbDraw(); rbShowProg(); }, 1300);
+            } else {
+              fb.className = 'quiz-fb ok'; fb.textContent = '🏆 Обидва рівні пройдено! Ти склав(-ла) правильні алгоритми.';
+              if (!rbDone) { rbDone = true; launchFireworksBurst(false); }
+            }
+          } else { SoundFX.error(); fb.className = 'quiz-fb bad'; fb.textContent = '🤔 Програма закінчилась, а зірочки немає. Додай або зміни команди.'; }
+          return;
+        }
+        rbShowProg(i);
+        const [dx, dy] = RB_D[rbProg[i]];
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx > 5 || ny > 3 || L.walls.some(([wx, wy]) => wx === nx && wy === ny)) {
+          rbBusy = false;
+          SoundFX.error();
+          rbDraw(path, [nx, ny]);
+          fb.className = 'quiz-fb bad'; fb.textContent = `💥 Ой! Команда №${i + 1} веде в стіну або за край поля. Виправ програму.`;
+          return;
+        }
+        x = nx; y = ny; i++;
+        path.push([x, y]);
+        rbPos = [x, y];
+        SoundFX.pop();
+        rbDraw(path);
+        setTimeout(step, 380);
+      };
+      setTimeout(step, 300);
+    }
+    rbDraw(); rbShowProg();
