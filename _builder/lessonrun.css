@@ -104,3 +104,10 @@
     .task-intro.ti-tight { gap: 5px; padding: 10px 22px; }
     .task-intro.ti-tight .ti-badge { display: none; }
     .task-intro.ti-tight .ti-go.btn { min-height: 54px; padding: 10px 26px; }
+
+    /* 1–4 клас: головна оцінка — рівень НУШ */
+    .lr-grade-nush { padding: 14px 40px 16px; }
+    .lr-nush-emoji { font-size: 3.4rem; line-height: 1.1; }
+    .lr-nush-lv { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 900; line-height: 1.05; }
+    .lr-grade-12 { margin-top: 8px; font-size: 1.05rem; font-weight: 800; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 4px 14px; display: inline-block; }
+    .lr-ltable span { font-size: .9rem; padding: 4px 10px; }

@@ -218,6 +218,16 @@
         }
         return t;
       }
+      // Те саме, але за рівнями НУШ: [{code, name, from, to}] (рівень, якого не можна досягти, пропускається)
+      function levelTable(max) {
+        const t = [];
+        for (let p = 0; p <= max; p++) {
+          const g = grade(p, max);
+          const last = t[t.length - 1];
+          if (last && last.code === g.code) last.to = p; else t.push({ code: g.code, name: g.name, from: p, to: p });
+        }
+        return t;
+      }
       function summary() {
         const rows = [];
         let got = 0, max = 0;
@@ -225,7 +235,7 @@
         tests.forEach(t => {
           if (!counts(t.id)) return;
           const r = all[t.id];
-          const g = r && r.r === resetN(t.id) ? r.got : 0;
+          const g = r && r.r === resetN(t.id) ? Math.max(0, Math.min(t.max, r.got || 0)) : 0;
           rows.push({ title: slideTitle(t.slide), got: g, max: t.max, done: !!(r && r.r === resetN(t.id) && r.answered) });
           got += g;
           max += t.max;
@@ -312,16 +322,33 @@
       }
 
       const balyWord = (g) => (g === 1 ? 'бал' : g >= 2 && g <= 4 ? 'бали' : 'балів');
+      // 1–4 клас (НУШ, початкова школа): головна й найбільша оцінка — рівень НУШ (П/С/Д/В), бали з 12 — дрібніше.
+      // 5 клас і старші: головна оцінка — за 12-бальною шкалою. Клас — з адреси уроку (2-klas, 5c-klas…).
+      const CLASS_NUM = +((location.pathname.match(/\/(\d+)[a-z]?-klas\//i) || [])[1] || 0);
+      const PRIMARY = !CLASS_NUM || CLASS_NUM <= 4;
+      const LV_EMOJI = { 'П': '🌱', 'С': '🌿', 'Д': '🌳', 'В': '🏆' };
 
       function gradeHtml(s) {
         if (!s.grade) return `<p class="lr-muted">На цьому уроці не було завдань на оцінку.</p>`;
-        return `<div class="lr-points">Бали за завдання: <b>${s.got} з ${s.max}</b></div>
-          <div class="lr-grade lv-${s.grade.code}">
-            <div class="lr-grade-cap">Оцінка НУШ (з 12)</div>
-            <div class="lr-grade-num">${s.grade.g}<span> ${balyWord(s.grade.g)}</span></div>
-            <div class="lr-grade-lv">${s.grade.name} рівень (${s.grade.code})</div>
+        const G = s.grade;
+        const pts = `<div class="lr-points">Бали за завдання: <b>${s.got} з ${s.max}</b></div>`;
+        if (PRIMARY) {
+          return `${pts}
+          <div class="lr-grade lr-grade-nush lv-${G.code}">
+            <div class="lr-grade-cap">Оцінка НУШ</div>
+            <div class="lr-nush-emoji">${LV_EMOJI[G.code]}</div>
+            <div class="lr-nush-lv">${G.name} рівень</div>
+            <div class="lr-grade-12">За 12-бальною шкалою: <b>${G.g} ${balyWord(G.g)}</b></div>
           </div>
-          ${scaleHtml(s.grade.code)}`;
+          ${scaleHtml(G.code)}`;
+        }
+        return `${pts}
+          <div class="lr-grade lv-${G.code}">
+            <div class="lr-grade-cap">Оцінка (12-бальна шкала)</div>
+            <div class="lr-grade-num">${G.g}<span> ${balyWord(G.g)}</span></div>
+            <div class="lr-grade-lv">${G.name} рівень (${G.code})</div>
+          </div>
+          ${scaleHtml(G.code)}`;
       }
 
       function showStudentResult() {
@@ -354,7 +381,9 @@
           <p>Кожен учень зараз бачить на своєму екрані свої бали й оцінку.</p>
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>макс. ${r.max} б.</b></div>`).join('')}
             <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>
-            <p class="lr-muted">Бали учня зводяться до 12-бальної шкали: оцінка = бали × 12 : ${s.max}, округлено (не менше 1).</p>
+            <p class="lr-muted">${PRIMARY ? 'Учні бачать головною <b>оцінку НУШ (рівень)</b>, бали з 12 — дрібніше.' : 'Учні бачать головною <b>оцінку за 12-бальною шкалою</b>.'}
+              Бали учня зводяться до 12-бальної шкали: оцінка = бали × 12 : ${s.max}, округлено (не менше 1).</p>
+            ${PRIMARY ? `<div class="lr-gtable lr-ltable">${levelTable(s.max).map(r => `<span class="lv-${r.code}">${LV_EMOJI[r.code]} <b>${r.name}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : ''}
             <div class="lr-gtable">${gradeTable(s.max).map(r => `<span class="lv-${grade(r.to, s.max).code}"><b>${r.g}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
           ${scaleHtml()}
           <div class="lr-actions">
