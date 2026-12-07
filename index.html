@@ -308,7 +308,11 @@
       const KEY = 'student_name';
       const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
       function get() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
-      function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function set(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        try { window.dispatchEvent(new Event('student-name')); } catch (e) {}
+      }
+      function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
       const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
       // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
@@ -361,7 +365,7 @@
         };
         setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50);
       }
-      return { get, set, mount };
+      return { get, set, clear, mount };
     })();
 
     /* ---------- Роль та адреса ---------- */
@@ -404,6 +408,7 @@
       const changed = data.ts !== current.ts;
       current = { lesson: data.lesson || null, title: data.title || '', cls: data.cls || '', ts: data.ts };
       if (isTeacher) ownState = true;
+      if (!isTeacher) resetNameOnClose();
       if (changed) render();
     }
 
@@ -471,6 +476,22 @@
     /* ---------- Відображення ---------- */
     function render() {
       if (isTeacher) renderTeacher(); else renderStudent();
+    }
+
+    // Учитель натиснув «Закрити урок» (lesson = null з новим ts) — ім’я на комп’ютері учня скидається,
+    // наступний урок учень починає з введення імені. Те саме закриття (учитель повторює його кожні 20 с)
+    // обробляється лише раз: ts запам’ятовується.
+    function resetNameOnClose() {
+      if (current.lesson || !(current.ts > 1)) return;
+      let seen = '';
+      try { seen = localStorage.getItem('student_name_reset_ts') || ''; } catch (e) {}
+      if (seen === String(current.ts)) return;
+      try { localStorage.setItem('student_name_reset_ts', String(current.ts)); } catch (e) {}
+      StudentID.clear();
+      mountName();
+    }
+    function mountName() {
+      StudentID.mount(document.getElementById('sidBox'), { wait: 'Урок ще не почався. Зачекай трошки — учитель відкриє урок, і він з’явиться тут сам!' });
     }
 
     function renderStudent() {
@@ -927,7 +948,7 @@ const QRCanvas = (() => {
     } else {
       document.getElementById('studentView').classList.remove('hidden');
       // Поки урок не почався — учень вводить ім’я (з підказкою про мову клавіатури)
-      StudentID.mount(document.getElementById('sidBox'), { wait: 'Урок ще не почався. Зачекай трошки — учитель відкриє урок, і він з’явиться тут сам!' });
+      mountName();
       // Запасний варіант: ?lesson=2-klas/urok-01/ відкриває конкретний урок без вчителя
       const direct = params.get('lesson');
       if (direct && /^[\w\-\/]+\/$/.test(direct)) applyCurrent({ lesson: direct, title: 'Урок', ts: 1 });

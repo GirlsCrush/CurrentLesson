@@ -73,7 +73,7 @@
       /* ---------- Завдання на оцінку ---------- */
       const resKey = () => 'lr_res_' + LESSON_TOPIC + '_' + (run || 'solo');
       const loadRes = () => jget(resKey(), {});
-      function saveRec(id, rec) { const all = loadRes(); all[id] = rec; jset(resKey(), all); }
+      function saveRec(id, rec) { const all = loadRes(); all[id] = rec; jset(resKey(), all); sendResult(); }
       const resetN = (id) => resets[id] || 0;
       function validRec(id) {
         const r = loadRes()[id];
@@ -278,6 +278,106 @@
         if (all) tests.forEach(t => rebuild(t.id));
         else changed.forEach(id => { if (!isHidden((tests.get(id) || {}).slide)) rebuild(id); });
         if (typeof d.phase === 'string') setPhase(d.phase);
+        if (all || changed.size) sendResult(true);
+      }
+
+      /* ---------- Результати учнів → учителю ----------
+         Учень надсилає своє ім’я й бали (retained-повідомлення в топіку <урок>/result/<id пристрою>)
+         після кожної відповіді, зміни імені й завершення уроку. Учитель збирає їх для проведення `run`
+         і показує таблицю на екрані «Урок завершено». Оцінку вчитель рахує сам тією ж функцією grade(). */
+      const RESULT_PREFIX = LESSON_TOPIC + '/result/';
+      const devId = (() => {
+        let v = safeStorageGet('student_dev_id', '');
+        if (!v) { v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); safeStorageSet('student_dev_id', v); }
+        return v;
+      })();
+      let lastSent = '';
+      function sendResult(force) {
+        if (isTeacher || !run || run === 'preview') return;
+        const s = summary();
+        const payload = { run, id: devId, name: StudentID.get(), got: s.got, max: s.max, done: phase === 'done',
+          rows: s.rows.map(r => [r.got, r.max, r.done ? 1 : 0]) };
+        const key = JSON.stringify(payload);
+        if (!force && key === lastSent) return;
+        lastSent = key;
+        payload.ts = Date.now();
+        try { if (bcChannel) bcChannel.postMessage({ type: 'result', payload }); } catch (e) {}
+        try {
+          if (mqttClient && mqttClient.connected) mqttClient.publish(RESULT_PREFIX + devId, JSON.stringify(payload), { qos: 1, retain: true });
+        } catch (e) {}
+      }
+      if (!isTeacher) {
+        window.addEventListener('student-name', () => sendResult(true));
+        window.addEventListener('storage', (e) => { if (e.key === 'student_name') sendResult(true); });
+        setInterval(() => sendResult(true), 20000);
+      }
+
+      const results = new Map(); // id пристрою -> останній результат учня для поточного run
+      function onResult(p) {
+        if (!isTeacher || !p || !p.id || !run || p.run !== run) return;
+        const old = results.get(p.id);
+        if (old && (old.ts || 0) > (p.ts || 0)) return;
+        results.set(p.id, p);
+        if (phase === 'done' && document.querySelector('#lrDone.open')) drawResultsTable();
+      }
+      function resultRows() {
+        const list = Array.from(results.values()).map(p => {
+          const max = +p.max || 0, got = Math.max(0, Math.min(max, +p.got || 0));
+          return { name: String(p.name || '').trim(), got, max, done: !!p.done, grade: grade(got, max) };
+        });
+        list.sort((a, b) => (a.name || '\uffff').localeCompare(b.name || '\uffff', 'uk'));
+        return list;
+      }
+      function drawResultsTable() {
+        const box = document.getElementById('lrResults');
+        if (!box) return;
+        const list = resultRows();
+        const head = PRIMARY
+          ? '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка НУШ</th><th>З 12</th>'
+          : '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка (з 12)</th><th>Рівень</th>';
+        const body = list.map((r, i) => {
+          const G = r.grade;
+          const nm = r.name ? esc(r.name) : '<i class="lr-noname">(без імені)</i>';
+          const st = r.done ? '' : ' <span title="Учень ще не отримав підсумок — можливо, сторінка закрита">⏳</span>';
+          const main = G ? (PRIMARY ? `<span class="lr-chip lv-${G.code}">${LV_EMOJI[G.code]} ${G.name}</span>` : `<b class="lr-big12">${G.g}</b>`) : '—';
+          const extra = G ? (PRIMARY ? `${G.g}` : `<span class="lr-chip lv-${G.code}">${G.name}</span>`) : '—';
+          return `<tr><td>${i + 1}</td><td class="lr-tname">${nm}${st}</td><td>${r.got} з ${r.max}</td><td>${main}</td><td>${extra}</td></tr>`;
+        }).join('');
+        box.innerHTML = `<div class="lr-res-head"><h3>📋 Оцінки учнів: ${list.length}</h3>
+            <div class="lr-actions">
+              <button class="btn btn-sm btn-secondary" type="button" id="lrCopy">📋 Копіювати для Excel</button>
+              <button class="btn btn-sm btn-secondary" type="button" id="lrCsv">⬇ Завантажити таблицю</button></div></div>
+          ${list.length ? `<div class="lr-table-wrap"><table class="lr-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+            : '<p class="lr-muted">Поки що немає результатів. Учні надсилають їх автоматично — таблиця оновиться сама.</p>'}`;
+        box.querySelector('#lrCopy').onclick = () => copyResults();
+        box.querySelector('#lrCsv').onclick = () => downloadResults();
+      }
+      function resultsMatrix() {
+        const hdr = ['№', 'Ім’я учня', 'Бали', 'З', PRIMARY ? 'Оцінка НУШ (рівень)' : 'Оцінка (з 12)', PRIMARY ? 'За 12-бальною шкалою' : 'Рівень'];
+        const rows = resultRows().map((r, i) => [i + 1, r.name || '(без імені)', r.got, r.max,
+          r.grade ? (PRIMARY ? r.grade.name : r.grade.g) : '', r.grade ? (PRIMARY ? r.grade.g : r.grade.name) : '']);
+        return [hdr].concat(rows);
+      }
+      function copyResults() {
+        const tsv = resultsMatrix().map(r => r.join('\t')).join('\n');
+        const b = document.getElementById('lrCopy');
+        const ok = () => { if (b) b.textContent = '✅ Скопійовано — вставте в Excel (Ctrl+V)'; };
+        try { navigator.clipboard.writeText(tsv).then(ok, () => fallbackCopy(tsv, ok)); } catch (e) { fallbackCopy(tsv, ok); }
+      }
+      function fallbackCopy(text, ok) {
+        const t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); ok(); } catch (e) {}
+        t.remove();
+      }
+      function downloadResults() {
+        const q = (v) => { const s = String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+        const csv = '\ufeff' + resultsMatrix().map(r => r.map(q).join(';')).join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        const d = new Date();
+        a.download = `Оцінки — ${document.title.split('(')[0].trim()} — ${d.toLocaleDateString('uk-UA')}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
       }
 
       /* ---------- Екрани поверх слайдів ---------- */
@@ -308,6 +408,7 @@
           }
         } else closeOverlay('lrWait');
         if (p === 'live' && !StudentID.get()) askName();
+        sendResult(true);
         if (p === 'done') showStudentResult();
         else { closeOverlay('lrDone'); shownResultFor = ''; }
       }
@@ -375,22 +476,25 @@
       function showTeacherDone() {
         const s = summary();
         const o = overlay('lrDone');
-        o.innerHTML = `<div class="lr-card lr-center">
+        o.innerHTML = `<div class="lr-card lr-center lr-done-t">
           <div class="lr-big">🏁</div>
           <h2>Урок завершено</h2>
-          <p>Кожен учень зараз бачить на своєму екрані свої бали й оцінку.</p>
+          <p>Кожен учень зараз бачить на своєму екрані свої бали й оцінку. Нижче — оцінки всіх учнів.</p>
+          <div id="lrResults" class="lr-results"></div>
+          <details class="lr-how"><summary>Як рахується оцінка</summary>
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>макс. ${r.max} б.</b></div>`).join('')}
             <div class="lr-row lr-total"><span>Разом</span><b>${s.max} б. = 12 балів</b></div></div>
             <p class="lr-muted">${PRIMARY ? 'Учні бачать головною <b>оцінку НУШ (рівень)</b>, бали з 12 — дрібніше.' : 'Учні бачать головною <b>оцінку за 12-бальною шкалою</b>.'}
               Бали учня зводяться до 12-бальної шкали: оцінка = бали × 12 : ${s.max}, округлено (не менше 1).</p>
             ${PRIMARY ? `<div class="lr-gtable lr-ltable">${levelTable(s.max).map(r => `<span class="lv-${r.code}">${LV_EMOJI[r.code]} <b>${r.name}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : ''}
             <div class="lr-gtable">${gradeTable(s.max).map(r => `<span class="lv-${grade(r.to, s.max).code}"><b>${r.g}</b> ← ${r.from === r.to ? r.from : r.from + '–' + r.to} б.</span>`).join('')}</div>` : '<p class="lr-muted">У цьому уроці немає завдань на оцінку.</p>'}
-          ${scaleHtml()}
+          ${scaleHtml()}</details>
           <div class="lr-actions">
             <button class="btn btn-secondary" type="button" id="lrResume">↩ Повернутися до слайдів</button>
             <button class="btn btn-primary" type="button" id="lrRestart">🔁 Провести урок заново</button>
           </div></div>`;
         o.classList.add('open');
+        drawResultsTable();
         o.querySelector('#lrResume').onclick = () => { phase = 'live'; saveT(); closeOverlay('lrDone'); publishState(); };
         o.querySelector('#lrRestart').onclick = () => {
           if (!confirm('Почати урок заново? Усі відповіді учнів на цьому уроці обнуляться.')) return;
@@ -529,6 +633,7 @@
 
       function start() {
         run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        results.clear();
         phase = 'live';
         resets = {};
         saveT();
@@ -579,7 +684,7 @@
       }
 
       return {
-        init, begin, onState, statePart, finish, openSetup,
+        init, begin, onState, statePart, finish, openSetup, onResult, sendResult,
         nextVisible, fixSlide, label, progress, summary, grade,
         get noPublish() { return PREVIEW || !!previewing; },
         get phase() { return phase; }

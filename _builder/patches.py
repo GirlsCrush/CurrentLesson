@@ -195,6 +195,20 @@ def patch_run(js):
       if (!data || typeof data !== 'object') return;""", """    function handleIncomingState(data) {
       if (!data || typeof data !== 'object') return;
       LessonRun.onState(data);""")
+    # Результати учнів → учителю (lessonrun.js: sendResult / onResult)
+    js = _sub(js, "            mqttClient.subscribe(PRESENCE_PREFIX + '+');",
+              "            mqttClient.subscribe(PRESENCE_PREFIX + '+');\n            mqttClient.subscribe(LESSON_TOPIC + '/result/+');")
+    js = _sub(js, """            } else if (topic.startsWith(PRESENCE_PREFIX) && isTeacher) {""",
+              """            } else if (topic.startsWith(LESSON_TOPIC + '/result/') && isTeacher) {
+              if (raw) LessonRun.onResult(JSON.parse(raw));
+            } else if (topic.startsWith(PRESENCE_PREFIX) && isTeacher) {""")
+    js = _sub(js, """            mqttClient.subscribe(FW_TOPIC);
+            publishPresence();""", """            mqttClient.subscribe(FW_TOPIC);
+            publishPresence();
+            LessonRun.sendResult(true);""")
+    js = _sub(js, """          if (msg.type === 'hello' && isTeacher) {""",
+              """          if (msg.type === 'result' && isTeacher) LessonRun.onResult(msg.payload);
+          if (msg.type === 'hello' && isTeacher) {""")
     js = _sub(js, """    function publishState() {
       const payload = { slide: currentSlide, step: currentStep, followMode: followMode, ts: Date.now() };""", """    function publishState() {
       if (LessonRun.noPublish) return; // перегляд уроку вчителем не впливає на учнів

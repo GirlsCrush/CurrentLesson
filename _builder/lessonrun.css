@@ -111,3 +111,21 @@
     .lr-nush-lv { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 900; line-height: 1.05; }
     .lr-grade-12 { margin-top: 8px; font-size: 1.05rem; font-weight: 800; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 4px 14px; display: inline-block; }
     .lr-ltable span { font-size: .9rem; padding: 4px 10px; }
+
+    /* Таблиця оцінок учнів (екран «Урок завершено» у вчителя) */
+    .lr-card.lr-done-t { max-width: 980px; }
+    .lr-results { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .lr-res-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .lr-res-head h3 { font-weight: 900; color: #1e1b4b; font-size: 1.3rem; }
+    .lr-table-wrap { max-height: 46vh; overflow-y: auto; border: 2px solid #e2e8f0; border-radius: 14px; }
+    .lr-table { width: 100%; border-collapse: collapse; font-weight: 700; color: #334155; text-align: left; }
+    .lr-table th { position: sticky; top: 0; background: #eef2ff; color: #312e81; font-weight: 900; padding: 8px 12px; font-size: .9rem; }
+    .lr-table td { padding: 7px 12px; border-top: 1px solid #e2e8f0; }
+    .lr-table tr:nth-child(even) td { background: #f8fafc; }
+    .lr-tname { font-weight: 800; color: #1e1b4b; }
+    .lr-noname { color: #94a3b8; font-weight: 700; }
+    .lr-chip { color: #fff; font-weight: 900; border-radius: 999px; padding: 3px 12px; white-space: nowrap; }
+    .lr-big12 { font-size: 1.3rem; color: #1e1b4b; }
+    .lr-how { width: 100%; text-align: center; }
+    .lr-how summary { cursor: pointer; font-weight: 800; color: #6366f1; margin-bottom: 8px; }
+    .lr-how > * + * { margin-top: 8px; }

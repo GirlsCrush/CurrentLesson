@@ -120,7 +120,11 @@
       const KEY = 'student_name';
       const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
       function get() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
-      function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+      function set(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        try { window.dispatchEvent(new Event('student-name')); } catch (e) {}
+      }
+      function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
       const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
       // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
@@ -173,5 +177,5 @@
         };
         setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50);
       }
-      return { get, set, mount };
+      return { get, set, clear, mount };
     })();
