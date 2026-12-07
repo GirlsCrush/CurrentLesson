@@ -550,6 +550,10 @@
         ];
         $id('chk' + c).innerHTML = items.map(([n, s]) => `<span class="${s}">${n} ${s === 'ok' ? '✅' : s === 'bad' ? '❌' : '…'}</span>`).join('');
       }
+      // усі три питання сплановано правильно — салют (і сигнал для міні-квесту), один раз
+      const tbl = $id('planTbl');
+      const all = [0, 1, 2].every(c => $id('chk' + c).querySelectorAll('span.ok').length === 4);
+      if (all && !tbl.dataset.done) { tbl.dataset.done = '1'; launchFireworksBurst(false); }
     }
     function planQuestions() {
       const out = [];

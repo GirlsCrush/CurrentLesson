@@ -432,6 +432,8 @@
         m.innerHTML = `📏 ${v} см — 😊 Чудово! Це безпечна відстань.`;
         m.style.color = '#059669';
         if (!distWasOk) SoundFX.success();
+        // завдання виконано (знайдено безпечну відстань) — один салют, сигнал для міні-квесту
+        if (!m.dataset.done) { m.dataset.done = '1'; launchFireworksBurst(false); }
         distWasOk = true;
       }
     }

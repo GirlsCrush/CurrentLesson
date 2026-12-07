@@ -38,7 +38,7 @@ def build(path):
                        + '\n' + read('student.css'),
         '<!--__SLIDES__-->': slides,
         '/*__JS__*/': read('steps.js') + '\n' + engine_js + '\n' + read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('away.js') + '\n' + read('lessonrun.js') + '\n'
-                      + read('widgets.js') + '\n' + script
+                      + read('quest.js') + '\n' + read('widgets.js') + '\n' + script
                       + '\n    LessonRun.init();\n    renderSlide(1, true);\n'
                       + "    if (!isTeacher) document.getElementById('kbSlot').appendChild(KbLang.badge());\n",
     }.items():

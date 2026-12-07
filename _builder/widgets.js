@@ -69,14 +69,16 @@
     function makeQuiz(id, questions, opts = {}) {
       const root = $id(id);
       root.classList.add('quiz-box');
+      root.dataset.qtask = '1'; delete root.dataset.qdone; // для міні-квесту (quest.js)
       // Завдання на оцінку: одна спроба на кожне питання, «пройти ще раз» — лише в учителя
       const T = LessonRun.begin(id, questions.length, opts, () => makeQuiz(id, questions, opts));
-      if (T === 'locked') return;
+      if (T === 'locked') { root.dataset.qdone = '1'; return; }
       const exam = !!T;
       let i = 0, score = 0;
       function render() {
         if (i >= questions.length) {
           if (T) T.done();
+          root.dataset.qdone = '1';
           const again = !exam || T.teacher;
           root.innerHTML = `<div class="quiz-done"><div style="font-size:3.5rem;">🏆</div>
             <div>${exam ? 'Завдання виконано! Правильних відповідей' : 'Молодці! З першої спроби'}: <b>${score} з ${questions.length}</b></div>
@@ -147,8 +149,9 @@
     // --- Сортування по кошиках: натисни картку, потім кошик ---
     function makeSorter(id, items, buckets, opts = {}) {
       const root = $id(id);
+      root.dataset.qtask = '1'; delete root.dataset.qdone;
       const T = LessonRun.begin(id, items.length, opts, () => makeSorter(id, items, buckets, opts));
-      if (T === 'locked') return;
+      if (T === 'locked') { root.dataset.qdone = '1'; return; }
       const exam = !!T, canRestart = !exam || T.teacher;
       let active = null, placed = 0, firstOk = 0;
       root.innerHTML = `<div class="sort-pool"></div>
@@ -192,6 +195,7 @@
             placed++;
             upd();
             if (placed === items.length) {
+              root.dataset.qdone = '1';
               st.textContent = exam ? `🎉 Готово! З першого разу правильно: ${firstOk} з ${items.length}` : '🎉 Усе розкладено правильно!';
               if (T) T.done();
               launchFireworksBurst(false);
@@ -217,6 +221,7 @@
       const need = spots.filter(s => s.target !== false).length;
       let found = 0;
       root.querySelectorAll('.hotspot').forEach(h => h.remove());
+      root.dataset.qtask = '1'; delete root.dataset.qdone;
       const upd = () => { if (counter) counter.textContent = `${opts.counterText || 'Знайдено'}: ${found} / ${need}`; };
       spots.forEach(s => {
         const b = document.createElement('button');
@@ -236,6 +241,7 @@
           SoundFX.success();
           upd();
           if (found === need) {
+            root.dataset.qdone = '1';
             launchFireworksBurst(false);
             if (opts.onDone) opts.onDone();
           }
@@ -249,6 +255,7 @@
     function buildRiddle(containerId, word, onSolved) {
       const box = $id(containerId);
       box.innerHTML = '';
+      box.dataset.qtask = '1'; delete box.dataset.qdone;
       const letters = word.split('');
       const inputs = [];
       let solved = false;
@@ -265,6 +272,7 @@
             if (inputs[idx + 1]) inputs[idx + 1].focus();
             if (!solved && inputs.every((el, i) => (el.value || '').trim().toUpperCase() === letters[i])) {
               solved = true;
+              box.dataset.qdone = '1';
               SoundFX.success();
               if (onSolved) onSolved();
             }
@@ -284,6 +292,7 @@
       return {
         showAnswer() {
           inputs.forEach((el, i) => { el.value = letters[i]; el.classList.remove('bad'); el.classList.add('ok'); });
+          box.dataset.qdone = '1';
           if (!solved) { solved = true; SoundFX.success(); if (onSolved) onSolved(); }
         }
       };
@@ -397,8 +406,9 @@
     // --- Розстав кроки по порядку: натискай кроки в правильній послідовності ---
     function makeOrder(id, steps, opts = {}) {
       const root = $id(id);
+      root.dataset.qtask = '1'; delete root.dataset.qdone;
       const T = LessonRun.begin(id, steps.length, opts, () => makeOrder(id, steps, opts));
-      if (T === 'locked') return;
+      if (T === 'locked') { root.dataset.qdone = '1'; return; }
       const canRestart = !T || T.teacher;
       let next = 0, miss = false;
       root.innerHTML = `<div class="order-list"></div><div class="sort-pool order-pool" style="margin-top:12px;"></div>
@@ -429,7 +439,7 @@
             b.remove();
             next++;
             upd();
-            if (next === steps.length) { if (T) T.done(); launchFireworksBurst(false); if (opts.onDone) opts.onDone(); }
+            if (next === steps.length) { root.dataset.qdone = '1'; if (T) T.done(); launchFireworksBurst(false); if (opts.onDone) opts.onDone(); }
           } else {
             SoundFX.error();
             miss = true;

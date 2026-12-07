@@ -803,6 +803,7 @@
         init, begin, onState, statePart, finish, openSetup, onResult, sendResult,
         nextVisible, fixSlide, label, progress, summary, grade,
         get noPublish() { return PREVIEW || !!previewing; },
-        get phase() { return phase; }
+        get phase() { return phase; },
+        get run() { return run; }
       };
     })();
