@@ -1,5 +1,5 @@
 {
-  "version": "9e042f1277",
+  "version": "f27d781502",
   "classes": [
     {
       "id": "2-klas",
@@ -64,6 +64,18 @@
           "title": "Комп’ютерна графіка",
           "path": "2-klas/urok-14/",
           "slides": 11
+        },
+        {
+          "num": 15,
+          "title": "Графічні зображення",
+          "path": "2-klas/urok-15/",
+          "slides": 11
+        },
+        {
+          "num": 16,
+          "title": "Графічний редактор",
+          "path": "2-klas/urok-16/",
+          "slides": 10
         }
       ]
     },

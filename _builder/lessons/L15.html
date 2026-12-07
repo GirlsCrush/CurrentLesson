@@ -1,0 +1,362 @@
+<!--META
+{
+  "title": "Урок 15 • Графічні зображення (2 клас НУШ)",
+  "pill": "НУШ • 2 КЛАС",
+  "brand": "Урок 15: Графічні зображення",
+  "emojis": ["🖼️", "📷", "✏️", "📐", "🗺️", "🖨️", "🔺", "⚪", "🚗", "⭐"],
+  "topic": "nush2-urok15-hrafichni-zobrazhennia",
+  "out": "2-klas/urok-15/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .car-svg { width: min(100%, 560px); height: auto; display: block; margin: 0 auto; background: #f8fafc; border: 4px solid #c7d2fe; border-radius: 20px; }
+        .car-svg .part { cursor: pointer; stroke: #1e293b; stroke-width: 4; fill: #fff; transition: fill .2s; }
+        .car-svg .part:hover { fill: #e0e7ff; }
+        .car-svg .part.found { cursor: default; }
+        .shape-legend { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .shape-legend .feedback-pill { font-size: 1.05rem; }
+        .build-wrap { display: grid; grid-template-columns: auto auto; gap: 24px; align-items: center; justify-content: center; }
+        .build-svg { width: 340px; height: 300px; background: #f0f9ff; border: 4px solid #7dd3fc; border-radius: 20px; }
+        .build-svg .slot { fill: none; stroke: #94a3b8; stroke-width: 3; stroke-dasharray: 8 6; }
+        .build-svg .slot.on { stroke-dasharray: none; stroke: #1e293b; }
+        .shape-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .shape-btns .btn { min-width: 150px; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🖼️ Урок 15 • Графічні зображення</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">🖼️ 📷 📐 🗺️</div>
+              <h1 class="hero-title">Графічні зображення</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Малюнки, фотографії, схеми й креслення — навколо нас! Дізнаємося, як їх створюють і з чого вони складаються.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🖼️ Види зображень</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🔺 Графічні об’єкти</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🖨️ Пристрої</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🎨</span><span>Що таке комп’ютерна графіка?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🟥</span><span>З чого складається комп’ютерний малюнок?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🖌️</span><span>Назви програму для малювання</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Відгадай героя мультфільму!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🪵 Дерев’яний хлопчик із довгим носом і золотим ключиком</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 🚁 Живе на даху, має пропелер і дуже любить варення</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Що таке графічні зображення -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖼️ Графічні зображення</span>
+            <h2 class="slide-title">Що називають графічними зображеннями?</h2>
+            <p class="slide-subtitle">Натискай на картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box">🖼️ <b>Малюнки, фотографії, схеми й креслення</b> називають <b>графічними зображеннями</b>.</div>
+          <div class="grid g4">
+            <div class="tile click" onclick="openTile(this)"><div class="em">🎨</div><div class="ttl">Малюнок</div><div class="tap">Натисни 👆</div><div class="why">Малюють олівцями, фарбами, на комп’ютері</div></div>
+            <div class="tile click" onclick="openTile(this)"><div class="em">📷</div><div class="ttl">Фотографія</div><div class="tap">Натисни 👆</div><div class="why">Знімають фотоапаратом чи смартфоном</div></div>
+            <div class="tile click" data-step="1" onclick="openTile(this)"><div class="em">🗺️</div><div class="ttl">Схема</div><div class="tap">Натисни 👆</div><div class="why">Спрощено показує шлях чи будову</div></div>
+            <div class="tile click" data-step="1" onclick="openTile(this)"><div class="em">📐</div><div class="ttl">Креслення</div><div class="tap">Натисни 👆</div><div class="why">Точний малюнок із розмірами — лінійкою й циркулем</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Де використовують -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">👀 Навколо нас</span>
+            <h2 class="slide-title">Де використовують зображення?</h2>
+            <p class="slide-subtitle">Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.8rem;">🏠</div><div style="font-weight:900;font-size:1.4rem;">У повсякденні</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Фото в альбомі, дорожні знаки, малюнки на упаковках і в книжках.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.8rem;">👷</div><div style="font-weight:900;font-size:1.4rem;">У роботі</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Архітектор креслить план будинку, кравчиня — викрійку, лікар дивиться знімок.</div>
+            </div></div>
+            <div class="flip-card" data-step="2" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.8rem;">🎒</div><div style="font-weight:900;font-size:1.4rem;">У навчанні</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Ілюстрації в підручниках, карти, схеми й таблиці.</div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="3">✏️ <b>Ескіз</b> — попередній малюнок, за яким потім створюють якийсь виріб.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Чим створено -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🛠️ Інструменти</span>
+            <h2 class="slide-title">Чим створено зображення?</h2>
+            <p class="slide-subtitle">Обери інструмент, яким найчастіше створюють таке зображення.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="toolQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Графічні об'єкти -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔺 Графічні об’єкти</span>
+            <h2 class="slide-title">З чого складається машинка?</h2>
+            <p class="slide-subtitle">Зображення складаються з <b>графічних об’єктів</b>: ліній, многокутників, кіл. Натискай на кожну частину машинки!</p>
+          </div>
+          <span class="feedback-pill" id="carCount" style="background:#e0e7ff;color:#3730a3;">Знайдено: 0 / 7</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <svg class="car-svg" id="carSvg" viewBox="0 0 560 250">
+            <polygon class="part" data-k="poly" points="150,110 200,50 360,50 410,110"/>
+            <rect class="part" data-k="rect" x="60" y="110" width="440" height="80" rx="6"/>
+            <rect class="part" data-k="rect" x="225" y="65" width="110" height="40" rx="4"/>
+            <polygon class="part" data-k="poly" points="470,125 500,125 500,150 470,150"/>
+            <circle class="part" data-k="circ" cx="150" cy="195" r="38"/>
+            <circle class="part" data-k="circ" cx="410" cy="195" r="38"/>
+            <circle class="part" data-k="circ" cx="85" cy="135" r="12"/>
+          </svg>
+          <div class="shape-legend">
+            <span class="feedback-pill" style="background:#dbeafe;color:#1d4ed8;">▭ Прямокутники: <b id="nRect">0</b> з 2</span>
+            <span class="feedback-pill" style="background:#fce7f3;color:#be185d;">⚪ Кола: <b id="nCirc">0</b> з 3</span>
+            <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">⬠ Многокутники: <b id="nPoly">0</b> з 2</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Пристрої -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖨️ Пристрої</span>
+            <h2 class="slide-title">Як зображення потрапляє в комп’ютер і назад?</h2>
+            <p class="slide-subtitle">Натисни на пристрій, потім — на потрібний кошик.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="devSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Задача -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧮 Запитання і завдання</span>
+            <h2 class="slide-title">Допоможи пану Ворону!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+            <div class="tile"><div class="em">📱</div><div class="ttl">На полиці магазину «Комп’ютерний світ для школярів» залишилося <b>15</b> смартфонів, а продали на <b>2</b> менше. Скільки смартфонів було в магазині?</div><button class="reveal-btn" data-answer="15 − 2 = 13 продали; 15 + 13 = 28 смартфонів" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🔺</div><div class="ttl">Скільки <b>трикутників</b> треба, щоб намалювати ялинку з трьох ярусів і зірочку на верхівці?</div><button class="reveal-btn" data-answer="3 трикутники (зірочка — це не трикутник)" onclick="reveal(this)">Перевірити</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Навколо дерев весело підемо!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.25rem;line-height:1.6;">
+                Навколо дерев весело підемо 🌳🚶,<br>
+                Різні листочки дружно підберемо 🍂.<br>
+                Відразу вгору піднімемо 🙌,<br>
+                А потім їх підкинемо —<br>
+                Нехай собі летять! 🍁
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Склади зображення з фігур -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Практикум</span>
+            <h2 class="slide-title">Склади ескіз будиночка з фігур!</h2>
+            <p class="slide-subtitle">Натискай на фігуру — вона стане на своє місце. Не та фігура — спробуй іншу.</p>
+          </div>
+          <span class="feedback-pill" id="bldCount" style="background:#e0e7ff;color:#3730a3;">Поставлено: 0 / 6</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="build-wrap">
+            <svg class="build-svg" id="bldSvg" viewBox="0 0 340 300"></svg>
+            <div style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+              <div class="shape-btns" id="bldBtns"></div>
+              <button class="btn btn-sm btn-secondary" onclick="bldReset()">🔄 Спочатку</button>
+              <div class="quiz-fb" id="bldFb" style="min-height:1.5em;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🖼️</div><div class="ttl">Що називають графічними зображеннями?</div><button class="reveal-btn" data-answer="Малюнки, фотографії, схеми, креслення" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🔺</div><div class="ttl">З чого складаються зображення?</div><button class="reveal-btn" data-answer="З графічних об’єктів: ліній, многокутників, кіл" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2"><div class="em">🖨️</div><div class="ttl">Чим надрукувати малюнок на папері?</div><button class="reveal-btn" data-answer="Принтером" onclick="reveal(this)">Перевірити</button></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 44. Розмальовки на порталі «Пустунчик»: <a href="http://pustunchik.ua/ua/games/coloring" target="_blank" rel="noopener">відкрити</a>. Мультфільм «Світ чекає на відкриття. Фотографія» — у папці матеріалів уроку. Математичні тренажери GCompris — на вибір учителя.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 2 клас, урок 15 =====
+    const cw = [
+      buildRiddle('cw1', 'БУРАТІНО', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'КАРЛСОН', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeQuiz('toolQuiz', [
+      { emoji: '🏞️', q: 'Фотографія гір', options: ['📷 Фотоапарат', '✏️ Олівці й фарби', '📏 Лінійка й циркуль'], correct: 0, explain: 'Фотографію знімають фотоапаратом або смартфоном.' },
+      { emoji: '📐', q: 'Креслення деталі з розмірами', options: ['📷 Фотоапарат', '✏️ Олівці й фарби', '📏 Лінійка й циркуль'], correct: 2, explain: 'Креслення роблять точно — лінійкою й циркулем.' },
+      { emoji: '🌻', q: 'Малюнок «Соняшники» на уроці мистецтва', options: ['📷 Фотоапарат', '✏️ Олівці й фарби', '📏 Лінійка й циркуль'], correct: 1, explain: 'Малюнок створюють олівцями, фарбами чи на комп’ютері.' },
+      { emoji: '🤳', q: 'Селфі з другом', options: ['📷 Камера смартфона', '✏️ Олівці й фарби', '📏 Лінійка й циркуль'], correct: 0, explain: 'Селфі — це теж фотографія.' }
+    ], { big: true, label: 'Завдання' });
+
+    // ---- Машинка з графічних об'єктів ----
+    (() => {
+      const parts = [...document.querySelectorAll('#carSvg .part')];
+      const COL = { rect: '#93c5fd', circ: '#f9a8d4', poly: '#fde68a' };
+      const N = { rect: 0, circ: 0, poly: 0 };
+      const ID = { rect: 'nRect', circ: 'nCirc', poly: 'nPoly' };
+      let found = 0;
+      parts.forEach(p => p.addEventListener('click', () => {
+        if (p.classList.contains('found')) return;
+        p.classList.add('found');
+        p.style.fill = COL[p.dataset.k];
+        N[p.dataset.k]++;
+        $id(ID[p.dataset.k]).textContent = N[p.dataset.k];
+        found++;
+        $id('carCount').textContent = `Знайдено: ${found} / ${parts.length}`;
+        SoundFX.pop();
+        if (found === parts.length) { SoundFX.success(); launchFireworksBurst(false); }
+      }));
+    })();
+
+    makeSorter('devSorter', [
+      { t: '🖨️ Сканер', b: 'in' }, { t: '📷 Цифровий фотоапарат', b: 'in' }, { t: '📱 Камера смартфона', b: 'in' }, { t: '🎥 Вебкамера', b: 'in' },
+      { t: '🖨️ Принтер', b: 'out' }, { t: '🖥️ Монітор', b: 'out' }, { t: '📽️ Проєктор', b: 'out' }
+    ], [
+      { id: 'in', label: '⬇️ Вводять зображення в комп’ютер', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'out', label: '⬆️ Показують чи друкують зображення', bg: '#fff7ed', border: '#fb923c', color: '#c2410c' }
+    ]);
+
+    // ---- Будиночок з фігур ----
+    const BLD = [
+      { k: 'rect', lbl: '▭ Квадрат-стіна', svg: '<rect x="70" y="140" width="150" height="120"/>', col: '#fde68a' },
+      { k: 'tri', lbl: '🔺 Трикутник-дах', svg: '<polygon points="55,142 145,60 235,142"/>', col: '#f87171' },
+      { k: 'win', lbl: '◻️ Квадратик-вікно', svg: '<rect x="90" y="165" width="45" height="40"/>', col: '#7dd3fc' },
+      { k: 'door', lbl: '▯ Прямокутник-двері', svg: '<rect x="160" y="190" width="40" height="70"/>', col: '#a16207' },
+      { k: 'sun', lbl: '⚪ Коло-сонце', svg: '<circle cx="285" cy="55" r="32"/>', col: '#facc15' },
+      { k: 'line', lbl: '➖ Лінія-земля', svg: '<line x1="10" y1="262" x2="330" y2="262"/>', col: '#16a34a' }
+    ];
+    let bldNext = 0, bldDone = false;
+    function bldDraw() {
+      const svg = $id('bldSvg');
+      svg.innerHTML = BLD.map((s, i) => s.svg.replace('/>', ` class="slot${i < bldNext ? ' on' : ''}" style="${i < bldNext ? (s.k === 'line' ? 'stroke:' + s.col + ';stroke-width:6' : 'fill:' + s.col) : ''}"/>`)).join('');
+      $id('bldCount').textContent = `Поставлено: ${bldNext} / ${BLD.length}`;
+    }
+    function bldReset() { bldNext = 0; SoundFX.click(); $id('bldFb').className = 'quiz-fb'; $id('bldFb').textContent = ''; bldDraw(); }
+    (() => {
+      const box = $id('bldBtns');
+      shuffleArr(BLD.map((s, i) => ({ s, i }))).forEach(({ s, i }) => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-secondary';
+        b.textContent = s.lbl;
+        b.onclick = () => {
+          const fb = $id('bldFb');
+          if (bldNext >= BLD.length) return;
+          if (i !== bldNext) {
+            SoundFX.error();
+            b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 420);
+            fb.className = 'quiz-fb bad';
+            fb.textContent = `🤔 Зараз потрібна інша фігура. Підказка: ${BLD[bldNext].lbl.split(' ').slice(1).join(' ')}`;
+            return;
+          }
+          bldNext++;
+          SoundFX.pop();
+          fb.className = 'quiz-fb'; fb.textContent = '';
+          bldDraw();
+          if (bldNext === BLD.length) {
+            fb.className = 'quiz-fb ok';
+            fb.textContent = '🏠 Ескіз будиночка готовий!';
+            SoundFX.success();
+            if (!bldDone) { bldDone = true; launchFireworksBurst(false); }
+          }
+        };
+        box.appendChild(b);
+      });
+      bldDraw();
+    })();
