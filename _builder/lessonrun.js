@@ -294,16 +294,17 @@
          фокус або сторінку сховано. Один вихід = одне порушення; повернувся — можна рахувати наступний.
          Лічильник — у localStorage (на проведення), перезавантаження сторінки його не стирає. */
       const awayKey = () => 'lr_away_' + LESSON_TOPIC + '_' + run;
-      const awayRec = () => (run ? jget(awayKey(), { n: 0, u: 0 }) : { n: 0, u: 0 });
+      // n — виходи, що ведуть до блокування; t — усі виходи за урок (для таблиці вчителя)
+      const awayRec = () => (run && jget(awayKey(), null)) || { n: 0, u: 0, t: 0 };
       const isBlocked = () => !isTeacher && awayRec().n > AWAY_LIMIT;
       let seenWarn = 0;
-      // Учитель зняв блокування: заблокованим лічильник обнуляється, попередження інших лишаються
+      // Учитель зняв блокування: запасних спроб не лишається — наступний вихід блокує знову
       function applyUnblock() {
         if (!run) return false;
         const r = awayRec();
         if (r.u === unblock) return false;
         const was = r.n > AWAY_LIMIT;
-        if (was) { r.n = 0; seenWarn = 0; }
+        if (was) { r.n = AWAY_LIMIT; seenWarn = 0; }
         r.u = unblock;
         jset(awayKey(), r);
         return true;
@@ -312,6 +313,7 @@
         if (isTeacher) return;
         const n = awayRec().n;
         const live = phase === 'live' && !!run;
+        AwayGuard.badge(live && guard ? n : 0);
         if (live && n > AWAY_LIMIT) AwayGuard.show(n);
         else if (live && guard && n > seenWarn) AwayGuard.show(n, () => { seenWarn = n; });
         else AwayGuard.hide();
@@ -320,9 +322,10 @@
         // Слайд із практичною роботою (підказка .teacher-note): учні мають право перейти в іншу програму
         const onPractice = () => !!(slides[currentSlide - 1] && slides[currentSlide - 1].querySelector('.teacher-note'));
         AwayGuard.watch(() => {
-          if (!guard || phase !== 'live' || !run || run === 'preview' || isBlocked() || onPractice()) return;
+          if (!guard || phase !== 'live' || !run || run === 'preview' || onPractice()) return;
           const r = awayRec();
-          r.n++;
+          r.t = (r.t || 0) + 1;
+          if (r.n <= AWAY_LIMIT) r.n++;
           r.u = unblock;
           jset(awayKey(), r);
           drawGuard();
@@ -367,7 +370,7 @@
         if (isTeacher || !run || run === 'preview') return;
         const s = summary();
         const payload = { run, id: devId, name: StudentID.get(), got: s.got, max: s.max, done: phase === 'done',
-          rows: s.rows.map(r => [r.got, r.max, r.done ? 1 : 0]), away: awayRec().n, blocked: !!s.blocked, u: unblock };
+          rows: s.rows.map(r => [r.got, r.max, r.done ? 1 : 0]), away: awayRec().t || 0, blocked: !!s.blocked, u: unblock };
         const key = JSON.stringify(payload);
         if (!force && key === lastSent) return;
         lastSent = key;
@@ -417,17 +420,16 @@
         if (!box) return;
         const list = resultRows();
         const head = PRIMARY
-          ? '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка НУШ</th><th>З 12</th>'
-          : '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка (з 12)</th><th>Рівень</th>';
+          ? '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка НУШ</th><th>З 12</th><th>Виходів з уроку</th>'
+          : '<th>№</th><th>Ім’я учня</th><th>Бали</th><th>Оцінка (з 12)</th><th>Рівень</th><th>Виходів з уроку</th>';
         const body = list.map((r, i) => {
           const G = r.grade;
           const nm = r.name ? esc(r.name) : '<i class="lr-noname">(без імені)</i>';
           const st = r.done ? '' : ' <span title="Учень ще не отримав підсумок — можливо, сторінка закрита">⏳</span>';
           const main = G ? (PRIMARY ? `<span class="lr-chip lv-${G.code}">${LV_EMOJI[G.code]} ${G.name}</span>` : `<b class="lr-big12">${G.g}</b>`) : '—';
           const extra = G ? (PRIMARY ? `${G.g}` : `<span class="lr-chip lv-${G.code}">${G.name}</span>`) : '—';
-          const bad = r.blocked ? ' <span class="lr-chip lr-blocked">🚫 заблоковано</span>'
-            : r.away ? ` <span title="Скільки разів виходив(-ла) з уроку">⚠️ ${r.away}</span>` : '';
-          return `<tr><td>${i + 1}</td><td class="lr-tname">${nm}${st}${bad}</td><td>${r.got} з ${r.max}</td><td>${main}</td><td>${extra}</td></tr>`;
+          const bad = r.blocked ? ' <span class="lr-chip lr-blocked">🚫 заблоковано</span>' : '';
+          return `<tr><td>${i + 1}</td><td class="lr-tname">${nm}${st}${bad}</td><td>${r.got} з ${r.max}</td><td>${main}</td><td>${extra}</td><td>${r.away ? `<b class="lr-count-cell">⚠️ ${r.away}</b>` : '0'}</td></tr>`;
         }).join('');
         box.innerHTML = `<div class="lr-res-head"><h3>📋 Оцінки учнів: ${list.length}</h3>
             <div class="lr-actions">

@@ -132,4 +132,5 @@
 
     /* Виходи з вікна уроку (вікна попередження — в away.js) */
     .lr-count { color: #b91c1c !important; font-weight: 900 !important; font-size: 1.4rem !important; }
+    .lr-count-cell { color: #b91c1c; font-size: 1.15rem; }
     .lr-blocked { background: #dc2626; font-size: .8rem; }

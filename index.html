@@ -832,6 +832,7 @@
       let w = null;
       try { w = document.getElementById('teacherFrame').contentWindow; } catch (e) {}
       if (w && w.LessonRun && typeof w.LessonRun.finish === 'function') { w.LessonRun.finish(true); return; }
+      if (w && w.legacyExits) alert(w.legacyExits()); // старий урок: виходи учнів перед закриттям
       endLesson();
     }
 

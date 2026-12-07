@@ -56,6 +56,13 @@
           #lrGuard { position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; padding: 16px;
             background: rgba(153, 27, 27, .95); }
           #lrGuard.open { display: flex; }
+          body.aw-side .app-shell { padding-right: 110px !important; }
+          body.aw-side section.slide.aw-fit { zoom: .96; }
+          #awSide { position: fixed; right: 5px; top: 50%; transform: translateY(-50%); z-index: 800; width: 102px; pointer-events: none;
+            background: #fef2f2; border: 4px solid #dc2626; border-radius: 18px; padding: 8px 3px; text-align: center; color: #991b1b;
+            font-weight: 800; font-size: .76rem; line-height: 1.25; box-shadow: 0 8px 22px rgba(220, 38, 38, .3); }
+          .aw-side-ico { font-size: 1.8rem; }
+          .aw-side-num { font-size: 3rem; font-weight: 900; line-height: 1; color: #dc2626; }
           .aw-card { background: #fff; border: 5px solid #dc2626; border-radius: 28px; padding: 22px 26px; max-width: 720px; width: 100%;
             max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
           .aw-card h2 { margin: 0; font-weight: 900; color: #b91c1c; font-size: clamp(1.4rem, 2.6vw, 2rem); }
@@ -73,6 +80,28 @@
         Array.from(document.body.children).forEach(el => {
           if (el !== box && !el.inert) { el.inert = true; frozen.push(el); }
         });
+      }
+      // Постійне попередження збоку: скільки виходів лишилося до блокування (n = 0 або вже заблоковано — немає)
+      let side = null, fitTimer = 0;
+      // Трохи зменшуємо ЛИШЕ той слайд, який поруч із попередженням не вміщається: масштаб усіх
+      // слайдів заважав би вправам із перетягуванням мишею
+      function fit() {
+        const s = document.querySelector('section.slide.active');
+        if (!s || s.classList.contains('aw-fit') || s.querySelector('canvas')) return;
+        const b = s.querySelector('.slide-body') || s;
+        if (Math.max(s.scrollHeight - s.clientHeight, b.scrollHeight - b.clientHeight) > 2) s.classList.add('aw-fit');
+      }
+      function badge(n) {
+        const on = n > 0 && n <= LIMIT;
+        document.body.classList.toggle('aw-side', on);
+        clearInterval(fitTimer);
+        if (on) fitTimer = setInterval(fit, 400);
+        if (!on) { if (side) side.remove(); side = null; return; }
+        style();
+        if (!side) { side = document.createElement('div'); side.id = 'awSide'; document.body.appendChild(side); }
+        const left = LIMIT + 1 - n;
+        side.innerHTML = `<div class="aw-side-ico">⚠️</div><div>Ще</div><div class="aw-side-num">${left}</div>
+          <div>${left === 1 ? 'вихід' : left < 5 ? 'виходи' : 'виходів'} з уроку —</div><div><b>і комп’ютер заблоковано!</b></div>`;
       }
       function hide() {
         freeze(false);
@@ -105,5 +134,5 @@
         box.classList.add('open');
       }
 
-      return { LIMIT, watch, show, hide };
+      return { LIMIT, watch, show, hide, badge };
     })();
