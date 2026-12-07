@@ -65,6 +65,28 @@
       }
     }
 
+    // --- Завдання на оцінку: під завданням — перелік того, що було обрано невірно ---
+    // Елемент, поставлений правильно лише з другої спроби, стає зеленим (бал за нього не дається),
+    // а помилка записується сюди: «“Мишка” → “Програми” — невірно».
+    function errList(root) {
+      const box = document.createElement('div');
+      box.className = 'lr-errs';
+      box.hidden = true;
+      box.innerHTML = '<b>❌ Обрано невірно:</b> <span></span>';
+      root.appendChild(box);
+      const seen = new Set();
+      return (text) => {
+        if (seen.has(text)) return;
+        seen.add(text);
+        const it = document.createElement('span');
+        it.className = 'lr-err';
+        it.textContent = text;
+        box.querySelector('span').appendChild(it);
+        box.hidden = false;
+      };
+    }
+    const plain = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+
     // --- Вікторина з одним правильним варіантом ---
     function makeQuiz(id, questions, opts = {}) {
       const root = $id(id);
@@ -75,6 +97,7 @@
       if (T === 'locked') { root.dataset.qdone = '1'; return; }
       const exam = !!T;
       let i = 0, score = 0;
+      const wrongs = [];
       function render() {
         if (i >= questions.length) {
           if (T) T.done();
@@ -83,6 +106,10 @@
           root.innerHTML = `<div class="quiz-done"><div style="font-size:3.5rem;">🏆</div>
             <div>${exam ? 'Завдання виконано! Правильних відповідей' : 'Молодці! З першої спроби'}: <b>${score} з ${questions.length}</b></div>
             ${again ? '<button class="btn btn-secondary">🔄 Пройти ще раз</button>' : ''}</div>`;
+          if (exam && wrongs.length) {
+            const add = errList(root.querySelector('.quiz-done'));
+            wrongs.forEach(add);
+          }
           if (again) root.querySelector('button').onclick = () => { SoundFX.click(); makeQuiz(id, questions, opts); };
           launchFireworksBurst(false);
           return;
@@ -108,7 +135,10 @@
               locked = true;
               const ok = k === q.correct;
               box.querySelectorAll('.opt-btn').forEach((x, kk) => { x.disabled = true; if (kk === q.correct) x.classList.add('correct'); });
-              if (ok) { score++; SoundFX.success(); } else { b.classList.add('wrong'); SoundFX.error(); }
+              if (ok) { score++; SoundFX.success(); } else {
+                b.classList.add('wrong'); SoundFX.error();
+                wrongs.push(`${opts.label || 'Питання'} ${i + 1}: «${plain(b)}»`);
+              }
               T.point(ok);
               fb.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
               fb.innerHTML = (ok ? '✅ ' + (q.explain || 'Правильно!') : '❌ Неправильно. Правильну відповідь позначено зеленим.') + '<br>';
@@ -162,6 +192,7 @@
       const st = root.querySelector('.st');
       if (canRestart) root.querySelector('.sort-status button').onclick = () => { SoundFX.click(); makeSorter(id, items, buckets, opts); };
       const upd = () => { st.textContent = `Розкладено: ${placed} з ${items.length}`; };
+      const addErr = exam ? errList(root) : null;
       shuffleArr(items).forEach(it => {
         const b = document.createElement('button');
         b.className = 'word-chip';
@@ -204,6 +235,7 @@
             SoundFX.error();
             const a = active;
             if (T && !a.dataset.miss) { a.dataset.miss = '1'; a.classList.add('missed'); T.point(false); }
+            if (addErr) addErr(`«${plain(a)}» → «${plain(d.querySelector('.bucket-title'))}»`);
             a.classList.add('shake');
             setTimeout(() => a.classList.remove('shake'), 420);
           }
@@ -418,6 +450,7 @@
       const st = root.querySelector('.st');
       if (canRestart) root.querySelector('.sort-status button').onclick = () => { SoundFX.click(); makeOrder(id, steps, opts); };
       const upd = () => { st.textContent = next < steps.length ? `Який крок №${next + 1}? Натисни на нього!` : '🎉 Усе по порядку!'; };
+      const addErr = T ? errList(root) : null;
       steps.forEach((t, i) => {
         const slot = document.createElement('div');
         slot.className = 'order-slot';
@@ -443,6 +476,7 @@
           } else {
             SoundFX.error();
             miss = true;
+            if (addErr) addErr(`крок №${next + 1}: «${plain(b)}»`);
             b.classList.add('shake');
             setTimeout(() => b.classList.remove('shake'), 420);
           }

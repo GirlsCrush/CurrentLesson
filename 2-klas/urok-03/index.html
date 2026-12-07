@@ -1081,7 +1081,12 @@
     .test-locked { text-align: center; padding: 18px; font-weight: 800; font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: #065f46;
       background: #ecfdf5; border: 3px solid #6ee7b7; border-radius: 20px; }
     .test-locked-note { font-size: .9rem; color: #64748b; margin-top: 6px; }
-    .word-chip.missed.placed { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+    /* Поставлене правильно з другої спроби — зелене, як усі; помилки — переліком під завданням */
+    .lr-errs { margin-top: 8px; padding: 6px 12px; border-radius: 12px; background: #fff1f2; border: 2px solid #fda4af;
+      color: #9f1239; font-weight: 700; font-size: .92rem; line-height: 1.5; text-align: left; max-height: 7.2em; overflow-y: auto; }
+    .lr-errs[hidden] { display: none; }
+    .lr-err { display: inline-block; margin-right: 10px; }
+    .lr-err:not(:last-child)::after { content: ';'; }
     .quiz-box .opt-btn.correct:disabled { opacity: 1; color: #fff; background: #10b981; border-color: #059669; }
     .quiz-box .opt-btn.wrong:disabled { color: #be123c; }
     .quiz-box .opt-btn:disabled:not(.correct):not(.wrong) { opacity: .55; }
@@ -1130,7 +1135,6 @@
     .lr-row.lr-total { background: #eef2ff; color: #312e81; }
     .lr-scale { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
     .lr-scale span { color: #fff; font-weight: 900; font-size: .85rem; padding: 4px 10px; border-radius: 999px; }
-    .order-slot.missed { border-color: #f43f5e !important; background: #ffe4e6 !important; }
 
     /* Оцінка НУШ, таблиця балів */
     .lr-grade-cap { font-size: 1rem; font-weight: 900; text-transform: uppercase; letter-spacing: .5px; opacity: .9; }
@@ -4240,6 +4244,28 @@
       }
     }
 
+    // --- Завдання на оцінку: під завданням — перелік того, що було обрано невірно ---
+    // Елемент, поставлений правильно лише з другої спроби, стає зеленим (бал за нього не дається),
+    // а помилка записується сюди: «“Мишка” → “Програми” — невірно».
+    function errList(root) {
+      const box = document.createElement('div');
+      box.className = 'lr-errs';
+      box.hidden = true;
+      box.innerHTML = '<b>❌ Обрано невірно:</b> <span></span>';
+      root.appendChild(box);
+      const seen = new Set();
+      return (text) => {
+        if (seen.has(text)) return;
+        seen.add(text);
+        const it = document.createElement('span');
+        it.className = 'lr-err';
+        it.textContent = text;
+        box.querySelector('span').appendChild(it);
+        box.hidden = false;
+      };
+    }
+    const plain = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim();
+
     // --- Вікторина з одним правильним варіантом ---
     function makeQuiz(id, questions, opts = {}) {
       const root = $id(id);
@@ -4250,6 +4276,7 @@
       if (T === 'locked') { root.dataset.qdone = '1'; return; }
       const exam = !!T;
       let i = 0, score = 0;
+      const wrongs = [];
       function render() {
         if (i >= questions.length) {
           if (T) T.done();
@@ -4258,6 +4285,10 @@
           root.innerHTML = `<div class="quiz-done"><div style="font-size:3.5rem;">🏆</div>
             <div>${exam ? 'Завдання виконано! Правильних відповідей' : 'Молодці! З першої спроби'}: <b>${score} з ${questions.length}</b></div>
             ${again ? '<button class="btn btn-secondary">🔄 Пройти ще раз</button>' : ''}</div>`;
+          if (exam && wrongs.length) {
+            const add = errList(root.querySelector('.quiz-done'));
+            wrongs.forEach(add);
+          }
           if (again) root.querySelector('button').onclick = () => { SoundFX.click(); makeQuiz(id, questions, opts); };
           launchFireworksBurst(false);
           return;
@@ -4283,7 +4314,10 @@
               locked = true;
               const ok = k === q.correct;
               box.querySelectorAll('.opt-btn').forEach((x, kk) => { x.disabled = true; if (kk === q.correct) x.classList.add('correct'); });
-              if (ok) { score++; SoundFX.success(); } else { b.classList.add('wrong'); SoundFX.error(); }
+              if (ok) { score++; SoundFX.success(); } else {
+                b.classList.add('wrong'); SoundFX.error();
+                wrongs.push(`${opts.label || 'Питання'} ${i + 1}: «${plain(b)}»`);
+              }
               T.point(ok);
               fb.className = 'quiz-fb ' + (ok ? 'ok' : 'bad');
               fb.innerHTML = (ok ? '✅ ' + (q.explain || 'Правильно!') : '❌ Неправильно. Правильну відповідь позначено зеленим.') + '<br>';
@@ -4337,6 +4371,7 @@
       const st = root.querySelector('.st');
       if (canRestart) root.querySelector('.sort-status button').onclick = () => { SoundFX.click(); makeSorter(id, items, buckets, opts); };
       const upd = () => { st.textContent = `Розкладено: ${placed} з ${items.length}`; };
+      const addErr = exam ? errList(root) : null;
       shuffleArr(items).forEach(it => {
         const b = document.createElement('button');
         b.className = 'word-chip';
@@ -4379,6 +4414,7 @@
             SoundFX.error();
             const a = active;
             if (T && !a.dataset.miss) { a.dataset.miss = '1'; a.classList.add('missed'); T.point(false); }
+            if (addErr) addErr(`«${plain(a)}» → «${plain(d.querySelector('.bucket-title'))}»`);
             a.classList.add('shake');
             setTimeout(() => a.classList.remove('shake'), 420);
           }
@@ -4593,6 +4629,7 @@
       const st = root.querySelector('.st');
       if (canRestart) root.querySelector('.sort-status button').onclick = () => { SoundFX.click(); makeOrder(id, steps, opts); };
       const upd = () => { st.textContent = next < steps.length ? `Який крок №${next + 1}? Натисни на нього!` : '🎉 Усе по порядку!'; };
+      const addErr = T ? errList(root) : null;
       steps.forEach((t, i) => {
         const slot = document.createElement('div');
         slot.className = 'order-slot';
@@ -4618,6 +4655,7 @@
           } else {
             SoundFX.error();
             miss = true;
+            if (addErr) addErr(`крок №${next + 1}: «${plain(b)}»`);
             b.classList.add('shake');
             setTimeout(() => b.classList.remove('shake'), 420);
           }
