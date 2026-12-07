@@ -152,13 +152,6 @@
         try { window.dispatchEvent(new Event('student-name')); } catch (e) {}
       }
       function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
-      // Фізична клавіша → літера української розкладки (ЙЦУКЕН)
-      const UA_KEYS = {
-        KeyQ: 'й', KeyW: 'ц', KeyE: 'у', KeyR: 'к', KeyT: 'е', KeyY: 'н', KeyU: 'г', KeyI: 'ш', KeyO: 'щ', KeyP: 'з',
-        BracketLeft: 'х', BracketRight: 'ї', KeyA: 'ф', KeyS: 'і', KeyD: 'в', KeyF: 'а', KeyG: 'п', KeyH: 'р',
-        KeyJ: 'о', KeyK: 'л', KeyL: 'д', Semicolon: 'ж', Quote: 'є', KeyZ: 'я', KeyX: 'ч', KeyC: 'с', KeyV: 'м',
-        KeyB: 'и', KeyN: 'т', KeyM: 'ь', Comma: 'б', Period: 'ю', Backquote: 'ʼ'
-      };
       const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
       // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
@@ -180,7 +173,7 @@
           <h2>Як тебе звати?</h2>
           <p>Напиши своє <b>ім’я та прізвище</b> українською.</p>
           <div class="sid-lang"></div>
-          <input class="sid-input" type="text" maxlength="40" placeholder="Наприклад: Оксана Петренко" value="${esc(name)}" />
+          <input class="sid-input" type="text" data-lang="uk" maxlength="40" placeholder="Наприклад: Оксана Петренко" value="${esc(name)}" />
           <div class="sid-msg"></div>
           <div class="sid-hint" hidden>💡 Клавіатура зараз не українська, але в цьому полі літери все одно будуть українські.</div>
           <button type="submit" class="btn btn-primary sid-go">✅ Готово</button></form>`;
@@ -201,20 +194,10 @@
           return true;
         };
         inp.addEventListener('input', check);
-        // Поле імені завжди пише українською: за фізичною клавішею (e.code) ставимо літеру
-        // з української розкладки, навіть якщо в системі увімкнено ENG чи РУС.
-        inp.addEventListener('keydown', (e) => {
-          if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
-          const ua = UA_KEYS[e.code];
-          if (!ua || !e.key || e.key.length !== 1) return;
-          const caps = e.getModifierState && e.getModifierState('CapsLock');
-          const ch = (e.shiftKey !== !!caps) ? ua.toUpperCase() : ua;
-          if (e.key === ch) return;           // і так українська — нічого не робимо
-          e.preventDefault();
-          if (inp.value.length >= 40 && inp.selectionStart === inp.selectionEnd) return;
-          inp.setRangeText(ch, inp.selectionStart, inp.selectionEnd, 'end');
-          inp.dispatchEvent(new Event('input', { bubbles: true }));
-          if (!/^[а-яіїєґʼ]$/i.test(e.key)) hint.hidden = false;
+        // Поле імені завжди пише українською (InputLang, data-lang="uk"); якщо мова в системі
+        // не українська — показуємо спокійну підказку
+        inp.addEventListener('input-lang-remap', (e) => {
+          if (!/^[а-яіїєґʼ']$/i.test(e.detail.typed)) hint.hidden = false;
         });
         f.onsubmit = (e) => {
           e.preventDefault();
