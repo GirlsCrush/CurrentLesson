@@ -1200,6 +1200,15 @@
     .lr-how summary { cursor: pointer; font-weight: 800; color: #6366f1; margin-bottom: 8px; }
     .lr-how > * + * { margin-top: 8px; }
 
+    /* Виходи з вікна уроку: червоне попередження й блокування */
+    #lrGuard { z-index: 1500; background: rgba(153, 27, 27, .95); }
+    .lr-card.lr-alarm { border: 5px solid #dc2626; max-width: 720px; }
+    .lr-alarm h2 { color: #b91c1c; }
+    .lr-alarm p { font-size: 1.2rem; }
+    .lr-count { color: #b91c1c !important; font-weight: 900 !important; font-size: 1.4rem !important; }
+    .lr-ok.btn { min-height: 64px; font-size: 1.3rem; padding: 14px 30px; background: #dc2626; color: #fff; box-shadow: 0 6px 0 #991b1b; }
+    .lr-blocked { background: #dc2626; font-size: .8rem; }
+
     /* ===== Учень: ім’я та мова клавіатури ===== */
     .kb-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 12px; font-family: inherit;
       font-weight: 900; font-size: .95rem; border: 2.5px solid; cursor: pointer; line-height: 1.1; white-space: nowrap; }
@@ -3008,6 +3017,8 @@
          hidden   — номери слайдів, які вчитель прибрав
          ungraded — id завдань, які вчитель не зараховує в оцінку
          resets   — {id завдання: n} — учитель дозволив «почати знову» всім учням
+         guard    — чи рахувати виходи учня з вікна уроку
+         unblock  — n: учитель n разів зняв блокування з усіх заблокованих
        Відповіді учня зберігаються лише в його браузері (localStorage) і
        переживають перезавантаження сторінки — тест не можна перепройти.
        ===================================================================== */
@@ -3023,6 +3034,8 @@
       let previewing = 0, prevBack = null, prevStart = false; // попередній перегляд слайда в підготовці
       const tests = new Map(); // id -> { id, max, rebuild, slide }
       let shownResultFor = '';
+      const AWAY_LIMIT = 3;             // стільки виходів з уроку дозволено; наступний — блокування
+      let guard = false, unblock = 0;   // учень отримує зі стану вчителя
 
       const jget = (k, fb) => { try { const v = JSON.parse(safeStorageGet(k, 'null')); return v == null ? fb : v; } catch (e) { return fb; } };
       const jset = (k, v) => safeStorageSet(k, JSON.stringify(v));
@@ -3239,17 +3252,18 @@
           got += g;
           max += t.max;
         });
+        if (isBlocked()) return { rows, got, max, grade: grade(0, 1), blocked: true }; // бали справжні — знадобляться після розблокування
         return { rows, got, max, grade: grade(got, max) };
       }
 
       /* ---------- Стан для синхронізації ---------- */
       function statePart() {
-        return { run, phase, hidden: hidden.slice(), ungraded: ungraded.slice(), resets: Object.assign({}, resets) };
+        return { run, phase, hidden: hidden.slice(), ungraded: ungraded.slice(), resets: Object.assign({}, resets), guard, unblock };
       }
       function saveT() {
         if (!isTeacher || PREVIEW) return;
-        jset(KEY_T, { run, phase, hidden, ungraded, resets, ts: Date.now() });
-        jset(KEY_PREF, { hidden, ungraded });
+        jset(KEY_T, { run, phase, hidden, ungraded, resets, guard, unblock, ts: Date.now() });
+        jset(KEY_PREF, { hidden, ungraded, guard });
       }
 
       function onState(d) {
@@ -3276,8 +3290,126 @@
         }
         if (all) tests.forEach(t => rebuild(t.id));
         else changed.forEach(id => { if (!isHidden((tests.get(id) || {}).slide)) rebuild(id); });
+        guard = !!d.guard;
+        unblock = +d.unblock || 0;
+        const lifted = applyUnblock();
         if (typeof d.phase === 'string') setPhase(d.phase);
-        if (all || changed.size) sendResult(true);
+        if (all || changed.size || lifted) sendResult(true);
+      }
+
+      /* ---------- Виходи з вікна уроку (учень) ----------
+         Клавіші Win, Alt+Tab тощо забирає сама Windows, тому рахуємо наслідок: вікно уроку втратило
+         фокус або сторінку сховано. Один вихід = одне порушення; повернувся — можна рахувати наступний.
+         Лічильник — у localStorage (на проведення), перезавантаження сторінки його не стирає. */
+      const awayKey = () => 'lr_away_' + LESSON_TOPIC + '_' + run;
+      const awayRec = () => (run ? jget(awayKey(), { n: 0, u: 0 }) : { n: 0, u: 0 });
+      const isBlocked = () => !isTeacher && awayRec().n > AWAY_LIMIT;
+      let seenWarn = 0;
+      // Учитель зняв блокування: заблокованим лічильник обнуляється, попередження інших лишаються
+      function applyUnblock() {
+        if (!run) return false;
+        const r = awayRec();
+        if (r.u === unblock) return false;
+        const was = r.n > AWAY_LIMIT;
+        if (was) { r.n = 0; seenWarn = 0; }
+        r.u = unblock;
+        jset(awayKey(), r);
+        return true;
+      }
+      function drawGuard() {
+        if (isTeacher) return;
+        const n = awayRec().n;
+        const blocked = n > AWAY_LIMIT;
+        const live = phase === 'live' && !!run;
+        const shell = document.querySelector('.app-shell');
+        if (shell) shell.inert = live && blocked;
+        if (live && blocked) {
+          const o = overlay('lrGuard');
+          o.innerHTML = `<div class="lr-card lr-center lr-alarm">
+            <div class="lr-big">🚫</div>
+            <h2>Тебе заблоковано на цьому уроці</h2>
+            <p>Ти виходив(-ла) з вікна уроку більше ${AWAY_LIMIT} разів.</p>
+            <p>Брати участь в уроці більше не можна. Твоя оцінка — <b>найнижча (1 бал)</b>.</p>
+            <p class="lr-muted">Зняти блокування може тільки вчитель.</p></div>`;
+          o.classList.add('open');
+        } else if (live && guard && n > seenWarn) {
+          const o = overlay('lrGuard');
+          o.innerHTML = `<div class="lr-card lr-center lr-alarm">
+            <div class="lr-big">⚠️</div>
+            <h2>Не виходь з уроку!</h2>
+            <p>Не натискай клавішу <b>Win</b>, <b>Alt + Tab</b> і не відкривай інші вікна.</p>
+            <p class="lr-count">Попередження ${n} з ${AWAY_LIMIT}</p>
+            <p>${n >= AWAY_LIMIT ? '<b>Це останнє попередження!</b> Ще один вихід —' : `Якщо вийдеш більше ${AWAY_LIMIT} разів —`}
+              ти не зможеш брати участь в уроці й отримаєш <b>найнижчу оцінку</b>.</p>
+            <button class="btn lr-ok" type="button">Зрозуміло, більше не буду</button></div>`;
+          o.querySelector('.lr-ok').onclick = () => { seenWarn = n; closeOverlay('lrGuard'); };
+          o.classList.add('open');
+        } else closeOverlay('lrGuard');
+      }
+      if (!isTeacher) {
+        // Урок зазвичай відкрито в рамці головної сторінки: фокус на ній — теж «в уроці»
+        let topWin = window;
+        try { if (window.top.document) topWin = window.top; } catch (e) {}
+        let away = true;        // рахуємо лише вихід ПІСЛЯ того, як вікно вже було активним
+        let graceUntil = 0;     // посилання чи кнопка самого уроку відкриває інше вікно — це не порушення
+        const look = () => {
+          let focused = document.hasFocus();
+          try { focused = focused || topWin.document.hasFocus(); } catch (e) {}
+          const gone = !focused || topWin.document.visibilityState === 'hidden';
+          if (!gone) { away = false; return; }
+          if (away) return;
+          away = true;
+          if (!guard || phase !== 'live' || !run || run === 'preview' || Date.now() < graceUntil || isBlocked() || onPractice()) return;
+          const r = awayRec();
+          r.n++;
+          r.u = unblock;
+          jset(awayKey(), r);
+          drawGuard();
+          sendResult(true);
+        };
+        // Слайд із практичною роботою (підказка .teacher-note): учні мають право перейти в іншу програму
+        const onPractice = () => !!(slides[currentSlide - 1] && slides[currentSlide - 1].querySelector('.teacher-note'));
+        const check = () => setTimeout(look, 150);
+        const wins = topWin === window ? [window] : [window, topWin];
+        wins.forEach(w => {
+          w.addEventListener('blur', check);
+          w.addEventListener('focus', check);
+          w.document.addEventListener('visibilitychange', check);
+        });
+        const timer = setInterval(look, 500);
+        window.addEventListener('pagehide', () => {
+          clearInterval(timer);
+          wins.forEach(w => {
+            w.removeEventListener('blur', check);
+            w.removeEventListener('focus', check);
+            w.document.removeEventListener('visibilitychange', check);
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if (e.target.closest && e.target.closest('a[target="_blank"], [onclick^="downloadDrawing"]')) graceUntil = Date.now() + 4000;
+        }, true);
+      }
+
+      /* ---------- Блокування: бік учителя ---------- */
+      // Заблоковані зараз (повідомлення, надіслані до останнього розблокування, не рахуються)
+      const blockedList = () => Array.from(results.values()).filter(p => p.blocked && (p.u || 0) === unblock);
+      function updateUnblockBtn() {
+        const b = document.getElementById('btnUnblock');
+        if (!b) return;
+        const list = blockedList();
+        b.style.display = list.length ? '' : 'none';
+        b.textContent = `🔓 Розблокувати всіх (${list.length})`;
+        b.title = 'Заблоковані: ' + list.map(p => p.name || '(без імені)').join(', ');
+      }
+      function unblockAll() {
+        if (!isTeacher) return;
+        if (!confirm('Зняти блокування з усіх заблокованих учнів?')) return;
+        unblock++;
+        saveT();
+        publishState();
+        SoundFX.click();
+        updateUnblockBtn();
+        if (document.querySelector('#lrDone.open')) drawResultsTable();
       }
 
       /* ---------- Результати учнів → учителю ----------
@@ -3295,7 +3427,7 @@
         if (isTeacher || !run || run === 'preview') return;
         const s = summary();
         const payload = { run, id: devId, name: StudentID.get(), got: s.got, max: s.max, done: phase === 'done',
-          rows: s.rows.map(r => [r.got, r.max, r.done ? 1 : 0]) };
+          rows: s.rows.map(r => [r.got, r.max, r.done ? 1 : 0]), away: awayRec().n, blocked: !!s.blocked, u: unblock };
         const key = JSON.stringify(payload);
         if (!force && key === lastSent) return;
         lastSent = key;
@@ -3327,12 +3459,15 @@
         if (old && (old.ts || 0) > (p.ts || 0)) return;
         results.set(p.id, p);
         if (!PREVIEW) { const all = {}; results.forEach((v, k) => { all[k] = v; }); jset(resultsKey(), all); }
+        updateUnblockBtn();
         if (phase === 'done' && document.querySelector('#lrDone.open')) drawResultsTable();
       }
       function resultRows() {
         const list = Array.from(results.values()).map(p => {
           const max = +p.max || 0, got = Math.max(0, Math.min(max, +p.got || 0));
-          return { name: String(p.name || '').trim(), got, max, done: !!p.done, grade: grade(got, max) };
+          const blocked = !!p.blocked && (p.u || 0) === unblock;
+          return { name: String(p.name || '').trim(), got, max, done: !!p.done, away: +p.away || 0, blocked,
+            grade: blocked ? grade(0, 1) : grade(got, max) };
         });
         list.sort((a, b) => (a.name || '\uffff').localeCompare(b.name || '\uffff', 'uk'));
         return list;
@@ -3350,21 +3485,27 @@
           const st = r.done ? '' : ' <span title="Учень ще не отримав підсумок — можливо, сторінка закрита">⏳</span>';
           const main = G ? (PRIMARY ? `<span class="lr-chip lv-${G.code}">${LV_EMOJI[G.code]} ${G.name}</span>` : `<b class="lr-big12">${G.g}</b>`) : '—';
           const extra = G ? (PRIMARY ? `${G.g}` : `<span class="lr-chip lv-${G.code}">${G.name}</span>`) : '—';
-          return `<tr><td>${i + 1}</td><td class="lr-tname">${nm}${st}</td><td>${r.got} з ${r.max}</td><td>${main}</td><td>${extra}</td></tr>`;
+          const bad = r.blocked ? ' <span class="lr-chip lr-blocked">🚫 заблоковано</span>'
+            : r.away ? ` <span title="Скільки разів виходив(-ла) з уроку">⚠️ ${r.away}</span>` : '';
+          return `<tr><td>${i + 1}</td><td class="lr-tname">${nm}${st}${bad}</td><td>${r.got} з ${r.max}</td><td>${main}</td><td>${extra}</td></tr>`;
         }).join('');
         box.innerHTML = `<div class="lr-res-head"><h3>📋 Оцінки учнів: ${list.length}</h3>
             <div class="lr-actions">
+              ${blockedList().length ? `<button class="btn btn-sm btn-accent" type="button" id="lrUnblock">🔓 Розблокувати всіх (${blockedList().length})</button>` : ''}
               <button class="btn btn-sm btn-secondary" type="button" id="lrCopy">📋 Копіювати для Excel</button>
               <button class="btn btn-sm btn-secondary" type="button" id="lrCsv">⬇ Завантажити таблицю</button></div></div>
           ${list.length ? `<div class="lr-table-wrap"><table class="lr-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
             : '<p class="lr-muted">Поки що немає результатів. Учні надсилають їх автоматично — таблиця оновиться сама.</p>'}`;
+        const ub = box.querySelector('#lrUnblock');
+        if (ub) ub.onclick = unblockAll;
         box.querySelector('#lrCopy').onclick = () => copyResults();
         box.querySelector('#lrCsv').onclick = () => downloadResults();
       }
       function resultsMatrix() {
-        const hdr = ['№', 'Ім’я учня', 'Бали', 'З', PRIMARY ? 'Оцінка НУШ (рівень)' : 'Оцінка (з 12)', PRIMARY ? 'За 12-бальною шкалою' : 'Рівень'];
+        const hdr = ['№', 'Ім’я учня', 'Бали', 'З', PRIMARY ? 'Оцінка НУШ (рівень)' : 'Оцінка (з 12)', PRIMARY ? 'За 12-бальною шкалою' : 'Рівень', 'Виходів з уроку'];
         const rows = resultRows().map((r, i) => [i + 1, r.name || '(без імені)', r.got, r.max,
-          r.grade ? (PRIMARY ? r.grade.name : r.grade.g) : '', r.grade ? (PRIMARY ? r.grade.g : r.grade.name) : '']);
+          r.grade ? (PRIMARY ? r.grade.name : r.grade.g) : '', r.grade ? (PRIMARY ? r.grade.g : r.grade.name) : '',
+          r.away + (r.blocked ? ' (заблоковано)' : '')]);
         return [hdr].concat(rows);
       }
       function copyResults() {
@@ -3417,6 +3558,7 @@
           }
         } else closeOverlay('lrWait');
         if (p === 'live' && !StudentID.get()) askName();
+        drawGuard();
         sendResult(true);
         if (p === 'done') showStudentResult();
         else { closeOverlay('lrDone'); shownResultFor = ''; }
@@ -3469,6 +3611,7 @@
           <div class="lr-big">🏁</div>
           <h2>Урок завершено!</h2>
           <p>${nm ? `<b>${esc(nm)}</b>, твоя` : 'Твоя'} оцінка за урок:</p>
+          ${s.blocked ? '<p class="lr-count">🚫 Заблоковано за виходи з уроку — найнижча оцінка.</p>' : ''}
           ${gradeHtml(s)}
           ${s.rows.length ? `<div class="lr-rows">${s.rows.map(r => `<div class="lr-row"><span>${esc(r.title)}</span><b>${r.got} з ${r.max}</b></div>`).join('')}</div>` : ''}
           <p class="lr-muted">Дякуємо за урок! 🌟</p></div>`;
@@ -3545,6 +3688,9 @@
             <div class="lr-foot">
               <div class="lr-sum">Слайдів: <b>${v} з ${totalSlides}</b> • Завдань на оцінку: <b>${nt}</b> • Усього балів: <b>${pts}</b></div>
               <div class="lr-actions">
+                <button class="btn ${guard ? 'btn-accent' : 'btn-secondary'}" type="button" id="lrGuardToggle"
+                  title="Попереджати учня, який виходить з вікна уроку, і блокувати після ${AWAY_LIMIT} попереджень. На слайдах із практичною роботою не діє.">
+                  🚨 Контроль виходу: ${guard ? 'увімкнено' : 'вимкнено'}</button>
                 <button class="btn btn-secondary" type="button" id="lrAll">✅ Усі слайди</button>
                 <button class="btn btn-success lr-go" type="button" id="lrGo">${isStart ? '▶ Почати урок' : '💾 Зберегти'}</button>
               </div></div></div>`;
@@ -3562,6 +3708,7 @@
             draw();
           });
           o.querySelectorAll('.lr-eye').forEach(b => b.onclick = () => { SoundFX.click(); openPreview(+b.dataset.p, isStart); });
+          o.querySelector('#lrGuardToggle').onclick = () => { guard = !guard; SoundFX.click(); draw(); };
           o.querySelector('#lrAll').onclick = () => { hidden = []; SoundFX.click(); draw(); };
           o.querySelector('#lrGo').onclick = () => (isStart ? start() : apply());
           const c = o.querySelector('#lrClose');
@@ -3647,7 +3794,9 @@
         results.clear();
         phase = 'live';
         resets = {};
+        unblock = 0;
         saveT();
+        updateUnblockBtn();
         closeOverlay('lrSetup');
         closeOverlay('lrDone');
         tests.forEach(t => rebuild(t.id));
@@ -3672,7 +3821,16 @@
         const bs = document.getElementById('btnSlidesSetup');
         const bf = document.getElementById('btnFinishLesson');
         if (bs) bs.onclick = () => { SoundFX.click(); openSetup(phase === 'setup'); };
-        if (bf) bf.onclick = () => finish(true);
+        if (bf) {
+          bf.onclick = () => finish(true);
+          const ub = document.createElement('button');
+          ub.type = 'button';
+          ub.id = 'btnUnblock';
+          ub.className = 'btn btn-sm btn-accent t-nav';
+          ub.style.display = 'none';
+          ub.onclick = unblockAll;
+          bf.parentNode.insertBefore(ub, bf);
+        }
         if (PREVIEW) { run = 'preview'; phase = 'live'; return; }
         const st = jget(KEY_T, null);
         if (!WANT_SETUP && st && st.run && Date.now() - (st.ts || 0) < MAX_AGE) {
@@ -3681,16 +3839,20 @@
           hidden = st.hidden || [];
           ungraded = st.ungraded || [];
           resets = st.resets || {};
+          guard = st.guard !== false;
+          unblock = st.unblock || 0;
         } else {
           const pref = jget(KEY_PREF, {});
           hidden = (pref.hidden || []).filter(n => n >= 1 && n <= totalSlides);
           ungraded = pref.ungraded || [];
+          guard = pref.guard !== false;
           run = null;
           resets = {};
           phase = 'setup';
         }
         ungraded.forEach(id => rebuild(id));
         loadResults();
+        updateUnblockBtn();
         if (phase === 'setup') openSetup(true);
         if (phase === 'done') showTeacherDone();
       }
