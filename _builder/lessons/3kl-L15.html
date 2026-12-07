@@ -1,0 +1,362 @@
+<!--META
+{
+  "title": "Урок 15 • Редагування тексту (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 15: Редагування тексту",
+  "emojis": ["📝", "⌫", "✏️", "↵", "🔤", "📄", "↶", "📚", "⭐", "✅"],
+  "topic": "nush3-urok15-redahuvannia-tekstu",
+  "out": "3-klas/urok-15/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .kbd { display: inline-block; min-width: 34px; padding: 2px 10px; border-radius: 8px; border: 2px solid #94a3b8; border-bottom-width: 4px; background: #fff; font-weight: 900; font-size: .95em; text-align: center; }
+        .magic { display: grid; grid-template-columns: repeat(3, 84px); gap: 8px; justify-content: center; }
+        .magic input { width: 84px; height: 84px; font-family: inherit; font-size: 2.2rem; font-weight: 900; text-align: center; border: 4px solid #c7d2fe; border-radius: 16px; color: #1e1b4b; background: #fff; }
+        .magic input[readonly] { background: #eef2ff; border-color: #a5b4fc; }
+        .magic input.ok { border-color: #10b981; background: #ecfdf5; }
+        .magic input.bad { border-color: #f43f5e; background: #fff1f2; }
+        .fix-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: #fff; border: 3px solid #e2e8f0; border-radius: 18px; padding: 8px 14px; }
+        .fix-row.ok { border-color: #10b981; background: #f0fdf4; }
+        .fix-row input { font-family: inherit; font-size: 1.4rem; font-weight: 800; border: 3px solid #cbd5e1; border-radius: 12px; padding: 8px 14px; width: 100%; user-select: text; color: #1e293b; }
+        .fix-row.ok input { border-color: #10b981; background: #ecfdf5; }
+        .fix-row .tgt { font-size: .95rem; font-weight: 800; color: #64748b; }
+        .ed-area { width: 100%; font-family: inherit; font-size: 1.25rem; font-weight: 700; line-height: 1.55; border: 4px solid #c7d2fe; border-radius: 16px; padding: 10px 14px; resize: none; color: #1e293b; user-select: text; }
+        .ed-area.ok { border-color: #10b981; background: #f0fdf4; }
+        .ed-sample { background: #fefce8; border: 3px dashed #facc15; border-radius: 16px; padding: 8px 14px; font-weight: 700; font-size: 1.05rem; line-height: 1.5; color: #713f12; }
+        #orderOpen { display: grid; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">📝 Урок 15 • Редагування тексту</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📝 ⌫ ↵ ↶</div>
+              <h1 class="hero-title">Редагування тексту</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Під час введення тексту трапляються помилки. Сьогодні навчимося їх швидко виправляти, ділити текст на абзаци й відкривати документи!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">⌫ Backspace і Delete</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">↵ Абзаци</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">📂 Відкрити документ</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔤</span><span>З яких об’єктів складається текст?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>|</span><span>Що показує текстовий курсор?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📏</span><span>Де ставимо пробіл біля коми?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Магічний квадрат -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна розминка</span>
+            <h2 class="slide-title">Заповни магічний квадрат!</h2>
+            <p class="slide-subtitle">Сума чисел у кожному рядку, стовпчику й по діагоналі — <b>15</b>. Числа від 1 до 9 не повторюються.</p>
+          </div>
+          <span class="feedback-pill" id="mgCount" style="background:#e0e7ff;color:#3730a3;">Заповнено: 0 / 6</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="magic" id="magic"></div>
+          <div class="quiz-fb" id="mgFb" style="min-height:1.5em;"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Що таке редагування -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Редагування</span>
+            <h2 class="slide-title">Що таке редагування тексту?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box">✏️ <b>Редагування тексту</b> — виправлення помилок і внесення змін до тексту. Переверни картки-клавіші!</div>
+          <div class="grid g4">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:2.6rem;">⌫</div><div style="font-weight:900;font-size:1.3rem;">Backspace</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Видаляє символ <b>перед</b> курсором (зліва).</div>
+            </div></div>
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:2.6rem;">⌦</div><div style="font-weight:900;font-size:1.3rem;">Delete</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Видаляє символ <b>після</b> курсору (справа).</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:2.6rem;">↵</div><div style="font-weight:900;font-size:1.3rem;">Enter</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Ділить абзац на два — починає новий абзац.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:2.6rem;">↶ ↷</div><div style="font-weight:900;font-size:1.3rem;">Скасувати / Повторити</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Кнопки на панелі швидкого доступу: ↶ скасовує останню дію, ↷ повертає її.</div>
+            </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Яку клавішу -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⌨️ Клавіші редагування</span>
+            <h2 class="slide-title">Яку клавішу натиснути?</h2>
+            <p class="slide-subtitle">Знак <b>|</b> — це текстовий курсор.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="keyQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Виправ помилки -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⌫ Редагуємо</span>
+            <h2 class="slide-title">Виправ помилки клавіатурою!</h2>
+            <p class="slide-subtitle">Клацни мишею біля помилки. <span class="kbd">⌫ Backspace</span> — стерти перед курсором, <span class="kbd">Delete</span> — після, пропущену літеру — просто надрукуй.</p>
+          </div>
+          <span class="feedback-pill" id="fxCount" style="background:#e0e7ff;color:#3730a3;">Виправлено: 0 / 3</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;" id="fxBox"></div>
+      </section>
+
+      <!-- SLIDE 6: Абзаци -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">↵ Абзаци</span>
+            <h2 class="slide-title">Поділи вірш на рядки клавішею Enter</h2>
+            <p class="slide-subtitle">Клацни перед словом, з якого має починатися новий рядок, і натисни <span class="kbd">↵ Enter</span>. Об’єднати рядки назад — <span class="kbd">⌫</span> або <span class="kbd">Delete</span>.</p>
+          </div>
+          <span class="feedback-pill" id="parCount" style="background:#e0e7ff;color:#3730a3;">Рядків: 1 / 4</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <textarea class="ed-area" id="parArea" rows="5" spellcheck="false">Мово рідна, слово рідне, Хто вас забуває, Той у грудях не серденько, А лиш камінь має.</textarea>
+          <div class="quiz-fb" id="parFb" style="min-height:1.5em;"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Відкрити документ -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📂 Відкриваємо документ</span>
+            <h2 class="slide-title">Як відкрити збережений текстовий документ?</h2>
+            <p class="slide-subtitle">Натискай кроки по порядку: який перший, який другий…</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="orderOpen"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Задачі -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Запитання і завдання</span>
+            <h2 class="slide-title">Поміркуй!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🐴</div><div class="ttl">Поні везе у візку <b>6 дітей</b> або <b>3 дорослих</b>. Підійшли 2 дітей з мамою і татом. Чи повезе поні всіх?</div><button class="reveal-btn" data-answer="Так: 1 дорослий = 2 дітей, отже 2 дорослих = 4 дітей, разом місця на 6 дітей" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🔺</div><div class="ttl">Мишко, Сашко й Єгор намалювали трикутник, круг і квадрат: червоний, синій, зелений. Синій трикутник — не Мишко. Сашко не малював круг, Єгор — ні квадрат, ні круг. Сашко — червону фігуру. Хто що намалював?</div><button class="reveal-btn" data-answer="Єгор — синій трикутник, Сашко — червоний квадрат, Мишко — зелений круг" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">📚</div><div class="ttl">Цікавинка: найбільший тлумачний словник української мови містить близько <b>250 000</b> слів!</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Буратіно потягнувся!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.2rem;line-height:1.6;">
+                Буратіно потягнувся 🙆, раз нагнувся, два нагнувся.<br>
+                Руки в сторони розвів — мабуть, ключик загубив 🔑.<br>
+                А щоб ключик відшукати, треба нам навшпиньки стати.<br>
+                Подивитись навкруги 👀, знову встати — ось ключі!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Практика -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💻 Практикум</span>
+            <h2 class="slide-title">Відредагуй текст за зразком</h2>
+            <p class="slide-subtitle">У тексті 4 помилки: зайві й пропущені пробіли та літери. Виправ їх!</p>
+          </div>
+          <span class="feedback-pill" id="trCount" style="background:#e0e7ff;color:#3730a3;">✏️ Шукай помилки</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <textarea class="ed-area" id="trArea" rows="4" spellcheck="false">Слово «традиція» означає звичаї,погляди, норми поведінки , що передаються з покоління в поколіня. Поринути у світ минулого допомагають такі свята, як Різдво, Великдень, Івана Купала, Святого Миколая.</textarea>
+          <div class="ed-sample">📄 <b>Зразок:</b> Слово «традиція» означає звичаї, погляди, норми поведінки, що передаються з покоління в покоління. Поринути у світ минулого допомагають такі свята, як Різдво, Великдень, Івана Купала, Святого Миколая.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">✏️</div><div class="ttl">Що таке редагування тексту?</div><button class="reveal-btn" data-answer="Виправлення помилок і внесення змін до тексту" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">↵</div><div class="ttl">Як поділити абзац на два?</div><button class="reveal-btn" data-answer="Поставити курсор у місце поділу й натиснути Enter" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2"><div class="em">🔗</div><div class="ttl">Як об’єднати два абзаци?</div><button class="reveal-btn" data-answer="Клавішею Delete в кінці першого або Backspace на початку другого" onclick="reveal(this)">Перевірити</button></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Під час уроку я…</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Навчився(-лася) редагувати!')">🚀 Навчився(-лася)!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Дізнався(-лася) нове!')">😊 Дізнався(-лася) нове</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Мав(-ла) труднощі')">🤔 Мав(-ла) труднощі</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 57 і 63 (§ 15). Запустити текстовий редактор, відкрити файл з минулого уроку (Файл → Відкрити → Огляд) і відредагувати текст «Традиція» за зразком: «Слово «традиція» означає звичаї, погляди, норми поведінки, що передаються з покоління в покоління. Поринути у світ минулого, пізнати культурні традиції нашого народу допомагають такі свята, як Різдво, Великдень, Івана Купала, Святого Миколая.» Файл «Традиція.docx» — у папці матеріалів уроку. Вправи для очей: «Роботу нашу знов кидаймо, подалі погляд направляймо…»</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 15 =====
+    // ---- Магічний квадрат ----
+    (() => {
+      const SOL = [2, 7, 6, 9, 5, 1, 4, 3, 8];
+      const GIVEN = [0, 4, 6]; // 2, 5, 4 — підказки
+      const box = $id('magic');
+      let done = false;
+      const ins = SOL.map((v, i) => {
+        const inp = document.createElement('input');
+        inp.maxLength = 1;
+        inp.inputMode = 'numeric';
+        inp.autocomplete = 'off';
+        inp.dataset.lang = 'any';
+        if (GIVEN.includes(i)) { inp.value = v; inp.readOnly = true; }
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.replace(/[^1-9]/g, '');
+          const ok = inp.value && +inp.value === v;
+          inp.classList.toggle('ok', !!ok);
+          inp.classList.toggle('bad', !!inp.value && !ok);
+          if (inp.value) SoundFX[ok ? 'pop' : 'error']();
+          const n = ins.filter((x, k) => !GIVEN.includes(k) && +x.value === SOL[k]).length;
+          $id('mgCount').textContent = `Заповнено: ${n} / 6`;
+          const fb = $id('mgFb');
+          if (n === 6) {
+            fb.className = 'quiz-fb ok'; fb.textContent = '🎉 Магічний квадрат готовий! Усі суми — 15.';
+            if (!done) { done = true; SoundFX.success(); launchFireworksBurst(false); }
+          } else if (inp.value && !ok) { fb.className = 'quiz-fb bad'; fb.textContent = '🤔 Порахуй суму в рядку чи стовпчику ще раз.'; }
+          else { fb.className = 'quiz-fb'; fb.textContent = ''; }
+        });
+        box.appendChild(inp);
+        return inp;
+      });
+    })();
+
+    makeQuiz('keyQuiz', [
+      { emoji: '⌫', q: '«Моніа|тор» — курсор стоїть <b>після</b> зайвої літери «а». Що натиснути?', options: ['Backspace', 'Delete', 'Enter'], correct: 0, explain: 'Backspace видаляє символ перед курсором.' },
+      { emoji: '⌦', q: '«Моні|атор» — курсор стоїть <b>перед</b> зайвою літерою «а». Що натиснути?', options: ['Backspace', 'Delete', 'Пробіл'], correct: 1, explain: 'Delete видаляє символ після курсору.' },
+      { emoji: '🔤', q: '«Мон|тор» — пропущено літеру «і». Що зробити?', options: ['Натиснути Delete', 'Натиснути клавішу «і»', 'Натиснути Enter'], correct: 1, explain: 'Пропущений символ просто вводимо в місці курсору.' },
+      { emoji: '↵', q: 'Як поділити один абзац на два?', options: ['Натиснути Enter у місці поділу', 'Натиснути Backspace', 'Закрити документ'], correct: 0, explain: 'Enter починає новий абзац.' }
+    ], { big: true, label: 'Завдання' });
+
+    // ---- Виправ помилки ----
+    (() => {
+      const FIX = [
+        ['Моніатор', 'Монітор'],
+        ['Хто звас подорожував Україною ?', 'Хто з вас подорожував Україною?'],
+        ['В Україні більш ніжтисяча міст.', 'В Україні більш ніж тисяча міст.']
+      ];
+      const done = new Set();
+      FIX.forEach(([bad, good], i) => {
+        const row = document.createElement('div');
+        row.className = 'fix-row';
+        if (i) row.dataset.step = '1';
+        row.innerHTML = `<div><input value="${bad}" spellcheck="false" autocomplete="off"><div class="tgt">Має бути: ${good}</div></div><span style="font-size:2rem;">✏️</span>`;
+        const inp = row.querySelector('input');
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace' || e.key === 'Delete') SoundFX.click(); });
+        inp.addEventListener('input', () => {
+          const ok = normText(inp.value) === normText(good) && !/\s[?,.!]/.test(inp.value);
+          row.classList.toggle('ok', ok);
+          row.lastElementChild.textContent = ok ? '✅' : '✏️';
+          if (ok && !done.has(i)) {
+            done.add(i);
+            SoundFX.success();
+            $id('fxCount').textContent = `Виправлено: ${done.size} / 3`;
+            if (done.size === 3) launchFireworksBurst(false);
+          }
+        });
+        $id('fxBox').appendChild(row);
+      });
+    })();
+
+    // ---- Абзаци (Enter) ----
+    (() => {
+      const LINES = ['Мово рідна, слово рідне,', 'Хто вас забуває,', 'Той у грудях не серденько,', 'А лиш камінь має.'];
+      const ta = $id('parArea');
+      let done = false;
+      ta.addEventListener('keydown', (e) => { if (e.key === 'Enter') SoundFX.pop(); });
+      ta.addEventListener('input', () => {
+        const ls = ta.value.split('\n').map(s => s.trim()).filter(Boolean);
+        $id('parCount').textContent = `Рядків: ${ls.length} / 4`;
+        const ok = ls.length === 4 && ls.every((l, i) => sameText(l, LINES[i]));
+        ta.classList.toggle('ok', ok);
+        const fb = $id('parFb');
+        if (ok) {
+          fb.className = 'quiz-fb ok'; fb.textContent = '🎉 Вірш поділено на 4 рядки (абзаци)!';
+          if (!done) { done = true; SoundFX.success(); launchFireworksBurst(false); }
+        } else if (ls.length > 4 || (ls.length > 1 && !ls.slice(0, -1).every((l, i) => sameText(l, LINES[i])))) {
+          fb.className = 'quiz-fb bad'; fb.textContent = '🤔 Рядок має закінчуватися комою чи крапкою. Об’єднай зайве і спробуй ще.';
+        } else { fb.className = 'quiz-fb'; fb.textContent = ''; }
+      });
+    })();
+
+    makeOrder('orderOpen', ['📁 Відкрити вкладку «Файл»', '📂 Обрати команду «Відкрити»', '🔎 Натиснути «Огляд» і знайти потрібну папку', '📄 Обрати файл і натиснути кнопку «Відкрити»']);
+
+    // ---- Практикум «Традиція» ----
+    (() => {
+      const GOOD = 'Слово «традиція» означає звичаї, погляди, норми поведінки, що передаються з покоління в покоління. Поринути у світ минулого допомагають такі свята, як Різдво, Великдень, Івана Купала, Святого Миколая.';
+      const ta = $id('trArea');
+      let done = false;
+      ta.addEventListener('input', () => {
+        const ok = sameText(ta.value, GOOD) && !/\s[,.]/.test(ta.value);
+        ta.classList.toggle('ok', ok);
+        $id('trCount').textContent = ok ? '✅ Текст виправлено!' : '✏️ Шукай помилки';
+        if (ok && !done) { done = true; SoundFX.success(); launchFireworksBurst(false); }
+      });
+    })();

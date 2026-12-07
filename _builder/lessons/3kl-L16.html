@@ -1,0 +1,392 @@
+<!--META
+{
+  "title": "Урок 16 • Основні команди редагування (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 16: Команди редагування",
+  "emojis": ["✂️", "📋", "📌", "🗑️", "📝", "🖱️", "⌨️", "🎁", "⭐", "✅"],
+  "topic": "nush3-urok16-komandy-redahuvannia",
+  "out": "3-klas/urok-16/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .kbd { display: inline-block; min-width: 34px; padding: 2px 10px; border-radius: 8px; border: 2px solid #94a3b8; border-bottom-width: 4px; background: #fff; font-weight: 900; font-size: .95em; text-align: center; }
+        .song { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+        .song button { font-family: inherit; font-size: 1.35rem; font-weight: 800; color: #1e293b; background: #fff; border: 3px solid #e2e8f0; border-radius: 14px; padding: 6px 22px; min-width: 380px; cursor: pointer; }
+        .song button:hover { border-color: #a5b4fc; }
+        .song button.ok { background: #fde047; border-color: #f59e0b; }
+        .sel-text { background: #fff; border: 4px solid #c7d2fe; border-radius: 18px; padding: 14px 20px; font-size: 1.4rem; font-weight: 700; line-height: 1.7; color: #1e293b; user-select: text; -webkit-user-select: text; cursor: text; }
+        .sel-text::selection, .sel-text *::selection { background: #93c5fd; }
+        .sel-tasks { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .sel-tasks .feedback-pill { font-size: 1.05rem; }
+        .sel-tasks .feedback-pill.ok { background: #d1fae5 !important; color: #065f46 !important; }
+        .ed-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: #f1f5f9; border: 3px solid #cbd5e1; border-bottom: 0; border-radius: 16px 16px 0 0; padding: 8px 12px; }
+        .ed-area { width: 100%; font-family: inherit; font-size: 1.2rem; font-weight: 700; line-height: 1.55; border: 3px solid #cbd5e1; border-radius: 0 0 16px 16px; padding: 10px 14px; resize: none; color: #1e293b; user-select: text; }
+        .ed-area.ok { border-color: #10b981; background: #f0fdf4; }
+        .ed-tasks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .ed-tasks div { background: #fff; border: 3px solid #e2e8f0; border-radius: 14px; padding: 6px 10px; font-weight: 800; font-size: .95rem; }
+        .ed-tasks div.ok { border-color: #10b981; background: #f0fdf4; }
+        #selOrder { display: grid; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">✂️ Урок 16 • Основні команди редагування</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">✂️ 📋 📌 🗑️</div>
+              <h1 class="hero-title">Вирізати, копіювати, вставити, видалити</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Можна працювати не лише з окремими літерами, а й з цілими словами та реченнями. Навчимося виділяти фрагменти тексту й переставляти їх!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🧩 Фрагмент тексту</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🖱️ Виділення</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">⌨️ Ctrl + C, X, V</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>✏️</span><span>Що таке редагування тексту?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>⌫</span><span>Чим відрізняються Backspace і Delete?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>↵</span><span>Як поділити абзац на два?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Кросворд -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✏️ Розминка</span>
+            <h2 class="slide-title">Відгадай і впиши слово по літерах!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="rebus-card"><div style="font-weight:900;font-size:1.25rem;">1️⃣ 🍋 Жовтий, кислий, у чай його кладуть</div><div class="letter-boxes" id="cw1"></div></div>
+          <div class="rebus-card" data-step="1"><div style="font-weight:900;font-size:1.25rem;">2️⃣ 🍑 Пухнастий, рожевий, усередині — велика кісточка</div><div class="letter-boxes" id="cw2"></div></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Синоніми й антоніми -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна розминка</span>
+            <h2 class="slide-title">Добери слово</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="wordQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Фрагмент тексту -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Фрагмент тексту</span>
+            <h2 class="slide-title">Знайди фрагменти, що повторюються</h2>
+            <p class="slide-subtitle"><b>Фрагмент тексту</b> — будь-яка частина тексту: літера, слово, речення. Натисни на <b>однакові</b> рядки пісні.</p>
+          </div>
+          <span class="feedback-pill" id="songCount" style="background:#e0e7ff;color:#3730a3;">Знайдено: 0 / 2</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="song" id="song"></div>
+          <div class="quiz-fb" id="songFb" style="min-height:1.5em;"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Як виділити -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖱️ Виділення</span>
+            <h2 class="slide-title">Як виділити фрагмент мишею?</h2>
+            <p class="slide-subtitle">Перш ніж щось робити з фрагментом, його треба виділити. Натискай кроки по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="selOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Тренуємося виділяти -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖱️ Тренуємося</span>
+            <h2 class="slide-title">Виділи мишею фрагменти тексту</h2>
+            <p class="slide-subtitle">Наведи вказівник на початок, натисни ліву кнопку і протягни до кінця. Щоб зняти виділення — клацни поруч.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="sel-tasks" id="selTasks"></div>
+          <div class="sel-text" id="selText">Взимку діти ліплять сніговика. Сніг блищить на сонці, а з гірки весело мчать санчата. Увечері вся родина п’є гарячий чай з медом.</div>
+          <div class="quiz-fb" id="selFb" style="min-height:1.5em;"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Дії з фрагментами -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✂️ Дії з фрагментами</span>
+            <h2 class="slide-title">Що можна зробити з виділеним фрагментом?</h2>
+            <p class="slide-subtitle">Команди є на вкладці <b>Основне</b>, у контекстному меню (права кнопка миші) і на клавіатурі. Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3rem;">📋</div><div style="font-weight:900;font-size:1.3rem;">Копіювати</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Запам’ятовує копію фрагмента. Текст лишається на місці. <span class="kbd">Ctrl</span>+<span class="kbd">C</span></div>
+            </div></div>
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3rem;">✂️</div><div style="font-weight:900;font-size:1.3rem;">Вирізати</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Забирає фрагмент з тексту й запам’ятовує його. <span class="kbd">Ctrl</span>+<span class="kbd">X</span></div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3rem;">📌</div><div style="font-weight:900;font-size:1.3rem;">Вставити</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Ставить запам’ятований фрагмент там, де курсор. <span class="kbd">Ctrl</span>+<span class="kbd">V</span></div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3rem;">🗑️</div><div style="font-weight:900;font-size:1.3rem;">Видалити</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Стирає виділений фрагмент. <span class="kbd">Delete</span> або <span class="kbd">⌫</span></div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="2">💡 <b>Копіювати + Вставити</b> = фрагмент з’явиться ще раз. <b>Вирізати + Вставити</b> = фрагмент <b>переміститься</b> в нове місце.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Гарячі клавіші -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">⌨️ Гарячі клавіші</span>
+            <h2 class="slide-title">Яка команда виконається?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="hotQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Копіюй рухи!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.2rem;line-height:1.6;">
+                Учитель показує рух — клас <b>копіює</b> 📋 і повторює двічі (<b>вставити</b> 📌 ще раз)!<br>
+                ✂️ <b>Вирізати</b> — руки ножицями: раз-два!<br>
+                🗑️ <b>Видалити</b> — сховай руки за спину!<br>
+                ⬆️ Потягнулись угору, ⬇️ присіли, і знову за роботу! 🪑
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Практика -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💻 Практикум</span>
+            <h2 class="slide-title">Відредагуй листівку до Дня Святого Миколая</h2>
+            <p class="slide-subtitle">Виділи фрагмент мишею й користуйся кнопками або клавішами <span class="kbd">Ctrl</span>+<span class="kbd">X</span> / <span class="kbd">C</span> / <span class="kbd">V</span>.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="ed-tasks" id="edTasks">
+            <div data-t="nok">1️⃣ Видали зайве «нок» у слові «подарунокнок»</div>
+            <div data-t="swap">2️⃣ Поміняй місцями «різочки» і «подарунок»: чемним — подарунок!</div>
+            <div data-t="copy">3️⃣ Скопіюй «Святого Миколая» і встав у кінець після слів «Чекаємо на»</div>
+          </div>
+          <div>
+            <div class="ed-bar">
+              <button class="btn btn-sm btn-secondary" onclick="edCmd('cut')">✂️ Вирізати</button>
+              <button class="btn btn-sm btn-secondary" onclick="edCmd('copy')">📋 Копіювати</button>
+              <button class="btn btn-sm btn-secondary" onclick="edCmd('paste')">📌 Вставити</button>
+              <button class="btn btn-sm btn-secondary" onclick="edCmd('del')">🗑️ Видалити</button>
+              <button class="btn btn-sm btn-secondary" onclick="edCmd('undo')">↶ Скасувати</button>
+              <span id="edClip" style="font-weight:800;color:#64748b;font-size:.9rem;"></span>
+            </div>
+            <textarea class="ed-area" id="edArea" rows="4" spellcheck="false"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🧩</div><div class="ttl">Що таке фрагмент тексту?</div><button class="reveal-btn" data-answer="Будь-яка частина тексту: символ, слово, речення" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="1"><div class="em">🚚</div><div class="ttl">Як перемістити фрагмент?</div><button class="reveal-btn" data-answer="Виділити → Вирізати → поставити курсор → Вставити" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile" data-step="2" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">🔁</div><div class="ttl">Цікавинка: <b>паліндром</b> читається однаково з обох боків: «я несу гусеня», «кит на морі романтик».</div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 61 і 68 (§ 16). Відкрити файл «День Святого Миколая.docx» (у папці матеріалів уроку), виправити «подарунокнок», поміняти місцями «різочки» і «подарунок» через Вирізати/Вставити. Зверніть увагу: у файлі стара дата (19 грудня) — з 2023 року в Україні День Святого Миколая 6 грудня. Додатково — Pilas Bloques.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 16 =====
+    const cw = [
+      buildRiddle('cw1', 'ЛИМОН', () => $id('cw1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cw2', 'ПЕРСИК', () => $id('cw2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeQuiz('wordQuiz', [
+      { emoji: '🤝', q: 'Слово, <b>близьке</b> за значенням до «друг»', options: ['Ворог', 'Товариш', 'Сусід'], correct: 1, explain: 'Друг — товариш. Це синоніми.' },
+      { emoji: '🦁', q: 'Слово, <b>близьке</b> за значенням до «хоробрість»', options: ['Сміливість', 'Лінь', 'Боягузтво'], correct: 0, explain: 'Хоробрість — сміливість.' },
+      { emoji: '🌙', q: 'Слово, <b>протилежне</b> за значенням до «ніч»', options: ['Вечір', 'Темрява', 'День'], correct: 2, explain: 'Ніч — день. Це антоніми.' },
+      { emoji: '⚫', q: 'Слово, <b>протилежне</b> за значенням до «білий»', options: ['Чорний', 'Сніжний', 'Світлий'], correct: 0, explain: 'Білий — чорний.' }
+    ], { graded: false, label: 'Слово' });
+
+    // ---- Пісня: однакові фрагменти ----
+    (() => {
+      const LINES = ['Котику сіренький,', 'Не ходи по хаті,', 'Котику біленький,', 'Не ходи по хаті,', 'Котку волохатий,', 'Не буди дитяти.'];
+      const box = $id('song');
+      let found = 0;
+      LINES.forEach((t, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = t;
+        b.onclick = () => {
+          if (b.classList.contains('ok')) return;
+          const fb = $id('songFb');
+          if (i === 1 || i === 3) {
+            b.classList.add('ok');
+            found++;
+            SoundFX.pop();
+            $id('songCount').textContent = `Знайдено: ${found} / 2`;
+            if (found === 2) { fb.className = 'quiz-fb ok'; fb.textContent = '🎉 Фрагмент «Не ходи по хаті» повторюється двічі! Його можна скопіювати.'; SoundFX.success(); launchFireworksBurst(false); }
+          } else {
+            SoundFX.error();
+            b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 420);
+            fb.className = 'quiz-fb bad'; fb.textContent = '🤔 Цей рядок більше не повторюється. Шукай однакові!';
+          }
+        };
+        box.appendChild(b);
+      });
+    })();
+
+    makeOrder('selOrder', ['🖱️ Навести вказівник миші на початок фрагмента', '👇 Натиснути ліву кнопку миші', '➡️ Протягнути мишею до кінця фрагмента', '✋ Відпустити ліву кнопку миші']);
+
+    // ---- Тренажер виділення ----
+    (() => {
+      const TASKS = ['сніговика', 'весело мчать санчата', 'Увечері вся родина п’є гарячий чай з медом.'];
+      const LBL = ['1️⃣ слово «сніговика»', '2️⃣ «весело мчать санчата»', '3️⃣ усе останнє речення'];
+      const box = $id('selTasks'), txt = $id('selText');
+      const done = new Set();
+      const pills = TASKS.map((t, i) => {
+        const p = document.createElement('span');
+        p.className = 'feedback-pill';
+        p.style.cssText = 'background:#e0e7ff;color:#3730a3;';
+        p.textContent = LBL[i];
+        box.appendChild(p);
+        return p;
+      });
+      const check = () => {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !txt.contains(sel.anchorNode)) return;
+        const s = sel.toString().trim();
+        const i = TASKS.findIndex(t => sameText(s, t) || sameText(s, t.replace(/\.$/, '')));
+        const fb = $id('selFb');
+        if (i === -1) { fb.className = 'quiz-fb'; fb.textContent = `Виділено: «${s.slice(0, 40)}»`; return; }
+        if (done.has(i)) return;
+        done.add(i);
+        pills[i].classList.add('ok');
+        pills[i].textContent = '✅ ' + LBL[i].slice(3);
+        SoundFX.success();
+        fb.className = 'quiz-fb ok'; fb.textContent = `👍 Правильно виділено: «${s}»`;
+        if (done.size === TASKS.length) launchFireworksBurst(false);
+      };
+      txt.addEventListener('mouseup', () => setTimeout(check, 0));
+      txt.addEventListener('pointerup', () => setTimeout(check, 0));
+      txt.addEventListener('keyup', check);
+    })();
+
+    makeQuiz('hotQuiz', [
+      { emoji: '⌨️', q: '<span class="kbd">Ctrl</span> + <span class="kbd">C</span>', options: ['✂️ Вирізати', '📋 Копіювати', '📌 Вставити'], correct: 1, explain: 'C — від англійського Copy.' },
+      { emoji: '⌨️', q: '<span class="kbd">Ctrl</span> + <span class="kbd">X</span>', options: ['✂️ Вирізати', '🗑️ Видалити', '📋 Копіювати'], correct: 0, explain: 'X схожа на ножиці ✂️.' },
+      { emoji: '⌨️', q: '<span class="kbd">Ctrl</span> + <span class="kbd">V</span>', options: ['📋 Копіювати', '↶ Скасувати', '📌 Вставити'], correct: 2, explain: 'Вставляє те, що скопіювали чи вирізали.' },
+      { emoji: '🚚', q: 'Щоб <b>перемістити</b> речення в інше місце, потрібно…', options: ['Копіювати і Вставити', 'Вирізати і Вставити', 'Видалити'], correct: 1, explain: 'Вирізати — забрати, Вставити — поставити в нове місце.' }
+    ], { big: true, label: 'Завдання' });
+
+    // ---- Міні-редактор ----
+    const ED_START = '6 грудня — День Святого Миколая. Діти пишуть листи зі своїми побажаннями. Чемні діти знаходять під подушкою різочки, а неслухняні — подарунокнок. Чекаємо на ';
+    const ED_GOAL = '6 грудня — День Святого Миколая. Діти пишуть листи зі своїми побажаннями. Чемні діти знаходять під подушкою подарунок, а неслухняні — різочки. Чекаємо на Святого Миколая';
+    let edClip = '', edDone = false;
+    const edHist = [];
+    function edPush() { const a = $id('edArea'); edHist.push(a.value); if (edHist.length > 40) edHist.shift(); }
+    function edCmd(c) {
+      const a = $id('edArea'), s = a.selectionStart, e = a.selectionEnd, v = a.value;
+      if (c === 'undo') { if (edHist.length) { a.value = edHist.pop(); SoundFX.click(); edCheck(); } a.focus(); return; }
+      if ((c === 'cut' || c === 'copy' || c === 'del') && s === e) { SoundFX.error(); $id('edClip').textContent = '👆 Спершу виділи фрагмент мишею!'; a.focus(); return; }
+      if (c === 'copy') { edClip = v.slice(s, e); SoundFX.click(); }
+      if (c === 'cut') { edPush(); edClip = v.slice(s, e); a.value = v.slice(0, s) + v.slice(e); a.setSelectionRange(s, s); SoundFX.click(); }
+      if (c === 'del') { edPush(); a.value = v.slice(0, s) + v.slice(e); a.setSelectionRange(s, s); SoundFX.click(); }
+      if (c === 'paste') {
+        if (!edClip) { SoundFX.error(); $id('edClip').textContent = '📋 Пам’ять порожня — спершу Вирізати або Копіювати'; a.focus(); return; }
+        edPush(); a.value = v.slice(0, s) + edClip + v.slice(e); a.setSelectionRange(s + edClip.length, s + edClip.length); SoundFX.pop();
+      }
+      $id('edClip').textContent = edClip ? `📋 У пам’яті: «${edClip.length > 24 ? edClip.slice(0, 24) + '…' : edClip}»` : '';
+      a.focus();
+      edCheck();
+    }
+    function edCheck() {
+      const v = $id('edArea').value;
+      const t = (k, ok) => $id('edTasks').querySelector(`[data-t="${k}"]`).classList.toggle('ok', ok);
+      t('nok', !/подарунокнок/.test(v) && /подарунок/.test(v));
+      t('swap', /чемні діти знаходять під подушкою подарунок(нок)?, а неслухняні — різочки/.test(normText(v)));
+      t('copy', /чекаємо на святого миколая\.?$/.test(normText(v)));
+      const ok = sameText(v.replace(/\.$/, ''), ED_GOAL);
+      $id('edArea').classList.toggle('ok', ok);
+      if (ok && !edDone) { edDone = true; SoundFX.success(); launchFireworksBurst(false); }
+    }
+    (() => {
+      const a = $id('edArea');
+      a.value = ED_START;
+      a.addEventListener('keydown', (e) => { if (e.ctrlKey || e.metaKey) { if (/^[xXчЧ]$/.test(e.key) || e.code === 'KeyX' || e.code === 'KeyV' || e.code === 'KeyZ') edPush(); } else if (e.key === 'Backspace' || e.key === 'Delete') edPush(); });
+      a.addEventListener('copy', () => { const s = a.selectionStart, e = a.selectionEnd; if (s !== e) { edClip = a.value.slice(s, e); $id('edClip').textContent = `📋 У пам’яті: «${edClip.slice(0, 24)}»`; } });
+      a.addEventListener('cut', () => { const s = a.selectionStart, e = a.selectionEnd; if (s !== e) { edClip = a.value.slice(s, e); $id('edClip').textContent = `📋 У пам’яті: «${edClip.slice(0, 24)}»`; } });
+      a.addEventListener('input', edCheck);
+    })();

@@ -1,5 +1,5 @@
 {
-  "version": "f27d781502",
+  "version": "a9988cb404",
   "classes": [
     {
       "id": "2-klas",
@@ -123,6 +123,18 @@
           "num": 14,
           "title": "Види об’єктів. Уведення символів",
           "path": "3-klas/urok-14/",
+          "slides": 11
+        },
+        {
+          "num": 15,
+          "title": "Редагування тексту",
+          "path": "3-klas/urok-15/",
+          "slides": 11
+        },
+        {
+          "num": 16,
+          "title": "Основні команди редагування",
+          "path": "3-klas/urok-16/",
           "slides": 11
         }
       ]
