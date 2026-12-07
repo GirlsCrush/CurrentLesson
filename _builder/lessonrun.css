@@ -130,11 +130,6 @@
     .lr-how summary { cursor: pointer; font-weight: 800; color: #6366f1; margin-bottom: 8px; }
     .lr-how > * + * { margin-top: 8px; }
 
-    /* Виходи з вікна уроку: червоне попередження й блокування */
-    #lrGuard { z-index: 1500; background: rgba(153, 27, 27, .95); }
-    .lr-card.lr-alarm { border: 5px solid #dc2626; max-width: 720px; }
-    .lr-alarm h2 { color: #b91c1c; }
-    .lr-alarm p { font-size: 1.2rem; }
+    /* Виходи з вікна уроку (вікна попередження — в away.js) */
     .lr-count { color: #b91c1c !important; font-weight: 900 !important; font-size: 1.4rem !important; }
-    .lr-ok.btn { min-height: 64px; font-size: 1.3rem; padding: 14px 30px; background: #dc2626; color: #fff; box-shadow: 0 6px 0 #991b1b; }
     .lr-blocked { background: #dc2626; font-size: .8rem; }

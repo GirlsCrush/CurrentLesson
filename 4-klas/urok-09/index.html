@@ -1890,6 +1890,268 @@
 
 
     /* =====================================================================
+       ВИХІД З ВІКНА УРОКУ (AwayGuard) — спільне для всіх уроків учня
+       ---------------------------------------------------------------------
+       Клавіші Win, Alt+Tab тощо забирає сама Windows, тому ловимо наслідок:
+       вікно уроку втратило фокус або сторінку сховано. Один вихід = один
+       виклик. Тут же червоне попередження й екран блокування.
+       Лічильник і зв’язок з учителем — у lessonrun.js (нові уроки) та
+       legacyguard.js (старі).
+       ===================================================================== */
+    var AwayGuard = (() => {
+      const LIMIT = 3; // стільки виходів дозволено; наступний — блокування
+      let box = null, frozen = [];
+
+      function watch(onLeave) {
+        // Урок зазвичай відкрито в рамці головної сторінки: фокус на ній — теж «в уроці»
+        let topWin = window;
+        try { if (window.top.document) topWin = window.top; } catch (e) {}
+        let away = true;      // рахуємо лише вихід ПІСЛЯ того, як вікно вже було активним
+        let graceUntil = 0;   // посилання чи кнопка самого уроку відкриває інше вікно — це не порушення
+        const look = () => {
+          let focused = document.hasFocus();
+          try { focused = focused || topWin.document.hasFocus(); } catch (e) {}
+          const gone = !focused || topWin.document.visibilityState === 'hidden';
+          if (!gone) { away = false; return; }
+          if (away) return;
+          away = true;
+          if (Date.now() >= graceUntil) onLeave();
+        };
+        const check = () => setTimeout(look, 150);
+        const wins = topWin === window ? [window] : [window, topWin];
+        wins.forEach(w => {
+          w.addEventListener('blur', check);
+          w.addEventListener('focus', check);
+          w.document.addEventListener('visibilitychange', check);
+        });
+        const timer = setInterval(look, 500);
+        window.addEventListener('pagehide', () => {
+          clearInterval(timer);
+          wins.forEach(w => {
+            w.removeEventListener('blur', check);
+            w.removeEventListener('focus', check);
+            w.document.removeEventListener('visibilitychange', check);
+          });
+        });
+        document.addEventListener('click', (e) => {
+          if (e.target.closest && e.target.closest('a[target="_blank"], a[download], [onclick^="download"]')) graceUntil = Date.now() + 4000;
+        }, true);
+      }
+
+      function style() {
+        if (document.getElementById('awCss')) return;
+        const css = document.createElement('style');
+        css.id = 'awCss';
+        css.textContent = `
+          #lrGuard { position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; padding: 16px;
+            background: rgba(153, 27, 27, .95); }
+          #lrGuard.open { display: flex; }
+          .aw-card { background: #fff; border: 5px solid #dc2626; border-radius: 28px; padding: 22px 26px; max-width: 720px; width: 100%;
+            max-height: calc(100vh - 32px); overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+          .aw-card h2 { margin: 0; font-weight: 900; color: #b91c1c; font-size: clamp(1.4rem, 2.6vw, 2rem); }
+          .aw-card p { margin: 0; font-weight: 700; color: #475569; font-size: 1.2rem; }
+          .aw-big { font-size: 4rem; line-height: 1; }
+          .aw-card .aw-count { color: #b91c1c; font-weight: 900; font-size: 1.4rem; }
+          .aw-card .aw-note { color: #64748b; font-size: .95rem; }
+          .aw-ok { min-height: 64px; font-family: inherit; font-weight: 900; font-size: 1.3rem; padding: 14px 30px; border: 0; border-radius: 18px;
+            background: #dc2626; color: #fff; box-shadow: 0 6px 0 #991b1b; cursor: pointer; }`;
+        document.head.appendChild(css);
+      }
+      // Заблокований: усе під екраном блокування недоступне й з клавіатури
+      function freeze(on) {
+        if (!on) { frozen.forEach(el => { el.inert = false; }); frozen = []; return; }
+        Array.from(document.body.children).forEach(el => {
+          if (el !== box && !el.inert) { el.inert = true; frozen.push(el); }
+        });
+      }
+      function hide() {
+        freeze(false);
+        if (box) box.classList.remove('open');
+      }
+      // n — скільки разів учень уже вийшов; onOk — натиснуто «Зрозуміло»
+      function show(n, onOk) {
+        style();
+        if (!box) { box = document.createElement('div'); box.id = 'lrGuard'; document.body.appendChild(box); }
+        freeze(false);
+        if (n > LIMIT) {
+          box.innerHTML = `<div class="aw-card">
+            <div class="aw-big">🚫</div>
+            <h2>Тебе заблоковано на цьому уроці</h2>
+            <p>Ти виходив(-ла) з вікна уроку більше ${LIMIT} разів.</p>
+            <p>Брати участь в уроці більше не можна. Твоя оцінка — <b>найнижча (1 бал)</b>.</p>
+            <p class="aw-note">Зняти блокування може тільки вчитель.</p></div>`;
+          freeze(true);
+        } else {
+          box.innerHTML = `<div class="aw-card">
+            <div class="aw-big">⚠️</div>
+            <h2>Не виходь з уроку!</h2>
+            <p>Не натискай клавішу <b>Win</b>, <b>Alt + Tab</b> і не відкривай інші вікна.</p>
+            <p class="aw-count">Попередження ${n} з ${LIMIT}</p>
+            <p>${n >= LIMIT ? '<b>Це останнє попередження!</b> Ще один вихід —' : `Якщо вийдеш більше ${LIMIT} разів —`}
+              ти не зможеш брати участь в уроці й отримаєш <b>найнижчу оцінку</b>.</p>
+            <button class="aw-ok" type="button">Зрозуміло, більше не буду</button></div>`;
+          box.querySelector('.aw-ok').onclick = () => { hide(); if (onOk) onOk(); };
+        }
+        box.classList.add('open');
+      }
+
+      return { LIMIT, watch, show, hide };
+    })();
+
+
+    /* =====================================================================
+       КОНТРОЛЬ ВИХОДУ ДЛЯ СТАРИХ УРОКІВ (у них немає lessonrun.js)
+       ---------------------------------------------------------------------
+       Свій канал (BroadcastChannel + MQTT), рушій старого уроку не чіпає.
+       Учитель раз на 10 с розсилає {run, on, unblock}; учень рахує виходи,
+       лише поки ці повідомлення свіжі (урок справді ведуть). Оцінок у старих
+       уроках немає: учитель бачить імена заблокованих і ставить 1 бал сам.
+       ===================================================================== */
+    (() => {
+      let q;
+      try { q = new URLSearchParams(location.search); } catch (e) { return; }
+      const teacher = q.get('role') === 'teacher' || location.hash.toLowerCase().includes('teacher');
+      if (q.get('preview') === '1') return; // «Переглянути» на учнів не впливає
+      const base = location.origin + location.pathname.replace(/index\.html$/i, '');
+      let h = 2166136261;
+      for (let i = 0; i < base.length; i++) { h ^= base.charCodeAt(i); h = Math.imul(h, 16777619); }
+      const TOPIC = 'informatyka_guard_' + (h >>> 0).toString(36);
+      const get = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? fb : v; } catch (e) { return fb; } };
+      const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+      const clients = [];
+      let bc = null;
+      function send(sub, data, retain) {
+        try { if (bc) bc.postMessage({ sub, data }); } catch (e) {}
+        const s = JSON.stringify(data);
+        clients.forEach(c => { try { if (c.connected) c.publish(TOPIC + '/' + sub, s, { qos: 1, retain: !!retain }); } catch (e) {} });
+      }
+      // handle(під-топік, дані, свіже — не збережене на сервері)
+      function connect(handle, subs, onConnect) {
+        try { bc = new BroadcastChannel(TOPIC); bc.onmessage = (e) => handle(e.data.sub, e.data.data, true); } catch (e) {}
+        const wait = setInterval(() => { // бібліотеку mqtt завантажує сам старий урок
+          if (!window.mqtt || !window.mqtt.connect) return;
+          clearInterval(wait);
+          ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'].forEach(url => {
+            try {
+              const c = window.mqtt.connect(url, { clientId: 'g_' + Math.random().toString(36).slice(2, 10), clean: true, reconnectPeriod: 5000 });
+              c.on('connect', () => { subs.forEach(s => c.subscribe(TOPIC + '/' + s, { qos: 1 })); if (onConnect) onConnect(); });
+              c.on('message', (t, m, packet) => {
+                try { handle(t.slice(TOPIC.length + 1).split('/')[0], JSON.parse(m.toString()), !(packet && packet.retain)); } catch (e) {}
+              });
+              c.on('error', () => {});
+              clients.push(c);
+            } catch (e) {}
+          });
+        }, 500);
+      }
+
+      if (teacher) {
+        const KEY = TOPIC + '_t';
+        let st = get(KEY, null);
+        if (q.get('setup') === '1' || !st || Date.now() - st.ts > 8 * 3600 * 1000) { // «Зробити поточним» — нове проведення
+          st = { run: Date.now().toString(36), on: st ? st.on : true, unblock: 0, blocked: {}, ts: Date.now() };
+        }
+        const save = () => { st.ts = Date.now(); set(KEY, st); };
+        const publish = () => send('state', { run: st.run, on: st.on, unblock: st.unblock }, true);
+        save();
+
+        const nav = document.querySelector('footer.bottom-nav, footer.bottombar');
+        if (!nav) return;
+        const css = document.createElement('style');
+        css.textContent = `.aw-btn { flex-shrink: 0; border: 2px solid #fda4af; background: #fff; color: #be123c; border-radius: 12px; padding: 6px 12px;
+          font-family: inherit; font-weight: 900; font-size: .88rem; cursor: pointer; white-space: nowrap; }
+          .aw-btn.on { background: #fff1f2; border-color: #f43f5e; }`;
+        document.head.appendChild(css);
+        const mk = (id) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'aw-btn'; return b; };
+        const toggle = mk('btnAway'), unblock = mk('btnUnblock');
+        const names = () => Object.values(st.blocked);
+        const draw = () => {
+          toggle.textContent = `🚨 Контроль: ${st.on ? 'увімк.' : 'вимк.'}`;
+          toggle.title = 'Попереджати учня, який виходить з вікна уроку, і блокувати. Вимкніть на практичну роботу в інших програмах.';
+          toggle.classList.toggle('on', st.on);
+          const list = names();
+          unblock.style.display = list.length ? '' : 'none';
+          unblock.textContent = `🔓 Розблокувати всіх (${list.length})`;
+          unblock.title = 'Заблоковані: ' + list.join(', ');
+        };
+        toggle.onclick = () => { st.on = !st.on; save(); publish(); draw(); toggle.blur(); };
+        unblock.onclick = () => {
+          if (!confirm(`Заблоковані (оцінка 1 бал): ${names().join(', ')}.\n\nЗняти блокування з усіх?`)) return;
+          st.unblock++;
+          st.blocked = {};
+          save(); publish(); draw();
+        };
+        const note = nav.querySelector('#btnNote');
+        const ref = note ? note.nextSibling : nav.lastElementChild;
+        nav.insertBefore(toggle, ref);
+        nav.insertBefore(unblock, ref);
+        draw();
+
+        connect((sub, d) => {
+          if (sub === 'hello') { publish(); return; }
+          if (sub !== 'blocked' || !d || d.run !== st.run || d.u !== st.unblock || !d.id) return;
+          st.blocked[d.id] = String(d.name || '').trim() || '(без імені)';
+          save(); draw();
+        }, ['hello', 'blocked/+'], publish);
+        setInterval(publish, 10000);
+        publish();
+        return;
+      }
+
+      /* ---------- Учень ---------- */
+      const KEY = TOPIC + '_s';
+      let st = null, fresh = 0, seen = 0;
+      let dev = get('student_guard_id', '');
+      if (!dev) { dev = 'd' + Math.random().toString(36).slice(2, 10); set('student_guard_id', dev); }
+      const rec = () => {
+        const r = get(KEY, null);
+        return r && st && r.run === st.run ? r : { run: st && st.run, n: 0, u: st ? st.unblock : 0 };
+      };
+      function report() {
+        const r = rec();
+        if (!st || r.n <= AwayGuard.LIMIT) return;
+        let name = '';
+        try { name = localStorage.getItem('student_name') || ''; } catch (e) {}
+        send('blocked/' + dev, { run: st.run, id: dev, name, u: r.u });
+      }
+      function draw() {
+        const n = st ? rec().n : 0;
+        if (n > AwayGuard.LIMIT) AwayGuard.show(n);
+        else if (st && st.on && n > seen) AwayGuard.show(n, () => { seen = n; });
+        else AwayGuard.hide();
+      }
+      let shown = '';
+      connect((sub, d, live) => {
+        if (sub !== 'state' || !d || !d.run) return;
+        st = d;
+        if (live) fresh = Date.now();
+        const r = rec();
+        if (r.u !== st.unblock) { // учитель зняв блокування
+          if (r.n > AwayGuard.LIMIT) { r.n = 0; seen = 0; }
+          r.u = st.unblock;
+          set(KEY, r);
+        }
+        const key = [st.run, st.on, st.unblock, r.n].join();
+        if (key !== shown) { shown = key; draw(); } // повторні повідомлення вікно не перемальовують
+        report();
+      }, ['state'], () => send('hello', {}));
+      send('hello', {});
+      AwayGuard.watch(() => {
+        if (!st || !st.on || Date.now() - fresh > 35000) return;
+        const r = rec();
+        if (r.n > AwayGuard.LIMIT) return;
+        r.n++;
+        r.u = st.unblock;
+        set(KEY, r);
+        shown = [st.run, st.on, st.unblock, r.n].join();
+        draw();
+        report();
+      });
+    })();
+
+
+    /* =====================================================================
        1. SAFE STORAGE & ROLE DETECTION (Default = Student; ?role=teacher / #teacher = Teacher)
        ===================================================================== */
     function safeStorageGet(key, fallback) {

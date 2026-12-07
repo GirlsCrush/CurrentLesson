@@ -26,7 +26,7 @@
       let previewing = 0, prevBack = null, prevStart = false; // попередній перегляд слайда в підготовці
       const tests = new Map(); // id -> { id, max, rebuild, slide }
       let shownResultFor = '';
-      const AWAY_LIMIT = 3;             // стільки виходів з уроку дозволено; наступний — блокування
+      const AWAY_LIMIT = AwayGuard.LIMIT; // виявлення виходів і вікна — в away.js
       let guard = false, unblock = 0;   // учень отримує зі стану вчителя
 
       const jget = (k, fb) => { try { const v = JSON.parse(safeStorageGet(k, 'null')); return v == null ? fb : v; } catch (e) { return fb; } };
@@ -311,75 +311,23 @@
       function drawGuard() {
         if (isTeacher) return;
         const n = awayRec().n;
-        const blocked = n > AWAY_LIMIT;
         const live = phase === 'live' && !!run;
-        const shell = document.querySelector('.app-shell');
-        if (shell) shell.inert = live && blocked;
-        if (live && blocked) {
-          const o = overlay('lrGuard');
-          o.innerHTML = `<div class="lr-card lr-center lr-alarm">
-            <div class="lr-big">🚫</div>
-            <h2>Тебе заблоковано на цьому уроці</h2>
-            <p>Ти виходив(-ла) з вікна уроку більше ${AWAY_LIMIT} разів.</p>
-            <p>Брати участь в уроці більше не можна. Твоя оцінка — <b>найнижча (1 бал)</b>.</p>
-            <p class="lr-muted">Зняти блокування може тільки вчитель.</p></div>`;
-          o.classList.add('open');
-        } else if (live && guard && n > seenWarn) {
-          const o = overlay('lrGuard');
-          o.innerHTML = `<div class="lr-card lr-center lr-alarm">
-            <div class="lr-big">⚠️</div>
-            <h2>Не виходь з уроку!</h2>
-            <p>Не натискай клавішу <b>Win</b>, <b>Alt + Tab</b> і не відкривай інші вікна.</p>
-            <p class="lr-count">Попередження ${n} з ${AWAY_LIMIT}</p>
-            <p>${n >= AWAY_LIMIT ? '<b>Це останнє попередження!</b> Ще один вихід —' : `Якщо вийдеш більше ${AWAY_LIMIT} разів —`}
-              ти не зможеш брати участь в уроці й отримаєш <b>найнижчу оцінку</b>.</p>
-            <button class="btn lr-ok" type="button">Зрозуміло, більше не буду</button></div>`;
-          o.querySelector('.lr-ok').onclick = () => { seenWarn = n; closeOverlay('lrGuard'); };
-          o.classList.add('open');
-        } else closeOverlay('lrGuard');
+        if (live && n > AWAY_LIMIT) AwayGuard.show(n);
+        else if (live && guard && n > seenWarn) AwayGuard.show(n, () => { seenWarn = n; });
+        else AwayGuard.hide();
       }
       if (!isTeacher) {
-        // Урок зазвичай відкрито в рамці головної сторінки: фокус на ній — теж «в уроці»
-        let topWin = window;
-        try { if (window.top.document) topWin = window.top; } catch (e) {}
-        let away = true;        // рахуємо лише вихід ПІСЛЯ того, як вікно вже було активним
-        let graceUntil = 0;     // посилання чи кнопка самого уроку відкриває інше вікно — це не порушення
-        const look = () => {
-          let focused = document.hasFocus();
-          try { focused = focused || topWin.document.hasFocus(); } catch (e) {}
-          const gone = !focused || topWin.document.visibilityState === 'hidden';
-          if (!gone) { away = false; return; }
-          if (away) return;
-          away = true;
-          if (!guard || phase !== 'live' || !run || run === 'preview' || Date.now() < graceUntil || isBlocked() || onPractice()) return;
+        // Слайд із практичною роботою (підказка .teacher-note): учні мають право перейти в іншу програму
+        const onPractice = () => !!(slides[currentSlide - 1] && slides[currentSlide - 1].querySelector('.teacher-note'));
+        AwayGuard.watch(() => {
+          if (!guard || phase !== 'live' || !run || run === 'preview' || isBlocked() || onPractice()) return;
           const r = awayRec();
           r.n++;
           r.u = unblock;
           jset(awayKey(), r);
           drawGuard();
           sendResult(true);
-        };
-        // Слайд із практичною роботою (підказка .teacher-note): учні мають право перейти в іншу програму
-        const onPractice = () => !!(slides[currentSlide - 1] && slides[currentSlide - 1].querySelector('.teacher-note'));
-        const check = () => setTimeout(look, 150);
-        const wins = topWin === window ? [window] : [window, topWin];
-        wins.forEach(w => {
-          w.addEventListener('blur', check);
-          w.addEventListener('focus', check);
-          w.document.addEventListener('visibilitychange', check);
         });
-        const timer = setInterval(look, 500);
-        window.addEventListener('pagehide', () => {
-          clearInterval(timer);
-          wins.forEach(w => {
-            w.removeEventListener('blur', check);
-            w.removeEventListener('focus', check);
-            w.document.removeEventListener('visibilitychange', check);
-          });
-        });
-        document.addEventListener('click', (e) => {
-          if (e.target.closest && e.target.closest('a[target="_blank"], [onclick^="downloadDrawing"]')) graceUntil = Date.now() + 4000;
-        }, true);
       }
 
       /* ---------- Блокування: бік учителя ---------- */
