@@ -406,9 +406,10 @@
     function applyCurrent(data) {
       if (!data || typeof data.ts !== 'number' || data.ts < current.ts) return;
       const changed = data.ts !== current.ts;
+      const prevTs = current.ts;
       current = { lesson: data.lesson || null, title: data.title || '', cls: data.cls || '', ts: data.ts };
       if (isTeacher) ownState = true;
-      if (!isTeacher) resetNameOnClose();
+      if (!isTeacher) resetNameOnClose(prevTs);
       if (changed) render();
     }
 
@@ -481,12 +482,19 @@
     // Учитель натиснув «Закрити урок» (lesson = null з новим ts) — ім’я на комп’ютері учня скидається,
     // наступний урок учень починає з введення імені. Те саме закриття (учитель повторює його кожні 20 с)
     // обробляється лише раз: ts запам’ятовується.
-    function resetNameOnClose() {
+    // Старе закриття, що приходить першим після відкриття сторінки (збережене на сервері), стирає лише ім’я,
+    // яке вже було при завантаженні сторінки, — ім’я, яке учень щойно ввів, воно не чіпає.
+    const nameAtLoad = isTeacher ? '' : StudentID.get();
+    function resetNameOnClose(prevTs) {
       if (current.lesson || !(current.ts > 1)) return;
       let seen = '';
       try { seen = localStorage.getItem('student_name_reset_ts') || ''; } catch (e) {}
       if (seen === String(current.ts)) return;
       try { localStorage.setItem('student_name_reset_ts', String(current.ts)); } catch (e) {}
+      const name = StudentID.get();
+      if (!name) return;                                     // нічого стирати — форму не перемальовуємо
+      const stale = !prevTs;                                 // перше повідомлення сторінки = старе, збережене закриття
+      if (stale && (!nameAtLoad || name !== nameAtLoad)) return; // ім’я введено вже після відкриття — залишаємо
       StudentID.clear();
       mountName();
     }

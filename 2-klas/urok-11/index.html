@@ -3056,7 +3056,8 @@
         payload.ts = Date.now();
         try { if (bcChannel) bcChannel.postMessage({ type: 'result', payload }); } catch (e) {}
         try {
-          if (mqttClient && mqttClient.connected) mqttClient.publish(RESULT_PREFIX + devId, JSON.stringify(payload), { qos: 1, retain: true });
+          // retain:false — імена й оцінки не лишаються на публічному сервері; учитель зберігає їх у себе (resultsKey)
+          if (mqttClient && mqttClient.connected) mqttClient.publish(RESULT_PREFIX + devId, JSON.stringify(payload), { qos: 1, retain: false });
         } catch (e) {}
       }
       if (!isTeacher) {
@@ -3066,11 +3067,20 @@
       }
 
       const results = new Map(); // id пристрою -> останній результат учня для поточного run
+      // Учитель зберігає результати проведення в себе (localStorage) — перезавантаження сторінки нічого не губить
+      const resultsKey = () => 'lr_results_' + LESSON_TOPIC + '_' + run;
+      function loadResults() {
+        results.clear();
+        if (!isTeacher || !run || PREVIEW) return;
+        const saved = jget(resultsKey(), {});
+        Object.keys(saved).forEach(id => results.set(id, saved[id]));
+      }
       function onResult(p) {
         if (!isTeacher || !p || !p.id || !run || p.run !== run) return;
         const old = results.get(p.id);
         if (old && (old.ts || 0) > (p.ts || 0)) return;
         results.set(p.id, p);
+        if (!PREVIEW) { const all = {}; results.forEach((v, k) => { all[k] = v; }); jset(resultsKey(), all); }
         if (phase === 'done' && document.querySelector('#lrDone.open')) drawResultsTable();
       }
       function resultRows() {
@@ -3432,6 +3442,7 @@
           phase = 'setup';
         }
         ungraded.forEach(id => rebuild(id));
+        loadResults();
         if (phase === 'setup') openSetup(true);
         if (phase === 'done') showTeacherDone();
       }
