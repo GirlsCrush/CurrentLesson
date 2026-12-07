@@ -3509,6 +3509,10 @@
        6. СПІЛЬНІ ІНТЕРАКТИВНІ ВІДЖЕТИ (для всіх уроків)
        ===================================================================== */
     const $id = (id) => document.getElementById(id);
+    // Порівняння введеної відповіді БЕЗ строгості: регістр (А/а), зайві пробіли й різні апострофи
+    // (' ’ ʼ `) не важать. Використовувати в КОЖНІЙ перевірці введеного тексту.
+    const normText = (s) => String(s == null ? '' : s).replace(/[’ʼ`‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+    const sameText = (a, b) => normText(a) === normText(b);
     function shuffleArr(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {

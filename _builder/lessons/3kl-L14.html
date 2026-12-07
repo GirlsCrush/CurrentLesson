@@ -327,7 +327,7 @@
         const inp = row.querySelector('input');
         inp.addEventListener('keydown', (e) => { if (e.key === 'Backspace' || e.key === 'Delete') SoundFX.click(); });
         inp.addEventListener('input', () => {
-          const ok = inp.value.trim() === good;
+          const ok = sameText(inp.value, good);
           row.classList.toggle('ok', ok);
           row.lastElementChild.textContent = ok ? '✅' : '✏️';
           if (ok && !done.has(i)) {

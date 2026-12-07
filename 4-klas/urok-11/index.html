@@ -3502,6 +3502,10 @@
        6. СПІЛЬНІ ІНТЕРАКТИВНІ ВІДЖЕТИ (для всіх уроків)
        ===================================================================== */
     const $id = (id) => document.getElementById(id);
+    // Порівняння введеної відповіді БЕЗ строгості: регістр (А/а), зайві пробіли й різні апострофи
+    // (' ’ ʼ `) не важать. Використовувати в КОЖНІЙ перевірці введеного тексту.
+    const normText = (s) => String(s == null ? '' : s).replace(/[’ʼ`‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+    const sameText = (a, b) => normText(a) === normText(b);
     function shuffleArr(arr) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
@@ -4037,7 +4041,7 @@
       const icon = (n) => n.kids ? (n.kids.length ? '📂' : '📁') : ({ jpg: '🖼️', docx: '📝' })[n.name.split('.').pop()] || '📄';
       const cur = () => stack[stack.length - 1];
       const fb = (msg, ok) => { $id('fmFb').className = 'quiz-fb' + (ok === true ? ' ok' : ok === false ? ' bad' : ''); $id('fmFb').innerHTML = msg; };
-      const has = (folder, name, isDir) => folder.kids.find(k => k.name === name && !!k.kids === !!isDir);
+      const has = (folder, name, isDir) => folder.kids.find(k => sameText(k.name, name) && !!k.kids === !!isDir);
       const check = () => {
         const mark = (n) => { if (!done.has(n)) { done.add(n); $id('fm' + n).classList.add('done'); $id('fmCount').textContent = `Виконано: ${done.size} / 5`; SoundFX.success(); if (done.size === 5) launchFireworksBurst(false); } };
         if (has(root, 'Картинки', true)) mark(1);
@@ -4049,7 +4053,7 @@
       };
       const closeMenu = () => view.querySelectorAll('.cmenu').forEach(m => m.remove());
       const clone = (n) => n.kids ? { name: n.name, kids: n.kids.map(clone) } : { name: n.name };
-      const uniq = (base) => { let n = base, i = 2; while (cur().kids.some(k => k.name === n)) n = `${base} (${i++})`; return n; };
+      const uniq = (base) => { let n = base, i = 2; while (cur().kids.some(k => sameText(k.name, n))) n = `${base} (${i++})`; return n; };
       function startRename(node, el) {
         const inp = document.createElement('input');
         inp.value = node.name;
@@ -4061,7 +4065,7 @@
           const v = inp.value.trim();
           if (!v) { fin = true; render(); return; }
           if (/[\\/:*?"<>|]/.test(v)) { fb('🚫 Заборонені символи: \\ / : * ? " &lt; &gt; |', false); SoundFX.error(); inp.focus(); return; }
-          if (v !== node.name && cur().kids.some(k => k.name === v)) { fb('🤔 Об’єкт з таким ім’ям уже є.', false); SoundFX.error(); inp.focus(); return; }
+          if (!sameText(v, node.name) && cur().kids.some(k => sameText(k.name, v))) { fb('🤔 Об’єкт з таким ім’ям уже є.', false); SoundFX.error(); inp.focus(); return; }
           fin = true;
           const old = node.name; node.name = v;
           SoundFX.click();

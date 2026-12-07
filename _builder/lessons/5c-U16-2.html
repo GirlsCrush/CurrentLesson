@@ -447,7 +447,7 @@
         for (const q of getQuestions()) {
           const ans = await askQ(q.q);
           if (r !== run) return;
-          if (ans.toLowerCase() === q.a.trim().toLowerCase()) {
+          if (sameText(ans, q.a)) {
             score++; scoreEl.textContent = score; SoundFX.success(); speak(q.yes || 'Correct!');
           } else { SoundFX.error(); speak(q.no || ('The correct answer is: ' + q.a)); }
           if (!await wait(2200, r)) return;
