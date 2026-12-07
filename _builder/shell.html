@@ -370,6 +370,7 @@
       const cls = manifest.classes.find(c => c.id === activeClass);
       if (!cls || !cls.lessons.length) { grid.innerHTML = '<div class="empty">У цьому класі ще немає уроків</div>'; return; }
       grid.innerHTML = '';
+      ClassMark.style();
       cls.lessons.forEach(l => {
         const isCur = current.lesson === l.path;
         const d = document.createElement('div');
@@ -377,6 +378,7 @@
         d.innerHTML = `<div class="num">${l.label ? esc(l.label).toUpperCase() : 'УРОК ' + l.num}${isCur ? ' • <span style="color:#ef4444;">🔴 ЗАРАЗ ІДЕ</span>' : ''}</div>
           <div class="title">${esc(l.title)}</div>
           <div class="meta">${l.slides ? `🖼️ Слайдів: ${l.slides}` : ''}</div>
+          ${ClassMark.list(l.path).length ? `<div class="cm-row">Проведено: ${ClassMark.badges(l.path)}</div>` : ''}
           <div class="actions"></div>`;
         const a = d.querySelector('.actions');
         if (isCur) {
@@ -509,6 +511,7 @@
     }
     // Нотатку записали в уроці (рамка або інша вкладка) — оновлюємо лічильник і відкритий список
     window.addEventListener('storage', (e) => {
+      if (isTeacher && (!e.key || e.key === 'lesson_classes')) renderGrid(); // урок позначено класом
       if (!isTeacher || (e.key && e.key !== 'teacher_notes')) return;
       updateNotesCount();
       if (document.getElementById('notesModal').classList.contains('open')) drawNotes();

@@ -598,9 +598,12 @@
       }
 
       /* ---------- Підготовка уроку (вчитель) ---------- */
+      // Для якого класу проводиться урок (ClassMark, classmark.js); порожньо — тестовий запуск
+      const CLS_KEY = 'lr_cls_' + LESSON_TOPIC;
+      let runCls = safeStorageGet(CLS_KEY, '') || '';
       function openSetup(isStart) {
         if (!isTeacher) return;
-        if (isStart) { phase = 'setup'; saveT(); publishState(); }
+        if (isStart) { phase = 'setup'; saveT(); publishState(); runCls = ''; }
         const o = overlay('lrSetup');
         o.classList.add('lr-setup');
         const draw = () => {
@@ -626,6 +629,7 @@
               <p>Приберіть позначку ✓ зі слайдів, які на цьому уроці не потрібні — учні їх не побачать.
               Натискайте «📝 На оцінку», щоб вирішити, які завдання рахуються в оцінку.</p></div>
               ${isStart ? '' : '<button class="btn btn-sm btn-secondary" type="button" id="lrClose">✕</button>'}</div>
+            ${ClassMark.fieldHtml(runCls)}
             <div class="lr-grid">${cards}</div>
             <div class="lr-foot">
               <div class="lr-sum">Слайдів: <b>${v} з ${totalSlides}</b> • Завдань на оцінку: <b>${nt}</b> • Усього балів: <b>${pts}</b></div>
@@ -652,6 +656,7 @@
           o.querySelectorAll('.lr-eye').forEach(b => b.onclick = () => { SoundFX.click(); openPreview(+b.dataset.p, isStart); });
           o.querySelector('#lrGuardToggle').onclick = () => { guard = !guard; SoundFX.click(); draw(); };
           o.querySelector('#lrAll').onclick = () => { hidden = []; SoundFX.click(); draw(); };
+          ClassMark.bind(o, (v) => { runCls = v; });
           o.querySelector('#lrGo').onclick = () => (isStart ? start() : apply());
           const c = o.querySelector('#lrClose');
           if (c) c.onclick = () => apply();
@@ -724,7 +729,9 @@
         if (n >= 1 && n <= totalSlides) { SoundFX.click(); openPreview(n); }
       }, true);
 
+      function saveCls() { safeStorageSet(CLS_KEY, runCls); ClassMark.add(runCls); }
       function apply() {
+        saveCls();
         closeOverlay('lrSetup');
         saveT();
         tests.forEach(t => rebuild(t.id));
@@ -733,6 +740,7 @@
 
       function start() {
         run = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+        saveCls();
         results.clear();
         phase = 'live';
         resets = {};

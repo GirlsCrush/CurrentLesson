@@ -49,6 +49,8 @@
       if (teacher) {
         const KEY = TOPIC + '_t';
         let st = get(KEY, null);
+        // «Зробити поточним»: спитати, для якого класу урок (порожньо — тестовий запуск)
+        if (q.get('setup') === '1' && window.ClassMark) ClassMark.ask();
         if (q.get('setup') === '1' || !st || Date.now() - st.ts > 8 * 3600 * 1000) { // «Зробити поточним» — нове проведення
           st = { run: Date.now().toString(36), on: st ? st.on : true, unblock: 0, blocked: {}, exits: {}, ts: Date.now() };
         }

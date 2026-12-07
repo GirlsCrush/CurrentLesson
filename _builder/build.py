@@ -37,7 +37,7 @@ def build(path):
         '/*__CSS__*/': read('engine.css') + '\n' + read('widgets.css') + '\n' + read('steps.css') + '\n' + read('lessonrun.css')
                        + '\n' + read('student.css'),
         '<!--__SLIDES__-->': slides,
-        '/*__JS__*/': read('steps.js') + '\n' + engine_js + '\n' + read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('away.js') + '\n' + read('lessonrun.js') + '\n'
+        '/*__JS__*/': read('steps.js') + '\n' + engine_js + '\n' + read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('classmark.js') + '\n' + read('away.js') + '\n' + read('lessonrun.js') + '\n'
                       + read('quest.js') + '\n' + read('widgets.js') + '\n' + script
                       + '\n    LessonRun.init();\n    renderSlide(1, true);\n'
                       + "    if (!isTeacher) document.getElementById('kbSlot').appendChild(KbLang.badge());\n",
@@ -59,7 +59,7 @@ def build_legacy():
         head, sep, rest = src.rpartition('<script>')
         body, sep2, tail = rest.partition('</script>')
         rules = '    window.STEP_RULES = ' + json.dumps(item.get('rules', {}), ensure_ascii=False) + ';\n'
-        html = head + sep + '\n' + rules + read('steps.js') + '\n' + read('inputlang.js') + '\n' + read('notes.js') + '\n' + read('away.js') + '\n' + read('legacyguard.js') + '\n' + patch(body) + sep2 + tail
+        html = head + sep + '\n' + rules + read('steps.js') + '\n' + read('inputlang.js') + '\n' + read('notes.js') + '\n' + read('classmark.js') + '\n' + read('away.js') + '\n' + read('legacyguard.js') + '\n' + patch(body) + sep2 + tail
         html = html.replace('</style>', read('legacy-big.css') + '\n  </style>', 1)
         out = os.path.join(REPO, item['out'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -74,7 +74,7 @@ def build_shell():
     start = engine.index('const QRCanvas = (() => {')
     end = engine.index('// Teacher Share Modal handlers')
     html = read('shell.html').replace('/*__QR__*/', engine[start:end])
-    html = html.replace('/*__STUDENT_CSS__*/', read('student.css')).replace('/*__STUDENT_JS__*/', read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js'))
+    html = html.replace('/*__STUDENT_CSS__*/', read('student.css')).replace('/*__STUDENT_JS__*/', read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('classmark.js'))
     with open(os.path.join(REPO, 'index.html'), 'w', encoding='utf8', newline='\n') as f:
         f.write(html)
     print('OK  головна сторінка -> index.html')
