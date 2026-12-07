@@ -3955,8 +3955,10 @@
     /* =====================================================================
        МІНІ-КВЕСТ «Злови смайлик» (Quest) — лише в учня
        ---------------------------------------------------------------------
-       Коли учень виконав УСІ завдання на слайді, через 10–15 с з’являється
-       гра: ловити один конкретний смайлик уроку (+1), інший — це −1.
+       Коли учень виконав УСІ завдання на слайді, через 5–8 с з’являється
+       нескінченна гра: ловити один конкретний смайлик уроку. На початку 10 життів:
+       спіймав потрібний +❤️, клацнув інший або пропустив потрібний (упав) −💔.
+       0 життів — кінець гри. Гра поступово швидшає.
        Оцінки гра не змінює. Раз на слайд за проведення уроку.
 
        Завдання слайда:
@@ -3969,7 +3971,7 @@
        Без квесту: слайди з таймером (фізкультхвилинка) і малюванням.
        ===================================================================== */
     var Quest = (() => {
-      const cfg = { delayMin: 10000, delayMax: 15000, seconds: 20 };
+      const cfg = { delayMin: 5000, delayMax: 8000, lives: 10 };
       const fired = new Map(); // слайд -> скільки салютів від власних завдань
       let box = null, pending = null, game = null, lastTarget = '', place = '';
 
@@ -4017,7 +4019,7 @@
 
       function stop() {
         if (pending) { clearTimeout(pending); pending = null; }
-        if (game) { clearInterval(game.spawn); clearInterval(game.clock); game = null; }
+        if (game) { clearTimeout(game.spawn); game = null; }
         if (box) { box.remove(); box = null; }
       }
 
@@ -4038,8 +4040,12 @@
             font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; animation: qFall linear forwards; }
           @keyframes qFall { to { top: 100%; } }
           .q-plus { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 2.2rem; color: #059669; pointer-events: none;
-            animation: qUp .7s ease-out forwards; }
+            animation: qUp .8s ease-out forwards; white-space: nowrap; }
           .q-plus.minus { color: #dc2626; }
+          .q-lives { font-size: 1.9rem; }
+          .q-lives.up { animation: qUpL .4s; } .q-lives.down { animation: qDownL .4s; }
+          @keyframes qUpL { 50% { transform: scale(1.3); background: #bbf7d0; } }
+          @keyframes qDownL { 50% { transform: scale(1.3); background: #fecaca; } }
           @keyframes qUp { to { margin-top: -60px; opacity: 0; } }
           .q-end { margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #fff;
             border: 4px solid #6366f1; border-radius: 28px; padding: 26px 44px; font-weight: 900; color: #1e1b4b; font-size: 1.6rem; }
@@ -4056,68 +4062,89 @@
         const target = pool[Math.floor(Math.random() * pool.length)];
         lastTarget = target;
         const others = LESSON_EMOJIS.filter(e => e !== target);
-        let score = 0, left = cfg.seconds, count = 0;
+        let lives = cfg.lives, caught = 0, count = 0, t0 = Date.now();
         box = document.createElement('div');
         box.id = 'quest';
         box.innerHTML = `<div class="q-head"><span>🎯 Міні-квест! Лови тільки</span><span class="q-target">${target}</span>
-            <span class="q-pill">Рахунок: <b class="q-score">0</b></span><span class="q-pill">⏱ <b class="q-time">${left}</b></span></div>
+            <span class="q-pill q-lives">❤️ <b class="q-score">${lives}</b></span><span class="q-pill">Спіймано: <b class="q-caught">0</b></span></div>
           <div class="q-field"></div>`;
         // Клацання по грі не доходять ні до слайда, ні до фонових смайликів
         box.addEventListener('pointerdown', (e) => e.stopPropagation());
         document.body.appendChild(box);
         const field = box.querySelector('.q-field');
+        const livesEl = box.querySelector('.q-lives');
+
+        // +1 / −1 життя з малюнком: «+❤️» або «−💔»
+        const change = (d, x, y) => {
+          if (!game) return;
+          lives += d;
+          box.querySelector('.q-score').textContent = lives;
+          livesEl.classList.remove('up', 'down');
+          void livesEl.offsetWidth;
+          livesEl.classList.add(d > 0 ? 'up' : 'down');
+          sound(d > 0 ? 'pop' : 'error');
+          const p = document.createElement('div');
+          p.className = 'q-plus' + (d > 0 ? '' : ' minus');
+          p.textContent = d > 0 ? '+❤️' : '−💔';
+          p.style.left = x + 'px';
+          p.style.top = y + 'px';
+          field.appendChild(p);
+          setTimeout(() => p.remove(), 800);
+          if (d < 0) { field.classList.add('bad'); setTimeout(() => field.classList.remove('bad'), 200); }
+          if (lives <= 0) over();
+        };
+
+        function over() {
+          clearTimeout(game.spawn);
+          game = null;
+          field.innerHTML = '';
+          const end = document.createElement('div');
+          end.className = 'q-end';
+          end.innerHTML = `<div style="font-size:3.5rem;">💔</div><div>Життя закінчились!<br>Ти спіймав(-ла) ${target}:</div>
+            <div class="q-score-big">${caught}</div><button type="button" class="q-ok">👍 Готово</button>`;
+          end.querySelector('.q-ok').onclick = () => { sound('click'); stop(); };
+          field.style.display = 'flex';
+          field.appendChild(end);
+          sound('success');
+        }
 
         const spawn = () => {
+          if (!game) return;
+          // вкладка схована — нові смайлики не накопичуються
+          if (document.hidden) { game.spawn = setTimeout(spawn, 600); return; }
+          // гра нескінченна, але поступово швидшає (до певної межі)
+          const k = Math.min(1, (Date.now() - t0) / 120000);
           const good = ++count % 3 === 1 || !others.length; // кожен третій — потрібний
           const b = document.createElement('button');
           b.type = 'button';
           b.tabIndex = -1;
           b.className = 'q-emo';
           b.textContent = good ? target : others[Math.floor(Math.random() * others.length)];
-          b.dataset.good = good ? '1' : '';
           b.style.left = (2 + Math.random() * 90) + '%';
           b.style.fontSize = (54 + Math.random() * 18) + 'px';
-          b.style.animationDuration = (4 + Math.random() * 2) + 's';
-          b.addEventListener('animationend', () => b.remove());
+          b.style.animationDuration = ((4 + Math.random() * 2) * (1 - 0.45 * k)) + 's';
+          b.addEventListener('animationend', () => {
+            // потрібний смайлик упав, а його не спіймали — теж мінус
+            if (good && game) {
+              const r = b.getBoundingClientRect(), f = field.getBoundingClientRect();
+              change(-1, r.left - f.left + r.width / 2, f.height - 40);
+            }
+            b.remove();
+          });
           b.addEventListener('pointerdown', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            const ok = !!b.dataset.good;
-            score += ok ? 1 : -1;
-            box.querySelector('.q-score').textContent = score;
-            sound(ok ? 'pop' : 'error');
+            if (!game) return;
             const f = field.getBoundingClientRect();
-            const p = document.createElement('div');
-            p.className = 'q-plus' + (ok ? '' : ' minus');
-            p.textContent = ok ? '+1' : '−1';
-            p.style.left = (e.clientX - f.left) + 'px';
-            p.style.top = (e.clientY - f.top) + 'px';
-            field.appendChild(p);
-            setTimeout(() => p.remove(), 700);
-            if (!ok) { field.classList.add('bad'); setTimeout(() => field.classList.remove('bad'), 200); }
             b.remove();
+            if (good) { caught++; box.querySelector('.q-caught').textContent = caught; }
+            change(good ? 1 : -1, e.clientX - f.left, e.clientY - f.top);
           });
           field.appendChild(b);
+          if (game) game.spawn = setTimeout(spawn, 600 - 250 * k);
         };
+        game = { spawn: 0 };
         spawn();
-        game = {
-          spawn: setInterval(spawn, 600),
-          clock: setInterval(() => {
-            box.querySelector('.q-time').textContent = --left;
-            if (left > 0) return;
-            clearInterval(game.spawn);
-            clearInterval(game.clock);
-            field.innerHTML = '';
-            const end = document.createElement('div');
-            end.className = 'q-end';
-            end.innerHTML = `<div style="font-size:3.5rem;">🏆</div><div>Час вийшов! Твій рахунок:</div>
-              <div class="q-score-big">${score}</div><button type="button" class="q-ok">👍 Готово</button>`;
-            end.querySelector('.q-ok').onclick = () => { sound('click'); stop(); };
-            field.style.display = 'flex';
-            field.appendChild(end);
-            sound('success');
-          }, 1000)
-        };
       }
 
       if (!isTeacher) {
