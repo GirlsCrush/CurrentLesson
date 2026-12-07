@@ -1241,6 +1241,8 @@
     .sid-input:focus { border-color: #6366f1; box-shadow: 0 0 0 5px rgba(99, 102, 241, .2); }
     .sid-msg { min-height: 1.4em; font-weight: 800; color: #b45309; }
     .sid-msg button, .sid-how { font-family: inherit; font-weight: 900; border: 2px solid #f59e0b; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+    .sid-hint { font-weight: 700; font-size: .95rem; color: #1e40af; background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 12px; padding: 6px 12px; }
+    .sid-hint[hidden] { display: none; }
     .sid-go { min-height: 60px; font-size: 1.25rem; padding: 12px 34px; }
     .sid-change { font-family: inherit; font-weight: 800; font-size: .95rem; background: none; border: none; color: #6366f1; text-decoration: underline; cursor: pointer; }
 
@@ -2621,13 +2623,40 @@
           if (l && l !== lastMap) { lastMap = l; set(l); }
         } catch (e) {}
       }
+      // Windows не повідомляє сторінці про перемикання мови, а Chrome/Edge часто віддають стару
+      // розкладку. Тому, побачивши комбінацію перемикання (Shift+Alt, Ctrl+Shift, Win+Пробіл),
+      // чесно показуємо «?» — доки учень не надрукує літеру і мова не стане відомою.
+      const MODS = { Shift: 1, Alt: 1, Control: 1, Meta: 1, AltGraph: 1 };
+      let held = {}, chord = {}, dirty = false;
+      function unknown() {
+        if (!lang) return;
+        lang = '';
+        badges.forEach(paint);
+        const m = document.getElementById('kbHelp');
+        if (m && m.classList.contains('open')) paintHelp(m);
+      }
       document.addEventListener('keydown', (e) => {
+        if (MODS[e.key]) {
+          if (!Object.keys(held).length) { chord = {}; dirty = false; }   // нова комбінація
+          held[e.key] = 1; chord[e.key] = 1;
+        }
+        else if (e.code === 'Space' && held.Meta) chord.Space = 1;
+        else dirty = true;
         if (/^Key[A-Z]$|^Quote$|^Bracket|^Backquote$|^Semicolon$/.test(e.code || '') && !e.ctrlKey && !e.altKey && !e.metaKey) {
           const l = fromChar(e.code, e.key);
           if (l) set(l);
         }
       }, true);
-      document.addEventListener('keyup', (e) => { if (e.key === 'Shift' || e.key === 'Alt' || e.key === 'Meta') setTimeout(query, 120); }, true);
+      document.addEventListener('keyup', (e) => {
+        if (!MODS[e.key]) return;
+        delete held[e.key];
+        if (Object.keys(held).length) return;
+        const sw = !dirty && ((chord.Shift && chord.Alt) || (chord.Shift && chord.Control) || (chord.Meta && chord.Space));
+        chord = {}; dirty = false;
+        if (sw) unknown();
+        setTimeout(query, 120);
+      }, true);
+      window.addEventListener('blur', () => { held = {}; chord = {}; dirty = false; });
       window.addEventListener('focus', query);
       setInterval(() => { if (!document.hidden) query(); }, 1500);
       query();
@@ -2636,7 +2665,7 @@
         b.className = 'kb-badge kb-' + (lang || 'X');
         b.innerHTML = `⌨️ <span>${NAMES[lang]}</span>`;
         b.title = lang ? `Зараз мова клавіатури: ${FULL[lang]}. Натисни, щоб дізнатися, як змінити мову.`
-          : 'Натисни, щоб дізнатися, як змінити мову клавіатури';
+          : 'Мова невідома (або її щойно змінили) — надрукуй будь-яку літеру, і значок її покаже. Натисни, щоб дізнатися, як змінити мову.';
       }
       // Значок мови; натискання відкриває підказку
       function badge() {
@@ -2705,6 +2734,13 @@
         try { window.dispatchEvent(new Event('student-name')); } catch (e) {}
       }
       function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+      // Фізична клавіша → літера української розкладки (ЙЦУКЕН)
+      const UA_KEYS = {
+        KeyQ: 'й', KeyW: 'ц', KeyE: 'у', KeyR: 'к', KeyT: 'е', KeyY: 'н', KeyU: 'г', KeyI: 'ш', KeyO: 'щ', KeyP: 'з',
+        BracketLeft: 'х', BracketRight: 'ї', KeyA: 'ф', KeyS: 'і', KeyD: 'в', KeyF: 'а', KeyG: 'п', KeyH: 'р',
+        KeyJ: 'о', KeyK: 'л', KeyL: 'д', Semicolon: 'ж', Quote: 'є', KeyZ: 'я', KeyX: 'ч', KeyC: 'с', KeyV: 'м',
+        KeyB: 'и', KeyN: 'т', KeyM: 'ь', Comma: 'б', Period: 'ю', Backquote: 'ʼ'
+      };
       const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
 
       // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
@@ -2728,11 +2764,13 @@
           <div class="sid-lang"></div>
           <input class="sid-input" type="text" maxlength="40" placeholder="Наприклад: Оксана Петренко" value="${esc(name)}" />
           <div class="sid-msg"></div>
+          <div class="sid-hint" hidden>💡 Клавіатура зараз не українська, але в цьому полі літери все одно будуть українські.</div>
           <button type="submit" class="btn btn-primary sid-go">✅ Готово</button></form>`;
         const f = box.querySelector('form');
         const inp = f.querySelector('.sid-input');
         const msg = f.querySelector('.sid-msg');
         const lb = f.querySelector('.sid-lang');
+        const hint = f.querySelector('.sid-hint');
         lb.append('Мова клавіатури: ', KbLang.badge());
         const check = () => {
           const v = inp.value;
@@ -2745,6 +2783,21 @@
           return true;
         };
         inp.addEventListener('input', check);
+        // Поле імені завжди пише українською: за фізичною клавішею (e.code) ставимо літеру
+        // з української розкладки, навіть якщо в системі увімкнено ENG чи РУС.
+        inp.addEventListener('keydown', (e) => {
+          if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+          const ua = UA_KEYS[e.code];
+          if (!ua || !e.key || e.key.length !== 1) return;
+          const caps = e.getModifierState && e.getModifierState('CapsLock');
+          const ch = (e.shiftKey !== !!caps) ? ua.toUpperCase() : ua;
+          if (e.key === ch) return;           // і так українська — нічого не робимо
+          e.preventDefault();
+          if (inp.value.length >= 40 && inp.selectionStart === inp.selectionEnd) return;
+          inp.setRangeText(ch, inp.selectionStart, inp.selectionEnd, 'end');
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          if (!/^[а-яіїєґʼ]$/i.test(e.key)) hint.hidden = false;
+        });
         f.onsubmit = (e) => {
           e.preventDefault();
           const v = clean(inp.value);
