@@ -3914,7 +3914,7 @@
        Коли учень виконав УСІ завдання на слайді, через 5–8 с з’являється
        нескінченна гра: ловити один конкретний смайлик уроку. На початку 10 життів:
        спіймав потрібний +❤️, клацнув інший або пропустив потрібний (упав) −💔.
-       0 життів — кінець гри. Гра поступово швидшає.
+       0 життів — кінець гри. Що більше життів — то швидше падають смайлики, що менше — то повільніше.
        Оцінки гра не змінює. Раз на слайд за проведення уроку.
 
        Завдання слайда:
@@ -4018,7 +4018,7 @@
         const target = pool[Math.floor(Math.random() * pool.length)];
         lastTarget = target;
         const others = LESSON_EMOJIS.filter(e => e !== target);
-        let lives = cfg.lives, caught = 0, count = 0, t0 = Date.now();
+        let lives = cfg.lives, caught = 0, count = 0;
         box = document.createElement('div');
         box.id = 'quest';
         box.innerHTML = `<div class="q-head"><span>🎯 Міні-квест! Лови тільки</span><span class="q-target">${target}</span>
@@ -4068,8 +4068,8 @@
           if (!game) return;
           // вкладка схована — нові смайлики не накопичуються
           if (document.hidden) { game.spawn = setTimeout(spawn, 600); return; }
-          // гра нескінченна, але поступово швидшає (до певної межі)
-          const k = Math.min(1, (Date.now() - t0) / 120000);
+          // швидкість залежить від життів: 10 — звичайна, більше — швидше, менше — повільніше (від 0,6 до 2,2 раза)
+          const k = Math.max(0.6, Math.min(2.2, lives / cfg.lives));
           const good = ++count % 3 === 1 || !others.length; // кожен третій — потрібний
           const b = document.createElement('button');
           b.type = 'button';
@@ -4078,7 +4078,7 @@
           b.textContent = good ? target : others[Math.floor(Math.random() * others.length)];
           b.style.left = (2 + Math.random() * 90) + '%';
           b.style.fontSize = (54 + Math.random() * 18) + 'px';
-          b.style.animationDuration = ((4 + Math.random() * 2) * (1 - 0.45 * k)) + 's';
+          b.style.animationDuration = ((4 + Math.random() * 2) / k) + 's';
           b.addEventListener('animationend', () => {
             // потрібний смайлик упав, а його не спіймали — теж мінус
             if (good && game) {
@@ -4097,7 +4097,7 @@
             change(good ? 1 : -1, e.clientX - f.left, e.clientY - f.top);
           });
           field.appendChild(b);
-          if (game) game.spawn = setTimeout(spawn, 600 - 250 * k);
+          if (game) game.spawn = setTimeout(spawn, 600 / k);
         };
         game = { spawn: 0 };
         spawn();
