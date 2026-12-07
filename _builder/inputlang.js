@@ -85,5 +85,5 @@
         try { el.dispatchEvent(new CustomEvent('input-lang-remap', { bubbles: true, detail: { lang, typed: e.key, ch } })); } catch (err) {}
       }, true);
 
-      return { get default() { return DEFAULT; }, langFor };
+      return { get default() { return DEFAULT; }, langFor, editable };
     })();
