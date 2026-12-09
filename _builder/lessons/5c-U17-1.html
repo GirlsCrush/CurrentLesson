@@ -1,0 +1,682 @@
+<!--META
+{
+  "title": "Unit 1.7 • Part 1 • Meet the micro:bit and MakeCode (Cambridge 5)",
+  "pill": "CAMBRIDGE • 5-С",
+  "brand": "Unit 1.7 • Part 1: micro:bit and MakeCode",
+  "emojis": ["🔘", "💡", "❤️", "👋", "🙂", "🧩", "⬇️", "🔢", "🖥️", "⭐"],
+  "topic": "cam5-unit17-part1-makecode",
+  "out": "5c-klas/urok-17-1/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+
+        .ua { font-size: .8em; color: #64748b; font-weight: 700; }
+        /* micro:bit */
+        .mbw { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .mb { background: #111827; border: 4px solid #0f172a; border-radius: 20px; padding: 14px 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 330px; box-shadow: 0 8px 0 rgba(15,23,42,.25); position: relative; }
+        .mb::before { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 22px; border-radius: 0 0 18px 18px; background: repeating-linear-gradient(90deg, #eab308 0 9px, #a16207 9px 12px); }
+        .mb.shaking { animation: mbShake .45s; }
+        @keyframes mbShake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(4deg); } }
+        .mb .leds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; width: 160px; margin: 0 auto 14px; }
+        .mb .led { aspect-ratio: 1; border-radius: 4px; background: #374151; transition: background .08s; }
+        .mb .led.on { background: #ef4444; box-shadow: 0 0 12px #f87171; }
+        .mb-btn { width: 66px; height: 66px; border-radius: 50%; background: #e2e8f0; border: 5px solid #64748b; font-family: inherit; font-weight: 900; font-size: 1.5rem; color: #0f172a; cursor: pointer; box-shadow: 0 6px 0 #334155; margin-bottom: 14px; }
+        .mb-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #334155; }
+        .mb-btn.off { opacity: .45; }
+        .mb-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .mb-cap { font-weight: 900; font-size: 1.05rem; color: #312e81; background: #eef2ff; border-radius: 999px; padding: 4px 14px; min-height: 1.6em; }
+        /* MakeCode blocks */
+        .mk { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .98rem; font-family: Consolas, 'Courier New', monospace; margin: 1px 0; }
+        .mk .in { background: #fff; color: #334155; border-radius: 999px; padding: 1px 9px; }
+        .mk .vr { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 9px; border: 2px solid #fecaca; }
+        .mk.ev { background: #a21caf; } .mk.var { background: #dc2626; } .mk.basic { background: #1e40af; } .mk.loop { background: #15803d; }
+        .mk.logic { background: #0f766e; } .mk.inp { background: #a21caf; } .mk.math { background: #7c3aed; }
+        .hex { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); padding: 5px 22px; }
+        .mk-col { display: flex; flex-direction: column; align-items: flex-start; }
+        .i1 { margin-left: 22px; } .i2 { margin-left: 44px; } .i3 { margin-left: 66px; }
+        .run-btn { min-height: 46px; padding: 4px 14px; font-size: 1rem; margin-left: 8px; }
+        .tf { display: inline-block; min-width: 110px; text-align: center; border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 1.3rem; }
+        .tf.t { background: #d1fae5; color: #065f46; border: 3px solid #10b981; } .tf.f { background: #fee2e2; color: #991b1b; border: 3px solid #ef4444; }
+        .big-val { font-weight: 900; font-size: 2.2rem; color: #b91c1c; background: #fff; border: 4px solid #fca5a5; border-radius: 16px; padding: 4px 18px; display: inline-block; }
+        /* algorithm box */
+        .algo { background: #eef6fb; border: 3px solid #93c5fd; border-radius: 16px; padding: 8px 14px; font-weight: 800; font-size: 1.08rem; line-height: 1.55; }
+        .algo .ln { display: flex; gap: 12px; border-radius: 8px; padding: 0 6px; transition: background .2s; }
+        .algo .ln b { color: #1d4ed8; min-width: 1.5em; text-align: right; }
+        .algo .ln.hot { background: #fde68a; }
+        .algo input { height: 40px; font-size: 1.05rem; font-weight: 800; border: 3px solid #818cf8; border-radius: 10px; padding: 0 10px; font-family: inherit; width: 220px; }
+        .algo input.ok { border-color: #10b981; background: #ecfdf5; } .algo input.bad { border-color: #ef4444; background: #fef2f2; }
+        /* TV */
+        .tv { width: 300px; height: 190px; margin: 0 auto; background: #0f172a; border: 12px solid #334155; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 4.2rem; transition: background .3s; position: relative; }
+        .tv.on { background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6); }
+        .tv::after { content: ''; position: absolute; bottom: -34px; left: 50%; width: 90px; height: 20px; transform: translateX(-50%); background: #334155; border-radius: 0 0 10px 10px; }
+        .remote { width: 86px; height: 86px; border-radius: 50%; background: #ef4444; border: 6px solid #7f1d1d; color: #fff; font-size: 2.3rem; cursor: pointer; box-shadow: 0 7px 0 #7f1d1d; }
+        .remote:active { transform: translateY(4px); box-shadow: 0 3px 0 #7f1d1d; }
+        /* callouts */
+        .call { border-radius: 12px; padding: 6px 12px; font-weight: 800; font-size: .98rem; border: 3px solid; }
+        /* questions */
+        .q-list { display: flex; flex-direction: column; gap: 8px; }
+        .q-list .tile { padding: 4px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-height: 0; }
+        .q-list .tile .ttl { font-size: 1rem; }
+        .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 60%; font-size: .92rem; }
+        .q-list .reveal-btn.revealed { flex-shrink: 1; }
+        /* RAG */
+        .rag { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .rag button { border-radius: 14px; border: 4px solid; padding: 8px; font-family: inherit; font-weight: 800; font-size: .9rem; text-align: left; cursor: pointer; background: #fff; line-height: 1.3; min-height: 120px; }
+        .rag button b { display: block; font-size: 1.1rem; margin-bottom: 2px; }
+        .rag button.pick { box-shadow: 0 0 0 5px #4f46e5; transform: translateY(-3px); }
+        /* flowchart */
+        .flow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .flow .nd { background: #fde68a; border: 3px solid #eab308; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: .86rem; text-align: center; }
+        .flow .nd.q { border-radius: 12px; background: #fef3c7; }
+        .flow .ar { color: #a16207; font-weight: 900; line-height: 1; }
+        .flow .br { display: flex; gap: 10px; }
+        .p-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .p-box div { background: #f8fafc; border: 3px solid #c7d2fe; border-radius: 14px; padding: 6px 10px; text-align: center; font-weight: 900; }
+        .p-box div span { display: block; font-size: 1.7rem; color: #312e81; }
+        /* scratch blocks (check your progress) */
+        .sb { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .82rem; margin: 0; }
+        .sb .in { background: #fff; color: #334155; border-radius: 999px; padding: 1px 8px; }
+        .sb .vv { background: #fdba74; color: #7c2d12; border-radius: 999px; padding: 1px 8px; }
+        .sb.ev { background: #eab308; border-radius: 14px 14px 8px 8px; } .sb.var { background: #f97316; } .sb.sense { background: #3b82f6; } .sb.ctl { background: #f59e0b; } .sb.op { background: #22c55e; border-radius: 999px; padding: 2px 8px; } .sb.look { background: #8b5cf6; }
+        /* board explorer */
+        .xb { position: relative; display: inline-block; }
+        .xb .mb { width: 360px; }
+        .xb .logo { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 56px; height: 24px; border: 4px solid #eab308; border-radius: 14px; }
+        .xb .pins { position: absolute; left: 0; right: 0; bottom: -4px; height: 26px; border-radius: 0 0 18px 18px; }
+        .xb .hl, .xb .mb-btn.hl, .xb .leds.hl { outline: 5px solid #22d3ee; outline-offset: 4px; border-radius: 10px; animation: hlPulse 1s infinite; }
+        @keyframes hlPulse { 50% { outline-color: #f472b6; } }
+        .xb-back { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 12px; max-width: 380px; }
+        .xb-back span { background: #e2e8f0; border-radius: 10px; padding: 3px 8px; font-weight: 800; font-size: .85rem; color: #334155; }
+        .xb-back span.hl { background: #22d3ee; color: #083344; }
+        .part-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .part-btn { display: flex; align-items: center; gap: 8px; min-height: 50px; border-radius: 14px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit; font-weight: 800; font-size: .98rem; cursor: pointer; padding: 4px 10px; text-align: left; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
+        .part-btn.seen { border-color: #10b981; background: #ecfdf5; }
+        .part-btn .k { margin-left: auto; font-size: .72rem; border-radius: 999px; padding: 2px 8px; font-weight: 900; }
+        .k.in { background: #ede9fe; color: #6d28d9; } .k.out { background: #ffe4e6; color: #be123c; } .k.oth { background: #e2e8f0; color: #334155; }
+        /* MakeCode window */
+        .mcw { border: 4px solid #1e293b; border-radius: 16px; overflow: hidden; background: #f1f5f9; display: grid; grid-template-rows: auto 1fr; height: clamp(250px, 42vh, 320px); }
+        .mcw .bar { background: #5c2d91; color: #fff; display: flex; align-items: center; gap: 10px; padding: 6px 10px; font-weight: 900; }
+        .mcw .bar .tg { background: #fff; color: #5c2d91; border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+        .mcw .main { display: grid; grid-template-columns: 1fr .8fr 1.6fr; min-height: 0; }
+        .mc-area { position: relative; border: 3px dashed transparent; cursor: pointer; padding: 6px; display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: hidden; }
+        .mc-area:hover, .mc-area.hl { border-color: #f59e0b; background: rgba(254,243,199,.6); }
+        .mc-area .lbl { position: absolute; right: 6px; bottom: 6px; background: #f59e0b; color: #fff; border-radius: 999px; font-weight: 900; font-size: .78rem; padding: 2px 8px; }
+        .mc-sim { background: #e2e8f0; align-items: center; justify-content: center; }
+        .mc-sim .mini { width: 120px; height: 96px; background: #111827; border-radius: 12px; display: grid; place-items: center; color: #ef4444; font-size: 2.2rem; }
+        .mc-tools { background: #fff; }
+        .mc-cat { border-left: 8px solid; padding: 3px 8px; font-weight: 800; font-size: .85rem; border-radius: 4px; background: #f8fafc; }
+        .mc-ws { background-image: radial-gradient(#cbd5e1 1px, transparent 1px); background-size: 14px 14px; }
+        .mc-dl { background: #5c2d91; color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 900; font-size: .9rem; cursor: pointer; }
+        /* compare */
+        .cmp { width: 100%; border-collapse: separate; border-spacing: 6px 5px; }
+        .cmp th { padding: 4px 10px; border-radius: 10px; color: #fff; font-size: 1rem; }
+        .cmp td { background: #f8fafc; border-radius: 10px; padding: 3px 8px; vertical-align: middle; }
+        .cmp td.what { font-weight: 800; font-size: .92rem; color: #334155; width: 22%; }
+        /* builder */
+        .bld-row { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin-bottom: 6px; }
+        .bld-row select { height: 48px; font-size: 1.02rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 12px; padding: 0 8px; font-family: inherit; background: #eff6ff; cursor: pointer; }
+        .task-auto { display: flex; gap: 8px; align-items: center; background: #f8fafc; border: 2.5px solid #e2e8f0; border-radius: 12px; padding: 6px 10px; font-weight: 800; font-size: .95rem; margin-bottom: 6px; }
+        .task-auto.done { border-color: #10b981; background: #ecfdf5; }
+        .task-auto .ck { font-size: 1.2rem; }
+        /* make a variable dialog */
+        .mvd { background: #fff; border: 3px solid #334155; border-radius: 14px; padding: 8px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .mvd input { height: 46px; font-size: 1.15rem; font-weight: 800; border: 3px solid #818cf8; border-radius: 10px; padding: 0 10px; font-family: inherit; width: 170px; }
+        #ioSorter .sort-bucket2 { min-height: 90px; }
+        #ioSorter .word-chip, #cmpSorter .word-chip { font-size: .92rem; padding: 5px 10px; }
+        #cmpSorter .sort-bucket2 { min-height: 80px; }
+        #cmpSorter .bucket-title { font-size: .95rem; }
+        #stepsOrder { display: grid; grid-template-columns: 1.05fr .95fr; gap: 0 16px; align-items: start; }
+        #stepsOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
+        #stepsOrder .order-slot { min-height: 46px; padding: 4px 12px; font-size: 1rem; }
+        #stepsOrder .word-chip { font-size: .98rem; }
+        #stepsOrder .sort-status, #stepsOrder .lr-errs { grid-column: 1 / -1; }
+        .sum-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+        .sum-list .mission-item { padding: 4px 12px; font-size: .95rem; margin: 0; }
+        .sum-list .mission-status { grid-column: 1 / -1; }
+      </style>
+
+      <!-- SLIDE 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">💻 Unit 1.7 • Part 1 • Computational thinking and programming</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Click the falling emojis!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3rem;line-height:1;">🔘 💡 ❤️ 👋 🧩</div>
+              <h1 class="hero-title">Meet the micro:bit and MakeCode</h1>
+              <p class="slide-subtitle" style="font-size:1.08rem;margin-bottom:10px;">
+                <b>We are going to:</b> find out what a <b>micro:bit</b> is, learn how to use <b>MakeCode</b>, compare it with <b>Scratch</b> and make our first programs with <b>inputs</b>, <b>outputs</b> and a <b>variable</b>.
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#ede9fe;color:#6d28d9;">🔘 input <span class="ua">введення</span></span>
+                <span class="feedback-pill" style="background:#ffe4e6;color:#be123c;">💡 output <span class="ua">виведення</span></span>
+                <span class="feedback-pill" style="background:#fee2e2;color:#991b1b;">🔢 variable <span class="ua">змінна</span></span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🐱 Remember Scratch? Click if you know:</div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🧩</span><span>We make programs by joining <b>blocks</b>.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔁</span><span>A <b>forever</b> loop repeats blocks again and again.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>A <b>variable</b> stores a value that can change (like Score).</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: What is a micro:bit -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔍 A physical device</span>
+            <h2 class="slide-title">What is a micro:bit? <span class="ua">— мікрокомп’ютер</span></h2>
+            <p class="slide-subtitle">The BBC micro:bit is a <b>tiny computer</b> that fits in your hand. We can program it! Click each part.</p>
+          </div>
+          <span class="feedback-pill" id="xpCount" style="background:#d1fae5;color:#065f46;">Explored: 0 / 9</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div class="xb" id="xb">
+                <div class="mb"><div class="mb-btn" data-p="a">A</div><div class="leds" data-p="leds"><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i><i class="led"></i></div><div class="mb-btn" data-p="b">B</div></div>
+                <div class="logo" data-p="logo"></div>
+                <div class="pins" data-p="pins"></div>
+              </div>
+              <div class="xb-back"><b style="width:100%;text-align:center;font-size:.85rem;color:#64748b;">On the back:</b><span data-p="acc">accelerometer</span><span data-p="usb">USB socket</span><span data-p="bat">battery socket</span><span data-p="reset">reset button</span><span data-p="spk">speaker</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="part-grid" id="partGrid"></div>
+              <div class="def-box" id="partInfo" style="font-size:1rem;min-height:84px;">👆 Click a part to find out what it does.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Input or output (graded) -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">Input or output?</h2>
+            <p class="slide-subtitle">An <b>input</b> sends information <b>into</b> the micro:bit. An <b>output</b> shows or plays something <b>for us</b>. Click a part, then click the correct box.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="ioSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: MakeCode window -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🌐 makecode.microbit.org</span>
+            <h2 class="slide-title">What is MakeCode?</h2>
+            <p class="slide-subtitle">MakeCode is a free website (and app) where we write programs for the micro:bit with <b>blocks</b>. Click each part of the window.</p>
+          </div>
+          <span class="feedback-pill" id="mcCount" style="background:#d1fae5;color:#065f46;">Explored: 0 / 4</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.45fr .8fr;gap:16px;align-items:start;">
+            <div class="mcw">
+              <div class="bar">Microsoft MakeCode <span class="tg">for micro:bit</span><span style="margin-left:auto;" class="mc-dl mc-area" data-m="dl" style="position:static;">⬇️ Download</span></div>
+              <div class="main">
+                <div class="mc-area mc-sim" data-m="sim"><div class="mini">❤️</div><span style="font-size:.8rem;font-weight:800;color:#475569;">▶ A &nbsp; B</span><span class="lbl">1</span></div>
+                <div class="mc-area mc-tools" data-m="tools">
+                  <div class="mc-cat" style="border-color:#1e40af;">Basic</div>
+                  <div class="mc-cat" style="border-color:#a21caf;">Input</div>
+                  <div class="mc-cat" style="border-color:#e11d48;">Music</div>
+                  <div class="mc-cat" style="border-color:#7c3aed;">Led</div>
+                  <div class="mc-cat" style="border-color:#15803d;">Loops</div>
+                  <div class="mc-cat" style="border-color:#0f766e;">Logic</div>
+                  <div class="mc-cat" style="border-color:#dc2626;">Variables</div>
+                  <div class="mc-cat" style="border-color:#6d28d9;">Math</div>
+                  <span class="lbl">2</span>
+                </div>
+                <div class="mc-area mc-ws" data-m="ws">
+                  <div class="mk-col">
+                    <span class="mk basic">on start</span>
+                    <span class="mk basic i1">show icon <span class="in">❤️</span></span>
+                  </div>
+                  <div class="mk-col" style="margin-top:8px;">
+                    <span class="mk basic">forever</span>
+                    <span class="mk loop i1" style="opacity:.35;">&nbsp;</span>
+                  </div>
+                  <span class="lbl">3</span>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="def-box" id="mcInfo" style="font-size:1rem;min-height:150px;">👆 Click the <b>simulator</b>, the <b>Toolbox</b>, the <b>Workspace</b> and the <b>Download</b> button.</div>
+              <div class="def-box" data-step="1" style="background:#fef3c7;border-color:#fcd34d;font-size:.95rem;">💡 No micro:bit? No problem! The <b>simulator</b> shows how your program works right on the screen.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Scratch vs MakeCode -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🐱 ↔ 🔘 Scratch and MakeCode</span>
+            <h2 class="slide-title">What is similar? <span class="ua">— що схоже</span></h2>
+            <p class="slide-subtitle">Both use colourful blocks that snap together. Many blocks do the same job!</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <table class="cmp">
+            <tr><th style="background:#64748b;">Job</th><th style="background:#f59e0b;">🐱 Scratch</th><th style="background:#5c2d91;">🔘 MakeCode</th></tr>
+            <tr><td class="what">▶ Start the program</td><td><span class="sb ev">when 🏁 clicked</span></td><td><span class="mk basic">on start</span></td></tr>
+            <tr data-step="1"><td class="what">🔁 Repeat again and again</td><td><span class="sb ctl">forever</span></td><td><span class="mk basic">forever</span></td></tr>
+            <tr data-step="1"><td class="what">🔘 React to an input</td><td><span class="sb ev">when <span class="in">space ▾</span> key pressed</span></td><td><span class="mk ev">on button <span class="in">A ▾</span> pressed</span></td></tr>
+            <tr data-step="2"><td class="what">💬 Show something</td><td><span class="sb look">say <span class="in">Hello!</span></span></td><td><span class="mk basic">show string <span class="in">Hello!</span></span></td></tr>
+            <tr data-step="2"><td class="what">🔢 Use a variable</td><td><span class="sb var">set Score ▾ to <span class="in">0</span></span></td><td><span class="mk var">set <span class="vr">Count ▾</span> to <span class="in">0</span></span></td></tr>
+            <tr data-step="3"><td class="what">🔀 Make a decision</td><td><span class="sb ctl">if ⬡ then … else</span></td><td><span class="mk logic">if <span class="in">true ▾</span> then … else</span></td></tr>
+          </table>
+          <div class="def-box" data-step="4" style="background:#fdf2f8;border-color:#f9a8d4;font-size:.98rem;">
+            <b>What is different?</b> <span class="ua">— чим відрізняються</span> 🐱 Scratch: <b>sprites</b> move on a <b>stage</b> on the screen. 🔘 MakeCode: the program runs on a <b>real device</b> — we <b>download</b> it to the micro:bit and it works even without the computer (with a battery pack)!
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Compare sorter (graded) -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">Scratch, MakeCode or both?</h2>
+            <p class="slide-subtitle">Click a sentence, then click the box: is it true only for Scratch, only for MakeCode, or for both?</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="cmpSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Steps (graded) -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 How do we make a micro:bit program?</span>
+            <h2 class="slide-title">Put the steps in order</h2>
+            <p class="slide-subtitle">Click the steps in the correct order, starting with the first one.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="stepsOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Break -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Brain break</span>
+            <h2 class="slide-title">Be a micro:bit!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">SECONDS</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Start</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Pause</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Reset</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;font-weight:800;font-size:1.12rem;line-height:1.7;">
+              The teacher is the programmer. You are the micro:bit!<br>
+              🅰️ <b>on button A pressed</b> — raise your left hand!<br>
+              🅱️ <b>on button B pressed</b> — raise your right hand!<br>
+              👋 <b>on shake</b> — shake your whole body!<br>
+              ❤️ <b>show icon heart</b> — make a heart with your hands!<br>
+              🧹 <b>clear screen</b> — freeze!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Build your first program -->
+      <section class="slide" data-slide="9" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Programming task • Inputs and outputs</span>
+            <h2 class="slide-title">Make your first program</h2>
+            <p class="slide-subtitle">Choose a block for each input, then test it on the micro:bit. Complete all three tasks!</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.1fr .9fr auto;gap:14px;align-items:start;">
+            <div style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+              <div class="bld-row"><span class="mk basic">on start</span><select data-ev="start"></select></div>
+              <div class="bld-row"><span class="mk ev">on button <span class="in">A</span> pressed</span><select data-ev="a"></select></div>
+              <div class="bld-row"><span class="mk ev">on button <span class="in">B</span> pressed</span><select data-ev="b"></select></div>
+              <div class="bld-row"><span class="mk ev">on <span class="in">shake</span></span><select data-ev="shake"></select></div>
+            </div>
+            <div>
+              <div class="task-auto" data-t="a"><span class="ck">⬜</span><span>1. Button <b>A</b> shows a <b>heart</b> ❤️</span></div>
+              <div class="task-auto" data-t="b"><span class="ck">⬜</span><span>2. Button <b>B</b> shows a <b>number</b> 🔢</span></div>
+              <div class="task-auto" data-t="shake"><span class="ck">⬜</span><span>3. <b>Shake</b> shows a <b>sad face</b> 🙁</span></div>
+              <div class="def-box" style="font-size:.9rem;">💡 Choose the blocks, then press <b>A</b>, <b>B</b> and <b>Shake</b> on the micro:bit to test.</div>
+            </div>
+            <div class="mbw" id="mbB" style="transform:scale(.9);transform-origin:top right;"></div>
+          </div>
+          <div class="t-only teacher-note">Practical: learners open makecode.microbit.org → New Project and build the same program; test it on the simulator (buttons A, B and SHAKE are on the simulator). If you have micro:bits — Download and copy the .hex file to the MICROBIT drive.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Now try this -->
+      <section class="slide" data-slide="10" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Getting started • Now try this!</span>
+            <h2 class="slide-title">What will this script do?</h2>
+            <p class="slide-subtitle">With a partner, read the script and say what it will do. Then test it on the micro:bit.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
+                <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
+                <span class="mk loop i1">repeat <span class="in">4</span> times</span>
+                <span class="mk basic i2">show leds <span class="in">➡️</span></span>
+                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+                <span class="mk basic i2">clear screen</span>
+                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+              </div>
+              <div class="q-list">
+                <div class="tile"><span class="ttl">💬 What will it do?</span><button class="reveal-btn" data-answer="When button B is pressed, an arrow flashes 4 times." onclick="reveal(this)">Answer</button></div>
+                <div class="tile" data-step="1"><span class="ttl">🔁 Which block is a loop?</span><button class="reveal-btn" data-answer="repeat 4 times (from Loops)" onclick="reveal(this)">Answer</button></div>
+              </div>
+            </div>
+            <div class="mbw" id="mb2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Make a variable -->
+      <section class="slide" data-slide="11" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔢 Variables in MakeCode</span>
+            <h2 class="slide-title">Make a variable</h2>
+            <p class="slide-subtitle">A variable can store the number of times someone presses a button. Make a variable, then make the micro:bit show <b>3</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="mvd">
+                <span class="mk var">Variables</span><b>➜ Make a Variable… New variable name:</b>
+                <input id="varName" placeholder="CountB" autocomplete="off" maxlength="14">
+                <button class="btn btn-sm btn-success" onclick="varMake()">Ok ✔</button>
+              </div>
+              <div id="varBlocks" style="display:none;flex-direction:column;gap:8px;background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+                <div><span class="mk var">set <span class="vr vn">CountB</span> to <span class="in">0</span></span><button class="btn btn-sm btn-secondary run-btn" onclick="varSet(0)">▶ Run</button><span class="ua" style="margin-left:6px;">assign the value 0</span></div>
+                <div><span class="mk var">set <span class="vr vn">CountB</span> to <span class="mk math" style="padding:1px 8px;border-radius:999px;"><span class="vr vn">CountB</span> + <span class="in">1</span></span></span><button class="btn btn-sm btn-primary run-btn" onclick="varSet(varVal + 1)">▶ Run</button><span class="ua" style="margin-left:6px;">add 1</span></div>
+                <div style="font-weight:900;"><span class="vn">CountB</span> stores: <span class="big-val" id="varVal">0</span></div>
+              </div>
+              <div id="varFb" style="font-weight:800;min-height:1.3em;"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+              <div class="mbw" id="mbV" style="transform:scale(.85);transform-origin:top center;margin-bottom:-30px;"></div>
+              <div class="def-box" style="font-size:.92rem;">📛 Give variables <b>meaningful names</b>: <b>CountB</b>, <b>Score</b> — not <i>x</i> or <i>abc</i>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Final quiz (graded) -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check yourself</span>
+            <h2 class="slide-title">micro:bit and MakeCode</h2>
+            <p class="slide-subtitle">Choose the correct answer for each question.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="finalQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Summary -->
+      <section class="slide" data-slide="13">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Look what I can do!</span>
+            <h2 class="slide-title">Summary</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
+        </div>
+        <div class="slide-body">
+          <div class="mission-box sum-list" style="padding:10px 16px;">
+            <div class="mission-item" onclick="toggleMission(this)"><span>🔘</span><span>I can explain what a micro:bit is and name its inputs and outputs.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🌐</span><span>I can find the simulator, the Toolbox and the Workspace in MakeCode.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🐱</span><span>I can say how MakeCode is similar to and different from Scratch.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🧩</span><span>I can make a program that reacts to buttons and shake.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>I can make a variable and change its value.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>⬇️</span><span>I know how to download a program to the micro:bit.</span></div>
+            <div class="mission-status" style="margin-top:6px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 6</div>
+          </div>
+          <div data-step="1" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:1.1rem;">
+            💬 Next lesson the micro:bit will make <b>decisions</b>! What could a micro:bit do <b>IF</b> you shake it?
+            <button class="reveal-btn" style="margin-left:8px;" data-answer="IF it is shaken THEN show a sad face, ELSE show a happy face!" onclick="reveal(this)">Idea</button>
+          </div>
+          <div class="t-only teacher-note">Activity 1 idea: pairs record a short screencast explaining which MakeCode scripts (Variables, Input, Logic) are used for variables, conditions and selection — can be homework after Part 2.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== Cambridge 5, Unit 1.7, Part 1 — Meet the micro:bit and MakeCode =====
+    const GLYPH = {
+      '0': '.##..#..#.#..#.#..#..##..', '1': '..#...##....#....#...###.', '2': '###.....#..##..#....####.',
+      '3': '####....#...#..#..#..##..', '4': '..##..#.#.#..#.#####...#.', '5': '######....####.....#####.',
+      '6': '...#...#...###.#...#.###.', '7': '#####...#...#...#...#....', '8': '.###.#...#.###.#...#.###.',
+      '9': '.###.#...#.###...#...#...'
+    };
+    GLYPH.happy = '.....' + '.#.#.' + '.....' + '#...#' + '.###.';
+    GLYPH.sad = '.....' + '.#.#.' + '.....' + '.###.' + '#...#';
+    GLYPH.arrow = '..#..' + '...#.' + '#####' + '...#.' + '..#..';
+    GLYPH['-'] = '.....' + '.....' + '.###.' + '.....' + '.....';
+
+    // Плата micro:bit: кнопки A / B, «Shake», 5×5 світлодіодів
+    function mbMake(id, h) {
+      const root = $id(id);
+      root.innerHTML = `<div class="mb"><button class="mb-btn${h.a ? '' : ' off'}">A</button><div class="leds">${'<i class="led"></i>'.repeat(25)}</div><button class="mb-btn${h.b ? '' : ' off'}">B</button></div>
+        <div class="mb-row"><button class="btn btn-accent btn-sm"${h.shake ? '' : ' disabled style="opacity:.45"'}>👋 Shake</button><span class="mb-cap"></span></div>`;
+      const leds = root.querySelectorAll('.led'), [bA, bB] = root.querySelectorAll('.mb-btn');
+      const board = root.querySelector('.mb'), cap = root.querySelector('.mb-cap');
+      let anim = null;
+      const api = {
+        show(p) { if (anim) { clearInterval(anim); anim = null; } api.raw(p); },
+        raw(p) { leds.forEach((l, i) => l.classList.toggle('on', (p || '')[i] === '#')); },
+        clear() { api.show(''); },
+        num(n) {
+          const seq = String(n).split('').map(c => GLYPH[c]);
+          if (anim) { clearInterval(anim); anim = null; }
+          api.raw(seq[0]);
+          if (seq.length > 1) { let k = 0; anim = setInterval(() => { k++; api.raw(seq[k]); if (k >= seq.length - 1) { clearInterval(anim); anim = null; } }, 450); }
+        },
+        cap(t) { cap.innerHTML = t; }
+      };
+      const press = (fn) => () => { SoundFX.click(); if (fn) fn(); else api.cap('🤷 There is no code for this input.'); };
+      bA.onclick = press(h.a); bB.onclick = press(h.b);
+      root.querySelector('.mb-row .btn').onclick = () => {
+        if (!h.shake) return;
+        board.classList.remove('shaking'); void board.offsetWidth; board.classList.add('shaking');
+        SoundFX.pop(); h.shake();
+      };
+      return api;
+    }
+    GLYPH.heart = '.#.#.' + '#####' + '#####' + '.###.' + '..#..';
+
+
+    // ---- Slide 2: micro:bit parts explorer (information, no fireworks) ----
+    const PARTS = [
+      { p: 'leds', em: '💡', n: 'LED screen', k: 'out', t: '25 small red lights (5 × 5). They show pictures, numbers and words.' },
+      { p: 'a', em: '🅰️', n: 'Button A', k: 'in', t: 'A button we press. The program can check: <i>Is button A pressed?</i>' },
+      { p: 'b', em: '🅱️', n: 'Button B', k: 'in', t: 'The second button. We can use A and B together, too.' },
+      { p: 'acc', em: '👋', n: 'Accelerometer', k: 'in', t: 'A sensor that feels movement: <b>shake</b>, tilt, logo up / down.' },
+      { p: 'logo', em: '👆', n: 'Touch logo', k: 'in', t: 'On the newer micro:bit (V2) you can touch the gold logo like a button.' },
+      { p: 'spk', em: '🔊', n: 'Speaker', k: 'out', t: 'Plays sounds and melodies (micro:bit V2).' },
+      { p: 'pins', em: '🔌', n: 'Pins', k: 'oth', t: 'Gold pins 0, 1, 2, 3V and GND connect lights, motors and other devices.' },
+      { p: 'usb', em: '🔗', n: 'USB socket', k: 'oth', t: 'Connects the micro:bit to the computer to <b>download</b> a program.' },
+      { p: 'bat', em: '🔋', n: 'Battery socket', k: 'oth', t: 'With a battery pack the micro:bit works without a computer.' }
+    ];
+    (() => {
+      const g = $id('partGrid'), seen = new Set();
+      const kl = { in: 'INPUT', out: 'OUTPUT', oth: 'OTHER' };
+      PARTS.forEach((x, i) => {
+        const b = document.createElement('button');
+        b.className = 'part-btn';
+        b.innerHTML = `<span>${x.em}</span><span>${x.n}</span><span class="k ${x.k}">${kl[x.k]}</span>`;
+        b.onclick = () => {
+          SoundFX.click();
+          seen.add(i); b.classList.add('seen');
+          document.querySelectorAll('#xb [data-p], .xb-back [data-p]').forEach(el => el.classList.toggle('hl', el.dataset.p === x.p));
+          $id('partInfo').innerHTML = `<b style="font-size:1.15rem;">${x.em} ${x.n}</b> <span class="k ${x.k}" style="border-radius:999px;padding:2px 8px;font-size:.75rem;">${kl[x.k]}</span><br>${x.t}`;
+          $id('xpCount').textContent = `Explored: ${seen.size} / ${PARTS.length}`;
+        };
+        g.appendChild(b);
+      });
+    })();
+
+    makeSorter('ioSorter', [
+      { t: '🅰️ Button A', b: 'in' }, { t: '🅱️ Button B', b: 'in' }, { t: '👋 Accelerometer (shake)', b: 'in' },
+      { t: '👆 Touch logo', b: 'in' }, { t: '🌡️ Temperature sensor', b: 'in' }, { t: '🎤 Microphone', b: 'in' },
+      { t: '💡 LED screen', b: 'out' }, { t: '🔊 Speaker', b: 'out' }
+    ], [
+      { id: 'in', label: '⬅️ Input — information goes IN', bg: '#f5f3ff', border: '#8b5cf6', color: '#5b21b6' },
+      { id: 'out', label: '➡️ Output — the micro:bit shows or plays', bg: '#fff1f2', border: '#fb7185', color: '#9f1239' }
+    ]);
+
+    // ---- Slide 4: MakeCode window explorer (information) ----
+    const MC = {
+      sim: '🖥️ <b>1. Simulator</b> — a virtual micro:bit. It runs your program on the screen, so you can test it. Click A, B or SHAKE on it.',
+      tools: '🧰 <b>2. Toolbox</b> — groups of blocks in different colours: <b>Basic</b>, <b>Input</b>, <b>Loops</b>, <b>Logic</b>, <b>Variables</b>…',
+      ws: '🧩 <b>3. Workspace</b> — drag blocks here and snap them together. A new project already has <b>on start</b> and <b>forever</b>.',
+      dl: '⬇️ <b>4. Download</b> — saves the program as a <b>.hex</b> file. Copy it to the micro:bit and the program runs on the real device!'
+    };
+    (() => {
+      const seen = new Set();
+      document.querySelectorAll('.mcw [data-m]').forEach(el => {
+        el.onclick = () => {
+          SoundFX.click();
+          seen.add(el.dataset.m);
+          document.querySelectorAll('.mcw [data-m]').forEach(o => o.classList.toggle('hl', o === el));
+          $id('mcInfo').innerHTML = MC[el.dataset.m];
+          $id('mcCount').textContent = `Explored: ${seen.size} / 4`;
+        };
+      });
+    })();
+
+    makeSorter('cmpSorter', [
+      { t: '🧩 We join blocks together', b: 'both' }, { t: '🔁 There is a forever loop', b: 'both' },
+      { t: '🔢 We can make variables', b: 'both' }, { t: '🔀 There is an if … then … else block', b: 'both' },
+      { t: '🐱 Sprites move on a stage', b: 'sc' }, { t: '🏁 Start with the green flag', b: 'sc' },
+      { t: '🔘 The program runs on a real device', b: 'mc' }, { t: '⬇️ We download the program as a .hex file', b: 'mc' },
+      { t: '💡 Shows pictures on 25 LEDs', b: 'mc' }
+    ], [
+      { id: 'sc', label: '🐱 Only Scratch', bg: '#fffbeb', border: '#f59e0b', color: '#92400e' },
+      { id: 'both', label: '🤝 Both', bg: '#ecfdf5', border: '#10b981', color: '#065f46' },
+      { id: 'mc', label: '🔘 Only MakeCode', bg: '#f5f3ff', border: '#7c3aed', color: '#5b21b6' }
+    ]);
+
+    makeOrder('stepsOrder', [
+      '🌐 Open makecode.microbit.org and click New Project',
+      '🧩 Drag blocks from the Toolbox to the Workspace',
+      '🖥️ Test the program on the simulator',
+      '⬇️ Click Download and copy the .hex file to the micro:bit',
+      '🔘 Press the buttons on the real micro:bit to test it'
+    ]);
+
+    // ---- Slide 9: build your first program ----
+    (() => {
+      const ACT = [
+        ['', '— choose a block —'], ['heart', 'show icon ❤️'], ['happy', 'show icon 🙂'], ['sad', 'show icon 🙁'],
+        ['arrow', 'show leds ➡️'], ['num', 'show number 5'], ['clear', 'clear screen']
+      ];
+      const prog = { start: '', a: '', b: '', shake: '' };
+      const done = new Set();
+      document.querySelectorAll('.bld-row select').forEach(sel => {
+        sel.innerHTML = ACT.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+        sel.onchange = () => { SoundFX.click(); prog[sel.dataset.ev] = sel.value; if (sel.dataset.ev === 'start') run('start'); };
+      });
+      const GOAL = { a: 'heart', b: 'num', shake: 'sad' };
+      function run(ev) {
+        const act = prog[ev];
+        if (!act) { mb.clear(); mb.cap(ev === 'start' ? 'on start is empty' : '🤷 No block for this input yet.'); return; }
+        if (act === 'num') mb.num(5); else if (act === 'clear') mb.clear(); else mb.show(GLYPH[act]);
+        mb.cap(ACT.find(x => x[0] === act)[1]);
+        if (GOAL[ev] === act && !done.has(ev)) {
+          done.add(ev);
+          const t = document.querySelector(`.task-auto[data-t="${ev}"]`);
+          t.classList.add('done'); t.querySelector('.ck').textContent = '✅';
+          SoundFX.success();
+          if (done.size === 3) launchFireworksBurst(false);
+        }
+      }
+      const mb = mbMake('mbB', { a: () => run('a'), b: () => run('b'), shake: () => run('shake') });
+      mb.cap('Choose blocks, then test');
+    })();
+
+    // ---- Slide 10: on button B pressed — arrow flashes 4 times ----
+    (() => {
+      let busy = false, done = false;
+      const mb = mbMake('mb2', {
+        b: async () => {
+          if (busy) return; busy = true;
+          for (let k = 1; k <= 4; k++) {
+            mb.show(GLYPH.arrow); mb.cap('Repeat ' + k + ' of 4');
+            await new Promise(r => setTimeout(r, 300));
+            mb.clear();
+            await new Promise(r => setTimeout(r, 300));
+          }
+          mb.cap('✅ The arrow flashed 4 times!');
+          busy = false;
+          if (!done) { done = true; launchFireworksBurst(false); }
+        }
+      });
+      mb.cap('Press button B');
+    })();
+
+    // ---- Slide 11: make a variable ----
+    let varVal = 0, varOn = false, varDone = false;
+    const mbV = mbMake('mbV', {});
+    mbV.cap('Make a variable first');
+    function varMake() {
+      const v = $id('varName').value.trim().replace(/\s+/g, '');
+      if (!/^[A-Za-z][A-Za-z0-9]{2,}$/.test(v)) {
+        SoundFX.error();
+        $id('varFb').textContent = '🤔 Use a meaningful name: at least 3 letters, no spaces (e.g. CountB).';
+        return;
+      }
+      SoundFX.success();
+      varOn = true;
+      document.querySelectorAll('.vn').forEach(e => { e.textContent = v; });
+      $id('varBlocks').style.display = 'flex';
+      $id('varFb').textContent = `✅ The variable ${v} is created. Now run the blocks!`;
+      varSet(0);
+    }
+    function varSet(v) {
+      if (!varOn) return;
+      SoundFX.click();
+      varVal = v;
+      $id('varVal').textContent = v;
+      mbV.num(v); mbV.cap('show number ' + v);
+      if (v === 3 && !varDone) { varDone = true; SoundFX.success(); $id('varFb').textContent = '🎉 The micro:bit shows 3!'; launchFireworksBurst(false); }
+    }
+
+    makeQuiz('finalQuiz', [
+      { emoji: '🔘', q: 'What is a micro:bit?', options: ['A small computer we can program', 'A games console', 'A mobile phone'], correct: 0, explain: 'It is a tiny computer that fits in your hand.' },
+      { emoji: '🌐', q: 'Where do we write programs for the micro:bit?', options: ['In Paint', 'In MakeCode', 'In a word processor'], correct: 1, explain: 'makecode.microbit.org — a website with blocks.' },
+      { emoji: '⬅️', q: 'Which part is an <b>input</b>?', options: ['The LED screen', 'The speaker', 'Button A'], correct: 2, explain: 'Buttons send information into the micro:bit.' },
+      { emoji: '▶', q: 'When does the code in <b>on start</b> run?', options: ['Once, when the micro:bit starts', 'Again and again', 'Only when you press B'], correct: 0, explain: '“forever” repeats; “on start” runs once.' },
+      { emoji: '🐱', q: 'How is MakeCode <b>different</b> from Scratch?', options: ['It has no blocks', 'The program can run on a real device', 'It has no variables'], correct: 1, explain: 'We download the program to the micro:bit.' },
+      { emoji: '🖥️', q: 'What does the <b>simulator</b> do?', options: ['It deletes the program', 'It prints the code', 'It shows how the program works on the screen'], correct: 2, explain: 'You can test without a real micro:bit.' }
+    ], { big: true, label: 'Question' });

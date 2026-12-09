@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Unit 1.7 • Using selection with a physical device (Cambridge 5)</title>
+  <title>Unit 1.7 • Part 2 • Using selection with a micro:bit (Cambridge 5)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1267,7 +1267,7 @@
     <header class="top-bar">
       <div class="brand-badge" id="brandBadge" title="Інформатика • CAMBRIDGE • 5-С">
         <span class="brand-pill">CAMBRIDGE • 5-С</span>
-        <span>Unit 1.7: Selection with a micro:bit</span>
+        <span>Unit 1.7 • Part 2: Selection</span>
       </div>
 
       <div class="teacher-bar" id="teacherBar">
@@ -1358,8 +1358,8 @@
         .sb .in { background: #fff; color: #334155; border-radius: 999px; padding: 1px 8px; }
         .sb .vv { background: #fdba74; color: #7c2d12; border-radius: 999px; padding: 1px 8px; }
         .sb.ev { background: #eab308; border-radius: 14px 14px 8px 8px; } .sb.var { background: #f97316; } .sb.sense { background: #3b82f6; } .sb.ctl { background: #f59e0b; } .sb.op { background: #22c55e; border-radius: 999px; padding: 2px 8px; } .sb.look { background: #8b5cf6; }
-        #condSorter .sort-bucket2 { min-height: 78px; }
-        #condSorter .word-chip { font-size: .92rem; padding: 5px 10px; }
+        #condSorter .sort-bucket2 { min-height: 60px; }
+        #condSorter .word-chip { font-size: .88rem; padding: 4px 9px; }
         #progressQuiz .quiz-q { font-size: 1.05rem; }
         .sum-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
         .sum-list .mission-item { padding: 4px 12px; font-size: .95rem; margin: 0; }
@@ -1369,14 +1369,14 @@
       <!-- SLIDE 1: Title -->
       <section class="slide active" data-slide="1">
         <div class="slide-header">
-          <span class="slide-tag">💻 Unit 1.7 • Computational thinking and programming</span>
+          <span class="slide-tag">💻 Unit 1.7 • Part 2 • Computational thinking and programming</span>
           <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Click the falling emojis!</span>
         </div>
         <div class="slide-body" style="justify-content:center;">
           <div class="hero-grid">
             <div>
               <div style="font-size:3rem;line-height:1;">🔘 📺 👋 🙂 🙁</div>
-              <h1 class="hero-title">Using selection with a physical device</h1>
+              <h1 class="hero-title">Using selection with a micro:bit</h1>
               <p class="slide-subtitle" style="font-size:1.08rem;margin-bottom:10px;">
                 <b>We are going to:</b> use <b>conditions</b> to check if a micro:bit has received an input, use <b>IF THEN ELSE</b> to change the flow of a program and create a <b>two-player game</b>.
                 <span class="ua">(умова, логіка, розгалуження)</span>
@@ -1388,51 +1388,21 @@
               </div>
             </div>
             <div class="mission-box">
-              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Getting started — what do you already know?</div>
-              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Click if you know:</p>
-              <div class="mission-item" onclick="toggleMission(this)"><span>🔁</span><span>How to make a micro:bit program with a <b>loop</b>.</span></div>
-              <div class="mission-item" onclick="toggleMission(this)"><span>🔘</span><span>How to use the <b>buttons</b> and the <b>accelerometer</b> (shake) as inputs.</span></div>
-              <div class="mission-item" onclick="toggleMission(this)"><span>💡</span><span>How to make an <b>output</b> on the LED screen when you use an input.</span></div>
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Remember Part 1? Click if you know:</div>
+                            <div class="mission-item" onclick="toggleMission(this)"><span>🔁</span><span>What <b>on start</b> and <b>forever</b> do in MakeCode.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔘</span><span>How to use <b>buttons A, B</b> and <b>shake</b> as inputs.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>💡</span><span>How to <b>make a variable</b> and change its value.</span></div>
               <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 2: Now try this -->
+      <!-- SLIDE 3: Variables and conditions -->
       <section class="slide" data-slide="2" data-quest="1">
         <div class="slide-header">
           <div>
-            <span class="slide-tag">🧩 Now try this!</span>
-            <h2 class="slide-title">What will this script do?</h2>
-            <p class="slide-subtitle">With a partner, read the BBC micro:bit script and say what it will do. Then test it on the micro:bit.</p>
-          </div>
-        </div>
-        <div class="slide-body">
-          <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:center;">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
-                <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
-                <span class="mk loop i1">repeat <span class="in">4</span> times</span>
-                <span class="mk basic i2">show leds <span class="in">➡️</span></span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-                <span class="mk basic i2">clear screen</span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-              </div>
-              <div class="q-list">
-                <div class="tile"><span class="ttl">💬 What will it do?</span><button class="reveal-btn" data-answer="When button B is pressed, an arrow flashes 4 times." onclick="reveal(this)">Answer</button></div>
-              </div>
-            </div>
-            <div class="mbw" id="mb2"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 3: Variables and conditions -->
-      <section class="slide" data-slide="3" data-quest="1">
-        <div class="slide-header">
-          <div>
-            <span class="slide-tag">🔢 Using variables and conditions with micro:bits</span>
+            <span class="slide-tag">🔢 Variables and conditions with micro:bits</span>
             <h2 class="slide-title">Is the condition True or False?</h2>
             <p class="slide-subtitle">A variable can store how many times someone presses a button. Run the blocks and watch the condition.</p>
           </div>
@@ -1463,7 +1433,7 @@
       </section>
 
       <!-- SLIDE 4: Condition or not (graded) -->
-      <section class="slide" data-slide="4">
+      <section class="slide" data-slide="3">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Questions 1–5</span>
@@ -1477,7 +1447,7 @@
       </section>
 
       <!-- SLIDE 5: Selection — TV remote -->
-      <section class="slide" data-slide="5" data-quest="1">
+      <section class="slide" data-slide="4" data-quest="1">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🔀 Using selection with micro:bits</span>
@@ -1509,7 +1479,7 @@
       </section>
 
       <!-- SLIDE 6: Shake — if/else on micro:bit -->
-      <section class="slide" data-slide="6" data-quest="1">
+      <section class="slide" data-slide="5" data-quest="1">
         <div class="slide-header">
           <div>
             <span class="slide-tag">👋 Selection on a micro:bit</span>
@@ -1545,7 +1515,7 @@
       </section>
 
       <!-- SLIDE 7: MakeCode scripts quiz (graded) -->
-      <section class="slide" data-slide="7">
+      <section class="slide" data-slide="6">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Activity 1 • MakeCode scripts</span>
@@ -1559,7 +1529,7 @@
       </section>
 
       <!-- SLIDE 8: Break -->
-      <section class="slide" data-slide="8">
+      <section class="slide" data-slide="7">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🤸 Brain break</span>
@@ -1588,7 +1558,7 @@
       </section>
 
       <!-- SLIDE 9: Programming task 1 + 2 — Count -->
-      <section class="slide" data-slide="9" data-quest="1">
+      <section class="slide" data-slide="8" data-quest="1">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🖥️ Programming tasks 1 and 2</span>
@@ -1624,7 +1594,7 @@
       </section>
 
       <!-- SLIDE 10: Complete the algorithm + RAG -->
-      <section class="slide" data-slide="10">
+      <section class="slide" data-slide="9">
         <div class="slide-header">
           <div>
             <span class="slide-tag">✍️ Programming task 2 • Part B</span>
@@ -1665,7 +1635,7 @@
       </section>
 
       <!-- SLIDE 11: Guess the Press -->
-      <section class="slide" data-slide="11" data-quest="1">
+      <section class="slide" data-slide="10" data-quest="1">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🎮 Programming task 3</span>
@@ -1699,7 +1669,7 @@
       </section>
 
       <!-- SLIDE 12: Check your progress (graded) -->
-      <section class="slide" data-slide="12">
+      <section class="slide" data-slide="11">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Check your progress</span>
@@ -1729,7 +1699,7 @@
       </section>
 
       <!-- SLIDE 13: Summary -->
-      <section class="slide" data-slide="13">
+      <section class="slide" data-slide="12">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🏁 Look what I can do!</span>
@@ -1764,7 +1734,7 @@
       <button class="btn btn-secondary" id="btnPrev" onclick="changeSlide(-1)">⬅ Назад</button>
       <button class="btn btn-sm btn-secondary t-nav" id="btnSlidesSetup" title="Вибрати слайди й завдання на оцінку">⚙️ Слайди</button>
       <div style="display:flex;align-items:center;gap:12px;flex:1;justify-content:center;">
-        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 13</span>
+        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 12</span>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <button class="btn btn-sm btn-finish t-nav" id="btnFinishLesson" title="Зупинити показ слайдів і показати учням оцінки">🏁 Завершити урок</button>
@@ -2253,7 +2223,7 @@
 
     // Build a deterministic unique channel for this exact lesson deployment (no 4-digit codes!)
     function computeLessonTopic() {
-      let basis = "cam5-unit17-selection-device";
+      let basis = "cam5-unit17-part2-selection";
       try {
         const clean = getCleanStudentUrl().replace(/\/index\.html$/i, '/');
         if (clean && !clean.startsWith('file:')) {
@@ -2265,7 +2235,7 @@
         hash ^= basis.charCodeAt(i);
         hash = Math.imul(hash, 16777619);
       }
-      return "cam5_unit17_selection_device_" + (hash >>> 0).toString(36);
+      return "cam5_unit17_part2_selection_" + (hash >>> 0).toString(36);
     }
 
     const LESSON_TOPIC = computeLessonTopic();
@@ -5018,27 +4988,6 @@
       };
       return api;
     }
-
-    // ---- Slide 2: on button B pressed — arrow flashes 4 times ----
-    (() => {
-      let busy = false, done = false;
-      const mb = mbMake('mb2', {
-        b: async () => {
-          if (busy) return; busy = true;
-          mb.cap('▶ Running…');
-          for (let k = 1; k <= 4; k++) {
-            mb.show(GLYPH.arrow); mb.cap('Repeat ' + k + ' of 4');
-            await new Promise(r => setTimeout(r, 300));
-            mb.clear();
-            await new Promise(r => setTimeout(r, 300));
-          }
-          mb.cap('✅ The arrow flashed 4 times!');
-          busy = false;
-          if (!done) { done = true; launchFireworksBurst(false); }
-        }
-      });
-      mb.cap('Press button B');
-    })();
 
     // ---- Slide 3: CountB and the condition CountB = 5 ----
     let cbVal = 0, cbDone = false;

@@ -265,8 +265,12 @@ _builder/             збирач (Jekyll не публікує папки з �
   Підручник: Cambridge Primary Computing Learner’s Book 5 (скан PDF, сторінка книги = сторінка PDF + 4).
   Заготовки: симулятор Scratch-вікторини «Quiz Master Toco» (`makeToco`), оцінювання за критеріями ✅/❌, таблиця
   планування питань з автоперевіркою (5c-U16-2).
-- 5-С, 2026-12-09: Unit 1.7 Using selection with a physical device — один урок `lessons/5c-U17.html` → `5c-klas/urok-17/`
-  (умови True/False, IF THEN ELSE, лічильник Count, гра «Guess the Press», Check your progress). Заготовка: симулятор
+- 5-С, 2026-12-09: Unit 1.7 Using selection with a physical device — ДВА уроки (учні ще не працювали з micro:bit /
+  MakeCode, вимога вчительки): `lessons/5c-U17-1.html` → `5c-klas/urok-17-1/` — знайомство: частини micro:bit
+  (вхід/вихід), вікно MakeCode (симулятор, Toolbox, Workspace, Download), схоже/відмінне зі Scratch, порядок створення
+  програми, конструктор першої програми (події A/B/shake → блоки), «Now try this», Make a Variable;
+  `lessons/5c-U17-2.html` → `5c-klas/urok-17-2/` — основна частина юніту (умови True/False, IF THEN ELSE, лічильник
+  Count, гра «Guess the Press», Check your progress). Обидва — без доступу до справжніх micro:bit. Заготовка: симулятор
   плати micro:bit `mbMake(id, {a, b, shake})` з LED 5×5 (`show`, `num`, `cap`; гліфи цифр і облич `GLYPH`).
   PDF підручника: `C:\Users\lionn\Downloads\School_5_C\Computing\Grade-5-Cambridge-Computing-1.pdf` — скан без тексту,
   понад 100 МБ (Read не відкриває); сторінки рендерити PyMuPDF: `pymupdf.open(f)[i].get_pixmap(dpi=85).save('p.png')`.
