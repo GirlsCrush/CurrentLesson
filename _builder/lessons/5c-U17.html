@@ -1,0 +1,684 @@
+<!--META
+{
+  "title": "Unit 1.7 • Using selection with a physical device (Cambridge 5)",
+  "pill": "CAMBRIDGE • 5-С",
+  "brand": "Unit 1.7: Selection with a micro:bit",
+  "emojis": ["🔘", "💡", "📺", "👋", "🙂", "🙁", "🎮", "✅", "❌", "🔢"],
+  "topic": "cam5-unit17-selection-device",
+  "out": "5c-klas/urok-17/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .ua { font-size: .8em; color: #64748b; font-weight: 700; }
+        /* micro:bit */
+        .mbw { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .mb { background: #111827; border: 4px solid #0f172a; border-radius: 20px; padding: 14px 12px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 330px; box-shadow: 0 8px 0 rgba(15,23,42,.25); position: relative; }
+        .mb::before { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 22px; border-radius: 0 0 18px 18px; background: repeating-linear-gradient(90deg, #eab308 0 9px, #a16207 9px 12px); }
+        .mb.shaking { animation: mbShake .45s; }
+        @keyframes mbShake { 0%,100% { transform: rotate(0); } 20% { transform: rotate(-7deg); } 40% { transform: rotate(6deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(4deg); } }
+        .mb .leds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; width: 160px; margin: 0 auto 14px; }
+        .mb .led { aspect-ratio: 1; border-radius: 4px; background: #374151; transition: background .08s; }
+        .mb .led.on { background: #ef4444; box-shadow: 0 0 12px #f87171; }
+        .mb-btn { width: 66px; height: 66px; border-radius: 50%; background: #e2e8f0; border: 5px solid #64748b; font-family: inherit; font-weight: 900; font-size: 1.5rem; color: #0f172a; cursor: pointer; box-shadow: 0 6px 0 #334155; margin-bottom: 14px; }
+        .mb-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #334155; }
+        .mb-btn.off { opacity: .45; }
+        .mb-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+        .mb-cap { font-weight: 900; font-size: 1.05rem; color: #312e81; background: #eef2ff; border-radius: 999px; padding: 4px 14px; min-height: 1.6em; }
+        /* MakeCode blocks */
+        .mk { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .98rem; font-family: Consolas, 'Courier New', monospace; margin: 1px 0; }
+        .mk .in { background: #fff; color: #334155; border-radius: 999px; padding: 1px 9px; }
+        .mk .vr { background: #dc2626; color: #fff; border-radius: 999px; padding: 1px 9px; border: 2px solid #fecaca; }
+        .mk.ev { background: #a21caf; } .mk.var { background: #dc2626; } .mk.basic { background: #1e40af; } .mk.loop { background: #15803d; }
+        .mk.logic { background: #0f766e; } .mk.inp { background: #a21caf; } .mk.math { background: #7c3aed; }
+        .hex { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); padding: 5px 22px; }
+        .mk-col { display: flex; flex-direction: column; align-items: flex-start; }
+        .i1 { margin-left: 22px; } .i2 { margin-left: 44px; } .i3 { margin-left: 66px; }
+        .run-btn { min-height: 46px; padding: 4px 14px; font-size: 1rem; margin-left: 8px; }
+        .tf { display: inline-block; min-width: 110px; text-align: center; border-radius: 12px; padding: 6px 12px; font-weight: 900; font-size: 1.3rem; }
+        .tf.t { background: #d1fae5; color: #065f46; border: 3px solid #10b981; } .tf.f { background: #fee2e2; color: #991b1b; border: 3px solid #ef4444; }
+        .big-val { font-weight: 900; font-size: 2.2rem; color: #b91c1c; background: #fff; border: 4px solid #fca5a5; border-radius: 16px; padding: 4px 18px; display: inline-block; }
+        /* algorithm box */
+        .algo { background: #eef6fb; border: 3px solid #93c5fd; border-radius: 16px; padding: 8px 14px; font-weight: 800; font-size: 1.08rem; line-height: 1.55; }
+        .algo .ln { display: flex; gap: 12px; border-radius: 8px; padding: 0 6px; transition: background .2s; }
+        .algo .ln b { color: #1d4ed8; min-width: 1.5em; text-align: right; }
+        .algo .ln.hot { background: #fde68a; }
+        .algo input { height: 40px; font-size: 1.05rem; font-weight: 800; border: 3px solid #818cf8; border-radius: 10px; padding: 0 10px; font-family: inherit; width: 220px; }
+        .algo input.ok { border-color: #10b981; background: #ecfdf5; } .algo input.bad { border-color: #ef4444; background: #fef2f2; }
+        /* TV */
+        .tv { width: 300px; height: 190px; margin: 0 auto; background: #0f172a; border: 12px solid #334155; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 4.2rem; transition: background .3s; position: relative; }
+        .tv.on { background: linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6); }
+        .tv::after { content: ''; position: absolute; bottom: -34px; left: 50%; width: 90px; height: 20px; transform: translateX(-50%); background: #334155; border-radius: 0 0 10px 10px; }
+        .remote { width: 86px; height: 86px; border-radius: 50%; background: #ef4444; border: 6px solid #7f1d1d; color: #fff; font-size: 2.3rem; cursor: pointer; box-shadow: 0 7px 0 #7f1d1d; }
+        .remote:active { transform: translateY(4px); box-shadow: 0 3px 0 #7f1d1d; }
+        /* callouts */
+        .call { border-radius: 12px; padding: 6px 12px; font-weight: 800; font-size: .98rem; border: 3px solid; }
+        /* questions */
+        .q-list { display: flex; flex-direction: column; gap: 8px; }
+        .q-list .tile { padding: 4px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-height: 0; }
+        .q-list .tile .ttl { font-size: 1rem; }
+        .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 60%; font-size: .92rem; }
+        .q-list .reveal-btn.revealed { flex-shrink: 1; }
+        /* RAG */
+        .rag { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .rag button { border-radius: 14px; border: 4px solid; padding: 8px; font-family: inherit; font-weight: 800; font-size: .9rem; text-align: left; cursor: pointer; background: #fff; line-height: 1.3; min-height: 120px; }
+        .rag button b { display: block; font-size: 1.1rem; margin-bottom: 2px; }
+        .rag button.pick { box-shadow: 0 0 0 5px #4f46e5; transform: translateY(-3px); }
+        /* flowchart */
+        .flow { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .flow .nd { background: #fde68a; border: 3px solid #eab308; border-radius: 999px; padding: 2px 12px; font-weight: 800; font-size: .86rem; text-align: center; }
+        .flow .nd.q { border-radius: 12px; background: #fef3c7; }
+        .flow .ar { color: #a16207; font-weight: 900; line-height: 1; }
+        .flow .br { display: flex; gap: 10px; }
+        .p-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .p-box div { background: #f8fafc; border: 3px solid #c7d2fe; border-radius: 14px; padding: 6px 10px; text-align: center; font-weight: 900; }
+        .p-box div span { display: block; font-size: 1.7rem; color: #312e81; }
+        /* scratch blocks (check your progress) */
+        .sb { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .82rem; margin: 0; }
+        .sb .in { background: #fff; color: #334155; border-radius: 999px; padding: 1px 8px; }
+        .sb .vv { background: #fdba74; color: #7c2d12; border-radius: 999px; padding: 1px 8px; }
+        .sb.ev { background: #eab308; border-radius: 14px 14px 8px 8px; } .sb.var { background: #f97316; } .sb.sense { background: #3b82f6; } .sb.ctl { background: #f59e0b; } .sb.op { background: #22c55e; border-radius: 999px; padding: 2px 8px; } .sb.look { background: #8b5cf6; }
+        #condSorter .sort-bucket2 { min-height: 78px; }
+        #condSorter .word-chip { font-size: .92rem; padding: 5px 10px; }
+        #progressQuiz .quiz-q { font-size: 1.05rem; }
+        .sum-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+        .sum-list .mission-item { padding: 4px 12px; font-size: .95rem; margin: 0; }
+        .sum-list .mission-status { grid-column: 1 / -1; }
+      </style>
+
+      <!-- SLIDE 1: Title -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">💻 Unit 1.7 • Computational thinking and programming</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Click the falling emojis!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3rem;line-height:1;">🔘 📺 👋 🙂 🙁</div>
+              <h1 class="hero-title">Using selection with a physical device</h1>
+              <p class="slide-subtitle" style="font-size:1.08rem;margin-bottom:10px;">
+                <b>We are going to:</b> use <b>conditions</b> to check if a micro:bit has received an input, use <b>IF THEN ELSE</b> to change the flow of a program and create a <b>two-player game</b>.
+                <span class="ua">(умова, логіка, розгалуження)</span>
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#fee2e2;color:#991b1b;">❓ condition <span class="ua">умова</span></span>
+                <span class="feedback-pill" style="background:#ccfbf1;color:#115e59;">🧠 logic <span class="ua">логіка</span></span>
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🔀 selection <span class="ua">розгалуження</span></span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Getting started — what do you already know?</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Click if you know:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔁</span><span>How to make a micro:bit program with a <b>loop</b>.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔘</span><span>How to use the <b>buttons</b> and the <b>accelerometer</b> (shake) as inputs.</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>💡</span><span>How to make an <b>output</b> on the LED screen when you use an input.</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Now try this -->
+      <section class="slide" data-slide="2" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Now try this!</span>
+            <h2 class="slide-title">What will this script do?</h2>
+            <p class="slide-subtitle">With a partner, read the BBC micro:bit script and say what it will do. Then test it on the micro:bit.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
+                <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
+                <span class="mk loop i1">repeat <span class="in">4</span> times</span>
+                <span class="mk basic i2">show leds <span class="in">➡️</span></span>
+                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+                <span class="mk basic i2">clear screen</span>
+                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+              </div>
+              <div class="q-list">
+                <div class="tile"><span class="ttl">💬 What will it do?</span><button class="reveal-btn" data-answer="When button B is pressed, an arrow flashes 4 times." onclick="reveal(this)">Answer</button></div>
+              </div>
+            </div>
+            <div class="mbw" id="mb2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Variables and conditions -->
+      <section class="slide" data-slide="3" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔢 Using variables and conditions with micro:bits</span>
+            <h2 class="slide-title">Is the condition True or False?</h2>
+            <p class="slide-subtitle">A variable can store how many times someone presses a button. Run the blocks and watch the condition.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:10px;background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
+              <div><span class="mk var">set <span class="vr">CountB ▾</span> to <span class="in">0</span></span><button class="btn btn-sm btn-secondary run-btn" onclick="cbSet(0)">▶ Run</button></div>
+              <div><span class="mk var">set <span class="vr">CountB ▾</span> to <span class="mk math" style="padding:1px 8px;border-radius:999px;"><span class="vr">CountB</span> + <span class="in">1</span></span></span><button class="btn btn-sm btn-primary run-btn" onclick="cbSet(cbVal + 1)">▶ Run</button></div>
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <span style="font-weight:900;">CountB stores:</span><span class="big-val" id="cbVal">0</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <span class="mk logic hex"><span class="vr">CountB ▾</span> = <span class="in">5</span></span>
+                <span>→</span><span class="tf f" id="cbTf">False</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="def-box" style="font-size:1rem;">❓ A <b>condition</b> is a statement that can be either <b>True</b> or <b>False</b> — like a question you can only answer <b>yes</b> or <b>no</b>. <span class="ua">умова: так / ні</span></div>
+              <div class="def-box" data-step="1" style="background:#fef3c7;border-color:#fcd34d;font-size:.98rem;">📺 Physical devices use conditions to check user inputs. A TV remote checks: <i>“Is the power button pressed?”</i></div>
+              <div class="def-box" data-step="2" style="background:#ecfeff;border-color:#67e8f9;font-size:.98rem;">🧠 <b>Logic</b> — a way of thinking in a sensible way. Computers do not think for themselves, but they can follow instructions that use logic. <span class="ua">логіка</span></div>
+              <div class="q-list" data-step="3">
+                <div class="tile"><span class="ttl">6️⃣ <span class="mk logic hex" style="font-size:.85rem;"><span class="vr">CountA</span> = <span class="in">2</span></span> What should CountA store to be True?</span><button class="reveal-btn" data-answer="2" onclick="reveal(this)">Answer</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Condition or not (graded) -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Questions 1–5</span>
+            <h2 class="slide-title">Could this question be a condition?</h2>
+            <p class="slide-subtitle">A condition can only be answered <b>yes</b> or <b>no</b> (True or False). Click a question, then click the correct box.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div id="condSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Selection — TV remote -->
+      <section class="slide" data-slide="5" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔀 Using selection with micro:bits</span>
+            <h2 class="slide-title">IF THEN ELSE <span class="ua">— якщо … то … інакше</span></h2>
+            <p class="slide-subtitle">Selection: one set of actions if a condition is <b>True</b>, a different set if it is <b>False</b>. Press the power button and watch the algorithm.</p>
+          </div>
+          <span class="feedback-pill" id="tvPill" style="background:#e0e7ff;color:#3730a3;">Try: ON and OFF</span>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="algo" id="tvAlgo">
+                <div class="ln"><b>1</b><span>IF the TV is off and PowerButton is pressed</span></div>
+                <div class="ln i1"><b>2</b><span>THEN Turn on TV</span></div>
+                <div class="ln"><b>3</b><span>ELSE</span></div>
+                <div class="ln i1"><b>4</b><span>Turn off TV</span></div>
+              </div>
+              <div class="def-box" data-step="1" style="font-size:.98rem;">🧱 In MakeCode we need an <span class="mk logic" style="font-size:.85rem;">if <span class="in">true</span> then … else</span> block from <b>Logic</b>, and a condition from <b>Input</b> or <b>Logic</b>.</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:40px;">
+              <div class="tv" id="tvScreen"></div>
+              <div style="display:flex;align-items:center;gap:14px;">
+                <button class="remote" onclick="tvPress()" aria-label="Power">⏻</button>
+                <span class="mb-cap" id="tvCap">TV is OFF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Shake — if/else on micro:bit -->
+      <section class="slide" data-slide="6" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">👋 Selection on a micro:bit</span>
+            <h2 class="slide-title">Is the micro:bit being shaken?</h2>
+            <p class="slide-subtitle">The IF block is inside a <b>forever</b> loop, so the condition is checked again and again. Shake the micro:bit!</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;">
+                <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+                  <span class="mk basic">forever</span>
+                  <span class="mk logic i1">if <span class="mk inp hex" style="padding:2px 18px;">is <span class="in">shake ▾</span> gesture</span> then</span>
+                  <span class="mk basic i2">show icon <span class="in">🙁</span></span>
+                  <span class="mk logic i1">else</span>
+                  <span class="mk basic i2">show icon <span class="in">🙂</span></span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                  <div class="call" style="background:#ecfccb;border-color:#65a30d;">🔁 forever — keeps checking the condition</div>
+                  <div class="call" style="background:#ffedd5;border-color:#ea580c;" data-step="1">❓ the condition — is the micro:bit shaken?</div>
+                  <div class="call" style="background:#e0e7ff;border-color:#4f46e5;" data-step="2">✅ True → a <b>sad</b> face</div>
+                  <div class="call" style="background:#f3e8ff;border-color:#9333ea;" data-step="2">❌ False → a <b>happy</b> face</div>
+                </div>
+              </div>
+              <div class="q-list" data-step="3">
+                <div class="tile"><span class="ttl">7️⃣ The micro:bit shows 🙂. Is the condition ‘is shake gesture’ True or False?</span><button class="reveal-btn" data-answer="False — the micro:bit is not being shaken, so the ELSE part shows a happy face." onclick="reveal(this)">Answer</button></div>
+              </div>
+            </div>
+            <div class="mbw" id="mb6"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: MakeCode scripts quiz (graded) -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Activity 1 • MakeCode scripts</span>
+            <h2 class="slide-title">Variables, conditions and selection</h2>
+            <p class="slide-subtitle">Choose the correct answer for each question.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="scriptQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Break -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Brain break</span>
+            <h2 class="slide-title">You are the micro:bit!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">SECONDS</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Start</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Pause</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Reset</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;font-weight:800;font-size:1.12rem;line-height:1.7;">
+              The teacher says a condition. <b>IF</b> it is <b>True</b> — do the action. <b>ELSE</b> — stand still!<br>
+              🅰️ IF you have a pet <b>THEN</b> jump 3 times!<br>
+              🅱️ IF you like pizza <b>THEN</b> clap 5 times!<br>
+              👋 IF your birthday is in winter <b>THEN</b> shake your hands!<br>
+              🙂 IF you are wearing blue <b>THEN</b> smile, <b>ELSE</b> make a sad face!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Programming task 1 + 2 — Count -->
+      <section class="slide" data-slide="9" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖥️ Programming tasks 1 and 2</span>
+            <h2 class="slide-title">A counter on the micro:bit</h2>
+            <p class="slide-subtitle">Talk with a partner about what this program will do. Then test it: press <b>A</b>, <b>B</b> and <b>Shake</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;">
+            <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;font-size:.92rem;">
+              <span class="mk basic">on start</span>
+              <span class="mk var i1">set <span class="vr">Count</span> to <span class="in">0</span></span>
+              <span class="mk basic i1">show number <span class="vr">Count</span></span>
+              <span class="mk basic" style="margin-top:6px;">forever</span>
+              <span class="mk logic i1">if <span class="mk inp hex" style="padding:1px 16px;">button <span class="in">A</span> is pressed</span> then</span>
+              <span class="mk var i2">set <span class="vr">Count</span> to <span class="vr">Count</span> + <span class="in">1</span></span>
+              <span class="mk basic i2">show number <span class="vr">Count</span></span>
+              <span class="mk logic i1" data-step="1">if <span class="mk inp hex" style="padding:1px 16px;">button <span class="in">B</span> is pressed</span> then</span>
+              <span class="mk var i2" data-step="1">set <span class="vr">Count</span> to <span class="vr">Count</span> − <span class="in">1</span></span>
+              <span class="mk basic i2" data-step="1">show number <span class="vr">Count</span></span>
+            </div>
+            <div class="q-list">
+              <div class="tile"><span class="ttl">1️⃣ What input is being checked?</span><button class="reveal-btn" data-answer="Button A is pressed (task 2: also button B)." onclick="reveal(this)">Answer</button></div>
+              <div class="tile"><span class="ttl">2️⃣ What is the name of the variable?</span><button class="reveal-btn" data-answer="Count" onclick="reveal(this)">Answer</button></div>
+              <div class="tile"><span class="ttl">3️⃣ What happens to the variable when button A is pressed?</span><button class="reveal-btn" data-answer="1 is added to Count." onclick="reveal(this)">Answer</button></div>
+              <div class="tile"><span class="ttl">4️⃣ What is displayed if you press button A three times?</span><button class="reveal-btn" data-answer="3" onclick="reveal(this)">Answer</button></div>
+              <div class="t-only teacher-note" style="font-size:.85rem;">Programming task 1 Part B / task 2 in MakeCode (makecode.microbit.org): Variables → Make a Variable… “Count”. Download to the micro:bit to test. Unplug the battery pack and plug it back in — the program stays on the micro:bit. Reset button on the back runs it again.</div>
+            </div>
+            <div class="mbw" id="mb9" style="transform:scale(.9);transform-origin:top right;"></div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Complete the algorithm + RAG -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✍️ Programming task 2 • Part B</span>
+            <h2 class="slide-title">Add one more condition</h2>
+            <p class="slide-subtitle">If the micro:bit is <b>shaken</b>, Count should be set to <b>zero</b>. The screen should be <b>cleared</b> at the end of each loop. Fill in the gaps.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start;">
+            <div class="algo" id="gapAlgo" style="font-size:1rem;line-height:1.45;">
+              <div class="ln"><b>1</b><span>FOREVER</span></div>
+              <div class="ln i1"><b>2</b><span>IF button A is pressed THEN</span></div>
+              <div class="ln i2"><b>3</b><span>Set Count to Count + 1</span></div>
+              <div class="ln i2"><b>4</b><span>Show Count</span></div>
+              <div class="ln i1"><b>5</b><span>IF button B is pressed THEN</span></div>
+              <div class="ln i2"><b>6</b><span>Set Count to Count − 1</span></div>
+              <div class="ln i2"><b>7</b><span>Show Count</span></div>
+              <div class="ln i1" style="align-items:center;"><b>8</b><span>IF <input id="gap1" placeholder="the condition…" autocomplete="off"> THEN</span></div>
+              <div class="ln i2" style="align-items:center;"><b>9</b><span>Set Count to <input id="gap2" placeholder="?" autocomplete="off" style="width:90px;"></span></div>
+              <div class="ln i2"><b>10</b><span>Show Count</span></div>
+              <div class="ln i1" style="align-items:center;"><b>11</b><span><input id="gap3" placeholder="last line…" autocomplete="off"></span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-primary" onclick="gapCheck()">✔ Check</button>
+                <button class="btn btn-sm btn-secondary" onclick="gapHint()">💡 Hint</button>
+              </div>
+              <div id="gapFb" style="font-weight:800;min-height:1.4em;"></div>
+              <div style="font-weight:900;color:#312e81;" data-step="1">🚦 How am I doing? Click your colour:</div>
+              <div class="rag" data-step="1">
+                <button style="border-color:#ef4444;" onclick="ragPick(this)"><b style="color:#dc2626;">🔴 Red</b>The number goes up by 1 when I press button A.</button>
+                <button style="border-color:#eab308;" onclick="ragPick(this)"><b style="color:#a16207;">🟡 Amber</b>The number goes up with A and down with B.</button>
+                <button style="border-color:#22c55e;" onclick="ragPick(this)"><b style="color:#15803d;">🟢 Green</b>Up with A, down with B, and back to zero when I shake it.</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Guess the Press -->
+      <section class="slide" data-slide="11" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎮 Programming task 3</span>
+            <h2 class="slide-title">Guess the Press — a two-player game</h2>
+            <p class="slide-subtitle">Player one presses <b>A</b> a secret number of times. Player two guesses by pressing <b>B</b>. Then <b>shake</b> to compare!</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;">
+            <div class="flow">
+              <div class="nd">On shake</div><div class="ar">↓</div>
+              <div class="nd q">is PlayerOne equal to PlayerTwo?</div>
+              <div class="br"><div class="flow"><div class="ar">True ↓</div><div class="nd">🙂</div></div><div class="flow"><div class="ar">False ↓</div><div class="nd">🙁</div></div></div>
+              <div class="ar">↓</div><div class="nd">Clear screen</div><div class="ar">↓</div>
+              <div class="nd">Set PlayerOne to 0<br>Set PlayerTwo to 0</div><div class="ar">↓</div>
+              <div class="nd">Stop</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="p-box">
+                <div>🅰️ PlayerOne<span id="gpP1">🔒</span><button class="btn btn-sm btn-secondary" style="min-height:40px;font-size:.85rem;" onclick="gpPeek()">👀 Peek</button></div>
+                <div>🅱️ PlayerTwo<span id="gpP2">0</span></div>
+              </div>
+              <div class="def-box" style="font-size:.95rem;">📋 <b>Criteria:</b> 1) A adds 1 to player one’s number. 2) B adds 1 to player two’s number. 3) Shake compares them. 4) Equal → smiley. 5) Not equal → sad face. 6) At the end the screen is cleared and both numbers reset to zero.</div>
+              <div id="gpFb" style="font-weight:800;min-height:1.4em;"></div>
+              <div class="t-only teacher-note" style="font-size:.85rem;">Part A: pairs write the algorithm for criteria 1–2 (two variables, “on button pressed” blocks) and write out Arun’s flowchart (criteria 3–6) on paper. Part B: build it in MakeCode, download and play — start by telling each other how many presses you did to test the outputs.</div>
+            </div>
+            <div class="mbw" id="mb11" style="transform:scale(.9);transform-origin:top right;"></div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Check your progress (graded) -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Check your progress</span>
+            <h2 class="slide-title">Look at the Scratch program</h2>
+            <p class="slide-subtitle">Read the program carefully, then choose the correct answer for each question.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:start;">
+            <div style="display:flex;flex-direction:column;align-items:flex-start;background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+              <span class="sb ev">when 🏁 clicked</span>
+              <span class="sb sense">ask <span class="in">Hello, enter a number.</span> and wait</span>
+              <span class="sb var">set FirstNumber ▾ to <span class="in" style="background:#93c5fd;color:#fff;">answer</span></span>
+              <span class="sb sense">ask <span class="in">Enter another number.</span> and wait</span>
+              <span class="sb var">set SecondNumber ▾ to <span class="in" style="background:#93c5fd;color:#fff;">answer</span></span>
+              <span class="sb sense">ask <span class="in">Do you want to add or subtract?</span> and wait</span>
+              <span class="sb var">set ArithmeticOperator ▾ to <span class="in" style="background:#93c5fd;color:#fff;">answer</span></span>
+              <span class="sb ctl">if <span class="sb op"><span class="vv">ArithmeticOperator</span> = <span class="in">add</span></span> then</span>
+              <span class="sb var" style="margin-left:20px;">set Result ▾ to <span class="sb op"><span class="vv">FirstNumber</span> + <span class="vv">SecondNumber</span></span></span>
+              <span class="sb ctl">else</span>
+              <span class="sb var" style="margin-left:20px;">set Result ▾ to <span class="sb op"><span class="vv">FirstNumber</span> − <span class="vv">SecondNumber</span></span></span>
+              <span class="sb look">say <span class="sb op">join <span class="in">The answer is:</span> <span class="vv">Result</span></span> for <span class="in">2</span> seconds</span>
+            </div>
+            <div id="progressQuiz"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Summary -->
+      <section class="slide" data-slide="13">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Look what I can do!</span>
+            <h2 class="slide-title">Summary</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
+        </div>
+        <div class="slide-body">
+          <div class="mission-box sum-list" style="padding:10px 16px;">
+            <div class="mission-item" onclick="toggleMission(this)"><span>❓</span><span>I can use conditions to check if a micro:bit has received an input.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🔀</span><span>I can use selection to change the flow of a program based on a user input.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>I can use IF THEN ELSE statements to change the flow of a program based on variable values.</span></div>
+            <div class="mission-item" onclick="toggleMission(this)"><span>🎮</span><span>I can create a two-player game that produces different outputs using selection.</span></div>
+            <div class="mission-status" style="margin-top:8px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 4</div>
+          </div>
+          <div data-step="1" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:1.1rem;">
+            💬 How did using criteria and planning your algorithm make creating the program easier?
+            <button class="reveal-btn" style="margin-left:8px;" data-answer="We knew exactly what the program must do, so we could build it step by step and test each criterion!" onclick="reveal(this)">Idea</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;">
+          <div data-step="2" class="def-box" style="background:#fff7ed;border-color:#fdba74;font-size:.95rem;">🌋 <b>The Floor is Lava:</b> the character steps only on stones. Write an algorithm:
+            <button class="reveal-btn" style="margin-left:6px;" data-answer="FOREVER: IF the character is touching the lava (red colour) THEN say “Oh no! You lose!” and stop." onclick="reveal(this)">Example</button>
+          </div>
+          <div class="t-only teacher-note">Project (Scratch, p. 118): “secret number” program — two or more numbers → hidden SecretNumber (add/subtract); a second user guesses; IF correct → message, ELSE “Secret number not guessed”. Plan, add comments, evaluate against the 8 criteria.</div>
+          </div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== Cambridge 5, Unit 1.7 — Using selection with a physical device =====
+    const GLYPH = {
+      '0': '.##..#..#.#..#.#..#..##..', '1': '..#...##....#....#...###.', '2': '###.....#..##..#....####.',
+      '3': '####....#...#..#..#..##..', '4': '..##..#.#.#..#.#####...#.', '5': '######....####.....#####.',
+      '6': '...#...#...###.#...#.###.', '7': '#####...#...#...#...#....', '8': '.###.#...#.###.#...#.###.',
+      '9': '.###.#...#.###...#...#...'
+    };
+    GLYPH.happy = '.....' + '.#.#.' + '.....' + '#...#' + '.###.';
+    GLYPH.sad = '.....' + '.#.#.' + '.....' + '.###.' + '#...#';
+    GLYPH.arrow = '..#..' + '...#.' + '#####' + '...#.' + '..#..';
+    GLYPH['-'] = '.....' + '.....' + '.###.' + '.....' + '.....';
+
+    // Плата micro:bit: кнопки A / B, «Shake», 5×5 світлодіодів
+    function mbMake(id, h) {
+      const root = $id(id);
+      root.innerHTML = `<div class="mb"><button class="mb-btn${h.a ? '' : ' off'}">A</button><div class="leds">${'<i class="led"></i>'.repeat(25)}</div><button class="mb-btn${h.b ? '' : ' off'}">B</button></div>
+        <div class="mb-row"><button class="btn btn-accent btn-sm"${h.shake ? '' : ' disabled style="opacity:.45"'}>👋 Shake</button><span class="mb-cap"></span></div>`;
+      const leds = root.querySelectorAll('.led'), [bA, bB] = root.querySelectorAll('.mb-btn');
+      const board = root.querySelector('.mb'), cap = root.querySelector('.mb-cap');
+      let anim = null;
+      const api = {
+        show(p) { if (anim) { clearInterval(anim); anim = null; } api.raw(p); },
+        raw(p) { leds.forEach((l, i) => l.classList.toggle('on', (p || '')[i] === '#')); },
+        clear() { api.show(''); },
+        num(n) {
+          const seq = String(n).split('').map(c => GLYPH[c]);
+          if (anim) { clearInterval(anim); anim = null; }
+          api.raw(seq[0]);
+          if (seq.length > 1) { let k = 0; anim = setInterval(() => { k++; api.raw(seq[k]); if (k >= seq.length - 1) { clearInterval(anim); anim = null; } }, 450); }
+        },
+        cap(t) { cap.innerHTML = t; }
+      };
+      const press = (fn) => () => { SoundFX.click(); if (fn) fn(); else api.cap('🤷 There is no code for this input.'); };
+      bA.onclick = press(h.a); bB.onclick = press(h.b);
+      root.querySelector('.mb-row .btn').onclick = () => {
+        if (!h.shake) return;
+        board.classList.remove('shaking'); void board.offsetWidth; board.classList.add('shaking');
+        SoundFX.pop(); h.shake();
+      };
+      return api;
+    }
+
+    // ---- Slide 2: on button B pressed — arrow flashes 4 times ----
+    (() => {
+      let busy = false, done = false;
+      const mb = mbMake('mb2', {
+        b: async () => {
+          if (busy) return; busy = true;
+          mb.cap('▶ Running…');
+          for (let k = 1; k <= 4; k++) {
+            mb.show(GLYPH.arrow); mb.cap('Repeat ' + k + ' of 4');
+            await new Promise(r => setTimeout(r, 300));
+            mb.clear();
+            await new Promise(r => setTimeout(r, 300));
+          }
+          mb.cap('✅ The arrow flashed 4 times!');
+          busy = false;
+          if (!done) { done = true; launchFireworksBurst(false); }
+        }
+      });
+      mb.cap('Press button B');
+    })();
+
+    // ---- Slide 3: CountB and the condition CountB = 5 ----
+    let cbVal = 0, cbDone = false;
+    function cbSet(v) {
+      SoundFX.click();
+      cbVal = v;
+      $id('cbVal').textContent = v;
+      const t = v === 5, tf = $id('cbTf');
+      tf.textContent = t ? 'True' : 'False';
+      tf.className = 'tf ' + (t ? 't' : 'f');
+      if (t && !cbDone) { cbDone = true; SoundFX.success(); launchFireworksBurst(false); }
+    }
+
+    // ---- Slide 4: condition or not ----
+    makeSorter('condSorter', [
+      { t: '🍽️ Is dinner time at 6.00 p.m.?', b: 'yes' }, { t: '🔊 Is the volume on?', b: 'yes' },
+      { t: '🔘 Is button A pressed?', b: 'yes' }, { t: '👋 Is the micro:bit being shaken?', b: 'yes' },
+      { t: '🔢 Is CountB equal to 5?', b: 'yes' },
+      { t: '👕 What colour is your T-shirt?', b: 'no' }, { t: '🎛️ Which button are you pressing?', b: 'no' },
+      { t: '📛 What is your name?', b: 'no' }, { t: '🔢 How many times did you press A?', b: 'no' }
+    ], [
+      { id: 'yes', label: '✅ Could be a condition (yes / no)', bg: '#ecfdf5', border: '#10b981', color: '#065f46' },
+      { id: 'no', label: '❌ Not a condition (many answers)', bg: '#fff1f2', border: '#fb7185', color: '#9f1239' }
+    ]);
+
+    // ---- Slide 5: TV remote ----
+    let tvOn = false, tvSeen = { on: false, off: false };
+    function tvPaint(lines) {
+      $id('tvScreen').classList.toggle('on', tvOn);
+      $id('tvScreen').textContent = tvOn ? '🎬' : '';
+      $id('tvCap').textContent = tvOn ? 'TV is ON' : 'TV is OFF';
+      $id('tvAlgo').querySelectorAll('.ln').forEach((l, i) => l.classList.toggle('hot', lines.includes(i)));
+    }
+    function tvPress() {
+      SoundFX.click();
+      if (!tvOn) { tvOn = true; tvSeen.on = true; tvPaint([0, 1]); }
+      else { tvOn = false; tvSeen.off = true; tvPaint([0, 2, 3]); }
+      $id('tvPill').textContent = (tvSeen.on ? '✅ ON ' : '⬜ ON ') + (tvSeen.off ? '✅ OFF' : '⬜ OFF');
+      if (tvSeen.on && tvSeen.off && !tvPress.done) { tvPress.done = true; launchFireworksBurst(false); }
+    }
+    tvPaint([]);
+
+    // ---- Slide 6: forever / if shake → sad, else → happy ----
+    (() => {
+      let t = null, done = false;
+      const mb = mbMake('mb6', {
+        shake: () => {
+          mb.show(GLYPH.sad); mb.cap('Condition: <b>True</b> → 🙁');
+          clearTimeout(t);
+          t = setTimeout(() => { mb.show(GLYPH.happy); mb.cap('Condition: <b>False</b> → 🙂'); }, 1400);
+          if (!done) { done = true; launchFireworksBurst(false); }
+        }
+      });
+      mb.show(GLYPH.happy); mb.cap('Condition: <b>False</b> → 🙂');
+    })();
+
+    makeQuiz('scriptQuiz', [
+      { emoji: '🔘', q: 'Where do you find the block <b>button A is pressed</b>?', options: ['Input', 'Logic', 'Variables'], correct: 0, explain: 'Ready-made conditions that check inputs are in the Input scripts.' },
+      { emoji: '🔀', q: 'Where do you find the <b>if … then … else</b> block?', options: ['Basic', 'Logic', 'Music'], correct: 1, explain: 'Selection blocks and comparisons are in Logic.' },
+      { emoji: '🔢', q: 'How do you create a new variable called <b>Count</b>?', options: ['Variables → Make a Variable…', 'Input → on shake', 'Basic → show number'], correct: 0, explain: 'Click Variables, then Make a Variable… and type the name.' },
+      { emoji: '⬡', q: 'What shape are conditions in MakeCode?', options: ['A square', 'A hexagon', 'A circle'], correct: 1, explain: 'Conditional statements are in hexagonal shapes.' },
+      { emoji: '🔁', q: 'Why do we put the IF block inside a <b>forever</b> loop?', options: ['So the program runs only once', 'So the LEDs are brighter', 'So the condition is checked again and again'], correct: 2, explain: 'The forever loop keeps checking the condition.' },
+      { emoji: '❓', q: 'A <b>condition</b> can only be…', options: ['True or False', 'a number', 'a colour'], correct: 0, explain: 'Like a question with only yes or no.' }
+    ], { big: true, label: 'Question' });
+
+    // ---- Slide 9: Count on A / B / Shake ----
+    (() => {
+      let count = 0;
+      const used = new Set();
+      const upd = (k) => {
+        used.add(k);
+        mb.num(count);
+        mb.cap('Count = <b>' + count + '</b>');
+        if (used.size === 3 && !upd.done) { upd.done = true; launchFireworksBurst(false); }
+      };
+      const mb = mbMake('mb9', {
+        a: () => { count++; upd('a'); },
+        b: () => { count--; upd('b'); },
+        shake: () => { count = 0; upd('s'); }
+      });
+      mb.num(0); mb.cap('Count = <b>0</b>');
+    })();
+
+    // ---- Slide 10: gaps ----
+    const GAPS = [
+      { id: 'gap1', ok: (v) => /shak/.test(normText(v)) },
+      { id: 'gap2', ok: (v) => sameText(v, '0') || sameText(v, 'zero') },
+      { id: 'gap3', ok: (v) => /clear/.test(normText(v)) }
+    ];
+    function gapCheck() {
+      let all = true;
+      GAPS.forEach(g => {
+        const el = $id(g.id), good = g.ok(el.value);
+        el.classList.toggle('ok', good); el.classList.toggle('bad', !good);
+        if (!good) all = false;
+      });
+      if (all) {
+        SoundFX.success();
+        $id('gapFb').innerHTML = '✅ Great! 8 IF the micro:bit is shaken THEN · 9 Set Count to 0 · 11 Clear screen.';
+        if (!gapCheck.done) { gapCheck.done = true; launchFireworksBurst(false); }
+      } else {
+        SoundFX.error();
+        $id('gapFb').innerHTML = '🤔 Red boxes are not right yet. Read the task again or press 💡 Hint.';
+      }
+    }
+    function gapHint() {
+      SoundFX.pop();
+      $id('gapFb').innerHTML = '💡 Line 8: which input? (the micro:bit is …) · Line 9: which number? · Line 11: what happens to the screen?';
+    }
+    function ragPick(btn) {
+      SoundFX.click();
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('pick', b === btn));
+    }
+
+    // ---- Slide 11: Guess the Press ----
+    (() => {
+      let p1 = 0, p2 = 0, busy = false, peek = false;
+      const paint = () => { $id('gpP1').textContent = peek ? p1 : '🔒'; $id('gpP2').textContent = p2; };
+      const mb = mbMake('mb11', {
+        a: () => { if (busy) return; p1++; paint(); mb.cap('PlayerOne pressed 🤫'); },
+        b: () => { if (busy) return; p2++; paint(); mb.cap('PlayerTwo = ' + p2); },
+        shake: () => {
+          if (busy) return; busy = true;
+          const win = p1 === p2;
+          mb.show(win ? GLYPH.happy : GLYPH.sad);
+          mb.cap(win ? 'True → 🙂' : 'False → 🙁');
+          $id('gpFb').innerHTML = (win ? '🎉 Equal! ' : '😮 Not equal. ') + `PlayerOne = ${p1}, PlayerTwo = ${p2}.`;
+          if (win) { SoundFX.success(); if (p1 > 0) launchFireworksBurst(false); } else SoundFX.error();
+          setTimeout(() => { mb.clear(); p1 = 0; p2 = 0; peek = false; paint(); mb.cap('Cleared. Both set to 0.'); busy = false; }, 1800);
+        }
+      });
+      window.gpPeek = () => { SoundFX.click(); peek = !peek; paint(); };
+      mb.cap('Player one: press A');
+    })();
+
+    makeQuiz('progressQuiz', [
+      { emoji: '🧩', q: 'Which of these does the program contain?', options: ['Iteration only', 'Sequence and selection', 'Sequence, selection and iteration'], correct: 1, explain: 'Blocks run in order (sequence) and there is an if … else (selection). There is no loop.' },
+      { emoji: '🔢', q: 'Which variables are used in the program?', options: ['FirstNumber, SecondNumber, ArithmeticOperator, Result', 'add and subtract', 'Hello and answer'], correct: 0, explain: 'Four variables are set with “set … to”.' },
+      { emoji: '❓', q: 'What is the condition checking?', options: ['If the green flag is clicked', 'If Result is bigger than 10', 'If ArithmeticOperator is equal to “add”'], correct: 2, explain: 'The hexagon block: ArithmeticOperator = add.' },
+      { emoji: '➖', q: 'What does the user need to input so that the numbers are subtracted?', options: ['add', '+', 'anything that is not “add”'], correct: 2, explain: 'Everything that is not “add” goes to the ELSE part.' },
+      { emoji: '🎯', q: 'The user enters <b>15</b>, <b>5</b> and <b>−</b>. What is the last output?', options: ['20', 'The answer is: 10', 'The answer is: 20'], correct: 1, explain: '“−” is not “add”, so Result = 15 − 5 = 10.' }
+    ], { label: 'Question' });
