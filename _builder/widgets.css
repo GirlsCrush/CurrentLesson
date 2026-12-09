@@ -221,9 +221,46 @@
     .choice-btn { min-height: 46px; border-radius: 12px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit;
       font-weight: 800; font-size: .95rem; color: #1e293b; cursor: pointer; padding: 4px 10px; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
     .choice-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #6366f1; }
-    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; }
+    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; animation: chShake .35s; }
+    @keyframes chShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .choice-btn.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
     .choice-btn:disabled:not(.right) { opacity: .55; }
     .choice-fb { font-weight: 800; font-size: .92rem; min-height: 0; }
     .choice-fb.ok { color: #047857; } .choice-fb.bad { color: #be123c; }
     .choice-q.solved { border-color: #10b981; background: #f0fdf4; }
+    .choice-inline { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    .choice-opts.long { grid-template-columns: 1fr !important; }
+    .choice-ask { font-weight: 900; font-size: 1rem; color: #4338ca; text-align: center; }
+    .choice-inline .choice-fb { text-align: center; }
+    .choice-inline.solved { background: transparent; }
+    .tile:has(> .choice-inline) { padding: 8px 10px; gap: 4px; }
+    .tile:has(> .choice-inline) .em { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1; }
+    .tile:has(> .choice-inline) .ttl { font-size: clamp(.95rem, 1.3vw, 1.08rem); }
+    .tile:has(> .choice-inline) .big-text, .tile:has(> .choice-inline) .poem { font-size: 1.02rem !important; line-height: 1.35; }
+    .choice-inline .choice-btn { min-height: 34px; font-size: .86rem; padding: 2px 8px; border-width: 2.5px; box-shadow: 0 3px 0 rgba(15,23,42,.12); }
+    .choice-inline .choice-opts { gap: 4px; }
+    .choice-inline .choice-fb { font-size: .84rem; }
+    .choice-q.solved .choice-btn:not(.right) { display: none; }
+    .choice-q.solved .choice-opts { grid-template-columns: 1fr !important; }
+    td > .choice-inline { gap: 2px; }
+    td > .choice-inline .choice-btn { min-height: 30px; padding: 1px 6px; font-size: .82rem; }
+    td > .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important; gap: 4px; }
+    td > .choice-inline.solved .choice-opts { grid-template-columns: auto !important; justify-content: start; }
+    td > .choice-inline .choice-fb { font-size: .78rem; text-align: left; }
+
+    /* MakeCode у вікні уроку (mcOpen / mcFull) */
+    .mc-task { display: grid; grid-template-columns: minmax(300px, .8fr) 1.6fr; gap: 12px; align-items: stretch; height: clamp(300px, 50vh, 440px); }
+    .mc-task .mc-side .teacher-note { font-size: .78rem; padding: 4px 8px; margin: 0; }
+    .mc-task .mc-side { overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    .mc-task .mc-side .mission-item { padding: 5px 10px; font-size: .9rem; margin: 0; }
+    .mc-embed { border: 4px solid #5c2d91; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #f5f3ff; min-height: 0; }
+    .mc-embed iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .mc-ph { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; font-weight: 800; color: #4c1d95; }
+    .mc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #5c2d91; color: #fff; padding: 4px 8px; }
+    .mc-bar .btn { min-height: 34px; padding: 2px 12px; font-size: .85rem; }
+    .mc-task.full { position: fixed; inset: 0; z-index: 9000; height: auto; background: #fff; padding: 8px; grid-template-columns: 300px 1fr; }
+    .slide:has(.mc-task.full) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important; z-index: 9000 !important; }
+    td > .choice-inline .choice-fb { display: none; }
+    .choice-opts.long .choice-btn { min-height: 30px; }
+    td > .choice-inline .choice-btn.wrong { font-size: .74rem; }

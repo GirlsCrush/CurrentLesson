@@ -495,7 +495,9 @@
         q.dataset.built = '1';
         q.dataset.qtask = '1'; delete q.dataset.qdone;
         const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
-        const box = document.createElement('div'); box.className = 'choice-opts';
+        const en = /5c-klas/.test(location.pathname);
+        const box = document.createElement('div');
+        box.className = 'choice-opts' + (opts.some(o => o.length > 26) ? ' long' : '');
         const fb = document.createElement('div'); fb.className = 'choice-fb';
         opts.forEach((o, k) => {
           const b = document.createElement('button');
@@ -506,10 +508,11 @@
               b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
               box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
               SoundFX.success();
-              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+              const ex = q.dataset.explain || '', same = normText(ex.replace(/[^\p{L}\p{N} ]/gu, '')) === normText(b.textContent.replace(/[^\p{L}\p{N} ]/gu, ''));
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (ex && !same ? ex : (en ? 'Correct!' : 'Правильно!'));
             } else {
               b.classList.add('wrong'); SoundFX.error();
-              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+              b.innerHTML = '❌ ' + b.innerHTML; b.title = en ? 'Try again!' : 'Подумай ще раз!';
             }
           };
           box.appendChild(b);
@@ -518,3 +521,21 @@
       });
     }
     makeChoices();
+
+    // --- Редактор MakeCode усередині уроку (5-С). Вантажиться лише після натискання кнопки ---
+    // <div class="mc-task" id="T"><div class="mc-side">умова…</div><div class="mc-embed"><div class="mc-ph">
+    //   <button class="btn btn-primary" onclick="mcOpen('T')">▶ Open MakeCode here</button></div></div></div>
+    function mcOpen(id) {
+      const t = $id(id), box = t.querySelector('.mc-embed');
+      if (!box.querySelector('iframe')) {
+        SoundFX.click();
+        box.innerHTML = `<div class="mc-bar"><b>🌐 makecode.microbit.org</b>
+          <button class="btn btn-sm btn-secondary" onclick="mcFull('${id}')">⛶ Full screen</button></div>
+          <iframe src="https://makecode.microbit.org/?nosandbox=1#editor" allow="usb; clipboard-read; clipboard-write" title="MakeCode"></iframe>`;
+      }
+    }
+    function mcFull(id) {
+      const t = $id(id), on = t.classList.toggle('full');
+      SoundFX.click();
+      const b = t.querySelector('.mc-bar .btn'); if (b) b.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+    }

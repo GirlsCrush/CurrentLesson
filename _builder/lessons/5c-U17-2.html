@@ -425,32 +425,36 @@
         </div>
       </section>
 
-      <!-- SLIDE 13: Summary -->
-      <section class="slide" data-slide="12">
+      <!-- SLIDE 12: MakeCode task -->
+      <section class="slide" data-slide="12" data-quest="0">
         <div class="slide-header">
           <div>
-            <span class="slide-tag">🏁 Look what I can do!</span>
-            <h2 class="slide-title">Summary</h2>
+            <span class="slide-tag">🧩 Programming task • MakeCode</span>
+            <h2 class="slide-title">Make it in MakeCode: Mood meter and Counter</h2>
+            <p class="slide-subtitle">Use selection (IF THEN ELSE) in MakeCode. Test each program on the simulator.</p>
           </div>
-          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
         </div>
         <div class="slide-body">
-          <div class="mission-box sum-list" style="padding:10px 16px;">
-            <div class="mission-item" onclick="toggleMission(this)"><span>❓</span><span>I can use conditions to check if a micro:bit has received an input.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🔀</span><span>I can use selection to change the flow of a program based on a user input.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>I can use IF THEN ELSE statements to change the flow of a program based on variable values.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🎮</span><span>I can create a two-player game that produces different outputs using selection.</span></div>
-            <div class="mission-status" style="margin-top:8px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 4</div>
-          </div>
-          <div data-step="1" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:1.1rem;">
-            💬 How did using criteria and planning your algorithm make creating the program easier?
-            <button class="reveal-btn" style="margin-left:8px;" data-answer="We knew exactly what the program must do, so we could build it step by step and test each criterion!" onclick="reveal(this)">Idea</button>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;">
-          <div data-step="2" class="def-box" style="background:#fff7ed;border-color:#fdba74;font-size:.95rem;">🌋 <b>The Floor is Lava:</b> the character steps only on stones. Write an algorithm:
-            <button class="reveal-btn" style="margin-left:6px;" data-answer="FOREVER: IF the character is touching the lava (red colour) THEN say “Oh no! You lose!” and stop." onclick="reveal(this)">Example</button>
-          </div>
-          <div class="t-only teacher-note">Project (Scratch, p. 118): “secret number” program — two or more numbers → hidden SecretNumber (add/subtract); a second user guesses; IF correct → message, ELSE “Secret number not guessed”. Plan, add comments, evaluate against the 8 criteria.</div>
+          <div class="mc-task" id="mcT2">
+            <div class="mc-side">
+              <div class="mission-box" style="padding:8px 10px;gap:5px;display:flex;flex-direction:column;">
+                <div class="mission-item" onclick="toggleMission(this)"><span>🆕</span><span>New Project <b>Mood meter</b>.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🔁</span><span><b>forever</b> → <b>if</b> ‹is <b>shake</b> gesture› <b>then</b> show icon 🙁 <b>else</b> show icon 🙂.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🖥️</span><span>Test: press SHAKE on the simulator. Which part runs — THEN or ELSE?</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>New Project <b>Counter</b>. Make a variable <b>Count</b>; <b>on start</b> set Count to 0.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🅰️</span><span><b>forever</b> → <b>if</b> button A is pressed <b>then</b> change Count by 1, show number Count.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🅱️</span><span>Add <b>if</b> button B is pressed <b>then</b> change Count by −1, show number Count.</span></div>
+                <div class="mission-status" style="font-weight:800;font-size:.88rem;color:#4f46e5;">Виконано: 0 з 6</div>
+              </div>
+                <div class="def-box" style="background:#fef3c7;border-color:#fcd34d;font-size:.88rem;padding:6px 10px;">⭐ <b>Challenge:</b> make the <b>Guess the Press</b> game from the lesson.</div>
+              <div class="t-only teacher-note">Programming tasks of Unit 1.7 in MakeCode (embedded). Extension project p. 118 (Scratch “secret number”) can be homework.</div>
+            </div>
+            <div class="mc-embed"><div class="mc-ph">
+              <div style="font-size:3rem;line-height:1;">🔘💻</div>
+              <div style="font-size:1.1rem;">Build the program in MakeCode — right here in the lesson.</div>
+              <button class="btn btn-primary" onclick="mcOpen('mcT2')">▶ Open MakeCode here</button>
+              <div style="font-size:.85rem;color:#64748b;font-weight:700;">Tick each step on the left when it works on the simulator.</div>
+            </div></div>
           </div>
         </div>
       </section>

@@ -55,18 +55,18 @@
             <div class="tile" style="justify-content:space-between;">
               <div class="em">💦🔫😆</div>
               <div class="big-text">Учні гралися на перерві водяними пістолетами й обливали один одного. Пролунав дзвоник — і мокрі діти прийшли в кабінет інформатики.</div>
-              <button class="reveal-btn" data-answer="⛔ Так! Мокрими руками не можна торкатися комп’ютера — вода й електрика небезпечні!" onclick="reveal(this)">❓ Чи порушили правила?</button>
+              <div class="choice-q choice-inline" data-opts="Так, порушили|Ні, усе добре" data-correct="0" data-explain="Так! Мокрими руками не можна торкатися комп’ютера — вода й електрика небезпечні!"><div class="choice-ask">❓ Чи порушили правила?</div></div>
             </div>
             <div data-step="1" class="tile" style="justify-content:space-between;">
               <div class="em">📝🖥️🩹</div>
               <div class="big-text">Учень прикріпив картку із завданням скотчем просто до екрана монітора, щоб було зручно дивитися.</div>
-              <button class="reveal-btn" data-answer="⛔ Так! Не можна торкатися екрана й чіпляти на нього речі — його легко пошкодити." onclick="reveal(this)">❓ Яке правило порушено?</button>
+              <div class="choice-q choice-inline" data-opts="Не можна торкатися екрана й чіпляти на нього речі|Не можна читати завдання|Не можна сидіти за партою" data-correct="0" data-explain="Так! Не можна торкатися екрана й чіпляти на нього речі — його легко пошкодити."><div class="choice-ask">❓ Яке правило порушено?</div></div>
             </div>
           </div>
           <div data-step="2" class="tile" style="flex-direction:row;gap:14px;justify-content:center;">
             <div class="em">📏</div>
             <div class="ttl">А на якій відстані від екрана треба сидіти?</div>
-            <button class="reveal-btn" data-answer="✅ Не менше 50 см!" onclick="reveal(this)">❓ Перевірити</button>
+            <div class="choice-q choice-inline" data-opts="10 см|Не менше 50 см|Впритул до екрана" data-correct="1" data-explain="Не менше 50 см!"></div>
           </div>
         </div>
       </section>
@@ -305,8 +305,8 @@
         </div>
         <div class="slide-body">
           <div class="grid g3">
-            <div class="tile"><div class="em">🌍</div><div class="ttl">Що таке інформація?</div><button class="reveal-btn" data-answer="Відомості про світ навколо нас" onclick="reveal(this)">Перевірити</button></div>
-            <div data-step="1" class="tile"><div class="em">👀👂👃👅✋</div><div class="ttl">Як людина сприймає інформацію?</div><button class="reveal-btn" data-answer="Органами чуття: зір, слух, нюх, смак, дотик" onclick="reveal(this)">Перевірити</button></div>
+            <div class="tile"><div class="em">🌍</div><div class="ttl">Що таке інформація?</div><div class="choice-q choice-inline" data-opts="Відомості про світ навколо нас|Тільки книжки|Комп’ютерна гра" data-correct="0" data-explain="Відомості про світ навколо нас"></div></div>
+            <div data-step="1" class="tile"><div class="em">👀👂👃👅✋</div><div class="ttl">Як людина сприймає інформацію?</div><div class="choice-q choice-inline" data-opts="Тільки очима|Органами чуття: зір, слух, нюх, смак, дотик|Тільки вухами" data-correct="1" data-explain="Органами чуття: зір, слух, нюх, смак, дотик"></div></div>
             <div data-step="2" class="tile"><div class="em">☀️</div><div class="ttl">Яку інформацію ти отримуєш протягом дня? Наведи приклад!</div><div style="font-size:.9rem;font-weight:700;color:#64748b;">Скажи вголос 🎤</div></div>
           </div>
           <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">

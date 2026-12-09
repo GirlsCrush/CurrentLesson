@@ -1068,12 +1068,49 @@
     .choice-btn { min-height: 46px; border-radius: 12px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit;
       font-weight: 800; font-size: .95rem; color: #1e293b; cursor: pointer; padding: 4px 10px; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
     .choice-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #6366f1; }
-    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; }
+    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; animation: chShake .35s; }
+    @keyframes chShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .choice-btn.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
     .choice-btn:disabled:not(.right) { opacity: .55; }
     .choice-fb { font-weight: 800; font-size: .92rem; min-height: 0; }
     .choice-fb.ok { color: #047857; } .choice-fb.bad { color: #be123c; }
     .choice-q.solved { border-color: #10b981; background: #f0fdf4; }
+    .choice-inline { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    .choice-opts.long { grid-template-columns: 1fr !important; }
+    .choice-ask { font-weight: 900; font-size: 1rem; color: #4338ca; text-align: center; }
+    .choice-inline .choice-fb { text-align: center; }
+    .choice-inline.solved { background: transparent; }
+    .tile:has(> .choice-inline) { padding: 8px 10px; gap: 4px; }
+    .tile:has(> .choice-inline) .em { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1; }
+    .tile:has(> .choice-inline) .ttl { font-size: clamp(.95rem, 1.3vw, 1.08rem); }
+    .tile:has(> .choice-inline) .big-text, .tile:has(> .choice-inline) .poem { font-size: 1.02rem !important; line-height: 1.35; }
+    .choice-inline .choice-btn { min-height: 34px; font-size: .86rem; padding: 2px 8px; border-width: 2.5px; box-shadow: 0 3px 0 rgba(15,23,42,.12); }
+    .choice-inline .choice-opts { gap: 4px; }
+    .choice-inline .choice-fb { font-size: .84rem; }
+    .choice-q.solved .choice-btn:not(.right) { display: none; }
+    .choice-q.solved .choice-opts { grid-template-columns: 1fr !important; }
+    td > .choice-inline { gap: 2px; }
+    td > .choice-inline .choice-btn { min-height: 30px; padding: 1px 6px; font-size: .82rem; }
+    td > .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important; gap: 4px; }
+    td > .choice-inline.solved .choice-opts { grid-template-columns: auto !important; justify-content: start; }
+    td > .choice-inline .choice-fb { font-size: .78rem; text-align: left; }
+
+    /* MakeCode у вікні уроку (mcOpen / mcFull) */
+    .mc-task { display: grid; grid-template-columns: minmax(300px, .8fr) 1.6fr; gap: 12px; align-items: stretch; height: clamp(300px, 50vh, 440px); }
+    .mc-task .mc-side .teacher-note { font-size: .78rem; padding: 4px 8px; margin: 0; }
+    .mc-task .mc-side { overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    .mc-task .mc-side .mission-item { padding: 5px 10px; font-size: .9rem; margin: 0; }
+    .mc-embed { border: 4px solid #5c2d91; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #f5f3ff; min-height: 0; }
+    .mc-embed iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .mc-ph { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; font-weight: 800; color: #4c1d95; }
+    .mc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #5c2d91; color: #fff; padding: 4px 8px; }
+    .mc-bar .btn { min-height: 34px; padding: 2px 12px; font-size: .85rem; }
+    .mc-task.full { position: fixed; inset: 0; z-index: 9000; height: auto; background: #fff; padding: 8px; grid-template-columns: 300px 1fr; }
+    .slide:has(.mc-task.full) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important; z-index: 9000 !important; }
+    td > .choice-inline .choice-fb { display: none; }
+    .choice-opts.long .choice-btn { min-height: 30px; }
+    td > .choice-inline .choice-btn.wrong { font-size: .74rem; }
 
 
     /* ===== Поступова подача ===== */
@@ -1738,30 +1775,38 @@
         </div>
       </section>
 
-      <!-- SLIDE 13: Summary -->
-      <section class="slide" data-slide="13">
+      <!-- SLIDE 13: MakeCode task -->
+      <section class="slide" data-slide="13" data-quest="0">
         <div class="slide-header">
           <div>
-            <span class="slide-tag">🏁 Look what I can do!</span>
-            <h2 class="slide-title">Summary</h2>
+            <span class="slide-tag">🧩 Programming task • MakeCode</span>
+            <h2 class="slide-title">My first micro:bit program</h2>
+            <p class="slide-subtitle">Make this program in MakeCode and test every input on the simulator.</p>
           </div>
-          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Fireworks!</button>
         </div>
         <div class="slide-body">
-          <div class="mission-box sum-list" style="padding:10px 16px;">
-            <div class="mission-item" onclick="toggleMission(this)"><span>🔘</span><span>I can explain what a micro:bit is and name its inputs and outputs.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🌐</span><span>I can find the simulator, the Toolbox and the Workspace in MakeCode.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🐱</span><span>I can say how MakeCode is similar to and different from Scratch.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🧩</span><span>I can make a program that reacts to buttons and shake.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>I can make a variable and change its value.</span></div>
-            <div class="mission-item" onclick="toggleMission(this)"><span>⬇️</span><span>I know how to download a program to the micro:bit.</span></div>
-            <div class="mission-status" style="margin-top:6px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 6</div>
+          <div class="mc-task" id="mcT1">
+            <div class="mc-side">
+              <div class="mission-box" style="padding:8px 10px;gap:5px;display:flex;flex-direction:column;">
+                <div class="mission-item" onclick="toggleMission(this)"><span>🆕</span><span>Click <b>New Project</b> and name it <b>My first program</b>.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>❤️</span><span><b>on start</b> → <b>show icon</b> heart.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🅰️</span><span><b>on button A pressed</b> → <b>show icon</b> 🙂.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🅱️</span><span><b>on button B pressed</b> → <b>show number</b> 5.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>👋</span><span><b>on shake</b> → <b>show icon</b> 🙁.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🔢</span><span>Make a variable <b>Presses</b>. Each time A is pressed: <b>change Presses by 1</b>, then <b>show number Presses</b>.</span></div>
+                <div class="mission-item" onclick="toggleMission(this)"><span>🖥️</span><span>Test A, B and SHAKE on the simulator. Does it work?</span></div>
+                <div class="mission-status" style="font-weight:800;font-size:.88rem;color:#4f46e5;">Виконано: 0 з 7</div>
+              </div>
+                <div class="def-box" style="background:#fef3c7;border-color:#fcd34d;font-size:.88rem;padding:6px 10px;">⭐ <b>Extra:</b> on button A+B pressed → show string your name.</div>
+              <div class="t-only teacher-note">Practical work in MakeCode (embedded in the lesson; leaving the lesson window is not counted on this slide). With micro:bits: Download → copy the .hex file to the MICROBIT drive.</div>
+            </div>
+            <div class="mc-embed"><div class="mc-ph">
+              <div style="font-size:3rem;line-height:1;">🔘💻</div>
+              <div style="font-size:1.1rem;">Build the program in MakeCode — right here in the lesson.</div>
+              <button class="btn btn-primary" onclick="mcOpen('mcT1')">▶ Open MakeCode here</button>
+              <div style="font-size:.85rem;color:#64748b;font-weight:700;">Tick each step on the left when it works on the simulator.</div>
+            </div></div>
           </div>
-          <div data-step="1" style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;border-radius:16px;padding:10px 16px;font-weight:900;font-size:1.1rem;">
-            💬 Next lesson the micro:bit will make <b>decisions</b>! What could a micro:bit do <b>IF</b> you shake it?
-            <button class="reveal-btn" style="margin-left:8px;" data-answer="IF it is shaken THEN show a sad face, ELSE show a happy face!" onclick="reveal(this)">Idea</button>
-          </div>
-          <div class="t-only teacher-note">Activity 1 idea: pairs record a short screencast explaining which MakeCode scripts (Variables, Input, Logic) are used for variables, conditions and selection — can be homework after Part 2.</div>
         </div>
       </section>
 
@@ -4992,7 +5037,9 @@
         q.dataset.built = '1';
         q.dataset.qtask = '1'; delete q.dataset.qdone;
         const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
-        const box = document.createElement('div'); box.className = 'choice-opts';
+        const en = /5c-klas/.test(location.pathname);
+        const box = document.createElement('div');
+        box.className = 'choice-opts' + (opts.some(o => o.length > 26) ? ' long' : '');
         const fb = document.createElement('div'); fb.className = 'choice-fb';
         opts.forEach((o, k) => {
           const b = document.createElement('button');
@@ -5003,10 +5050,11 @@
               b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
               box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
               SoundFX.success();
-              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+              const ex = q.dataset.explain || '', same = normText(ex.replace(/[^\p{L}\p{N} ]/gu, '')) === normText(b.textContent.replace(/[^\p{L}\p{N} ]/gu, ''));
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (ex && !same ? ex : (en ? 'Correct!' : 'Правильно!'));
             } else {
               b.classList.add('wrong'); SoundFX.error();
-              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+              b.innerHTML = '❌ ' + b.innerHTML; b.title = en ? 'Try again!' : 'Подумай ще раз!';
             }
           };
           box.appendChild(b);
@@ -5015,6 +5063,24 @@
       });
     }
     makeChoices();
+
+    // --- Редактор MakeCode усередині уроку (5-С). Вантажиться лише після натискання кнопки ---
+    // <div class="mc-task" id="T"><div class="mc-side">умова…</div><div class="mc-embed"><div class="mc-ph">
+    //   <button class="btn btn-primary" onclick="mcOpen('T')">▶ Open MakeCode here</button></div></div></div>
+    function mcOpen(id) {
+      const t = $id(id), box = t.querySelector('.mc-embed');
+      if (!box.querySelector('iframe')) {
+        SoundFX.click();
+        box.innerHTML = `<div class="mc-bar"><b>🌐 makecode.microbit.org</b>
+          <button class="btn btn-sm btn-secondary" onclick="mcFull('${id}')">⛶ Full screen</button></div>
+          <iframe src="https://makecode.microbit.org/?nosandbox=1#editor" allow="usb; clipboard-read; clipboard-write" title="MakeCode"></iframe>`;
+      }
+    }
+    function mcFull(id) {
+      const t = $id(id), on = t.classList.toggle('full');
+      SoundFX.click();
+      const b = t.querySelector('.mc-bar .btn'); if (b) b.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+    }
 
 
     // ===== Cambridge 5, Unit 1.7, Part 1 — Meet the micro:bit and MakeCode =====

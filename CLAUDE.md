@@ -183,8 +183,17 @@ _builder/             збирач (Jekyll не публікує папки з �
 - `flipCard(card)`, `openTile(tile)` — картки, що перевертаються / плитки.
 - `reveal(btn)` — кнопка-підказка, показує `data-answer`.
 - `makeChoices()` (запускається сам) — питання з вибором: `<div class="tile choice-q" data-opts="A|B|C|D" data-correct="2"
-  data-explain="…"><span class="ttl">Питання</span></div>`; неправильний — червоний і «Try again», правильний — зелений +
-  пояснення; не на оцінку, для міні-квесту — завдання (`data-qtask`).
+  data-explain="…"><span class="ttl">Питання</span></div>` (або `class="choice-q choice-inline"` — блок усередині наявної
+  картки/клітинки таблиці; перший дочірній `.choice-ask` — підпис питання). Неправильний варіант — червоний з ❌ (можна
+  пробувати ще), правильний — зелений + пояснення (`data-explain`, якщо воно не повторює варіант); після відповіді інші
+  варіанти ховаються. Варіанти довші за 26 символів — в один стовпчик. Мова підказок: 5c-klas — англ., інші — укр.
+  Не на оцінку; для міні-квесту — завдання (`data-qtask`).
+- `mcOpen(id)` / `mcFull(id)` — **редактор MakeCode усередині уроку** (5-С): `<div class="mc-task" id="T"><div class="mc-side">
+  умова (чекліст)…</div><div class="mc-embed"><div class="mc-ph">…<button onclick="mcOpen('T')">…</div></div></div>`.
+  Iframe `https://makecode.microbit.org/?nosandbox=1#editor` вантажиться лише після натискання (без `nosandbox=1` MakeCode
+  у рамці — лише перегляд без блоків). «⛶ Full screen» — на весь екран з умовою зліва. Фокус у рамці виходом з уроку
+  не вважається (`document.hasFocus()` = true). Редактор Scratch так вбудувати НЕ можна (scratch.mit.edu забороняє
+  рамки, TurboWarp у рамці — лише плеєр готових проєктів).
 - `makeQuiz(id, questions, {options, big, label, graded})` — вікторина (на оцінку, якщо не `graded:false`).
 - `makeSorter(id, [{t,b}], [{id,label,bg,border,color}], {graded})` — сортування по кошиках (на оцінку).
 - `makeScene(id, [{e,x,y,size,msg,label,target}], {fb,counter,counterText,mode:'good'|'remove',onDone})` — «знайди на картинці».
@@ -237,7 +246,10 @@ _builder/             збирач (Jekyll не публікує папки з �
 9. **Питання з однією правильною відповіддю — не кнопка «Answer», а вибір із варіантів** (вимога 2026-12-09):
    учень сам обирає (2–4 варіанти, `choice-q` або `makeQuiz(..., {graded:false})`) і бачить, чи правильно.
    Кнопки `reveal` лишати лише для відкритих питань без однієї відповіді (ідея, приклад, обговорення).
-   Застосовано в 5-С Unit 1.7; в інших уроках — ще ні.
+   Застосовано в усіх уроках (2026-12-09; 83 кнопки). Лишились `reveal` лише там, де відповідь відкрита: 2 кл. урок 2
+   («заміни слово», підказки загадки), 5-С Unit 1.6 Part 2 «Idea». Старі уроки (legacy) — без змін.
+10. **5-С: в кінці уроку — не Summary, а завдання в MakeCode** (вимога 2026-12-09): умова-чекліст + вбудований
+   MakeCode (`mcOpen`), `data-quest="0"` на слайді (квест після чекліста).
 
 ## Стан роботи (оновлено 2026-12-07)
 
@@ -278,7 +290,8 @@ _builder/             збирач (Jekyll не публікує папки з �
   (вхід/вихід), вікно MakeCode (симулятор, Toolbox, Workspace, Download), схоже/відмінне зі Scratch, порядок створення
   програми, конструктор першої програми (події A/B/shake → блоки), «Now try this», Make a Variable;
   `lessons/5c-U17-2.html` → `5c-klas/urok-17-2/` — основна частина юніту (умови True/False, IF THEN ELSE, лічильник
-  Count, гра «Guess the Press», Check your progress). Обидва — без доступу до справжніх micro:bit. Заготовка: симулятор
+  Count, гра «Guess the Press», Check your progress). Останній слайд обох — завдання в MakeCode з вбудованим редактором
+  (Part 1 «My first micro:bit program», Part 2 «Mood meter and Counter»). Заготовка: симулятор
   плати micro:bit `mbMake(id, {a, b, shake})` з LED 5×5 (`show`, `num`, `cap`; гліфи цифр і облич `GLYPH`).
   PDF підручника: `C:\Users\lionn\Downloads\School_5_C\Computing\Grade-5-Cambridge-Computing-1.pdf` — скан без тексту,
   понад 100 МБ (Read не відкриває); сторінки рендерити PyMuPDF: `pymupdf.open(f)[i].get_pixmap(dpi=85).save('p.png')`.

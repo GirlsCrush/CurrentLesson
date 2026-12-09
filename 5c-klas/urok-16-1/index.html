@@ -1068,12 +1068,49 @@
     .choice-btn { min-height: 46px; border-radius: 12px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit;
       font-weight: 800; font-size: .95rem; color: #1e293b; cursor: pointer; padding: 4px 10px; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
     .choice-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #6366f1; }
-    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; }
+    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; animation: chShake .35s; }
+    @keyframes chShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
     .choice-btn.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
     .choice-btn:disabled:not(.right) { opacity: .55; }
     .choice-fb { font-weight: 800; font-size: .92rem; min-height: 0; }
     .choice-fb.ok { color: #047857; } .choice-fb.bad { color: #be123c; }
     .choice-q.solved { border-color: #10b981; background: #f0fdf4; }
+    .choice-inline { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+    .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+    .choice-opts.long { grid-template-columns: 1fr !important; }
+    .choice-ask { font-weight: 900; font-size: 1rem; color: #4338ca; text-align: center; }
+    .choice-inline .choice-fb { text-align: center; }
+    .choice-inline.solved { background: transparent; }
+    .tile:has(> .choice-inline) { padding: 8px 10px; gap: 4px; }
+    .tile:has(> .choice-inline) .em { font-size: clamp(1.4rem, 2.2vw, 1.8rem); line-height: 1; }
+    .tile:has(> .choice-inline) .ttl { font-size: clamp(.95rem, 1.3vw, 1.08rem); }
+    .tile:has(> .choice-inline) .big-text, .tile:has(> .choice-inline) .poem { font-size: 1.02rem !important; line-height: 1.35; }
+    .choice-inline .choice-btn { min-height: 34px; font-size: .86rem; padding: 2px 8px; border-width: 2.5px; box-shadow: 0 3px 0 rgba(15,23,42,.12); }
+    .choice-inline .choice-opts { gap: 4px; }
+    .choice-inline .choice-fb { font-size: .84rem; }
+    .choice-q.solved .choice-btn:not(.right) { display: none; }
+    .choice-q.solved .choice-opts { grid-template-columns: 1fr !important; }
+    td > .choice-inline { gap: 2px; }
+    td > .choice-inline .choice-btn { min-height: 30px; padding: 1px 6px; font-size: .82rem; }
+    td > .choice-inline .choice-opts { grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important; gap: 4px; }
+    td > .choice-inline.solved .choice-opts { grid-template-columns: auto !important; justify-content: start; }
+    td > .choice-inline .choice-fb { font-size: .78rem; text-align: left; }
+
+    /* MakeCode у вікні уроку (mcOpen / mcFull) */
+    .mc-task { display: grid; grid-template-columns: minmax(300px, .8fr) 1.6fr; gap: 12px; align-items: stretch; height: clamp(300px, 50vh, 440px); }
+    .mc-task .mc-side .teacher-note { font-size: .78rem; padding: 4px 8px; margin: 0; }
+    .mc-task .mc-side { overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+    .mc-task .mc-side .mission-item { padding: 5px 10px; font-size: .9rem; margin: 0; }
+    .mc-embed { border: 4px solid #5c2d91; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; background: #f5f3ff; min-height: 0; }
+    .mc-embed iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+    .mc-ph { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 16px; font-weight: 800; color: #4c1d95; }
+    .mc-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #5c2d91; color: #fff; padding: 4px 8px; }
+    .mc-bar .btn { min-height: 34px; padding: 2px 12px; font-size: .85rem; }
+    .mc-task.full { position: fixed; inset: 0; z-index: 9000; height: auto; background: #fff; padding: 8px; grid-template-columns: 300px 1fr; }
+    .slide:has(.mc-task.full) { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: visible !important; z-index: 9000 !important; }
+    td > .choice-inline .choice-fb { display: none; }
+    .choice-opts.long .choice-btn { min-height: 30px; }
+    td > .choice-inline .choice-btn.wrong { font-size: .74rem; }
 
 
     /* ===== Поступова подача ===== */
@@ -1314,6 +1351,8 @@
         .try-row input { width: 64px; height: 44px; font-size: 1.2rem; font-weight: 900; text-align: center; border: 3px solid #818cf8; border-radius: 10px; font-family: inherit; }
         .q-list { display: flex; flex-direction: column; gap: 10px; }
         .q-list .tile { padding: 6px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+        .q-col .tile { flex-direction: column !important; align-items: stretch !important; padding: 4px 8px; gap: 4px; }
+        .q-col .choice-fb { font-size: .78rem; }
         .q-list .tile .ttl { font-size: 1rem; }
         .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 62%; font-size: .92rem; }
         .q-list .reveal-btn.revealed { flex-shrink: 1; }
@@ -1380,7 +1419,7 @@
           <div>
             <span class="slide-tag">🔍 Now try this!</span>
             <h2 class="slide-title">Compare two algorithms</h2>
-            <p class="slide-subtitle">In pairs, read Algorithm A and Algorithm B. Then answer the questions.</p>
+            <p class="slide-subtitle">In pairs, read Algorithm A and Algorithm B. Run Algorithm A with different numbers.</p>
           </div>
         </div>
         <div class="slide-body">
@@ -1396,7 +1435,7 @@
               <div class="ln"><b>6</b><span class="i1">set Z to X − Y</span></div>
               <div class="ln"><b>7</b><span>DISPLAY Z</span></div>
             </div>
-              <div class="tile" data-step="3" style="background:#eef2ff;padding:8px 10px;gap:4px;">
+              <div class="tile" data-step="1" style="background:#eef2ff;padding:8px 10px;gap:4px;">
                 <div class="ttl">▶ Run it! <span class="ua">Спробуй</span></div>
                 <div class="try-row"><input id="abN1" type="number" value="5" aria-label="Number1"> and <input id="abN2" type="number" value="5" aria-label="Number2">
                   <button class="btn btn-sm btn-primary" onclick="runAB()">▶ Run</button></div>
@@ -1419,16 +1458,56 @@
               <div class="ln"><b>12</b><span class="i1">DISPLAY Result</span></div>
             </div>
           </div>
-          <div class="grid g3 q-list" style="display:grid;">
-            <div class="tile"><div class="ttl">1️⃣ What do the algorithms do?</div><button class="reveal-btn" data-answer="Take two numbers: equal → add them, not equal → subtract. Show the result." onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="1"><div class="ttl">2️⃣ How are they different?</div><button class="reveal-btn" data-answer="Same job, but B has comments and better variable names." onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="2"><div class="ttl">3️⃣ Two things that make B easier?</div><button class="reveal-btn" data-answer="💬 Comments and 🏷️ meaningful variable names" onclick="reveal(this)">Check</button></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Algorithm A vs B — questions -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔍 Now try this!</span>
+            <h2 class="slide-title">Compare two algorithms: questions</h2>
+            <p class="slide-subtitle">Look at both algorithms again and choose the correct answers.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:.8fr 1.5fr;gap:12px;align-items:start;">
+            <div class="code-box">
+              <h4>Algorithm A</h4>
+              <div class="ln"><b>1</b><span>set X to USER INPUT</span></div>
+              <div class="ln"><b>2</b><span>set Y to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span>IF X is equal to Y</span></div>
+              <div class="ln"><b>4</b><span class="i1">THEN set Z to X + Y</span></div>
+              <div class="ln"><b>5</b><span>ELSE</span></div>
+              <div class="ln"><b>6</b><span class="i1">set Z to X − Y</span></div>
+              <div class="ln"><b>7</b><span>DISPLAY Z</span></div>
+            </div>
+            <div class="code-box">
+              <h4>Algorithm B</h4>
+              <div class="ln"><b>1</b><span class="cm">//Gets two user inputs of different numbers and assigns them to variables</span></div>
+              <div class="ln"><b>2</b><span class="i1">set Number1 to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span class="i1">set Number2 to USER INPUT</span></div>
+              <div class="ln"><b>4</b><span class="cm">//Checks if the numbers input by the user are the same</span></div>
+              <div class="ln"><b>5</b><span class="i1">IF Number1 is equal to Number2</span></div>
+              <div class="ln"><b>6</b><span class="cm">//If the numbers are equal, they are added together</span></div>
+              <div class="ln"><b>7</b><span class="i2">THEN set Result to Number1 + Number2</span></div>
+              <div class="ln"><b>8</b><span class="i1">ELSE</span></div>
+              <div class="ln"><b>9</b><span class="cm">//If the numbers are not equal, they are subtracted</span></div>
+              <div class="ln"><b>10</b><span class="i2">set Result to Number1 − Number2</span></div>
+              <div class="ln"><b>11</b><span class="cm">//The result is displayed to the user</span></div>
+              <div class="ln"><b>12</b><span class="i1">DISPLAY Result</span></div>
+            </div>
+          </div>
+          <div class="grid g3 q-list q-col" style="display:grid;">
+            <div class="tile"><div class="ttl">1️⃣ What do the algorithms do?</div><div class="choice-q choice-inline" data-opts="Add or subtract, then show|Only add the numbers|Ask a question, say Hello" data-correct="0" data-explain="Take two numbers: equal → add them, not equal → subtract. Show the result."></div></div>
+            <div class="tile"><div class="ttl">2️⃣ How are they different?</div><div class="choice-q choice-inline" data-opts="They do different jobs|Same job, B has comments|A is longer than B" data-correct="1" data-explain="Same job, but B has comments and better variable names."></div></div>
+            <div class="tile"><div class="ttl">3️⃣ Two things that make B easier?</div><div class="choice-q choice-inline" data-opts="Colours and sounds|Comments and good names|More blocks" data-correct="1" data-explain="💬 Comments and 🏷️ meaningful variable names"></div></div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: Key words -->
-      <section class="slide" data-slide="3">
+      <!-- SLIDE 4: Key words -->
+      <section class="slide" data-slide="4">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📖 Key words</span>
@@ -1449,8 +1528,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: Roles 1–4 -->
-      <section class="slide" data-slide="4">
+      <!-- SLIDE 5: Roles 1–4 -->
+      <section class="slide" data-slide="5">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (1)</span>
@@ -1480,8 +1559,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: Roles 5–8 -->
-      <section class="slide" data-slide="5">
+      <!-- SLIDE 6: Roles 5–8 -->
+      <section class="slide" data-slide="6">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (2)</span>
@@ -1511,8 +1590,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 6: Graded quiz Who am I -->
-      <section class="slide" data-slide="6">
+      <!-- SLIDE 7: Graded quiz Who am I -->
+      <section class="slide" data-slide="7">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Check yourself</span>
@@ -1525,8 +1604,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Break -->
-      <section class="slide" data-slide="7">
+      <!-- SLIDE 8: Break -->
+      <section class="slide" data-slide="8">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🤸 Brain break</span>
@@ -1555,8 +1634,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: Unplugged activity 2 — interview -->
-      <section class="slide" data-slide="8">
+      <!-- SLIDE 9: Unplugged activity 2 — interview -->
+      <section class="slide" data-slide="9">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🎤 Unplugged activity 2</span>
@@ -1576,8 +1655,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 9: Graded sorter -->
-      <section class="slide" data-slide="9">
+      <!-- SLIDE 10: Graded sorter -->
+      <section class="slide" data-slide="10">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Who does this job?</span>
@@ -1590,8 +1669,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: Summary -->
-      <section class="slide" data-slide="10">
+      <!-- SLIDE 11: Summary -->
+      <section class="slide" data-slide="11">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🏁 Look what I can do!</span>
@@ -1601,9 +1680,9 @@
         </div>
         <div class="slide-body">
           <div class="grid g3">
-            <div class="tile"><div class="em">🧑‍🤝‍🧑</div><div class="ttl">Name 4 roles in a programming team.</div><button class="reveal-btn" data-answer="Analyst, UX designer, content creator, graphic designer, software developer, product tester, project manager (and the end user!)" onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="1"><div class="em">🙋</div><div class="ttl">Why must we know who the end user is?</div><button class="reveal-btn" data-answer="To understand their needs — the program is made for them!" onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="2"><div class="em">📐</div><div class="ttl">How do you know the UX designer did a good job?</div><button class="reveal-btn" data-answer="You can use the program without reading the instructions." onclick="reveal(this)">Check</button></div>
+            <div class="tile"><div class="em">🧑‍🤝‍🧑</div><div class="ttl">Name 4 roles in a programming team.</div><div class="choice-q choice-inline" data-opts="Driver, cook, pilot, doctor|Analyst, UX designer, software developer, product tester|Teacher, singer, farmer, painter" data-correct="1" data-explain="Analyst, UX designer, content creator, graphic designer, software developer, product tester, project manager (and the end user!)"></div></div>
+            <div class="tile" data-step="1"><div class="em">🙋</div><div class="ttl">Why must we know who the end user is?</div><div class="choice-q choice-inline" data-opts="To send them a bill|To understand their needs — the program is made for them|To choose the colours we like" data-correct="1" data-explain="To understand their needs — the program is made for them!"></div></div>
+            <div class="tile" data-step="2"><div class="em">📐</div><div class="ttl">How do you know the UX designer did a good job?</div><div class="choice-q choice-inline" data-opts="The program has many buttons|You can use it without reading the instructions|The program is very long" data-correct="1" data-explain="You can use the program without reading the instructions."></div></div>
           </div>
           <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
             <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 I can identify the different roles and skills of people involved in creating a program.</div>
@@ -1624,7 +1703,7 @@
       <button class="btn btn-secondary" id="btnPrev" onclick="changeSlide(-1)">⬅ Назад</button>
       <button class="btn btn-sm btn-secondary t-nav" id="btnSlidesSetup" title="Вибрати слайди й завдання на оцінку">⚙️ Слайди</button>
       <div style="display:flex;align-items:center;gap:12px;flex:1;justify-content:center;">
-        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 10</span>
+        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 11</span>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <button class="btn btn-sm btn-finish t-nav" id="btnFinishLesson" title="Зупинити показ слайдів і показати учням оцінки">🏁 Завершити урок</button>
@@ -4845,7 +4924,9 @@
         q.dataset.built = '1';
         q.dataset.qtask = '1'; delete q.dataset.qdone;
         const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
-        const box = document.createElement('div'); box.className = 'choice-opts';
+        const en = /5c-klas/.test(location.pathname);
+        const box = document.createElement('div');
+        box.className = 'choice-opts' + (opts.some(o => o.length > 26) ? ' long' : '');
         const fb = document.createElement('div'); fb.className = 'choice-fb';
         opts.forEach((o, k) => {
           const b = document.createElement('button');
@@ -4856,10 +4937,11 @@
               b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
               box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
               SoundFX.success();
-              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+              const ex = q.dataset.explain || '', same = normText(ex.replace(/[^\p{L}\p{N} ]/gu, '')) === normText(b.textContent.replace(/[^\p{L}\p{N} ]/gu, ''));
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (ex && !same ? ex : (en ? 'Correct!' : 'Правильно!'));
             } else {
               b.classList.add('wrong'); SoundFX.error();
-              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+              b.innerHTML = '❌ ' + b.innerHTML; b.title = en ? 'Try again!' : 'Подумай ще раз!';
             }
           };
           box.appendChild(b);
@@ -4868,6 +4950,24 @@
       });
     }
     makeChoices();
+
+    // --- Редактор MakeCode усередині уроку (5-С). Вантажиться лише після натискання кнопки ---
+    // <div class="mc-task" id="T"><div class="mc-side">умова…</div><div class="mc-embed"><div class="mc-ph">
+    //   <button class="btn btn-primary" onclick="mcOpen('T')">▶ Open MakeCode here</button></div></div></div>
+    function mcOpen(id) {
+      const t = $id(id), box = t.querySelector('.mc-embed');
+      if (!box.querySelector('iframe')) {
+        SoundFX.click();
+        box.innerHTML = `<div class="mc-bar"><b>🌐 makecode.microbit.org</b>
+          <button class="btn btn-sm btn-secondary" onclick="mcFull('${id}')">⛶ Full screen</button></div>
+          <iframe src="https://makecode.microbit.org/?nosandbox=1#editor" allow="usb; clipboard-read; clipboard-write" title="MakeCode"></iframe>`;
+      }
+    }
+    function mcFull(id) {
+      const t = $id(id), on = t.classList.toggle('full');
+      SoundFX.click();
+      const b = t.querySelector('.mc-bar .btn'); if (b) b.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+    }
 
 
     // ===== Cambridge 5, Unit 1.6, Part 1 =====

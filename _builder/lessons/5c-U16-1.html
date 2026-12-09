@@ -21,6 +21,8 @@
         .try-row input { width: 64px; height: 44px; font-size: 1.2rem; font-weight: 900; text-align: center; border: 3px solid #818cf8; border-radius: 10px; font-family: inherit; }
         .q-list { display: flex; flex-direction: column; gap: 10px; }
         .q-list .tile { padding: 6px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; }
+        .q-col .tile { flex-direction: column !important; align-items: stretch !important; padding: 4px 8px; gap: 4px; }
+        .q-col .choice-fb { font-size: .78rem; }
         .q-list .tile .ttl { font-size: 1rem; }
         .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 62%; font-size: .92rem; }
         .q-list .reveal-btn.revealed { flex-shrink: 1; }
@@ -87,7 +89,7 @@
           <div>
             <span class="slide-tag">🔍 Now try this!</span>
             <h2 class="slide-title">Compare two algorithms</h2>
-            <p class="slide-subtitle">In pairs, read Algorithm A and Algorithm B. Then answer the questions.</p>
+            <p class="slide-subtitle">In pairs, read Algorithm A and Algorithm B. Run Algorithm A with different numbers.</p>
           </div>
         </div>
         <div class="slide-body">
@@ -103,7 +105,7 @@
               <div class="ln"><b>6</b><span class="i1">set Z to X − Y</span></div>
               <div class="ln"><b>7</b><span>DISPLAY Z</span></div>
             </div>
-              <div class="tile" data-step="3" style="background:#eef2ff;padding:8px 10px;gap:4px;">
+              <div class="tile" data-step="1" style="background:#eef2ff;padding:8px 10px;gap:4px;">
                 <div class="ttl">▶ Run it! <span class="ua">Спробуй</span></div>
                 <div class="try-row"><input id="abN1" type="number" value="5" aria-label="Number1"> and <input id="abN2" type="number" value="5" aria-label="Number2">
                   <button class="btn btn-sm btn-primary" onclick="runAB()">▶ Run</button></div>
@@ -126,16 +128,56 @@
               <div class="ln"><b>12</b><span class="i1">DISPLAY Result</span></div>
             </div>
           </div>
-          <div class="grid g3 q-list" style="display:grid;">
-            <div class="tile"><div class="ttl">1️⃣ What do the algorithms do?</div><button class="reveal-btn" data-answer="Take two numbers: equal → add them, not equal → subtract. Show the result." onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="1"><div class="ttl">2️⃣ How are they different?</div><button class="reveal-btn" data-answer="Same job, but B has comments and better variable names." onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="2"><div class="ttl">3️⃣ Two things that make B easier?</div><button class="reveal-btn" data-answer="💬 Comments and 🏷️ meaningful variable names" onclick="reveal(this)">Check</button></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Algorithm A vs B — questions -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔍 Now try this!</span>
+            <h2 class="slide-title">Compare two algorithms: questions</h2>
+            <p class="slide-subtitle">Look at both algorithms again and choose the correct answers.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:.8fr 1.5fr;gap:12px;align-items:start;">
+            <div class="code-box">
+              <h4>Algorithm A</h4>
+              <div class="ln"><b>1</b><span>set X to USER INPUT</span></div>
+              <div class="ln"><b>2</b><span>set Y to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span>IF X is equal to Y</span></div>
+              <div class="ln"><b>4</b><span class="i1">THEN set Z to X + Y</span></div>
+              <div class="ln"><b>5</b><span>ELSE</span></div>
+              <div class="ln"><b>6</b><span class="i1">set Z to X − Y</span></div>
+              <div class="ln"><b>7</b><span>DISPLAY Z</span></div>
+            </div>
+            <div class="code-box">
+              <h4>Algorithm B</h4>
+              <div class="ln"><b>1</b><span class="cm">//Gets two user inputs of different numbers and assigns them to variables</span></div>
+              <div class="ln"><b>2</b><span class="i1">set Number1 to USER INPUT</span></div>
+              <div class="ln"><b>3</b><span class="i1">set Number2 to USER INPUT</span></div>
+              <div class="ln"><b>4</b><span class="cm">//Checks if the numbers input by the user are the same</span></div>
+              <div class="ln"><b>5</b><span class="i1">IF Number1 is equal to Number2</span></div>
+              <div class="ln"><b>6</b><span class="cm">//If the numbers are equal, they are added together</span></div>
+              <div class="ln"><b>7</b><span class="i2">THEN set Result to Number1 + Number2</span></div>
+              <div class="ln"><b>8</b><span class="i1">ELSE</span></div>
+              <div class="ln"><b>9</b><span class="cm">//If the numbers are not equal, they are subtracted</span></div>
+              <div class="ln"><b>10</b><span class="i2">set Result to Number1 − Number2</span></div>
+              <div class="ln"><b>11</b><span class="cm">//The result is displayed to the user</span></div>
+              <div class="ln"><b>12</b><span class="i1">DISPLAY Result</span></div>
+            </div>
+          </div>
+          <div class="grid g3 q-list q-col" style="display:grid;">
+            <div class="tile"><div class="ttl">1️⃣ What do the algorithms do?</div><div class="choice-q choice-inline" data-opts="Add or subtract, then show|Only add the numbers|Ask a question, say Hello" data-correct="0" data-explain="Take two numbers: equal → add them, not equal → subtract. Show the result."></div></div>
+            <div class="tile"><div class="ttl">2️⃣ How are they different?</div><div class="choice-q choice-inline" data-opts="They do different jobs|Same job, B has comments|A is longer than B" data-correct="1" data-explain="Same job, but B has comments and better variable names."></div></div>
+            <div class="tile"><div class="ttl">3️⃣ Two things that make B easier?</div><div class="choice-q choice-inline" data-opts="Colours and sounds|Comments and good names|More blocks" data-correct="1" data-explain="💬 Comments and 🏷️ meaningful variable names"></div></div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 3: Key words -->
-      <section class="slide" data-slide="3">
+      <!-- SLIDE 4: Key words -->
+      <section class="slide" data-slide="4">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📖 Key words</span>
@@ -156,8 +198,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: Roles 1–4 -->
-      <section class="slide" data-slide="4">
+      <!-- SLIDE 5: Roles 1–4 -->
+      <section class="slide" data-slide="5">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (1)</span>
@@ -187,8 +229,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 5: Roles 5–8 -->
-      <section class="slide" data-slide="5">
+      <!-- SLIDE 6: Roles 5–8 -->
+      <section class="slide" data-slide="6">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧑‍🤝‍🧑 Roles involved in making programs (2)</span>
@@ -218,8 +260,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 6: Graded quiz Who am I -->
-      <section class="slide" data-slide="6">
+      <!-- SLIDE 7: Graded quiz Who am I -->
+      <section class="slide" data-slide="7">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Check yourself</span>
@@ -232,8 +274,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Break -->
-      <section class="slide" data-slide="7">
+      <!-- SLIDE 8: Break -->
+      <section class="slide" data-slide="8">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🤸 Brain break</span>
@@ -262,8 +304,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: Unplugged activity 2 — interview -->
-      <section class="slide" data-slide="8">
+      <!-- SLIDE 9: Unplugged activity 2 — interview -->
+      <section class="slide" data-slide="9">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🎤 Unplugged activity 2</span>
@@ -283,8 +325,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 9: Graded sorter -->
-      <section class="slide" data-slide="9">
+      <!-- SLIDE 10: Graded sorter -->
+      <section class="slide" data-slide="10">
         <div class="slide-header">
           <div>
             <span class="slide-tag">📝 Who does this job?</span>
@@ -297,8 +339,8 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: Summary -->
-      <section class="slide" data-slide="10">
+      <!-- SLIDE 11: Summary -->
+      <section class="slide" data-slide="11">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🏁 Look what I can do!</span>
@@ -308,9 +350,9 @@
         </div>
         <div class="slide-body">
           <div class="grid g3">
-            <div class="tile"><div class="em">🧑‍🤝‍🧑</div><div class="ttl">Name 4 roles in a programming team.</div><button class="reveal-btn" data-answer="Analyst, UX designer, content creator, graphic designer, software developer, product tester, project manager (and the end user!)" onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="1"><div class="em">🙋</div><div class="ttl">Why must we know who the end user is?</div><button class="reveal-btn" data-answer="To understand their needs — the program is made for them!" onclick="reveal(this)">Check</button></div>
-            <div class="tile" data-step="2"><div class="em">📐</div><div class="ttl">How do you know the UX designer did a good job?</div><button class="reveal-btn" data-answer="You can use the program without reading the instructions." onclick="reveal(this)">Check</button></div>
+            <div class="tile"><div class="em">🧑‍🤝‍🧑</div><div class="ttl">Name 4 roles in a programming team.</div><div class="choice-q choice-inline" data-opts="Driver, cook, pilot, doctor|Analyst, UX designer, software developer, product tester|Teacher, singer, farmer, painter" data-correct="1" data-explain="Analyst, UX designer, content creator, graphic designer, software developer, product tester, project manager (and the end user!)"></div></div>
+            <div class="tile" data-step="1"><div class="em">🙋</div><div class="ttl">Why must we know who the end user is?</div><div class="choice-q choice-inline" data-opts="To send them a bill|To understand their needs — the program is made for them|To choose the colours we like" data-correct="1" data-explain="To understand their needs — the program is made for them!"></div></div>
+            <div class="tile" data-step="2"><div class="em">📐</div><div class="ttl">How do you know the UX designer did a good job?</div><div class="choice-q choice-inline" data-opts="The program has many buttons|You can use it without reading the instructions|The program is very long" data-correct="1" data-explain="You can use the program without reading the instructions."></div></div>
           </div>
           <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
             <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 I can identify the different roles and skills of people involved in creating a program.</div>
