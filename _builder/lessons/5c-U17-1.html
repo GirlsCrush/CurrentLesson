@@ -126,6 +126,11 @@
         #ioSorter .word-chip, #cmpSorter .word-chip { font-size: .92rem; padding: 5px 10px; }
         #cmpSorter .sort-bucket2 { min-height: 80px; }
         #cmpSorter .bucket-title { font-size: .95rem; }
+        #tryQuiz { padding: 10px 12px; }
+        #tryQuiz .quiz-q { font-size: 1.15rem; margin: 4px 0 8px; }
+        #tryQuiz .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        #tryQuiz .opt-btn { min-height: 64px; font-size: .98rem; padding: 6px 10px; margin: 0; width: 100%; }
+        #tryQuiz .quiz-fb { margin-top: 8px; font-size: .98rem; }
         #stepsOrder { display: grid; grid-template-columns: 1.05fr .95fr; gap: 0 16px; align-items: start; }
         #stepsOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
         #stepsOrder .order-slot { min-height: 46px; padding: 4px 12px; font-size: 1rem; }
@@ -370,31 +375,26 @@
       </section>
 
       <!-- SLIDE 10: Now try this -->
-      <section class="slide" data-slide="10" data-quest="1">
+      <section class="slide" data-slide="10" data-quest="2">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧩 Getting started • Now try this!</span>
             <h2 class="slide-title">What will this script do?</h2>
-            <p class="slide-subtitle">With a partner, read the script and say what it will do. Then test it on the micro:bit.</p>
+            <p class="slide-subtitle">With a partner, read the script and choose the answer. Then test it on the micro:bit to check!</p>
           </div>
         </div>
         <div class="slide-body">
-          <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:center;">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
-                <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
-                <span class="mk loop i1">repeat <span class="in">4</span> times</span>
-                <span class="mk basic i2">show leds <span class="in">➡️</span></span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-                <span class="mk basic i2">clear screen</span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-              </div>
-              <div class="q-list">
-                <div class="tile"><span class="ttl">💬 What will it do?</span><button class="reveal-btn" data-answer="When button B is pressed, an arrow flashes 4 times." onclick="reveal(this)">Answer</button></div>
-                <div class="tile" data-step="1"><span class="ttl">🔁 Which block is a loop?</span><button class="reveal-btn" data-answer="repeat 4 times (from Loops)" onclick="reveal(this)">Answer</button></div>
-              </div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;">
+            <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+              <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
+              <span class="mk loop i1">repeat <span class="in">4</span> times</span>
+              <span class="mk basic i2">show leds <span class="in">➡️</span></span>
+              <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+              <span class="mk basic i2">clear screen</span>
+              <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
             </div>
-            <div class="mbw" id="mb2"></div>
+            <div id="tryQuiz"></div>
+            <div class="mbw" id="mb2" style="transform:scale(.85);transform-origin:top right;"></div>
           </div>
         </div>
       </section>
@@ -644,6 +644,16 @@
       });
       mb.cap('Press button B');
     })();
+
+    makeQuiz('tryQuiz', [
+      { q: 'What will this script do?', options: [
+        'When button A is pressed, an arrow flashes 4 times',
+        'An arrow shows all the time when the micro:bit starts',
+        'When button B is pressed, an arrow flashes 4 times',
+        'When button B is pressed, 4 arrows show at the same time'
+      ], correct: 2, explain: 'Test it: press B on the micro:bit!' },
+      { q: 'Which block is a <b>loop</b>?', options: ['on button B pressed', 'show leds', 'repeat 4 times', 'pause (ms) 200'], correct: 2, explain: '“repeat 4 times” is from Loops — it repeats the blocks inside it.' }
+    ], { graded: false, label: 'Question' });
 
     // ---- Slide 11: make a variable ----
     let varVal = 0, varOn = false, varDone = false;

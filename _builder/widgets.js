@@ -485,3 +485,36 @@
       });
       upd();
     }
+
+    // --- Питання з вибором (замість кнопки «Відповідь»): учень сам обирає варіант ---
+    // <div class="tile choice-q" data-opts="A|B|C|D" data-correct="2" data-explain="..."><span class="ttl">Питання</span></div>
+    // Неправильний варіант — червоний, можна пробувати ще; правильний — зелений + пояснення. Не на оцінку.
+    function makeChoices(root = document) {
+      root.querySelectorAll('.choice-q[data-opts]').forEach(q => {
+        if (q.dataset.built) return;
+        q.dataset.built = '1';
+        q.dataset.qtask = '1'; delete q.dataset.qdone;
+        const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
+        const box = document.createElement('div'); box.className = 'choice-opts';
+        const fb = document.createElement('div'); fb.className = 'choice-fb';
+        opts.forEach((o, k) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'choice-btn'; b.innerHTML = o;
+          b.onclick = () => {
+            if (q.dataset.qdone || b.classList.contains('wrong')) return;
+            if (k === ok) {
+              b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
+              box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
+              SoundFX.success();
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+            } else {
+              b.classList.add('wrong'); SoundFX.error();
+              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+            }
+          };
+          box.appendChild(b);
+        });
+        q.append(box, fb);
+      });
+    }
+    makeChoices();

@@ -57,6 +57,13 @@
         .q-list { display: flex; flex-direction: column; gap: 8px; }
         .q-list .tile { padding: 4px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-height: 0; }
         .q-list .tile .ttl { font-size: 1rem; }
+        #cntQs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+        #cntQs .teacher-note { grid-column: 1 / -1; }
+        #cntQs .tile { padding: 3px 8px; gap: 3px; }
+        #cntQs .ttl { font-size: .92rem; }
+        #cntQs .choice-opts { grid-template-columns: 1fr 1fr; gap: 4px; }
+        #cntQs .choice-btn { min-height: 32px; font-size: .82rem; padding: 2px 6px; }
+        #cntQs .choice-fb { font-size: .8rem; }
         .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 60%; font-size: .92rem; }
         .q-list .reveal-btn.revealed { flex-shrink: 1; }
         /* RAG */
@@ -145,7 +152,7 @@
               <div class="def-box" data-step="1" style="background:#fef3c7;border-color:#fcd34d;font-size:.98rem;">📺 Physical devices use conditions to check user inputs. A TV remote checks: <i>“Is the power button pressed?”</i></div>
               <div class="def-box" data-step="2" style="background:#ecfeff;border-color:#67e8f9;font-size:.98rem;">🧠 <b>Logic</b> — a way of thinking in a sensible way. Computers do not think for themselves, but they can follow instructions that use logic. <span class="ua">логіка</span></div>
               <div class="q-list" data-step="3">
-                <div class="tile"><span class="ttl">6️⃣ <span class="mk logic hex" style="font-size:.85rem;"><span class="vr">CountA</span> = <span class="in">2</span></span> What should CountA store to be True?</span><button class="reveal-btn" data-answer="2" onclick="reveal(this)">Answer</button></div>
+                <div class="tile choice-q" data-opts="1|2|3|0" data-correct="1" data-explain="CountA = 2 is True only when CountA stores 2."><span class="ttl">6️⃣ <span class="mk logic hex" style="font-size:.85rem;"><span class="vr">CountA</span> = <span class="in">2</span></span> What should CountA store to be True?</span></div>
               </div>
             </div>
           </div>
@@ -226,7 +233,7 @@
                 </div>
               </div>
               <div class="q-list" data-step="3">
-                <div class="tile"><span class="ttl">7️⃣ The micro:bit shows 🙂. Is the condition ‘is shake gesture’ True or False?</span><button class="reveal-btn" data-answer="False — the micro:bit is not being shaken, so the ELSE part shows a happy face." onclick="reveal(this)">Answer</button></div>
+                <div class="tile choice-q" data-opts="True|False" data-correct="1" data-explain="False — the micro:bit is not being shaken, so the ELSE part shows a happy face."><span class="ttl">7️⃣ The micro:bit shows 🙂. Is the condition ‘is shake gesture’ True or False?</span></div>
               </div>
             </div>
             <div class="mbw" id="mb6"></div>
@@ -300,12 +307,12 @@
               <span class="mk var i2" data-step="1">set <span class="vr">Count</span> to <span class="vr">Count</span> − <span class="in">1</span></span>
               <span class="mk basic i2" data-step="1">show number <span class="vr">Count</span></span>
             </div>
-            <div class="q-list">
-              <div class="tile"><span class="ttl">1️⃣ What input is being checked?</span><button class="reveal-btn" data-answer="Button A is pressed (task 2: also button B)." onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">2️⃣ What is the name of the variable?</span><button class="reveal-btn" data-answer="Count" onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">3️⃣ What happens to the variable when button A is pressed?</span><button class="reveal-btn" data-answer="1 is added to Count." onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">4️⃣ What is displayed if you press button A three times?</span><button class="reveal-btn" data-answer="3" onclick="reveal(this)">Answer</button></div>
-              <div class="t-only teacher-note" style="font-size:.85rem;">Programming task 1 Part B / task 2 in MakeCode (makecode.microbit.org): Variables → Make a Variable… “Count”. Download to the micro:bit to test. Unplug the battery pack and plug it back in — the program stays on the micro:bit. Reset button on the back runs it again.</div>
+            <div class="q-list" id="cntQs">
+              <div class="tile choice-q" data-opts="Shake|Button A is pressed|The LED screen|The variable Count" data-correct="1" data-explain="Button A is pressed (task 2: also button B)."><span class="ttl">1️⃣ What input is being checked?</span></div>
+              <div class="tile choice-q" data-opts="Count|Number|Button A|Score" data-correct="0" data-explain="The variable is called Count."><span class="ttl">2️⃣ What is the name of the variable?</span></div>
+              <div class="tile choice-q" data-opts="It becomes 0|1 is taken away|1 is added to Count|Nothing changes" data-correct="2" data-explain="set Count to Count + 1 — 1 is added."><span class="ttl">3️⃣ What happens to the variable when button A is pressed?</span></div>
+              <div class="tile choice-q" data-opts="1|0|A|3" data-correct="3" data-explain="0 + 1 + 1 + 1 = 3, so it shows 3."><span class="ttl">4️⃣ What is displayed if you press button A three times?</span></div>
+              <div class="t-only teacher-note" style="font-size:.8rem;padding:4px 10px;">Task 1 Part B / task 2 in MakeCode: Variables → Make a Variable… “Count”; Download to test. The program stays on the micro:bit after unplugging; Reset runs it again.</div>
             </div>
             <div class="mbw" id="mb9" style="transform:scale(.9);transform-origin:top right;"></div>
           </div>

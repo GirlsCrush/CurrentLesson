@@ -1062,6 +1062,19 @@
     .sim-window .body { padding: 16px; font-size: 1.6rem; font-weight: 900; color: #334155; text-align: center; min-height: 90px; }
     .star-target { position: absolute; font-size: 2.8rem; transform: translate(-50%, -50%); transition: transform .2s; cursor: default; user-select: none; }
 
+    /* Питання з вибором (makeChoices) */
+    .tile.choice-q { flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 6px; text-align: left; }
+    .choice-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+    .choice-btn { min-height: 46px; border-radius: 12px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit;
+      font-weight: 800; font-size: .95rem; color: #1e293b; cursor: pointer; padding: 4px 10px; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
+    .choice-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #6366f1; }
+    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; }
+    .choice-btn.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .choice-btn:disabled:not(.right) { opacity: .55; }
+    .choice-fb { font-weight: 800; font-size: .92rem; min-height: 0; }
+    .choice-fb.ok { color: #047857; } .choice-fb.bad { color: #be123c; }
+    .choice-q.solved { border-color: #10b981; background: #f0fdf4; }
+
 
     /* ===== Поступова подача ===== */
     .step-hidden { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
@@ -1406,6 +1419,11 @@
         #ioSorter .word-chip, #cmpSorter .word-chip { font-size: .92rem; padding: 5px 10px; }
         #cmpSorter .sort-bucket2 { min-height: 80px; }
         #cmpSorter .bucket-title { font-size: .95rem; }
+        #tryQuiz { padding: 10px 12px; }
+        #tryQuiz .quiz-q { font-size: 1.15rem; margin: 4px 0 8px; }
+        #tryQuiz .quiz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        #tryQuiz .opt-btn { min-height: 64px; font-size: .98rem; padding: 6px 10px; margin: 0; width: 100%; }
+        #tryQuiz .quiz-fb { margin-top: 8px; font-size: .98rem; }
         #stepsOrder { display: grid; grid-template-columns: 1.05fr .95fr; gap: 0 16px; align-items: start; }
         #stepsOrder .order-pool { margin-top: 0 !important; flex-direction: column; align-items: stretch; }
         #stepsOrder .order-slot { min-height: 46px; padding: 4px 12px; font-size: 1rem; }
@@ -1650,31 +1668,26 @@
       </section>
 
       <!-- SLIDE 10: Now try this -->
-      <section class="slide" data-slide="10" data-quest="1">
+      <section class="slide" data-slide="10" data-quest="2">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧩 Getting started • Now try this!</span>
             <h2 class="slide-title">What will this script do?</h2>
-            <p class="slide-subtitle">With a partner, read the script and say what it will do. Then test it on the micro:bit.</p>
+            <p class="slide-subtitle">With a partner, read the script and choose the answer. Then test it on the micro:bit to check!</p>
           </div>
         </div>
         <div class="slide-body">
-          <div style="display:grid;grid-template-columns:1fr 1.05fr;gap:18px;align-items:center;">
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:12px;">
-                <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
-                <span class="mk loop i1">repeat <span class="in">4</span> times</span>
-                <span class="mk basic i2">show leds <span class="in">➡️</span></span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-                <span class="mk basic i2">clear screen</span>
-                <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
-              </div>
-              <div class="q-list">
-                <div class="tile"><span class="ttl">💬 What will it do?</span><button class="reveal-btn" data-answer="When button B is pressed, an arrow flashes 4 times." onclick="reveal(this)">Answer</button></div>
-                <div class="tile" data-step="1"><span class="ttl">🔁 Which block is a loop?</span><button class="reveal-btn" data-answer="repeat 4 times (from Loops)" onclick="reveal(this)">Answer</button></div>
-              </div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;">
+            <div class="mk-col" style="background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:16px;padding:10px;">
+              <span class="mk ev">on button <span class="in">B ▾</span> pressed</span>
+              <span class="mk loop i1">repeat <span class="in">4</span> times</span>
+              <span class="mk basic i2">show leds <span class="in">➡️</span></span>
+              <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
+              <span class="mk basic i2">clear screen</span>
+              <span class="mk basic i2">pause (ms) <span class="in">200</span></span>
             </div>
-            <div class="mbw" id="mb2"></div>
+            <div id="tryQuiz"></div>
+            <div class="mbw" id="mb2" style="transform:scale(.85);transform-origin:top right;"></div>
           </div>
         </div>
       </section>
@@ -4970,6 +4983,39 @@
       upd();
     }
 
+    // --- Питання з вибором (замість кнопки «Відповідь»): учень сам обирає варіант ---
+    // <div class="tile choice-q" data-opts="A|B|C|D" data-correct="2" data-explain="..."><span class="ttl">Питання</span></div>
+    // Неправильний варіант — червоний, можна пробувати ще; правильний — зелений + пояснення. Не на оцінку.
+    function makeChoices(root = document) {
+      root.querySelectorAll('.choice-q[data-opts]').forEach(q => {
+        if (q.dataset.built) return;
+        q.dataset.built = '1';
+        q.dataset.qtask = '1'; delete q.dataset.qdone;
+        const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
+        const box = document.createElement('div'); box.className = 'choice-opts';
+        const fb = document.createElement('div'); fb.className = 'choice-fb';
+        opts.forEach((o, k) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'choice-btn'; b.innerHTML = o;
+          b.onclick = () => {
+            if (q.dataset.qdone || b.classList.contains('wrong')) return;
+            if (k === ok) {
+              b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
+              box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
+              SoundFX.success();
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+            } else {
+              b.classList.add('wrong'); SoundFX.error();
+              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+            }
+          };
+          box.appendChild(b);
+        });
+        q.append(box, fb);
+      });
+    }
+    makeChoices();
+
 
     // ===== Cambridge 5, Unit 1.7, Part 1 — Meet the micro:bit and MakeCode =====
     const GLYPH = {
@@ -5143,6 +5189,16 @@
       });
       mb.cap('Press button B');
     })();
+
+    makeQuiz('tryQuiz', [
+      { q: 'What will this script do?', options: [
+        'When button A is pressed, an arrow flashes 4 times',
+        'An arrow shows all the time when the micro:bit starts',
+        'When button B is pressed, an arrow flashes 4 times',
+        'When button B is pressed, 4 arrows show at the same time'
+      ], correct: 2, explain: 'Test it: press B on the micro:bit!' },
+      { q: 'Which block is a <b>loop</b>?', options: ['on button B pressed', 'show leds', 'repeat 4 times', 'pause (ms) 200'], correct: 2, explain: '“repeat 4 times” is from Loops — it repeats the blocks inside it.' }
+    ], { graded: false, label: 'Question' });
 
     // ---- Slide 11: make a variable ----
     let varVal = 0, varOn = false, varDone = false;

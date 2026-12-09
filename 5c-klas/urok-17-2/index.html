@@ -1062,6 +1062,19 @@
     .sim-window .body { padding: 16px; font-size: 1.6rem; font-weight: 900; color: #334155; text-align: center; min-height: 90px; }
     .star-target { position: absolute; font-size: 2.8rem; transform: translate(-50%, -50%); transition: transform .2s; cursor: default; user-select: none; }
 
+    /* Питання з вибором (makeChoices) */
+    .tile.choice-q { flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important; gap: 6px; text-align: left; }
+    .choice-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; }
+    .choice-btn { min-height: 46px; border-radius: 12px; border: 3px solid #c7d2fe; background: #fff; font-family: inherit;
+      font-weight: 800; font-size: .95rem; color: #1e293b; cursor: pointer; padding: 4px 10px; box-shadow: 0 4px 0 rgba(15,23,42,.12); }
+    .choice-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: #6366f1; }
+    .choice-btn.wrong { border-color: #fb7185; background: #ffe4e6; color: #9f1239; cursor: default; }
+    .choice-btn.right { border-color: #10b981; background: #d1fae5; color: #065f46; }
+    .choice-btn:disabled:not(.right) { opacity: .55; }
+    .choice-fb { font-weight: 800; font-size: .92rem; min-height: 0; }
+    .choice-fb.ok { color: #047857; } .choice-fb.bad { color: #be123c; }
+    .choice-q.solved { border-color: #10b981; background: #f0fdf4; }
+
 
     /* ===== Поступова подача ===== */
     .step-hidden { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
@@ -1337,6 +1350,13 @@
         .q-list { display: flex; flex-direction: column; gap: 8px; }
         .q-list .tile { padding: 4px 10px; gap: 8px; flex-direction: row; align-items: center; justify-content: space-between; text-align: left; min-height: 0; }
         .q-list .tile .ttl { font-size: 1rem; }
+        #cntQs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+        #cntQs .teacher-note { grid-column: 1 / -1; }
+        #cntQs .tile { padding: 3px 8px; gap: 3px; }
+        #cntQs .ttl { font-size: .92rem; }
+        #cntQs .choice-opts { grid-template-columns: 1fr 1fr; gap: 4px; }
+        #cntQs .choice-btn { min-height: 32px; font-size: .82rem; padding: 2px 6px; }
+        #cntQs .choice-fb { font-size: .8rem; }
         .q-list .reveal-btn { min-height: 46px; padding: 6px 14px; flex-shrink: 0; max-width: 60%; font-size: .92rem; }
         .q-list .reveal-btn.revealed { flex-shrink: 1; }
         /* RAG */
@@ -1425,7 +1445,7 @@
               <div class="def-box" data-step="1" style="background:#fef3c7;border-color:#fcd34d;font-size:.98rem;">📺 Physical devices use conditions to check user inputs. A TV remote checks: <i>“Is the power button pressed?”</i></div>
               <div class="def-box" data-step="2" style="background:#ecfeff;border-color:#67e8f9;font-size:.98rem;">🧠 <b>Logic</b> — a way of thinking in a sensible way. Computers do not think for themselves, but they can follow instructions that use logic. <span class="ua">логіка</span></div>
               <div class="q-list" data-step="3">
-                <div class="tile"><span class="ttl">6️⃣ <span class="mk logic hex" style="font-size:.85rem;"><span class="vr">CountA</span> = <span class="in">2</span></span> What should CountA store to be True?</span><button class="reveal-btn" data-answer="2" onclick="reveal(this)">Answer</button></div>
+                <div class="tile choice-q" data-opts="1|2|3|0" data-correct="1" data-explain="CountA = 2 is True only when CountA stores 2."><span class="ttl">6️⃣ <span class="mk logic hex" style="font-size:.85rem;"><span class="vr">CountA</span> = <span class="in">2</span></span> What should CountA store to be True?</span></div>
               </div>
             </div>
           </div>
@@ -1506,7 +1526,7 @@
                 </div>
               </div>
               <div class="q-list" data-step="3">
-                <div class="tile"><span class="ttl">7️⃣ The micro:bit shows 🙂. Is the condition ‘is shake gesture’ True or False?</span><button class="reveal-btn" data-answer="False — the micro:bit is not being shaken, so the ELSE part shows a happy face." onclick="reveal(this)">Answer</button></div>
+                <div class="tile choice-q" data-opts="True|False" data-correct="1" data-explain="False — the micro:bit is not being shaken, so the ELSE part shows a happy face."><span class="ttl">7️⃣ The micro:bit shows 🙂. Is the condition ‘is shake gesture’ True or False?</span></div>
               </div>
             </div>
             <div class="mbw" id="mb6"></div>
@@ -1580,12 +1600,12 @@
               <span class="mk var i2" data-step="1">set <span class="vr">Count</span> to <span class="vr">Count</span> − <span class="in">1</span></span>
               <span class="mk basic i2" data-step="1">show number <span class="vr">Count</span></span>
             </div>
-            <div class="q-list">
-              <div class="tile"><span class="ttl">1️⃣ What input is being checked?</span><button class="reveal-btn" data-answer="Button A is pressed (task 2: also button B)." onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">2️⃣ What is the name of the variable?</span><button class="reveal-btn" data-answer="Count" onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">3️⃣ What happens to the variable when button A is pressed?</span><button class="reveal-btn" data-answer="1 is added to Count." onclick="reveal(this)">Answer</button></div>
-              <div class="tile"><span class="ttl">4️⃣ What is displayed if you press button A three times?</span><button class="reveal-btn" data-answer="3" onclick="reveal(this)">Answer</button></div>
-              <div class="t-only teacher-note" style="font-size:.85rem;">Programming task 1 Part B / task 2 in MakeCode (makecode.microbit.org): Variables → Make a Variable… “Count”. Download to the micro:bit to test. Unplug the battery pack and plug it back in — the program stays on the micro:bit. Reset button on the back runs it again.</div>
+            <div class="q-list" id="cntQs">
+              <div class="tile choice-q" data-opts="Shake|Button A is pressed|The LED screen|The variable Count" data-correct="1" data-explain="Button A is pressed (task 2: also button B)."><span class="ttl">1️⃣ What input is being checked?</span></div>
+              <div class="tile choice-q" data-opts="Count|Number|Button A|Score" data-correct="0" data-explain="The variable is called Count."><span class="ttl">2️⃣ What is the name of the variable?</span></div>
+              <div class="tile choice-q" data-opts="It becomes 0|1 is taken away|1 is added to Count|Nothing changes" data-correct="2" data-explain="set Count to Count + 1 — 1 is added."><span class="ttl">3️⃣ What happens to the variable when button A is pressed?</span></div>
+              <div class="tile choice-q" data-opts="1|0|A|3" data-correct="3" data-explain="0 + 1 + 1 + 1 = 3, so it shows 3."><span class="ttl">4️⃣ What is displayed if you press button A three times?</span></div>
+              <div class="t-only teacher-note" style="font-size:.8rem;padding:4px 10px;">Task 1 Part B / task 2 in MakeCode: Variables → Make a Variable… “Count”; Download to test. The program stays on the micro:bit after unplugging; Reset runs it again.</div>
             </div>
             <div class="mbw" id="mb9" style="transform:scale(.9);transform-origin:top right;"></div>
           </div>
@@ -4945,6 +4965,39 @@
       });
       upd();
     }
+
+    // --- Питання з вибором (замість кнопки «Відповідь»): учень сам обирає варіант ---
+    // <div class="tile choice-q" data-opts="A|B|C|D" data-correct="2" data-explain="..."><span class="ttl">Питання</span></div>
+    // Неправильний варіант — червоний, можна пробувати ще; правильний — зелений + пояснення. Не на оцінку.
+    function makeChoices(root = document) {
+      root.querySelectorAll('.choice-q[data-opts]').forEach(q => {
+        if (q.dataset.built) return;
+        q.dataset.built = '1';
+        q.dataset.qtask = '1'; delete q.dataset.qdone;
+        const opts = q.dataset.opts.split('|'), ok = +q.dataset.correct;
+        const box = document.createElement('div'); box.className = 'choice-opts';
+        const fb = document.createElement('div'); fb.className = 'choice-fb';
+        opts.forEach((o, k) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'choice-btn'; b.innerHTML = o;
+          b.onclick = () => {
+            if (q.dataset.qdone || b.classList.contains('wrong')) return;
+            if (k === ok) {
+              b.classList.add('right'); q.dataset.qdone = '1'; q.classList.add('solved');
+              box.querySelectorAll('.choice-btn').forEach(x => { x.disabled = true; });
+              SoundFX.success();
+              fb.className = 'choice-fb ok'; fb.innerHTML = '✅ ' + (q.dataset.explain || 'Correct!');
+            } else {
+              b.classList.add('wrong'); SoundFX.error();
+              fb.className = 'choice-fb bad'; fb.textContent = q.dataset.again || '🤔 Try again!';
+            }
+          };
+          box.appendChild(b);
+        });
+        q.append(box, fb);
+      });
+    }
+    makeChoices();
 
 
     // ===== Cambridge 5, Unit 1.7 — Using selection with a physical device =====
