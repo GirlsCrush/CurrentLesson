@@ -4056,14 +4056,15 @@
        0 життів — кінець гри. Що більше життів — то швидше падають смайлики, що менше — то повільніше.
        Оцінки гра не змінює. Раз на слайд за проведення уроку.
 
-       Завдання слайда:
+       Квест буває ЛИШЕ на слайді із завданням (вимога вчительки):
          • віджети (вікторина, сортування, порядок, сцена, слово-загадка) —
            widgets.js ставить data-qtask, а після виконання data-qdone;
-         • пункти .mission-item, картки flipCard, плитки openTile,
-           кнопки-відповіді data-answer, рефлексія;
-         • власні симулятори уроку без цього — перший салют уроку на слайді
+         • власні симулятори / списки дій уроку — салют при виконанні
            (data-quest="N" на section — потрібно N салютів).
-       Без квесту: слайди з таймером (фізкультхвилинка) і малюванням.
+       Якщо завдання є, то й решта активних елементів слайда (.mission-item, flipCard,
+       openTile, data-answer, рефлексія) теж мають бути виконані.
+       Без квесту: інформаційні слайди лише з активними кнопками (картки, плитки,
+       «Відповідь», чекліст), рефлексія, слайди з таймером і малюванням.
        ===================================================================== */
     var Quest = (() => {
       const cfg = { delayMin: 5000, delayMax: 8000, lives: 10 };
@@ -4086,6 +4087,15 @@
         try { return incoming.apply(this, arguments); } finally { remote = false; }
       };
 
+      // Салют рефлексії («Як тобі урок?») — не завдання.
+      if (typeof pickReflection === 'function') {
+        const refl0 = pickReflection;
+        pickReflection = function () {
+          remote = true;
+          try { return refl0.apply(this, arguments); } finally { remote = false; }
+        };
+      }
+
       document.addEventListener('click', (e) => {
         const card = e.target.closest && e.target.closest('[onclick*="flipCard"]');
         if (card) card.dataset.qseen = '1';
@@ -4093,6 +4103,11 @@
 
       function complete(s) {
         if (!s || s.querySelector('#timerCircle, canvas')) return false;
+        // Квест — лише на слайді із завданням: віджет (вікторина, сортування, порядок…),
+        // власний симулятор із data-quest або такий, що вже дав салют. Слайд, де лише
+        // інформація й активні кнопки (картки, плитки, «Відповідь», чекліст), — без квесту.
+        const own = fired.get(s) || 0;
+        if (!s.querySelector('[data-qtask]') && !s.dataset.quest && !own) return false;
         const items = [];
         const add = (sel, ok) => s.querySelectorAll(sel).forEach(el => items.push(ok(el)));
         add('[data-qtask]', el => !!el.dataset.qdone);
@@ -4102,8 +4117,8 @@
         add('[data-answer]', el => el.classList.contains('revealed'));
         const refl = s.querySelectorAll('[onclick*="pickReflection"]');
         if (refl.length) items.push(Array.from(refl).some(b => b.classList.contains('btn-success')));
-        const need = +s.dataset.quest || (items.length ? 0 : 1);
-        return items.every(Boolean) && (fired.get(s) || 0) >= need;
+        const need = +s.dataset.quest || 0;
+        return items.every(Boolean) && own >= need;
       }
 
       const key = (n) => 'lr_quest_' + LESSON_TOPIC + '_' + LessonRun.run + '_' + n;
