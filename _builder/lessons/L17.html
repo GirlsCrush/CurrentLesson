@@ -1,0 +1,290 @@
+<!--META
+{
+  "title": "Урок 17 • Відкриття та збереження малюнків (2 клас НУШ)",
+  "pill": "НУШ • 2 КЛАС",
+  "brand": "Урок 17: Відкриття та збереження малюнків",
+  "emojis": ["📂", "💾", "🖼️", "🎄", "⛄", "🛷", "🎁", "🖌️", "⭐", "📁"],
+  "topic": "nush2-urok17-vidkryttia-zberezhennia",
+  "out": "2-klas/urok-17/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        #openOrder, #saveOrder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+        #openOrder .order-pool, #saveOrder .order-pool { margin-top: 0 !important; }
+        #openOrder .order-slot { min-height: 48px; padding: 6px 12px; }
+        #openOrder .sort-status { margin-top: 2px !important; }
+        #openOrder .sort-status, #openOrder .lr-errs, #saveOrder .sort-status, #saveOrder .lr-errs { grid-column: 1 / -1; }
+        .sq-pic { display: grid; grid-template-columns: 46px 46px; grid-template-rows: 46px 46px; border: 4px solid #1e293b; width: max-content; margin: 2px auto; }
+        .sq-pic div { border: 2px solid #1e293b; }
+        .save-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .save-cmp .tile { text-align: left; align-items: flex-start; }
+        .save-cmp .ttl { font-size: 1.05rem; }
+        .save-cmp .tile { flex-direction: row; gap: 12px; align-items: center; padding: 10px 14px; }
+        .save-cmp .em { font-size: 2.2rem; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">📂 Урок 17 • Відкриття та збереження малюнків</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📂 🖼️ 💾</div>
+              <h1 class="hero-title">Відкриваємо і зберігаємо малюнки</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Намалював гарний малюнок? Його треба <b>зберегти</b>, щоб наступного разу <b>відкрити</b> й домалювати!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">📁 Файли і папки</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📂 Відкрити</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">💾 Зберегти</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>▶</span><span>Як запустити Paint?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🪣</span><span>Яким інструментом зафарбувати фігуру?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>⬜</span><span>Де ми малюємо у вікні Paint?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Розминка — що зайве -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна розминка</span>
+            <h2 class="slide-title">Що зайве?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="oddQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Файли і папки -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📁 Файли і папки</span>
+            <h2 class="slide-title">Розклади малюнки по папках</h2>
+            <p class="slide-subtitle">Кожен малюнок у комп’ютері — це <b>файл</b>. Файли зберігають у <b>папках</b>. Розклади файли-малюнки у потрібні папки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="folderSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Як відкрити -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📂 Відкрити малюнок</span>
+            <h2 class="slide-title">Як відкрити малюнок у Paint?</h2>
+            <p class="slide-subtitle">Розстав кроки по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="openOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Тренажер Відкрити -->
+      <section class="slide" data-slide="5" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖱️ Тренажер</span>
+            <h2 class="slide-title">Відкрий малюнок «Сніговик»</h2>
+            <p class="slide-subtitle">Він лежить у папці <b>«Зимові розваги»</b>. Файл → Відкрити → папка → файл → Відкрити.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="openSim"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Зберегти і Зберегти як -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💾 Зберегти малюнок</span>
+            <h2 class="slide-title">«Зберегти» чи «Зберегти як»?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="save-cmp">
+            <div class="tile" style="background:#eff6ff;border-color:#93c5fd;"><div class="em">💾</div><div class="ttl"><b>Зберегти</b> — записати зміни в той самий файл. Новий малюнок без назви Paint попросить назвати.</div></div>
+            <div class="tile" data-step="1" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">📝</div><div class="ttl"><b>Зберегти як</b> — обрати іншу папку або дати малюнку нове ім’я.</div></div>
+          </div>
+          <div id="saveOrder" data-step="2"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Тренажер Зберегти як -->
+      <section class="slide" data-slide="7" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖱️ Тренажер</span>
+            <h2 class="slide-title">Збережи малюнок ялинки</h2>
+            <p class="slide-subtitle">Збережи його в папку <b>«Мої малюнки»</b> з ім’ям <b>Ялинка</b>. Файл → Зберегти як.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="saveSim"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Безпека і задачі -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💡 Безпека і задачі</span>
+            <h2 class="slide-title">Подумай!</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🔦</div><div class="ttl">Однокласник світить лазерною указкою в очі. Як правильно?</div><div class="choice-q choice-inline" data-opts="Це весело, можна|Не можна: це шкодить очам|Можна, якщо недовго" data-correct="1" data-explain="Лазерна указка може пошкодити очі. Ніколи не світи нею в обличчя!"></div></div>
+            <div class="tile" data-step="1"><div class="em">🖥️</div><div class="ttl">Чи можна самому від’єднувати дроти монітора?</div><div class="choice-q choice-inline" data-opts="Так, коли захочу|Ні, лише дорослий|Так, якщо комп’ютер працює" data-correct="1" data-explain="Дроти й роз’єми чіпає лише дорослий — це небезпечно."></div></div>
+            <div class="tile" data-step="2"><div class="em">⬜</div><div class="ttl">Скільки квадратів на малюнку?<div class="sq-pic"><div></div><div></div><div></div><div></div></div></div><div class="choice-q choice-inline" data-opts="4|5|6" data-correct="1" data-explain="4 маленькі + 1 великий = 5"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Відпочиваємо!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:14px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.5;">
+                Сніжинки в небі закружляли ❄️ — покружляймо й ми!<br>
+                Руки вгору піднімаєм — ловим сніг зими.<br>
+                Нахилились, сніг зібрали ⛄, ліпимо сніжок,<br>
+                Присідаєм, підстрибнули — і за парту, крок!<br>
+                <span style="font-size:.95rem;color:#475569;">👀 Для очей: подивись удалину, потім на кінчик носа — 5 разів.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Практикум -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎨 Практикум</span>
+            <h2 class="slide-title">Намалюй і збережи!</h2>
+            <p class="slide-subtitle">Намалюй зимовий малюнок, зафарбуй його, введи ім’я файлу і натисни «Зберегти».</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div style="display:grid;grid-template-columns:1fr 250px;gap:12px;align-items:start;">
+            <div id="paint17"></div>
+            <div id="tasks17"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Підсумки -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Міркуємо, даємо відповідь</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">📂</div><div class="ttl">Де команда «Відкрити»?</div><div class="choice-q choice-inline" data-opts="У меню Файл|На палітрі|У Кошику" data-correct="0" data-explain="Файл → Відкрити"></div></div>
+            <div class="tile" data-step="1"><div class="em">📝</div><div class="ttl">Як дати малюнку нове ім’я?</div><div class="choice-q choice-inline" data-opts="Гумкою|Зберегти як|Заливкою" data-correct="1" data-explain="Файл → Зберегти як → ввести ім’я"></div></div>
+            <div class="tile" data-step="2"><div class="em">📁</div><div class="ttl">Де зберігаються файли?</div><div class="choice-q choice-inline" data-opts="У папках|На моніторі|У мишці" data-correct="0" data-explain="У папках"></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Як тобі урок?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Супер!')">🚀 Супер!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво!</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Треба повторити')">🤔 Повторю</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 50 — відкрити малюнок-розмальовку, розфарбувати, зберегти під новим ім’ям у свою папку. Розмальовки «Пустунчик»: <a href="http://pustunchik.ua/ua/games/coloring" target="_blank" rel="noopener">відкрити</a>. Цікавинка з конспекту: олівцю понад 500 років. Гімнастика для очей — 4–5 разів.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 2 клас, урок 17 =====
+    makeQuiz('oddQuiz', [
+      { emoji: '🌼', q: 'Ромашка, конвалія, бузок, волошка. Що зайве?', options: ['Ромашка', 'Бузок', 'Волошка'], correct: 1, explain: 'Бузок — кущ, а решта — трав’янисті квіти.' },
+      { emoji: '🐍', q: 'Змія, павук, ящірка, дуб, равлик. Що зайве?', options: ['Дуб', 'Павук', 'Равлик'], correct: 0, explain: 'Дуб — дерево, а решта — тварини.' },
+      { emoji: '🛋️', q: 'Диван, ліжко, шафа, парта, зошит. Що зайве?', options: ['Шафа', 'Парта', 'Зошит'], correct: 2, explain: 'Зошит — не меблі.' }
+    ], { graded: false, label: 'Задача' });
+
+    makeSorter('folderSorter', [
+      { t: '⛄ Сніговик', b: 'w' }, { t: '🛷 Санки', b: 'w' }, { t: '⛸️ Ковзани', b: 'w' }, { t: '🎿 Лижі', b: 'w' },
+      { t: '🎄 Ялинка', b: 'n' }, { t: '🎁 Подарунок', b: 'n' }, { t: '🎆 Феєрверк', b: 'n' }
+    ], [
+      { id: 'w', label: '📁 Зимові розваги', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'n', label: '📁 Новий рік', bg: '#fef2f2', border: '#f87171', color: '#b91c1c' }
+    ]);
+
+    makeOrder('openOrder', ['🗂️ Відкрити меню «Файл»', '📂 Обрати команду «Відкрити»', '📁 Знайти й відкрити потрібну папку', '🖼️ Клацнути на файл малюнка', '✅ Натиснути кнопку «Відкрити»']);
+    makeOrder('saveOrder', ['🗂️ Файл → «Зберегти як»', '📁 Обрати папку', '⌨️ Ввести ім’я файлу', '💾 Натиснути «Зберегти»'], { graded: false });
+
+    const WINTER = () => ({
+      'Зимові розваги': [['Санки', '🛷'], ['Ковзани', '⛸️'], ['Сніговик', '⛄']],
+      'Новий рік': [['Ялинка', '🎄'], ['Подарунок', '🎁']],
+      'Мої малюнки': [['Котик', '🐱']]
+    });
+    const FILE_ITEMS = [['open', '📂 Відкрити'], ['save', '💾 Зберегти'], ['saveas', '💾 Зберегти як'], ['print', '🖨️ Друк']];
+    makeFileSim('openSim', {
+      tab: 'Файл', items: FILE_ITEMS, ok: ['open'], wrongItem: 'Нам треба відкрити малюнок, а не це. Шукай «Відкрити»!',
+      dlgTitle: '📂 Відкриття', btn: '📂 Відкрити', mode: 'pick', folders: WINTER(), want: { folder: 'Зимові розваги', name: 'Сніговик' },
+      sheet: '<div class="paper" style="font-size:1.3rem;color:#94a3b8;font-weight:800;">Порожній аркуш</div>',
+      done: (sh, f, nm) => { sh.innerHTML = `<div class="paper">${f[1]}❄️</div>`; nm.textContent = f[0] + '.png — Paint'; },
+      okText: 'Малюнок «Сніговик» відкрито!'
+    });
+    makeFileSim('saveSim', {
+      tab: 'Файл', items: FILE_ITEMS, ok: ['save', 'saveas'], wrongItem: 'Ця команда не зберігає малюнок. Шукай «Зберегти як»!',
+      dlgTitle: '💾 Збереження як', btn: '💾 Зберегти', mode: 'name', folders: WINTER(), want: { folder: 'Мої малюнки', name: 'Ялинка' },
+      sheet: '<div class="paper">🎄⭐</div>',
+      done: (sh, f, nm) => { nm.textContent = 'Ялинка.png — Paint'; },
+      okText: 'Малюнок збережено в папку «Мої малюнки» з ім’ям «Ялинка»!'
+    });
+
+    const tl17 = taskList('tasks17', [
+      { k: 'draw', t: '✏️ Намалюй щось олівцем або пензлем' },
+      { k: 'fill', t: '🪣 Зафарбуй частину малюнка заливкою' },
+      { k: 'color', t: '🎨 Візьми інший колір' },
+      { k: 'save', t: '💾 Введи ім’я і збережи малюнок' }
+    ]);
+    makePaint('paint17', { tools: ['pen', 'brush', 'fill', 'eraser', 'rect', 'oval'], save: true, w: 820, h: 205,
+      onAct: (ev, d) => {
+        if (ev === 'draw' && d.len > 20) tl17.done('draw');
+        if (ev === 'shape') tl17.done('draw');
+        if (ev === 'fill') tl17.done('fill');
+        if (ev === 'color') tl17.done('color');
+        if (ev === 'save') tl17.done('save');
+      } });

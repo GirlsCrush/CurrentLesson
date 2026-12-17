@@ -1,0 +1,345 @@
+<!--META
+{
+  "title": "Урок 18 • Доповнення текстів зображеннями (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 18: Зображення в тексті",
+  "emojis": ["🖼️", "📄", "🎅", "🎄", "↔️", "🔄", "📷", "✏️", "⭐", "🍊"],
+  "topic": "nush3-urok18-zobrazhennia-v-teksti",
+  "out": "3-klas/urok-18/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        #insOrder, #girlsOrder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+        #insOrder .order-pool, #girlsOrder .order-pool { margin-top: 0 !important; }
+        #insOrder .order-slot, #girlsOrder .order-slot { min-height: 46px; padding: 5px 12px; }
+        #insOrder .sort-status, #girlsOrder .sort-status { margin-top: 2px !important; }
+        #insOrder .sort-status, #insOrder .lr-errs, #girlsOrder .sort-status, #girlsOrder .lr-errs { grid-column: 1 / -1; }
+        .wdoc { background: #fff; width: 100%; height: 100%; border-radius: 6px; padding: 10px 16px; font-size: 15px; line-height: 1.45; color: #1e293b; overflow: hidden; text-align: left; }
+        .wdoc h4 { margin: 0 0 4px; text-align: center; color: #b91c1c; font-size: 1.15rem; }
+        .wdoc .pic { float: right; font-size: 4.6rem; line-height: 1; margin: 0 0 4px 10px; }
+        .img-row { display: grid; grid-template-columns: 1fr 270px; gap: 12px; align-items: start; }
+        .ipage { position: relative; height: 300px; background: #fff; border: 3px solid #cbd5e1; border-radius: 14px; overflow: hidden; touch-action: none; }
+        .ipage .txt { position: absolute; left: 14px; top: 10px; right: 14px; font-size: 14px; color: #94a3b8; line-height: 1.5; pointer-events: none; }
+        .ipage .zone { position: absolute; right: 14px; top: 60px; width: 160px; height: 160px; border: 3px dashed #f59e0b; border-radius: 12px; display: flex; align-items: flex-end; justify-content: center; font-size: .78rem; font-weight: 900; color: #b45309; pointer-events: none; padding-bottom: 4px; }
+        .img-obj { position: absolute; display: flex; align-items: center; justify-content: center; background: #fef3c7; border-radius: 6px; cursor: move; user-select: none; }
+        .img-obj .em { pointer-events: none; line-height: 1; }
+        .img-obj.sel { outline: 2px solid #2563eb; }
+        .img-obj .h { position: absolute; width: 14px; height: 14px; background: #fff; border: 2px solid #2563eb; display: none; }
+        .img-obj.sel .h { display: block; }
+        .img-obj .h.se { right: -8px; bottom: -8px; cursor: nwse-resize; } .img-obj .h.nw { left: -8px; top: -8px; cursor: nwse-resize; }
+        .img-obj .h.ne { right: -8px; top: -8px; cursor: nesw-resize; } .img-obj .h.sw { left: -8px; bottom: -8px; cursor: nesw-resize; }
+        .img-obj .rot { position: absolute; left: 50%; top: -34px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #fff; border: 2px solid #2563eb; display: none; cursor: grab; font-size: 12px; text-align: center; line-height: 18px; }
+        .img-obj.sel .rot { display: block; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🖼️ Урок 18 • Доповнення текстів зображеннями</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">📄 ➕ 🖼️</div>
+              <h1 class="hero-title">Доповнюємо текст зображеннями</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Текст стає цікавішим і зрозумілішим, коли в ньому є ілюстрації. Навчимося вставляти малюнки в документ і змінювати їх!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🖼️ Ілюстрації</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">📥 Вставлення</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">↔️ Розмір і місце</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🎨</span><span>Що таке форматування тексту?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🅱️</span><span>Які властивості мають символи?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🖌️</span><span>У якій програмі ми малювали малюнки?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Анаграми -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Логічна розминка</span>
+            <h2 class="slide-title">Анаграми</h2>
+            <p class="slide-subtitle"><b>Анаграма</b> — загадка, у якій треба переставити букви. Впиши слово по літерах.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+          <div class="rebus-card" style="align-items:flex-start;"><div style="font-weight:900;font-size:1.3rem;">1️⃣ 🍽️ А А Л Т І Р К</div><div class="letter-boxes" id="an1"></div></div>
+          <div class="rebus-card" data-step="1" style="align-items:flex-start;"><div style="font-weight:900;font-size:1.3rem;">2️⃣ ☕ Ш К А А Ч</div><div class="letter-boxes" id="an2"></div></div>
+          </div>
+          <div class="tile choice-q" data-step="2" data-opts="Тарілка|Чашка|Валіза|Ложка" data-correct="2" data-explain="Валіза — не посуд!"><span class="ttl">Ще були анаграми «Ложка» і «Валіза». Яке слово зайве?</span></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="an.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Ілюстрації -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🖼️ Ілюстрації</span>
+            <h2 class="slide-title">Які зображення бувають у тексті?</h2>
+            <p class="slide-subtitle">Зображення, що супроводжують текст, називають <b>ілюстраціями</b>. Переверни картки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">🎨</div><div style="font-weight:900;font-size:1.3rem;">Малюнки</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Допомагають уявити героїв казки чи вірша.</div>
+            </div></div>
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">📷</div><div style="font-weight:900;font-size:1.3rem;">Фотографії</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Показують справжні місця, тварин, події.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">🗺️</div><div style="font-weight:900;font-size:1.3rem;">Схеми</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Пояснюють, як щось влаштовано чи куди йти.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">📐</div><div style="font-weight:900;font-size:1.3rem;">Креслення</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back">Точні розміри речі, щоб її виготовити.</div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="2">💡 У текстовий документ можна вставити <b>готове зображення з файлу</b> або <b>створити зображення</b> засобами текстового редактора (фігури, WordArt).</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Порядок вставлення -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📥 Вставлення зображення</span>
+            <h2 class="slide-title">Як вставити зображення в документ?</h2>
+            <p class="slide-subtitle">Розстав кроки по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="insOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Тренажер вставлення -->
+      <section class="slide" data-slide="5" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💻 Тренажер</span>
+            <h2 class="slide-title">Встав малюнок у листівку</h2>
+            <p class="slide-subtitle">Встав зображення <b>«Святий Миколай»</b> з папки <b>«Зображення»</b>. Вставлення → Зображення → файл → Вставити.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="insSim"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Маркери: розмір, переміщення -->
+      <section class="slide" data-slide="6" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">↔️ Дії із зображенням</span>
+            <h2 class="slide-title">Маркери зображення</h2>
+            <p class="slide-subtitle">Клацни на малюнок — з’являться <b>маркери</b>. Тягни кутовий квадратик — змінюєш розмір; тягни малюнок — переміщуєш.</p>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="img-row">
+            <div class="ipage" id="ipage">
+              <div class="txt">6 грудня — день Святого Миколая. Напередодні свята діти пишуть листи зі своїми побажаннями. Чемні діти знаходять під подушкою подарунок…</div>
+              <div class="zone">Сюди</div>
+            </div>
+            <div>
+              <div id="imgTasks"></div>
+              <button class="btn btn-sm btn-secondary" style="margin-top:8px;width:100%;" onclick="imgDelete()">⌫ Delete — видалити</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Вікторина -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Перевір себе</span>
+            <h2 class="slide-title">Як змінити зображення?</h2>
+            <p class="slide-subtitle">Обери правильну відповідь на кожне питання.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="imgQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Задача і цікавинка -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🍊 Логічна задача</span>
+            <h2 class="slide-title">Хто з’їв більше мандаринів?</h2>
+            <p class="slide-subtitle">Ганнуся з’їла більше, ніж Юля. Іринка — більше, ніж Леся, але менше, ніж Юля. Розстав від <b>найменше</b> до <b>найбільше</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="girlsOrder"></div>
+          <div class="def-box" data-step="1" style="font-size:1rem;">📚 Цікавинка: <b>9 листопада</b> — День української писемності та мови. Найстаріша діюча бібліотека України — бібліотека Львівського університету, заснована <b>1608</b> року.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Більше — менше!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.2rem;line-height:1.6;">
+                Ми — малюнки в документі! 🖼️<br>
+                <b>Збільшити!</b> — руки широко в сторони й угору ↗️<br>
+                <b>Зменшити!</b> — присіли, обійняли коліна ↙️<br>
+                <b>Перемістити!</b> — крок праворуч, крок ліворуч ↔️<br>
+                <b>Обернути!</b> — повернулися навколо себе 🔄
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🗂️</div><div class="ttl">На якій вкладці Word команда «Зображення»?</div><div class="choice-q choice-inline" data-opts="Вставлення|Основне|Файл" data-correct="0" data-explain="Вставлення"></div></div>
+            <div class="tile" data-step="1"><div class="em">🖱️</div><div class="ttl">Що зробити перед зміною розміру зображення?</div><div class="choice-q choice-inline" data-opts="Виділити його|Видалити текст|Зберегти файл" data-correct="0" data-explain="Клацнути на зображенні — виділити."></div></div>
+            <div class="tile" data-step="2"><div class="em">🔄</div><div class="ttl">Навіщо круглий маркер над зображенням?</div><div class="choice-q choice-inline" data-opts="Обертати|Видаляти|Копіювати" data-correct="0" data-explain="Маркер обертання"></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Що було на уроці?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Усе вийшло!')">🚀 Усе вийшло</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Було важко')">🤔 Було важко</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 67 і 74 (§ 18). Відкрити «День Святого Миколая.docx», вставити зображення «Святий Миколай.png» (папка матеріалів уроку), змінити розмір і перемістити. Додатково: створити документ зі своїм улюбленим віршем і малюнком до нього. Вправа LearningApps «Дії із комп’ютерним зображенням»: <a href="http://learningapps.org/watch?v=p2pfvro5k01" target="_blank" rel="noopener">відкрити</a>. Вправи для очей.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 18 =====
+    const an = [
+      buildRiddle('an1', 'ТАРІЛКА', () => $id('an1').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('an2', 'ЧАШКА', () => $id('an2').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    makeOrder('insOrder', ['🖱️ Поставити курсор туди, де буде зображення', '🗂️ Перейти на вкладку «Вставлення»', '🖼️ Обрати команду «Зображення»', '📁 Знайти й виділити файл зображення', '✅ Натиснути кнопку «Вставити»']);
+
+    const DOC_TEXT = '<h4>День Святого Миколая</h4>6 грудня — день Святого Миколая. Напередодні свята діти пишуть листи зі своїми побажаннями. Чемні діти знаходять під подушкою подарунок.';
+    makeFileSim('insSim', {
+      app: 'Word', tabs: ['Файл', 'Основне', 'Вставлення', 'Макет'], tab: 'Вставлення', docName: 'Листівка',
+      items: [['tbl', '▦ Таблиця'], ['pic', '🖼️ Зображення'], ['shp', '🔷 Фігури'], ['wa', '🅰️ WordArt']], ok: ['pic'],
+      wrongItem: 'Ця команда вставляє інше. Нам потрібне «Зображення»!',
+      dlgTitle: '🖼️ Вставлення зображення', btn: '📥 Вставити', mode: 'pick',
+      folders: { 'Документи': [['Вірш', '📄']], 'Зображення': [['Ялинка', '🎄'], ['Святий Миколай', '🎅'], ['Сніговик', '⛄']], 'Музика': [] },
+      want: { folder: 'Зображення', name: 'Святий Миколай' },
+      sheet: `<div class="wdoc">${DOC_TEXT}</div>`,
+      done: (sh, f) => { sh.innerHTML = `<div class="wdoc"><span class="pic">${f[1]}</span>${DOC_TEXT}</div>`; },
+      okText: 'Зображення вставлено в листівку!'
+    });
+
+    // ---- Маркери: розмір, переміщення, обертання ----
+    const imgTl = taskList('imgTasks', [
+      { k: 'sel', t: '🖱️ Виділи малюнок' },
+      { k: 'big', t: '↘️ Збільш його (тягни маркер назовні)' },
+      { k: 'small', t: '↖️ Зменш його (маркер усередину)' },
+      { k: 'move', t: '✋ Перемісти в рамку «Сюди»' },
+      { k: 'rot', t: '🔄 Оберни круглим маркером' }
+    ]);
+    let imgDelete = () => { SoundFX.error(); };
+    (() => {
+      const page = $id('ipage'), o = document.createElement('div');
+      o.className = 'img-obj';
+      o.innerHTML = '<span class="em">🎅</span><i class="h nw"></i><i class="h ne"></i><i class="h sw"></i><i class="h se"></i><i class="rot">↻</i>';
+      page.appendChild(o);
+      const S = { x: 30, y: 110, w: 110, h: 110, r: 0 }, W0 = 110;
+      let maxW = W0, minW = W0;
+      const draw = () => { o.style.left = S.x + 'px'; o.style.top = S.y + 'px'; o.style.width = S.w + 'px'; o.style.height = S.h + 'px';
+        o.style.transform = `rotate(${S.r}deg)`; o.querySelector('.em').style.fontSize = (S.w * .7) + 'px'; };
+      draw();
+      page.addEventListener('pointerdown', (e) => { if (e.target === page) o.classList.remove('sel'); });
+      o.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        o.classList.add('sel'); imgTl.done('sel');
+        const t = e.target, sx = e.clientX, sy = e.clientY, s0 = { ...S };
+        const scale = page.getBoundingClientRect().width / page.offsetWidth || 1;
+        const mode = t.classList.contains('h') ? t.classList[1] : t.classList.contains('rot') ? 'rot' : 'move';
+        const mv = (ev) => {
+          const dx = (ev.clientX - sx) / scale, dy = (ev.clientY - sy) / scale;
+          if (mode === 'move') { S.x = s0.x + dx; S.y = s0.y + dy; }
+          else if (mode === 'rot') { S.r = Math.round(s0.r + dx); }
+          else {
+            const sgn = (mode === 'se' || mode === 'ne') ? 1 : -1;
+            const d = Math.max(sgn * dx, (mode === 'se' || mode === 'sw') ? dy : -dy);
+            const nw = Math.max(40, Math.min(240, s0.w + d));
+            if (mode === 'nw' || mode === 'sw') S.x = s0.x + (s0.w - nw);
+            if (mode === 'nw' || mode === 'ne') S.y = s0.y + (s0.h - nw);
+            S.w = S.h = nw;
+          }
+          draw();
+        };
+        const up = () => {
+          window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+          maxW = Math.max(maxW, S.w); minW = Math.min(minW, S.w);
+          if (maxW > W0 + 25) imgTl.done('big');
+          if (maxW > W0 + 25 && S.w < maxW - 30) imgTl.done('small');
+          if (Math.abs(S.r) >= 20) imgTl.done('rot');
+          const z = page.querySelector('.zone').getBoundingClientRect(), r = o.getBoundingClientRect();
+          const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          if (cx > z.left && cx < z.right && cy > z.top && cy < z.bottom) imgTl.done('move');
+        };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+      });
+      imgDelete = () => {
+        if (!o.classList.contains('sel')) { SoundFX.error(); return; }
+        SoundFX.pop(); o.remove();
+        setTimeout(() => { page.appendChild(o); o.classList.remove('sel'); Object.assign(S, { x: 30, y: 110, w: 110, h: 110, r: 0 }); draw(); }, 1200);
+      };
+    })();
+
+    makeQuiz('imgQuiz', [
+      { emoji: '↖️', q: 'Щоб <b>зменшити</b> малюнок, потрібно…', options: ['Тягнути маркер усередину', 'Тягнути маркер назовні', 'Двічі клацнути мишею'], correct: 0, explain: 'Маркер — до середини малюнка.' },
+      { emoji: '↘️', q: 'Щоб <b>збільшити</b> малюнок, потрібно…', options: ['Двічі клацнути мишею', 'Тягнути маркер назовні', 'Натиснути Delete'], correct: 1, explain: 'Маркер — назовні.' },
+      { emoji: '✋', q: 'Щоб <b>перемістити</b> малюнок, потрібно…', options: ['Лише виділити його', 'Виділити й перетягнути мишею', 'Натиснути Enter'], correct: 1, explain: 'Вказівник стає чотиристоронньою стрілкою — тягни.' },
+      { emoji: '🗑️', q: 'Як <b>видалити</b> вставлене зображення?', options: ['Виділити й натиснути Delete', 'Закрити документ', 'Змінити колір тексту'], correct: 0, explain: 'Delete або Backspace.' }
+    ], { label: 'Питання' });
+
+    makeOrder('girlsOrder', ['🙂 Леся', '😊 Іринка', '😃 Юля', '🤩 Ганнуся'], { graded: false });

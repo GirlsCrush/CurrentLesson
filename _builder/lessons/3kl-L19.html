@@ -1,0 +1,299 @@
+<!--META
+{
+  "title": "Урок 19 • Інформаційний об’єкт. Модель (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 19: Інформаційний об’єкт і модель",
+  "emojis": ["✈️", "🌍", "🗺️", "📐", "🍎", "🔤", "📄", "🧩", "⭐", "✅"],
+  "topic": "nush3-urok19-informatsiinyi-obiekt",
+  "out": "3-klas/urok-19/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        #editOrder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+        #editOrder .order-pool { margin-top: 0 !important; }
+        #editOrder .sort-status { margin-top: 2px !important; }
+        #editOrder .sort-status, #editOrder .lr-errs { grid-column: 1 / -1; }
+        .sym-pair { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 2.4rem; font-family: Arial, sans-serif; margin: 2px 0; }
+        .sym-pair .ar { font-size: 1.4rem; color: #64748b; }
+        .bar-model { display: flex; flex-direction: column; gap: 10px; background: #fff; border: 3px solid #e2e8f0; border-radius: 16px; padding: 12px 16px; }
+        .bar-model .r { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+        .bar-model .nm { width: 90px; }
+        .bar-model .b { height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 900; }
+        .props { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .props button { font-family: inherit; font-weight: 800; font-size: 1rem; min-height: 54px; border-radius: 14px; border: 3px solid #cbd5e1; background: #fff; cursor: pointer; padding: 4px 8px; }
+        .props button.on { border-color: #2563eb; background: #dbeafe; }
+        .props button.bad { border-color: #f43f5e; background: #fff1f2; }
+        .props button.good { border-color: #10b981; background: #ecfdf5; }
+        .model-card { background: #fff; border: 3px dashed #a5b4fc; border-radius: 16px; padding: 10px 14px; font-weight: 800; min-height: 70px; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🧩 Урок 19 • Інформаційний об’єкт</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">✈️ 🛩️ 📐 🔤</div>
+              <h1 class="hero-title">Об’єкт, його властивості й модель</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Іграшковий літачок, креслення літака й опис у книжці — це <b>моделі</b> справжнього літака. Дізнаймося, навіщо вони потрібні!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🎯 Об’єкт</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🧩 Модель</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🔤 Символ — інформаційний об’єкт</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🎨</span><span>Які властивості має символ?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🖼️</span><span>Як вставити зображення в текст?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>↔️</span><span>Як змінити розмір зображення?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Об'єкт і модель -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Що таке модель</span>
+            <h2 class="slide-title">Об’єкт і його моделі</h2>
+            <p class="slide-subtitle"><b>Об’єкт</b> — істота, предмет чи явище, на яке звернули увагу. <b>Модель</b> — спрощена копія об’єкта: лише те, що важливо для завдання.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g4">
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">✈️</div><div style="font-weight:900;font-size:1.2rem;">Справжній літак</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><b>Об’єкт.</b> Великий, дорогий — його важко дослідити в класі.</div>
+            </div></div>
+            <div class="flip-card" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">🛩️</div><div style="font-weight:900;font-size:1.2rem;">Макет</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><b>Матеріальна модель.</b> Можна потримати й роздивитися форму.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">📐</div><div style="font-weight:900;font-size:1.2rem;">Креслення</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><b>Інформаційна модель.</b> Точні розміри для будівництва.</div>
+            </div></div>
+            <div class="flip-card" data-step="1" onclick="flipCard(this)"><div class="flip-inner">
+              <div class="flip-front"><div style="font-size:3.5rem;">📄</div><div style="font-weight:900;font-size:1.2rem;">Опис у тексті</div><div style="font-size:0.85rem;color:#6366f1;font-weight:800;">Натисни ↻</div></div>
+              <div class="flip-back"><b>Інформаційна модель.</b> Розповідає, який літак і що вміє.</div>
+            </div></div>
+          </div>
+          <div class="def-box" data-step="2">💡 Моделі бувають <b>матеріальні</b> (макети) та <b>інформаційні</b> (схеми, таблиці, креслення, описи). Інформаційні моделі створюють у текстових і графічних редакторах, редакторах презентацій.</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Сортування моделей -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🗂️ Види моделей</span>
+            <h2 class="slide-title">Матеріальна чи інформаційна?</h2>
+            <p class="slide-subtitle">Розклади моделі: які можна потримати в руках (макети), а які є описом — схемою, таблицею, кресленням.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="modelSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Символ — інформаційний об'єкт -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔤 Символ — інформаційний об’єкт</span>
+            <h2 class="slide-title">Яка властивість змінилася?</h2>
+            <p class="slide-subtitle">Символ — інформаційний об’єкт. Його середовище — текстовий документ, а властивості змінюють інструментами редактора.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+            <div class="tile choice-q" data-opts="Колір|Розмір|Шрифт" data-correct="0" data-explain="Змінився колір."><div class="sym-pair">А <span class="ar">➜</span> <span style="color:#dc2626">А</span></div></div>
+            <div class="tile choice-q" data-opts="Накреслення|Колір|Розмір" data-correct="2" data-explain="Змінився розмір."><div class="sym-pair">Б <span class="ar">➜</span> <span style="font-size:3.4rem;line-height:1">Б</span></div></div>
+            <div class="tile choice-q" data-step="1" data-opts="Шрифт|Накреслення|Колір" data-correct="1" data-explain="Накреслення: жирний."><div class="sym-pair">В <span class="ar">➜</span> <b>В</b></div></div>
+            <div class="tile choice-q" data-step="1" data-opts="Розмір|Шрифт|Колір" data-correct="1" data-explain="Шрифт: Times New Roman."><div class="sym-pair">Г <span class="ar">➜</span> <span style="font-family:'Times New Roman',serif">Г</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Модель задачі -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">➗ Модель задачі</span>
+            <h2 class="slide-title">Схема — модель задачі</h2>
+            <p class="slide-subtitle">Оксана заплатила за олівець 5 грн, а Світлана — на 3 грн більше. Скільки грошей витратили дівчата разом?</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2" style="align-items:center;">
+            <div class="bar-model">
+              <div class="r"><span class="nm">👧 Оксана</span><div class="b" style="width:150px;background:#6366f1;">5 грн</div></div>
+              <div class="r" data-step="1"><span class="nm">👩 Світлана</span><div class="b" style="width:150px;background:#6366f1;">5 грн</div><div class="b" style="width:90px;background:#f59e0b;">+3</div></div>
+              <div class="r" data-step="2" style="color:#475569;">❓ Разом — ?</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="tile choice-q" data-step="1" data-opts="3 грн|8 грн|2 грн" data-correct="1" data-explain="5 + 3 = 8 грн"><span class="ttl">Скільки заплатила Світлана?</span></div>
+              <div class="tile choice-q" data-step="2" data-opts="8 грн|13 грн|11 грн" data-correct="1" data-explain="5 + 8 = 13 грн"><span class="ttl">Скільки витратили разом?</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Модель за властивостями -->
+      <section class="slide" data-slide="6" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Створюємо модель</span>
+            <h2 class="slide-title">Модель яблука для покупки</h2>
+            <p class="slide-subtitle">Завдання: <b>дізнатися, скільки коштуватимуть яблука</b>. Обери лише ті властивості, що потрібні для цього, і натисни «Перевірити».</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="props" id="props"></div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="btn btn-primary" onclick="checkModel()">✅ Перевірити</button>
+            <div class="model-card" id="modelCard" style="flex:1;">🍎 Модель: <span style="color:#94a3b8;">обери властивості</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Алгоритм редагування -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">📝 Алгоритм</span>
+            <h2 class="slide-title">Як відредагувати текстовий документ?</h2>
+            <p class="slide-subtitle">Розстав дії алгоритму редагування документа по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="editOrder"></div>
+          <div class="def-box" data-step="1" style="font-size:1rem;">🔤 Скарбничка: у світі користуються приблизно <b>65</b> різними алфавітами. Найбільше літер в абазинському — <b>82</b>!</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Що вміє текстовий процесор -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💻 Текстовий процесор</span>
+            <h2 class="slide-title">Що можна робити в текстовому процесорі?</h2>
+            <p class="slide-subtitle">Розклади: що робить текстовий процесор, а що — інші програми.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="opSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Ми — моделі!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.2rem;line-height:1.6;">
+                Покажи тілом модель! Учитель називає — ви показуєте:<br>
+                ✈️ <b>Літак</b> — руки-крила в сторони, полетіли!<br>
+                🌳 <b>Дерево</b> — руки вгору, гойдаємося на вітрі.<br>
+                🐸 <b>Жабка</b> — присіли й тричі підстрибнули.<br>
+                🧍 <b>Учень</b> — тихенько сіли за парту!
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🧩</div><div class="ttl">Що таке модель?</div><div class="choice-q choice-inline" data-opts="Спрощена копія об’єкта|Будь-яка іграшка|Файл у папці" data-correct="0" data-explain="Спрощена копія реального об’єкта"></div></div>
+            <div class="tile" data-step="1"><div class="em">🗺️</div><div class="ttl">Яка модель інформаційна?</div><div class="choice-q choice-inline" data-opts="Глобус|Карта міста|Іграшкове авто" data-correct="1" data-explain="Карта — інформаційна модель"></div></div>
+            <div class="tile" data-step="2"><div class="em">🔤</div><div class="ttl">Символ у текстовому документі — це…</div><div class="choice-q choice-inline" data-opts="Інформаційний об’єкт|Матеріальна модель|Папка" data-correct="0" data-explain="Інформаційний об’єкт"></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🌟 Що було на уроці?</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🚀 Усе зрозуміло!')">🚀 Усе зрозуміло</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '😊 Цікаво!')">😊 Цікаво</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Було важко')">🤔 Було важко</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 69 і 76 (§ 19). У Word створити інформаційну модель-опис улюбленого предмета (назва, колір, форма, розмір) і відформатувати її; додатково — Pilas Bloques. Запитання: наведіть приклади інформаційних моделей (розклад уроків, карта, схема класу). Вправи для очей.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 3 клас, урок 19 =====
+    makeSorter('modelSorter', [
+      { t: '🌍 Глобус', b: 'm' }, { t: '🛩️ Макет літака', b: 'm' }, { t: '🚗 Іграшкова машинка', b: 'm' },
+      { t: '🗺️ Карта міста', b: 'i' }, { t: '📐 Креслення будинку', b: 'i' }, { t: '🚇 Схема метро', b: 'i' }, { t: '🗓️ Розклад уроків (таблиця)', b: 'i' }
+    ], [
+      { id: 'm', label: '🧱 Матеріальні (макети)', bg: '#fff7ed', border: '#fb923c', color: '#c2410c' },
+      { id: 'i', label: '📄 Інформаційні (описи)', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' }
+    ]);
+
+    makeOrder('editOrder', ['💻 Завантажити текстовий процесор', '📂 Відкрити документ', '✏️ Увести потрібні зміни', '💾 Зберегти результати роботи']);
+
+    makeSorter('opSorter', [
+      { t: '⌨️ Уведення тексту', b: 'y' }, { t: '✏️ Редагування тексту', b: 'y' }, { t: '🎨 Форматування тексту', b: 'y' },
+      { t: '🖼️ Вставлення малюнків і таблиць', b: 'y' }, { t: '🖨️ Друкування документа', b: 'y' },
+      { t: '🎵 Прослуховування музики', b: 'n' }, { t: '🧮 Громіздкі обчислення', b: 'n' }, { t: '🧩 Створення комп’ютерних програм', b: 'n' }
+    ], [
+      { id: 'y', label: '✅ Текстовий процесор', bg: '#ecfdf5', border: '#34d399', color: '#047857' },
+      { id: 'n', label: '🚫 Інші програми', bg: '#fff1f2', border: '#fb7185', color: '#be123c' }
+    ]);
+
+    // ---- Модель яблука ----
+    const PROPS = [['💰 Ціна за 1 кг', true], ['⚖️ Маса (скільки кг)', true], ['🎨 Колір шкірки', false],
+      ['🌱 Кількість зернят', false], ['🌳 Висота яблуні', false], ['🐛 Чи є хробачок', false]];
+    let propsDone = false;
+    (() => {
+      const box = $id('props');
+      PROPS.forEach(([t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+        b.onclick = () => { if (propsDone) return; SoundFX.click(); b.classList.toggle('on'); b.classList.remove('bad');
+          const on = [...box.children].filter(x => x.classList.contains('on')).map(x => x.textContent);
+          $id('modelCard').innerHTML = '🍎 Модель: ' + (on.length ? on.join(' • ') : '<span style="color:#94a3b8;">обери властивості</span>'); };
+        box.appendChild(b); });
+    })();
+    function checkModel() {
+      if (propsDone) return;
+      const bs = [...$id('props').children]; let ok = true;
+      bs.forEach((b, i) => { const on = b.classList.contains('on');
+        if (on !== PROPS[i][1]) { ok = false; if (on) b.classList.add('bad'); } });
+      if (!ok) { SoundFX.error(); $id('modelCard').innerHTML += '<br><span style="color:#be123c;">❌ Подумай: чи допоможе ця властивість порахувати вартість? Червоні — зайві.</span>'; return; }
+      propsDone = true; bs.forEach((b, i) => { if (PROPS[i][1]) b.classList.add('good'); });
+      $id('modelCard').innerHTML = '✅ Модель готова: <b>ціна за 1 кг × маса = вартість</b>. Колір чи зернята для цього завдання не потрібні!';
+      SoundFX.success(); launchFireworksBurst(false);
+    }

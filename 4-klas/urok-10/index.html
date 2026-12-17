@@ -1112,6 +1112,87 @@
     .choice-opts.long .choice-btn { min-height: 30px; }
     td > .choice-inline .choice-btn.wrong { font-size: .74rem; }
 
+    /* Міні-Paint (makePaint) — стилі вікна .pw (як у 2 кл. уроці 16) */
+    .pw { border: 3px solid #94a3b8; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(30, 41, 59, .15); }
+    .pw-title { display: flex; align-items: center; gap: 10px; padding: 4px 12px; background: #e2e8f0; font-weight: 800; font-size: .9rem; }
+    .pw-title .ttl { flex: 1; text-align: center; }
+    .pw-ribbon { display: flex; gap: 6px; padding: 5px 8px; background: #fff; border-bottom: 2px solid #e2e8f0; align-items: stretch; flex-wrap: wrap; }
+    .pw-group { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 6px; border-right: 2px solid #e2e8f0; }
+    .pw-group .row { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .pw-group .cap { font-size: .7rem; color: #64748b; font-weight: 800; }
+    .pw-tool { width: 40px; height: 40px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .pw-tool.on { border-color: #2563eb; background: #dbeafe; box-shadow: 0 0 0 2px #93c5fd; }
+    .pw-tool.mp-size i { display: block; width: 24px; background: #111827; border-radius: 4px; }
+    .pw-col { width: 28px; height: 28px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer; }
+    .pw-col.on { box-shadow: 0 0 0 3px #2563eb; transform: scale(1.12); }
+    .pw-work { background: #cbd5e1; padding: 8px; display: flex; justify-content: center; }
+    .pw-work canvas { background: #fff; display: block; max-width: 100%; height: auto; cursor: crosshair; touch-action: none; border-radius: 4px; }
+    .mp-save { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: #f1f5f9; font-weight: 800; }
+    .mp-save input { height: 42px; font-size: 1.05rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 10px; padding: 0 10px; font-family: inherit; width: 220px; }
+    .mp-save .mp-ext { color: #64748b; }
+    .mp-fb.ok { color: #047857; } .mp-fb.bad { color: #be123c; }
+    .task-list { display: flex; flex-direction: column; gap: 6px; }
+    .tl-item { display: flex; gap: 8px; align-items: center; background: #f8fafc; border: 2.5px solid #e2e8f0; border-radius: 12px; padding: 5px 10px; font-weight: 800; font-size: .95rem; }
+    .tl-item.ok { border-color: #10b981; background: #ecfdf5; }
+    .tl-item .ck { font-size: 1.15rem; }
+
+    /* Блоки Скретчу (.scb) і блок-схеми (.fc) — 4 клас */
+    .scb-col { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .scb { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .98rem; line-height: 1.2; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+    .scb.ev { background: #ffbf00; color: #5b3a00; border-radius: 18px 18px 8px 8px; }
+    .scb.ctl { background: #ffab19; color: #4a2c00; }
+    .scb.look { background: #9966ff; } .scb.sense { background: #5cb1d6; } .scb.op { background: #59c059; border-radius: 999px; }
+    .scb.motion { background: #4c97ff; } .scb.sound { background: #cf63cf; }
+    .scb .in { background: #fff; color: #1e293b; border-radius: 999px; padding: 1px 8px; font-weight: 800; }
+    .scb .cond { background: #59c059; color: #fff; padding: 2px 12px; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+    .scb-c { display: flex; flex-direction: column; align-items: flex-start; }
+    .scb-c > .inner { margin-left: 18px; padding: 3px 0 3px 6px; border-left: 14px solid #ffab19; display: flex; flex-direction: column; gap: 3px; }
+    .scb-c > .scb.ctl:last-child { padding: 3px 14px; min-width: 60px; }
+    .fc { display: flex; flex-direction: column; align-items: center; gap: 0; font-weight: 800; }
+    .fc .box { background: #e0e7ff; border: 3px solid #6366f1; border-radius: 10px; padding: 6px 14px; text-align: center; }
+    .fc .term { background: #d1fae5; border: 3px solid #10b981; border-radius: 999px; padding: 4px 18px; }
+    .fc .dia { background: #fef3c7; border: 3px solid #f59e0b; padding: 12px 26px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); text-align: center; min-width: 170px; }
+    .fc .arr { width: 3px; height: 16px; background: #475569; position: relative; }
+    .fc .arr::after { content: ''; position: absolute; bottom: -4px; left: -5px; border: 6px solid transparent; border-top-color: #475569; }
+    .fc .branch { display: flex; gap: 26px; align-items: flex-start; }
+    .fc .branch > div { display: flex; flex-direction: column; align-items: center; }
+    .fc .lab { font-size: .8rem; font-weight: 900; color: #475569; }
+
+    /* Симулятор файлових вікон (makeFileSim) */
+    .fsim { position: relative; border: 3px solid #94a3b8; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(30,41,59,.15); }
+    .fs-tabs { display: flex; gap: 4px; padding: 4px 10px; background: #f1f5f9; font-weight: 800; align-items: center; }
+    .fs-tabs span { padding: 4px 12px; color: #64748b; }
+    .fs-tab { font-family: inherit; font-weight: 900; font-size: 1.05rem; padding: 6px 16px; border-radius: 10px; border: 3px solid #2563eb; background: #dbeafe; color: #1d4ed8; cursor: pointer; }
+    .fs-drop { position: absolute; left: 10px; top: 76px; z-index: 5; display: flex; flex-direction: column; background: #fff; border: 3px solid #94a3b8; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.2); overflow: hidden; min-width: 240px; }
+    .fs-drop button { font-family: inherit; font-weight: 800; font-size: 1.05rem; text-align: left; padding: 10px 16px; border: 0; border-bottom: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+    .fs-drop button:hover { background: #dbeafe; }
+    .fs-sheet { height: 220px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .fs-sheet .paper { background: #fff; width: 100%; height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 6rem; gap: 10px; }
+    .fs-dlg { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); width: min(720px, 94%); z-index: 6; background: #fff; border: 3px solid #475569; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.3); overflow: hidden; }
+    .fs-dt { display: flex; justify-content: space-between; align-items: center; background: #e2e8f0; padding: 4px 6px 4px 14px; font-weight: 900; }
+    .fs-x { border: 0; background: #fecaca; border-radius: 8px; width: 34px; height: 30px; cursor: pointer; font-weight: 900; }
+    .fs-db { display: grid; grid-template-columns: 210px 1fr; height: 150px; }
+    .fs-folders { display: flex; flex-direction: column; gap: 4px; padding: 6px; background: #f8fafc; border-right: 2px solid #e2e8f0; overflow: auto; }
+    .fs-fold { font-family: inherit; font-weight: 800; font-size: .98rem; text-align: left; padding: 6px 10px; border-radius: 10px; border: 2px solid transparent; background: transparent; cursor: pointer; }
+    .fs-fold:hover { background: #eff6ff; } .fs-fold.on { background: #dbeafe; border-color: #3b82f6; }
+    .fs-files { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; align-content: flex-start; overflow: auto; }
+    .fs-file { font-family: inherit; font-weight: 800; font-size: .85rem; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 10px; border: 2px solid transparent; background: #fff; cursor: pointer; color: #1e293b; }
+    .fs-file span { font-size: 2.1rem; line-height: 1.1; }
+    .fs-file:hover { background: #eff6ff; } .fs-file.on { background: #bfdbfe; border-color: #2563eb; }
+    .fs-file:disabled { cursor: default; opacity: .85; }
+    .fs-empty { color: #94a3b8; font-weight: 800; margin: auto; }
+    .fs-bot { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-top: 2px solid #e2e8f0; background: #f8fafc; flex-wrap: wrap; }
+    .fs-bot input { flex: 1; min-width: 150px; height: 42px; font-family: inherit; font-size: 1.05rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 10px; padding: 0 10px; }
+    .fs-fb { padding: 6px 12px; font-weight: 800; background: #eef2ff; color: #3730a3; min-height: 38px; }
+    .fs-fb.bad { background: #fff1f2; color: #be123c; } .fs-fb.ok { background: #ecfdf5; color: #047857; }
+    .fsim { width: 100%; }
+    .fs-drop[hidden], .fs-dlg[hidden] { display: none; }
+    .mp .mp-acts { flex-direction: column; gap: 4px; }
+    .mp .mp-acts .btn { min-height: 34px !important; padding: 2px 10px !important; font-size: .85rem !important; box-shadow: none; animation: none; }
+    .mp .pw-ribbon { flex-wrap: nowrap; }
+    .mp .pw-col { width: 24px; height: 24px; }
+    .mp .mp-cols { max-width: 150px; }
+
 
     /* ===== Поступова подача ===== */
     .step-hidden { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
@@ -4868,6 +4949,208 @@
       const t = $id(id), on = t.classList.toggle('full');
       SoundFX.click();
       const b = t.querySelector('.mc-bar .btn'); if (b) b.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
+    }
+
+    // --- Міні-Paint (2 клас): makePaint(id, {tools, sizes, shapeMode, undo, save, w, h, onAct}) ---
+    // tools: pen brush eraser fill line rect oval tri — інструменти; sizes — кнопки товщини; shapeMode — «Контур / Заливка»;
+    // undo — кнопка «↶ Скасувати»; save — поле «Ім’я файлу» + «💾 Зберегти»; onAct(подія, дані) — для автоперевірки завдань.
+    // Shift під час малювання: пряма горизонтальна/вертикальна лінія, квадрат, коло. Слайд із canvas — без міні-квесту.
+    function makePaint(id, opts = {}) {
+      const root = $id(id);
+      const TOOLS = { pen: ['✏️', 'Олівець'], brush: ['🖌️', 'Пензель'], eraser: ['🧽', 'Гумка'], fill: ['🪣', 'Заливка'],
+        line: ['╱', 'Лінія'], rect: ['▭', 'Прямокутник'], oval: ['◯', 'Овал'], tri: ['△', 'Трикутник'] };
+      const COLS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#92400e', '#ffffff'];
+      const tools = opts.tools || ['pen', 'brush', 'fill', 'eraser'];
+      const W = opts.w || 900, H = opts.h || 300;
+      let tool = tools[0], color = COLS[0], size = 4, mode = 'stroke', down = false, start = null, snap = null, shift = false;
+      const hist = [];
+      root.classList.add('pw', 'mp');
+      root.innerHTML = `<div class="pw-title"><span class="qa">💾 ↶</span><span class="ttl mp-name">Без назви — Paint</span><span>➖ ▢ ✖</span></div>
+        <div class="pw-ribbon">
+          <div class="pw-group"><div class="row mp-tools"></div><div class="cap">Інструменти</div></div>
+          ${opts.sizes ? '<div class="pw-group"><div class="row mp-sizes"></div><div class="cap">Товщина</div></div>' : ''}
+          ${opts.shapeMode ? '<div class="pw-group"><div class="row mp-mode"></div><div class="cap">Фігура</div></div>' : ''}
+          <div class="pw-group"><div class="row mp-cols"></div><div class="cap">Колір</div></div>
+          <div class="pw-group" style="border:0;justify-content:center;"><div class="row mp-acts"></div></div>
+        </div>
+        <div class="pw-work"><canvas width="${W}" height="${H}"></canvas></div>
+        ${opts.save ? `<div class="mp-save"><b>💾 Ім’я файлу:</b><input type="text" maxlength="30" placeholder="Мій малюнок" data-lang="uk">
+          <span class="mp-ext">.png</span><button class="btn btn-sm btn-primary">💾 Зберегти</button><span class="mp-fb"></span></div>` : ''}`;
+      const cv = root.querySelector('canvas'), x = cv.getContext('2d');
+      const act = (ev, d) => { if (opts.onAct) opts.onAct(ev, d || {}); };
+      const group = (sel, items, mk) => { const box = root.querySelector(sel); items.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; mk(b, it, i);
+        b.addEventListener('click', () => { SoundFX.click(); box.querySelectorAll('button').forEach(o => o.classList.remove('on')); b.classList.add('on'); });
+        box.appendChild(b); }); };
+      group('.mp-tools', tools, (b, k, i) => { b.className = 'pw-tool' + (i ? '' : ' on'); b.textContent = TOOLS[k][0]; b.title = TOOLS[k][1];
+        b.onclick = () => { tool = k; act('tool', { tool: k }); }; });
+      if (opts.sizes) group('.mp-sizes', [2, 4, 8, 14], (b, s, i) => { b.className = 'pw-tool mp-size' + (i === 1 ? ' on' : '');
+        b.innerHTML = `<i style="height:${Math.max(2, s / 1.5)}px"></i>`; b.title = 'Товщина ' + (i + 1); b.onclick = () => { size = s; act('size', { size: s, n: i + 1 }); }; });
+      if (opts.shapeMode) group('.mp-mode', [['stroke', '▢', 'Лише контур'], ['fill', '■', 'Контур і заливка']], (b, m, i) => {
+        b.className = 'pw-tool' + (i ? '' : ' on'); b.textContent = m[1]; b.title = m[2]; b.onclick = () => { mode = m[0]; act('mode', { mode: m[0] }); }; });
+      group('.mp-cols', COLS, (b, c, i) => { b.className = 'pw-col' + (i ? '' : ' on'); b.style.background = c; b.title = 'Колір';
+        b.onclick = () => { color = c; act('color', { color: c }); }; });
+      const acts = root.querySelector('.mp-acts');
+      const abtn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = t; b.onclick = fn; acts.appendChild(b); };
+      if (opts.undo) abtn('↶ Скасувати', 'btn-accent', () => { if (!hist.length) return; x.putImageData(hist.pop(), 0, 0); SoundFX.click(); act('undo'); });
+      abtn('🗑 Очистити', 'btn-secondary', () => { push(); clear(); SoundFX.click(); act('clear'); });
+      function clear() { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); }
+      function push() { hist.push(x.getImageData(0, 0, W, H)); if (hist.length > 30) hist.shift(); }
+      clear();
+      if (opts.save) {
+        const inp = root.querySelector('.mp-save input'), fb = root.querySelector('.mp-fb');
+        root.querySelector('.mp-save .btn').onclick = () => {
+          const n = inp.value.trim();
+          if (!n) { SoundFX.error(); fb.className = 'mp-fb bad'; fb.textContent = '✍️ Спершу введи ім’я файлу!'; inp.focus(); return; }
+          if (/[\\/:*?"<>|]/.test(n)) { SoundFX.error(); fb.className = 'mp-fb bad'; fb.textContent = 'У імені не можна писати \\ / : * ? " < > |'; return; }
+          const a = document.createElement('a'); a.download = n + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+          root.querySelector('.mp-name').textContent = n + '.png — Paint';
+          SoundFX.success(); fb.className = 'mp-fb ok'; fb.textContent = `✅ Збережено: ${n}.png`; act('save', { name: n });
+        };
+      }
+      function fillAt(px, py) {
+        const img = x.getImageData(0, 0, W, H), d = img.data, i0 = (py * W + px) * 4, t = [d[i0], d[i0 + 1], d[i0 + 2]];
+        const f = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16));
+        if (Math.abs(t[0] - f[0]) + Math.abs(t[1] - f[1]) + Math.abs(t[2] - f[2]) < 10) return false;
+        const same = (i) => Math.abs(d[i] - t[0]) + Math.abs(d[i + 1] - t[1]) + Math.abs(d[i + 2] - t[2]) < 60;
+        const st = [[px, py]];
+        while (st.length) {
+          let [cx, cy] = st.pop();
+          while (cx >= 0 && same((cy * W + cx) * 4)) cx--;
+          cx++; let up = false, dn = false;
+          while (cx < W && same((cy * W + cx) * 4)) {
+            const i = (cy * W + cx) * 4; d[i] = f[0]; d[i + 1] = f[1]; d[i + 2] = f[2]; d[i + 3] = 255;
+            if (cy > 0) { const s = same(((cy - 1) * W + cx) * 4); if (s && !up) { st.push([cx, cy - 1]); up = true; } else if (!s) up = false; }
+            if (cy < H - 1) { const s = same(((cy + 1) * W + cx) * 4); if (s && !dn) { st.push([cx, cy + 1]); dn = true; } else if (!s) dn = false; }
+            cx++;
+          }
+        }
+        x.putImageData(img, 0, 0); return true;
+      }
+      const pos = (e) => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * W / r.width), Math.round((e.clientY - r.top) * H / r.height)]; };
+      const SHAPES = ['line', 'rect', 'oval', 'tri'];
+      function shape(ex, ey) {
+        let [sx, sy] = start, dx = ex - sx, dy = ey - sy;
+        if (shift) {
+          if (tool === 'line') { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+          else { const m = Math.max(Math.abs(dx), Math.abs(dy)); dx = Math.sign(dx || 1) * m; dy = Math.sign(dy || 1) * m; }
+        }
+        x.beginPath(); x.lineWidth = size; x.strokeStyle = color; x.fillStyle = color; x.lineCap = x.lineJoin = 'round';
+        if (tool === 'line') { x.moveTo(sx, sy); x.lineTo(sx + dx, sy + dy); x.stroke(); return { dx, dy }; }
+        if (tool === 'rect') x.rect(sx, sy, dx, dy);
+        else if (tool === 'oval') x.ellipse(sx + dx / 2, sy + dy / 2, Math.abs(dx) / 2, Math.abs(dy) / 2, 0, 0, Math.PI * 2);
+        else { x.moveTo(sx + dx / 2, sy); x.lineTo(sx + dx, sy + dy); x.lineTo(sx, sy + dy); x.closePath(); }
+        if (mode === 'fill') { x.globalAlpha = .35; x.fill(); x.globalAlpha = 1; }
+        x.stroke(); return { dx, dy };
+      }
+      cv.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); shift = e.shiftKey; const [px, py] = pos(e);
+        if (tool === 'fill') { push(); if (fillAt(px, py)) { SoundFX.pop(); act('fill', { color }); } else hist.pop(); return; }
+        push(); down = true; start = [px, py];
+        try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+        if (SHAPES.includes(tool)) { snap = x.getImageData(0, 0, W, H); return; }
+        x.beginPath(); x.moveTo(px, py);
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!down) return; shift = e.shiftKey; const [px, py] = pos(e);
+        if (SHAPES.includes(tool)) { x.putImageData(snap, 0, 0); shape(px, py); return; }
+        x.lineCap = x.lineJoin = 'round';
+        x.strokeStyle = tool === 'eraser' ? '#ffffff' : color;
+        x.lineWidth = tool === 'pen' ? Math.max(2, size) : tool === 'brush' ? size * 3 + 6 : size * 4 + 12;
+        x.lineTo(px, py); x.stroke();
+      });
+      const up = (e) => {
+        if (!down) return; down = false;
+        const [px, py] = pos(e);
+        if (SHAPES.includes(tool)) { x.putImageData(snap, 0, 0); const r = shape(px, py); snap = null;
+          if (Math.abs(r.dx) + Math.abs(r.dy) > 6) act('shape', { tool, color, size, mode, shift, straight: !r.dx || !r.dy, square: Math.abs(r.dx) === Math.abs(r.dy) });
+          else hist.pop();
+          return; }
+        act('draw', { tool, color, size, len: Math.abs(px - start[0]) + Math.abs(py - start[1]) });
+      };
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', () => { down = false; snap = null; });
+      return { canvas: cv, clear };
+    }
+
+    // Список завдань із автоперевіркою (для міні-Paint та інших тренажерів): taskList(id, [{k, t}]) → done(k)
+    function taskList(id, tasks, onAll) {
+      const root = $id(id); root.classList.add('task-list');
+      root.innerHTML = tasks.map(t => `<div class="tl-item" data-k="${t.k}"><span class="ck">⬜</span><span>${t.t}</span></div>`).join('');
+      const done = new Set();
+      return { done(k) {
+        if (done.has(k)) return; const el = root.querySelector(`[data-k="${k}"]`); if (!el) return;
+        done.add(k); el.classList.add('ok'); el.querySelector('.ck').textContent = '✅'; SoundFX.success();
+        if (done.size === tasks.length) { launchFireworksBurst(false); if (onAll) onAll(); }
+      }, has: (k) => done.has(k) };
+    }
+
+    // --- Симулятор «Файл → Відкрити / Зберегти як / Вставлення → Зображення» ---
+    // makeFileSim(id, {app, tabs, tab, items:[[k,'📂 Відкрити']], ok:['open'], wrongItem, dlgTitle, btn, mode:'pick'|'name',
+    //   folders:{'Папка':[['Назва','🎄'],…]}, want:{folder, name}, sheet, docName, done(sheetEl, file)})
+    // mode 'pick' — обрати файл у папці (відкрити, вставити); 'name' — обрати папку й ввести ім’я (зберегти).
+    function makeFileSim(id, o) {
+      const root = $id(id); root.classList.add('fsim');
+      const tabs = (o.tabs || ['Файл', 'Основне', 'Вигляд']).map(t => t === o.tab
+        ? `<button type="button" class="fs-tab">${t} ▾</button>` : `<span>${t}</span>`).join('');
+      root.innerHTML = `<div class="pw-title"><span class="ttl fs-name">${o.docName || 'Без назви'} — ${o.app || 'Paint'}</span><span>➖ ▢ ✖</span></div>
+        <div class="fs-tabs">${tabs}</div>
+        <div class="fs-drop" hidden>${o.items.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+        <div class="fs-sheet">${o.sheet || ''}</div>
+        <div class="fs-dlg" hidden>
+          <div class="fs-dt">${o.dlgTitle}<button type="button" class="fs-x" title="Скасувати">✖</button></div>
+          <div class="fs-db"><div class="fs-folders"></div><div class="fs-files"><div class="fs-empty">👈 Обери папку</div></div></div>
+          <div class="fs-bot"><b>Ім’я файлу:</b><input type="text" maxlength="30" ${o.mode === 'pick' ? 'readonly placeholder="клацни на файл"' : 'placeholder="введи ім’я"'}>
+            <button type="button" class="btn btn-sm btn-primary fs-go">${o.btn}</button><button type="button" class="btn btn-sm btn-secondary fs-cancel">Скасувати</button></div>
+        </div>
+        <div class="fs-fb">👆 Почни з вкладки <b>${o.tab}</b></div>`;
+      const q = (s) => root.querySelector(s), fb = q('.fs-fb'), drop = q('.fs-drop'), dlg = q('.fs-dlg'), inp = q('.fs-bot input');
+      let folder = null, file = null, done = false;
+      const say = (t, cls) => { fb.innerHTML = t; fb.className = 'fs-fb ' + (cls || ''); };
+      q('.fs-tab').onclick = () => { if (done) return; SoundFX.click(); drop.hidden = !drop.hidden; if (!drop.hidden) say('👆 Тепер обери потрібну команду'); };
+      drop.querySelectorAll('button').forEach(b => b.onclick = () => {
+        drop.hidden = true;
+        if (!o.ok.includes(b.dataset.k)) { SoundFX.error(); say('❌ ' + (o.wrongItem || 'Це інша команда. Спробуй ще!'), 'bad'); return; }
+        SoundFX.click(); dlg.hidden = false; renderFolders(); say(o.mode === 'pick' ? '📂 Відкрий потрібну папку і клацни на файл' : '📂 Обери папку і введи ім’я файлу');
+      });
+      const close = () => { SoundFX.click(); dlg.hidden = true; say('👆 Почни знову з вкладки <b>' + o.tab + '</b>'); };
+      q('.fs-x').onclick = close; q('.fs-cancel').onclick = close;
+      function renderFolders() {
+        const box = q('.fs-folders'); box.innerHTML = '';
+        Object.keys(o.folders).forEach(f => { const b = document.createElement('button'); b.type = 'button';
+          b.className = 'fs-fold' + (f === folder ? ' on' : ''); b.innerHTML = '📁 ' + f;
+          b.onclick = () => { SoundFX.click(); folder = f; file = null; if (o.mode === 'pick') inp.value = ''; renderFolders(); renderFiles(); };
+          box.appendChild(b); });
+      }
+      function renderFiles() {
+        const box = q('.fs-files'); box.innerHTML = '';
+        const list = o.folders[folder] || [];
+        if (!list.length) box.innerHTML = '<div class="fs-empty">Папка порожня</div>';
+        list.forEach(([n, e]) => { const b = document.createElement('button'); b.type = 'button';
+          b.className = 'fs-file' + (file && file[0] === n ? ' on' : ''); b.innerHTML = `<span>${e}</span>${n}`;
+          if (o.mode === 'pick') b.onclick = () => { SoundFX.click(); file = [n, e]; inp.value = n; renderFiles(); };
+          else b.disabled = true;
+          box.appendChild(b); });
+      }
+      q('.fs-go').onclick = () => {
+        if (done) return;
+        if (!folder) { SoundFX.error(); say('❌ Спершу обери папку зліва', 'bad'); return; }
+        if (o.mode === 'pick') {
+          if (!file) { SoundFX.error(); say('❌ Клацни на файл, щоб його виділити', 'bad'); return; }
+          if (folder !== o.want.folder || !sameText(file[0], o.want.name)) { SoundFX.error(); say(`❌ Це «${file[0]}» з папки «${folder}». Потрібен інший файл!`, 'bad'); return; }
+        } else {
+          const n = inp.value.trim();
+          if (!n) { SoundFX.error(); say('❌ Введи ім’я файлу', 'bad'); inp.focus(); return; }
+          if (folder !== o.want.folder) { SoundFX.error(); say(`❌ Обрано папку «${folder}», а треба «${o.want.folder}»`, 'bad'); return; }
+          if (!sameText(n, o.want.name)) { SoundFX.error(); say(`❌ Ім’я має бути «${o.want.name}»`, 'bad'); return; }
+          file = [o.want.name, '🖼️']; o.folders[folder].push(file); renderFiles();
+        }
+        done = true; dlg.hidden = true; SoundFX.success();
+        if (o.done) o.done(q('.fs-sheet'), file, q('.fs-name'));
+        say('✅ ' + (o.okText || 'Готово!'), 'ok');
+        launchFireworksBurst(false);
+      };
+      return { reset: () => makeFileSim(id, o) };
     }
 
 

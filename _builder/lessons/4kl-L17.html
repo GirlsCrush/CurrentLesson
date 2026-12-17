@@ -1,0 +1,311 @@
+<!--META
+{
+  "title": "Урок 17 • Алгоритми з розгалуженням (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 17: Повне розгалуження",
+  "emojis": ["🔀", "🐱", "🎵", "📖", "🦅", "🍖", "💧", "🚦", "⭐", "🦔"],
+  "topic": "nush4-urok17-povne-rozghaluzhennia",
+  "out": "4-klas/urok-17/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; justify-items: center; }
+        .slide[data-slide="7"] .tile.choice-q { padding: 6px 12px; gap: 4px; }
+        .grif { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: stretch; }
+        .grif-stage { background: linear-gradient(#bae6fd, #f0f9ff); border: 3px solid #cbd5e1; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 250px; position: relative; }
+        .grif-bird { font-size: 5rem; transition: transform .3s; }
+        .grif-arrow { font-size: 2.4rem; font-weight: 900; color: #0f172a; min-height: 50px; }
+        .grif-hud { font-weight: 900; font-size: 1.1rem; }
+        .grif-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grif-acts .btn { font-size: 1.15rem; min-height: 64px; }
+        .tl { display: flex; flex-direction: column; gap: 8px; align-items: center; background: #1e293b; border-radius: 22px; padding: 12px 16px; }
+        .tl button { width: 62px; height: 62px; border-radius: 50%; border: 4px solid #0f172a; cursor: pointer; opacity: .35; }
+        .tl button.on { opacity: 1; box-shadow: 0 0 18px currentColor; }
+        .light-sim { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 16px; align-items: center; }
+        .stage { background: linear-gradient(#e0f2fe, #fff); border: 3px solid #cbd5e1; border-radius: 16px; min-height: 200px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+        .stage .cat { font-size: 4.2rem; }
+        .stage .bubble { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #475569; border-radius: 16px; padding: 6px 14px; font-weight: 900; font-size: 1.1rem; white-space: nowrap; }
+        .stage .bubble:empty { display: none; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🔀 Урок 17 • Алгоритми з розгалуженням</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">🐱 ➡️ 🎵 / 📖</div>
+              <h1 class="hero-title">Повне розгалуження</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                «Іде праворуч — пісню заводить, наліво — казку говорить». Учений кіт завжди щось робить: <b>якщо</b> … <b>то</b> … <b>інакше</b> …!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">🔀 Повне і неповне</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🐱 «якщо … то … інакше»</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">✅ Правильні висновки</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>➡️</span><span>Що таке логічне слідування?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🔀</span><span>Що таке неповне розгалуження?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🐱</span><span>Яка команда Скретчу для «якщо … то»?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Вчений кіт -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🐱 Учений кіт</span>
+            <h2 class="slide-title">Праворуч чи ліворуч?</h2>
+            <p class="slide-subtitle">«Якщо кіт іде праворуч, то спів заводить. Якщо кіт іде ліворуч, то казку повідає». Це два неповні розгалуження.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+            <div class="tile choice-q" data-opts="Так|Ні" data-correct="1" data-explain="Кіт іде або праворуч, або ліворуч — одночасно не можна."><div class="em">↔️</div><span class="ttl">Чи можуть «іде праворуч» та «іде ліворуч» бути істинними одночасно?</span></div>
+            <div class="tile choice-q" data-step="1" data-opts="Іде ліворуч|Стоїть на місці|Іде праворуч" data-correct="0" data-explain="«Іде ліворуч» — заперечення до «іде праворуч»."><div class="em">🚫➡️</div><span class="ttl">Кіт НЕ йде праворуч. Отже, він…</span></div>
+          </div>
+          <div class="def-box" data-step="2">💡 Тож можна сказати коротше: «<b>Якщо</b> йдеш праворуч, <b>то</b> заводь спів, <b>інакше</b> повідай казку».</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Повне розгалуження -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔀 Повне розгалуження</span>
+            <h2 class="slide-title">Якщо … то … інакше …</h2>
+            <p class="slide-subtitle">Якщо при істинній умові виконуються одні команди, а при хибній — інші, розгалуження <b>повне</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="two">
+            <div class="fc">
+              <div class="term">Початок</div><div class="arr"></div>
+              <div class="dia">Іде праворуч?</div>
+              <div class="branch"><div><span class="lab">Так ✅</span><div class="arr"></div><div class="box">Заводь спів 🎵</div></div><div><span class="lab">Ні ❌</span><div class="arr"></div><div class="box">Повідай казку 📖</div></div></div>
+              <div class="arr"></div><div class="term">Кінець</div>
+            </div>
+            <div data-step="1" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+              <div style="font-weight:900;">У Скретчі — <b>«якщо … то … інакше»</b> (група Керування):</div>
+              <div class="scb-c"><span class="scb ctl">якщо <span class="cond">іде праворуч</span> то</span><div class="inner"><span class="scb sound">🎵 зіграти пісню</span></div><span class="scb ctl">інакше</span><div class="inner"><span class="scb look">говорити <span class="in">Жила-була…</span></span></div><span class="scb ctl"></span></div>
+              <div class="def-box" data-step="2" style="font-size:.95rem;">🎵 Для пісні додай розширення <b>Музика</b> — кнопка «Додати розширення» в лівому нижньому куті.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Повне чи неповне -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🗂️ Розрізняємо</span>
+            <h2 class="slide-title">Повне чи неповне?</h2>
+            <p class="slide-subtitle">Розклади алгоритми: де є «інакше», а де — немає.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="fullSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Котигорошко і гриф -->
+      <section class="slide" data-slide="5" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🦅 Котигорошко</span>
+            <h2 class="slide-title">Нагодуй грифа!</h2>
+            <p class="slide-subtitle">«Гриф як поверне голову направо — Котигорошко вкине йому м’яса, а як наліво — дасть води». Виконай алгоритм 6 разів поспіль без помилки!</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grif">
+            <div class="grif-stage">
+              <div class="grif-hud" id="gHud">Натисни «▶ Летимо!»</div>
+              <div class="grif-arrow" id="gArrow"></div>
+              <div class="grif-bird" id="gBird">🦅</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;justify-content:center;">
+              <div class="scb-c"><span class="scb ctl">якщо <span class="cond">голова направо</span> то</span><div class="inner"><span class="scb look">дати м’яса 🍖</span></div><span class="scb ctl">інакше</span><div class="inner"><span class="scb look">дати води 💧</span></div><span class="scb ctl"></span></div>
+              <button class="btn btn-success" onclick="gStart()">▶ Летимо!</button>
+              <div class="grif-acts"><button class="btn btn-primary" onclick="gAct('meat')">🍖 М’ясо</button><button class="btn btn-primary" onclick="gAct('water')">💧 Вода</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Істинні висновки -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Мистецтво міркувати</span>
+            <h2 class="slide-title">Чи правильний висновок?</h2>
+            <p class="slide-subtitle">Не кожне «якщо … то …» істинне. Визнач, чи істинне кожне логічне слідування.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="logicQuiz17"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Задача про їжачка -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🦔 Логічна задача</span>
+            <h2 class="slide-title">Їжачок і білочка</h2>
+            <p class="slide-subtitle">Їжачок зібрав <b>x</b> маслюків і <b>y</b> лисичок. Білочка: «Дай мені 5 грибів, якщо зібрав більше ніж 7». Скільки грибів залишилося в їжачка?</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="two">
+            <div class="fc">
+              <div class="box">Грибів = x + y</div><div class="arr"></div>
+              <div class="dia">Грибів &gt; 7?</div>
+              <div class="branch"><div><span class="lab">Так ✅</span><div class="arr"></div><div class="box">Грибів = Грибів − 5</div></div><div><span class="lab">Ні ❌</span><div class="arr" style="height:44px"></div></div></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;width:100%;">
+              <div class="tile choice-q" data-step="1" data-opts="0|5|10" data-correct="1" data-explain="2 + 3 = 5, це не більше 7 — залишилось 5."><span class="ttl">1) x = 2, y = 3</span></div>
+              <div class="tile choice-q" data-step="2" data-opts="9|4|5" data-correct="1" data-explain="5 + 4 = 9 > 7; 9 − 5 = 4."><span class="ttl">2) x = 5, y = 4</span></div>
+              <div class="tile choice-q" data-step="3" data-opts="Повне|Неповне" data-correct="1" data-explain="При хибній умові — нічого."><span class="ttl">Яке тут розгалуження?</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Світлофор -->
+      <section class="slide" data-slide="8" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🚦 Рудий кіт і світлофор</span>
+            <h2 class="slide-title">Програма з повним розгалуженням</h2>
+            <p class="slide-subtitle">Вмикай різні кольори світлофора й дивись, що каже кіт. Перевір усі три кольори.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="light-sim">
+            <div class="tl" id="tl">
+              <button style="background:#ef4444;color:#ef4444" data-c="red" title="Червоний"></button>
+              <button style="background:#facc15;color:#facc15" data-c="yellow" title="Жовтий"></button>
+              <button style="background:#22c55e;color:#22c55e" data-c="green" title="Зелений"></button>
+            </div>
+            <div class="scb-c"><span class="scb ctl">якщо <span class="cond">світло = зелене</span> то</span><div class="inner"><span class="scb look">говорити <span class="in">Іди! 🚶</span></span></div><span class="scb ctl">інакше</span><div class="inner"><span class="scb look">говорити <span class="in">Стій! ✋</span></span></div><span class="scb ctl"></span></div>
+            <div class="stage"><div class="bubble" id="tlSay"></div><div class="cat">🐱</div></div>
+          </div>
+          <div class="tile choice-q" data-step="1" data-opts="Іди!|Стій!|Нічого" data-correct="1" data-explain="Жовте — не зелене, тому виконується «інакше»: «Стій!»"><span class="ttl">Що скаже кіт, коли горить жовте світло?</span></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Якщо … інакше!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.6;">
+                Учитель показує картку-колір:<br>
+                <b>Якщо</b> зелена 🟢 — <b>то</b> крокуємо на місці,<br>
+                <b>інакше</b> — завмираємо, як статуї! 🗿<br>
+                <b>Якщо</b> учитель плеснув раз 👏 — <b>то</b> присідаємо, <b>інакше</b> — тягнемося вгору 🙆<br>
+                👀 Очі заплющити, розплющити, покліпати, подивитися навколо.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🔀</div><div class="ttl">Повне розгалуження — коли…</div><div class="choice-q choice-inline" data-opts="Є дії і для істинної, і для хибної умови|Дії лише для істинної умови|Немає умови" data-correct="0" data-explain="Є дії і для «так», і для «ні»"></div></div>
+            <div class="tile" data-step="1"><div class="em">🐱</div><div class="ttl">Команда Скретчу для повного розгалуження</div><div class="choice-q choice-inline" data-opts="якщо … то … інакше|якщо … то|повторити 10" data-correct="0" data-explain="«якщо … то … інакше» з групи Керування"></div></div>
+            <div class="tile" data-step="2"><div class="em">🐟</div><div class="ttl">«Якщо істота живе у воді, то це риба». Це…</div><div class="choice-q choice-inline" data-opts="Істинне|Хибне" data-correct="1" data-explain="У воді живуть і жаби, і раки, і кити."></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🎤 Гра «Мікрофон»: закінчи речення</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '💡 Я тепер знаю, чим повне розгалуження відрізняється від неповного!')">💡 Я тепер знаю…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🛠️ Я тепер умію складати «якщо … то … інакше»!')">🛠️ Я тепер умію…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Ще треба повторити')">🤔 Треба повторити</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 74–75 (§ 17, с. 72–75). Скретч: <a href="https://scratch.mit.edu/projects/editor/?tutorial=getStarted" target="_blank" rel="noopener">відкрити редактор</a>. 1) Учений кіт (розширення «Музика», «якщо … то … інакше») — зразок «Край лукомор’я.sb3». 2) Рудий кіт навчає переходу на світлофорі (повне розгалуження) — зразок «Світлофор.sb3». Вправа LearningApps «Умови та дії»: <a href="http://learningapps.org/view1670378" target="_blank" rel="noopener">відкрити</a>.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 17 =====
+    makeSorter('fullSorter', [
+      { t: '☂️ Якщо дощ — візьми парасольку', b: 'n' }, { t: '🧣 Якщо холодно — вдягни шапку', b: 'n' }, { t: '✅ Якщо розв’язав — постав ✓', b: 'n' },
+      { t: '🚦 Якщо зелене — йди, інакше — стій', b: 'p' }, { t: '🔢 Якщо парне — «парне», інакше — «непарне»', b: 'p' }, { t: '🦅 Якщо праворуч — м’ясо, інакше — вода', b: 'p' }
+    ], [
+      { id: 'n', label: '➡️ Неповне (лише «то»)', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'p', label: '🔀 Повне («то» і «інакше»)', bg: '#fdf2f8', border: '#f472b6', color: '#9d174d' }
+    ]);
+
+    makeQuiz('logicQuiz17', [
+      { emoji: '🐟', q: '«Якщо ця істота — риба, то вона живе у воді»', options: ['✅ Істинне', '❌ Хибне'], correct: 0, explain: 'Усі риби живуть у воді.' },
+      { emoji: '🐸', q: '«Якщо істота живе у воді, то ця істота — риба»', options: ['✅ Істинне', '❌ Хибне'], correct: 1, explain: 'У воді живуть не тільки риби.' },
+      { emoji: '⬛', q: '«Якщо у прямокутника всі сторони рівні, то це квадрат»', options: ['✅ Істинне', '❌ Хибне'], correct: 0, explain: 'Так, це квадрат.' },
+      { emoji: '😊', q: '«Якщо в хлопчика гарний настрій, то він сміється»', options: ['✅ Істинне', '❌ Хибне'], correct: 1, explain: 'Ми не завжди сміємося, коли маємо гарний настрій.' }
+    ], { big: true, label: 'Висновок' });
+
+    // ---- Котигорошко і гриф ----
+    let gTurn = null, gStreak = 0, gDone = false, gRun = false;
+    function gNext() {
+      gTurn = Math.random() < .5 ? 'right' : 'left';
+      $id('gBird').style.transform = gTurn === 'right' ? 'scaleX(-1)' : 'scaleX(1)';
+      $id('gArrow').textContent = gTurn === 'right' ? 'Голова направо ➡️' : '⬅️ Голова наліво';
+    }
+    function gStart() { if (gDone) return; SoundFX.click(); gRun = true; gStreak = 0; $id('gHud').textContent = 'Поспіль правильно: 0 з 6'; gNext(); }
+    function gAct(a) {
+      if (!gRun || gDone) { SoundFX.error(); return; }
+      const ok = (gTurn === 'right' && a === 'meat') || (gTurn === 'left' && a === 'water');
+      if (!ok) { SoundFX.error(); gStreak = 0; $id('gHud').textContent = '❌ Не так! Направо — м’ясо, наліво — вода. Знову: 0 з 6'; gNext(); return; }
+      gStreak++; SoundFX.pop();
+      if (gStreak >= 6) { gDone = true; $id('gHud').textContent = '✅ Чудово! Гриф доніс Котигорошка!'; $id('gArrow').textContent = '🏰'; SoundFX.success(); launchFireworksBurst(false); return; }
+      $id('gHud').textContent = `Поспіль правильно: ${gStreak} з 6`; gNext();
+    }
+
+    // ---- Світлофор ----
+    (() => {
+      const seen = new Set();
+      document.querySelectorAll('#tl button').forEach(b => b.onclick = () => {
+        SoundFX.click();
+        document.querySelectorAll('#tl button').forEach(x => x.classList.toggle('on', x === b));
+        $id('tlSay').textContent = b.dataset.c === 'green' ? 'Іди! 🚶' : 'Стій! ✋';
+        seen.add(b.dataset.c);
+        if (seen.size === 3 && !b.closest('section').dataset.fw) { b.closest('section').dataset.fw = 1; SoundFX.success(); launchFireworksBurst(false); }
+      });
+    })();

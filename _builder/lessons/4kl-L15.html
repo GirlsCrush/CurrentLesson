@@ -1,0 +1,265 @@
+<!--META
+{
+  "title": "Урок 15 • Логічні висловлювання (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 15: Логічні висловлювання",
+  "emojis": ["✅", "❌", "🤔", "💬", "🧠", "🌧️", "☂️", "🐱", "⭐", "🔢"],
+  "topic": "nush4-urok15-lohichni-vyslovliuvannia",
+  "out": "4-klas/urok-15/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        .rain-pic { font-size: 4rem; text-align: center; background: linear-gradient(#cbd5e1, #e2e8f0); border-radius: 18px; padding: 10px; line-height: 1.2; }
+        .not-lab { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+        .stage { background: #fff; border: 3px solid #cbd5e1; border-radius: 16px; height: 200px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+        .stage .cat { font-size: 4.2rem; }
+        .stage .bubble { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #475569; border-radius: 16px; padding: 6px 14px; font-weight: 900; font-size: 1.1rem; white-space: nowrap; }
+        .switch { display: flex; gap: 8px; align-items: center; font-weight: 900; }
+        .val { display: inline-block; min-width: 86px; text-align: center; padding: 4px 10px; border-radius: 999px; font-weight: 900; }
+        .val.t { background: #d1fae5; color: #047857; } .val.f { background: #fee2e2; color: #b91c1c; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🧠 Урок 15 • Логічні висловлювання</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">💬 ✅ ❌ 🚫</div>
+              <h1 class="hero-title">Логічні висловлювання</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                Логіка допомагає складати алгоритми й програми. Пригадаймо, що таке висловлювання, і дізнаймося про <b>заперечення</b>!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">💬 Висловлювання</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">✅ Істинні й ❌ хибні</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🚫 Заперечення «не»</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>📜</span><span>Що таке алгоритм?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🤖</span><span>Хто такий виконавець?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🐱</span><span>Як запустити програму в Скретчі?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Що таке висловлювання -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💬 Висловлювання</span>
+            <h2 class="slide-title">Висловлювання чи ні?</h2>
+            <p class="slide-subtitle"><b>Висловлювання</b> — речення, про яке можна сказати: правда це чи ні. Розклади речення.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="stmtSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Істинні та хибні -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">✅ ❌ Істинне чи хибне</span>
+            <h2 class="slide-title">Правда чи ні?</h2>
+            <p class="slide-subtitle">Висловлювання бувають <b>істинними</b> (правдивими) і <b>хибними</b> (неправдивими). Розклади висловлювання.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="tfSorter"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Залежить від обставин -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤔 Залежить від обставин</span>
+            <h2 class="slide-title">Буває і так, і так</h2>
+            <p class="slide-subtitle">Деякі висловлювання істинні за одних обставин і хибні — за інших.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+            <div class="tile choice-q" data-opts="Завжди істинне|Завжди хибне|Залежить від дня" data-correct="2" data-explain="У середу — істинне, в інші дні — хибне."><div class="em">📅</div><span class="ttl">«Сьогодні середа»</span></div>
+            <div class="tile choice-q" data-step="1" data-opts="Ні, так не буває|Так, наприклад «Мене звати Юрко»" data-correct="1" data-explain="Юрко каже правду, а Тетяна, повторивши ці слова, — неправду."><div class="em">👦👧</div><span class="ttl">Юрко сказав істинне висловлювання. Тетяна повторила — і воно стало хибним. Чи може таке бути?</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Заперечення -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🚫 Заперечення</span>
+            <h2 class="slide-title">Частка «не»</h2>
+            <p class="slide-subtitle"><b>Заперечення</b> повністю заперечує вихідне висловлювання. Якщо висловлювання істинне — заперечення хибне, і навпаки.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="def-box" style="font-size:1.05rem;">✅ «У квадрата всі сторони рівні» → ❌ «У квадрата <b>не</b> всі сторони рівні»</div>
+          <div class="grid g3" data-step="1">
+            <div class="tile choice-q" data-opts="Число 3 — не парне|Число 4 — парне|Число 3 — велике" data-correct="0" data-explain="Додаємо «не» — заперечення."><span class="ttl">Заперечення до «Число 3 — парне»</span></div>
+            <div class="tile choice-q" data-opts="7 менше за 5|7 не більше за 5|5 більше за 7" data-correct="1" data-explain="«7 не більше за 5» — хибне, бо вихідне істинне."><span class="ttl">Заперечення до «7 більше за 5»</span></div>
+            <div class="tile choice-q" data-opts="Ліза не читає книжку|Ліза читає журнал|Не Ліза пише" data-correct="0" data-explain="«Ліза не читає книжку»"><span class="ttl">Заперечення до «Ліза читає книжку»</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Малюнок — дощ -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🌧️ Висловлювання за малюнком</span>
+            <h2 class="slide-title">Що правда на малюнку?</h2>
+            <p class="slide-subtitle">Роздивись малюнок і визнач, чи істинне кожне висловлювання.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div style="display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center;">
+            <div class="rain-pic">🌧️☁️<br>👧☂️👦<br>🐕</div>
+            <div id="rainQuiz"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: «не» у Скретчі -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🐱 Скретч</span>
+            <h2 class="slide-title">Цеглинка «не» з групи Оператори</h2>
+            <p class="slide-subtitle">Перемикай «Пробіл натиснуто?» і дивись, як змінюється значення умови та її заперечення.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="not-lab">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="switch">Клавішу пробіл натиснуто?
+                <button class="btn btn-sm btn-secondary" id="spBtn" onclick="toggleSpace()">⌨️ Натиснути пробіл</button></div>
+              <div><span class="scb sense">клавішу <span class="in">пробіл</span> натиснуто?</span> → <span class="val f" id="v1">хибне</span></div>
+              <div><span class="scb op">не <span class="scb sense" style="box-shadow:none;">клавішу <span class="in">пробіл</span> натиснуто?</span></span> → <span class="val t" id="v2">істинне</span></div>
+              <div class="tile choice-q" data-step="1" data-opts="Пробіл натиснуто|Пробіл НЕ натиснуто" data-correct="1" data-explain="«не» робить умову істинною, коли пробіл НЕ натиснуто."><span class="ttl">Коли умова з «не» істинна?</span></div>
+            </div>
+            <div class="stage"><div class="bubble" id="catSay">Пробіл не натиснуто!</div><div class="cat">🐱</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Цікавинка і задача -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">💡 Скарбничка цікавого</span>
+            <h2 class="slide-title">Чи може комп’ютер мислити?</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g3">
+            <div class="tile" style="background:#fef3c7;border-color:#fcd34d;"><div class="em">⚙️</div><div class="ttl">У <b>1914</b> році харківський учений <b>Олександр Щукарьов</b> побудував «Машину механічного мислення». Вона робила прості логічні висновки!</div></div>
+            <div class="tile" data-step="1"><div class="em">🔢</div><div class="ttl">Установи закономірність: 11, 22, 33, 44, …</div><div class="choice-q choice-inline" data-opts="45|55|66" data-correct="1" data-explain="Щоразу +11: 44 + 11 = 55"></div></div>
+            <div class="tile" data-step="2"><div class="em">🧩</div><div class="ttl">Висловлювання істинне. Яким буде його заперечення?</div><div class="choice-q choice-inline" data-opts="Теж істинним|Хибним|Невідомо" data-correct="1" data-explain="Висловлювання і заперечення не можуть бути одночасно істинними."></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Правда — встаємо, неправда — сідаємо!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.6;">
+                Учитель читає висловлювання: <b>істинне</b> — піднімайте руки вгору 🙌, <b>хибне</b> — присідайте 🧎<br>
+                «Сніг білий» • «Риби вміють літати» • «2 + 2 = 4»<br>
+                «Взимку жарко» • «У тижні 7 днів» • «Кіт гавкає»<br>
+                👀 Для очей: міцно заплющити очі, розплющити, покліпати, подивитися навколо.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">💬</div><div class="ttl">Яке речення є висловлюванням?</div><div class="choice-q choice-inline" data-opts="Котра година?|Зима — пора року|Відчини вікно!" data-correct="1" data-explain="«Зима — пора року» — можна сказати, правда це чи ні."></div></div>
+            <div class="tile" data-step="1"><div class="em">🚫</div><div class="ttl">Як утворити заперечення?</div><div class="choice-q choice-inline" data-opts="Додати частку «не»|Поставити знак питання|Написати великими літерами" data-correct="0" data-explain="Частка «не»"></div></div>
+            <div class="tile" data-step="2"><div class="em">🐱</div><div class="ttl">Де в Скретчі цеглинка «не»?</div><div class="choice-q choice-inline" data-opts="Оператори|Рух|Звук" data-correct="0" data-explain="Група «Оператори»"></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🎤 Гра «Мікрофон»: закінчи речення</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '💡 Я тепер знаю, що таке заперечення!')">💡 Я тепер знаю…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🛠️ Я тепер умію відрізняти істинне від хибного!')">🛠️ Я тепер умію…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Ще треба повторити')">🤔 Треба повторити</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 66 (§ 15, с. 64–67). Скретч: <a href="https://scratch.mit.edu/projects/editor/?tutorial=getStarted" target="_blank" rel="noopener">відкрити редактор</a>. Завдання: програма, у якій спрайт каже «Пробіл не натиснуто!», доки не натиснуто пробіл (цеглинки «не» з Операторів і «клавішу … натиснуто?» з Датчиків). Задача з презентації про їжачка (x маслюків, y лисичок) — на наступний урок.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 15 =====
+    makeSorter('stmtSorter', [
+      { t: '🏙️ Столиця нашої країни — Київ.', b: 'y' }, { t: '➕ До 8 додати 5 буде 12.', b: 'y' }, { t: '❄️ Сніг білий.', b: 'y' },
+      { t: '✈️ Чи любите ви подорожувати?', b: 'n' }, { t: '🏰 Відвідайте Львів!', b: 'n' }, { t: '⏰ Котра година?', b: 'n' }
+    ], [
+      { id: 'y', label: '💬 Висловлювання', bg: '#eff6ff', border: '#60a5fa', color: '#1d4ed8' },
+      { id: 'n', label: '🙅 Не висловлювання', bg: '#f8fafc', border: '#94a3b8', color: '#334155' }
+    ]);
+
+    makeSorter('tfSorter', [
+      { t: '🏙️ Столиця України — Київ', b: 't' }, { t: '🏔️ Найвища гора України — Говерла', b: 't' }, { t: '5 + 3 = 9 − 1', b: 't' },
+      { t: '8 + 5 = 12', b: 'f' }, { t: '7 > 5 + 2', b: 'f' }, { t: '🎄 У слові «ялинка» два склади', b: 'f' }, { t: '14 + 7 < 25 − 8', b: 'f' }
+    ], [
+      { id: 't', label: '✅ Істинні', bg: '#ecfdf5', border: '#34d399', color: '#047857' },
+      { id: 'f', label: '❌ Хибні', bg: '#fff1f2', border: '#fb7185', color: '#be123c' }
+    ]);
+
+    makeQuiz('rainQuiz', [
+      { emoji: '🌧️', q: '«На вулиці йде дощ»', options: ['✅ Істинне', '❌ Хибне'], correct: 0, explain: 'На малюнку дощ.' },
+      { emoji: '☀️', q: '«На вулиці сяє сонечко»', options: ['✅ Істинне', '❌ Хибне'], correct: 1, explain: 'Сонечка не видно — хмари й дощ.' },
+      { emoji: '☂️', q: '«У дітей є парасолька»', options: ['✅ Істинне', '❌ Хибне'], correct: 0, explain: 'Парасолька є.' },
+      { emoji: '🚫', q: '«На вулиці не йде дощ» — це заперечення до…', options: ['«На вулиці йде дощ»', '«У дітей є парасолька»', '«Під дощем біжить песик»'], correct: 0, explain: 'Додали «не» до «На вулиці йде дощ».' }
+    ], { big: true, label: 'Висловлювання' });
+
+    let spaceOn = false;
+    function toggleSpace() {
+      spaceOn = !spaceOn; SoundFX.click();
+      $id('spBtn').textContent = spaceOn ? '🖐️ Відпустити пробіл' : '⌨️ Натиснути пробіл';
+      $id('v1').className = 'val ' + (spaceOn ? 't' : 'f'); $id('v1').textContent = spaceOn ? 'істинне' : 'хибне';
+      $id('v2').className = 'val ' + (spaceOn ? 'f' : 't'); $id('v2').textContent = spaceOn ? 'хибне' : 'істинне';
+      $id('catSay').textContent = spaceOn ? '…' : 'Пробіл не натиснуто!';
+    }

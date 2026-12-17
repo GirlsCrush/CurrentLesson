@@ -539,3 +539,205 @@
       SoundFX.click();
       const b = t.querySelector('.mc-bar .btn'); if (b) b.textContent = on ? '✕ Exit full screen' : '⛶ Full screen';
     }
+
+    // --- Міні-Paint (2 клас): makePaint(id, {tools, sizes, shapeMode, undo, save, w, h, onAct}) ---
+    // tools: pen brush eraser fill line rect oval tri — інструменти; sizes — кнопки товщини; shapeMode — «Контур / Заливка»;
+    // undo — кнопка «↶ Скасувати»; save — поле «Ім’я файлу» + «💾 Зберегти»; onAct(подія, дані) — для автоперевірки завдань.
+    // Shift під час малювання: пряма горизонтальна/вертикальна лінія, квадрат, коло. Слайд із canvas — без міні-квесту.
+    function makePaint(id, opts = {}) {
+      const root = $id(id);
+      const TOOLS = { pen: ['✏️', 'Олівець'], brush: ['🖌️', 'Пензель'], eraser: ['🧽', 'Гумка'], fill: ['🪣', 'Заливка'],
+        line: ['╱', 'Лінія'], rect: ['▭', 'Прямокутник'], oval: ['◯', 'Овал'], tri: ['△', 'Трикутник'] };
+      const COLS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#92400e', '#ffffff'];
+      const tools = opts.tools || ['pen', 'brush', 'fill', 'eraser'];
+      const W = opts.w || 900, H = opts.h || 300;
+      let tool = tools[0], color = COLS[0], size = 4, mode = 'stroke', down = false, start = null, snap = null, shift = false;
+      const hist = [];
+      root.classList.add('pw', 'mp');
+      root.innerHTML = `<div class="pw-title"><span class="qa">💾 ↶</span><span class="ttl mp-name">Без назви — Paint</span><span>➖ ▢ ✖</span></div>
+        <div class="pw-ribbon">
+          <div class="pw-group"><div class="row mp-tools"></div><div class="cap">Інструменти</div></div>
+          ${opts.sizes ? '<div class="pw-group"><div class="row mp-sizes"></div><div class="cap">Товщина</div></div>' : ''}
+          ${opts.shapeMode ? '<div class="pw-group"><div class="row mp-mode"></div><div class="cap">Фігура</div></div>' : ''}
+          <div class="pw-group"><div class="row mp-cols"></div><div class="cap">Колір</div></div>
+          <div class="pw-group" style="border:0;justify-content:center;"><div class="row mp-acts"></div></div>
+        </div>
+        <div class="pw-work"><canvas width="${W}" height="${H}"></canvas></div>
+        ${opts.save ? `<div class="mp-save"><b>💾 Ім’я файлу:</b><input type="text" maxlength="30" placeholder="Мій малюнок" data-lang="uk">
+          <span class="mp-ext">.png</span><button class="btn btn-sm btn-primary">💾 Зберегти</button><span class="mp-fb"></span></div>` : ''}`;
+      const cv = root.querySelector('canvas'), x = cv.getContext('2d');
+      const act = (ev, d) => { if (opts.onAct) opts.onAct(ev, d || {}); };
+      const group = (sel, items, mk) => { const box = root.querySelector(sel); items.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; mk(b, it, i);
+        b.addEventListener('click', () => { SoundFX.click(); box.querySelectorAll('button').forEach(o => o.classList.remove('on')); b.classList.add('on'); });
+        box.appendChild(b); }); };
+      group('.mp-tools', tools, (b, k, i) => { b.className = 'pw-tool' + (i ? '' : ' on'); b.textContent = TOOLS[k][0]; b.title = TOOLS[k][1];
+        b.onclick = () => { tool = k; act('tool', { tool: k }); }; });
+      if (opts.sizes) group('.mp-sizes', [2, 4, 8, 14], (b, s, i) => { b.className = 'pw-tool mp-size' + (i === 1 ? ' on' : '');
+        b.innerHTML = `<i style="height:${Math.max(2, s / 1.5)}px"></i>`; b.title = 'Товщина ' + (i + 1); b.onclick = () => { size = s; act('size', { size: s, n: i + 1 }); }; });
+      if (opts.shapeMode) group('.mp-mode', [['stroke', '▢', 'Лише контур'], ['fill', '■', 'Контур і заливка']], (b, m, i) => {
+        b.className = 'pw-tool' + (i ? '' : ' on'); b.textContent = m[1]; b.title = m[2]; b.onclick = () => { mode = m[0]; act('mode', { mode: m[0] }); }; });
+      group('.mp-cols', COLS, (b, c, i) => { b.className = 'pw-col' + (i ? '' : ' on'); b.style.background = c; b.title = 'Колір';
+        b.onclick = () => { color = c; act('color', { color: c }); }; });
+      const acts = root.querySelector('.mp-acts');
+      const abtn = (t, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = t; b.onclick = fn; acts.appendChild(b); };
+      if (opts.undo) abtn('↶ Скасувати', 'btn-accent', () => { if (!hist.length) return; x.putImageData(hist.pop(), 0, 0); SoundFX.click(); act('undo'); });
+      abtn('🗑 Очистити', 'btn-secondary', () => { push(); clear(); SoundFX.click(); act('clear'); });
+      function clear() { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); }
+      function push() { hist.push(x.getImageData(0, 0, W, H)); if (hist.length > 30) hist.shift(); }
+      clear();
+      if (opts.save) {
+        const inp = root.querySelector('.mp-save input'), fb = root.querySelector('.mp-fb');
+        root.querySelector('.mp-save .btn').onclick = () => {
+          const n = inp.value.trim();
+          if (!n) { SoundFX.error(); fb.className = 'mp-fb bad'; fb.textContent = '✍️ Спершу введи ім’я файлу!'; inp.focus(); return; }
+          if (/[\\/:*?"<>|]/.test(n)) { SoundFX.error(); fb.className = 'mp-fb bad'; fb.textContent = 'У імені не можна писати \\ / : * ? " < > |'; return; }
+          const a = document.createElement('a'); a.download = n + '.png'; a.href = cv.toDataURL('image/png'); a.click();
+          root.querySelector('.mp-name').textContent = n + '.png — Paint';
+          SoundFX.success(); fb.className = 'mp-fb ok'; fb.textContent = `✅ Збережено: ${n}.png`; act('save', { name: n });
+        };
+      }
+      function fillAt(px, py) {
+        const img = x.getImageData(0, 0, W, H), d = img.data, i0 = (py * W + px) * 4, t = [d[i0], d[i0 + 1], d[i0 + 2]];
+        const f = [1, 3, 5].map(k => parseInt(color.slice(k, k + 2), 16));
+        if (Math.abs(t[0] - f[0]) + Math.abs(t[1] - f[1]) + Math.abs(t[2] - f[2]) < 10) return false;
+        const same = (i) => Math.abs(d[i] - t[0]) + Math.abs(d[i + 1] - t[1]) + Math.abs(d[i + 2] - t[2]) < 60;
+        const st = [[px, py]];
+        while (st.length) {
+          let [cx, cy] = st.pop();
+          while (cx >= 0 && same((cy * W + cx) * 4)) cx--;
+          cx++; let up = false, dn = false;
+          while (cx < W && same((cy * W + cx) * 4)) {
+            const i = (cy * W + cx) * 4; d[i] = f[0]; d[i + 1] = f[1]; d[i + 2] = f[2]; d[i + 3] = 255;
+            if (cy > 0) { const s = same(((cy - 1) * W + cx) * 4); if (s && !up) { st.push([cx, cy - 1]); up = true; } else if (!s) up = false; }
+            if (cy < H - 1) { const s = same(((cy + 1) * W + cx) * 4); if (s && !dn) { st.push([cx, cy + 1]); dn = true; } else if (!s) dn = false; }
+            cx++;
+          }
+        }
+        x.putImageData(img, 0, 0); return true;
+      }
+      const pos = (e) => { const r = cv.getBoundingClientRect(); return [Math.round((e.clientX - r.left) * W / r.width), Math.round((e.clientY - r.top) * H / r.height)]; };
+      const SHAPES = ['line', 'rect', 'oval', 'tri'];
+      function shape(ex, ey) {
+        let [sx, sy] = start, dx = ex - sx, dy = ey - sy;
+        if (shift) {
+          if (tool === 'line') { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; }
+          else { const m = Math.max(Math.abs(dx), Math.abs(dy)); dx = Math.sign(dx || 1) * m; dy = Math.sign(dy || 1) * m; }
+        }
+        x.beginPath(); x.lineWidth = size; x.strokeStyle = color; x.fillStyle = color; x.lineCap = x.lineJoin = 'round';
+        if (tool === 'line') { x.moveTo(sx, sy); x.lineTo(sx + dx, sy + dy); x.stroke(); return { dx, dy }; }
+        if (tool === 'rect') x.rect(sx, sy, dx, dy);
+        else if (tool === 'oval') x.ellipse(sx + dx / 2, sy + dy / 2, Math.abs(dx) / 2, Math.abs(dy) / 2, 0, 0, Math.PI * 2);
+        else { x.moveTo(sx + dx / 2, sy); x.lineTo(sx + dx, sy + dy); x.lineTo(sx, sy + dy); x.closePath(); }
+        if (mode === 'fill') { x.globalAlpha = .35; x.fill(); x.globalAlpha = 1; }
+        x.stroke(); return { dx, dy };
+      }
+      cv.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); shift = e.shiftKey; const [px, py] = pos(e);
+        if (tool === 'fill') { push(); if (fillAt(px, py)) { SoundFX.pop(); act('fill', { color }); } else hist.pop(); return; }
+        push(); down = true; start = [px, py];
+        try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+        if (SHAPES.includes(tool)) { snap = x.getImageData(0, 0, W, H); return; }
+        x.beginPath(); x.moveTo(px, py);
+      });
+      cv.addEventListener('pointermove', (e) => {
+        if (!down) return; shift = e.shiftKey; const [px, py] = pos(e);
+        if (SHAPES.includes(tool)) { x.putImageData(snap, 0, 0); shape(px, py); return; }
+        x.lineCap = x.lineJoin = 'round';
+        x.strokeStyle = tool === 'eraser' ? '#ffffff' : color;
+        x.lineWidth = tool === 'pen' ? Math.max(2, size) : tool === 'brush' ? size * 3 + 6 : size * 4 + 12;
+        x.lineTo(px, py); x.stroke();
+      });
+      const up = (e) => {
+        if (!down) return; down = false;
+        const [px, py] = pos(e);
+        if (SHAPES.includes(tool)) { x.putImageData(snap, 0, 0); const r = shape(px, py); snap = null;
+          if (Math.abs(r.dx) + Math.abs(r.dy) > 6) act('shape', { tool, color, size, mode, shift, straight: !r.dx || !r.dy, square: Math.abs(r.dx) === Math.abs(r.dy) });
+          else hist.pop();
+          return; }
+        act('draw', { tool, color, size, len: Math.abs(px - start[0]) + Math.abs(py - start[1]) });
+      };
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', () => { down = false; snap = null; });
+      return { canvas: cv, clear };
+    }
+
+    // Список завдань із автоперевіркою (для міні-Paint та інших тренажерів): taskList(id, [{k, t}]) → done(k)
+    function taskList(id, tasks, onAll) {
+      const root = $id(id); root.classList.add('task-list');
+      root.innerHTML = tasks.map(t => `<div class="tl-item" data-k="${t.k}"><span class="ck">⬜</span><span>${t.t}</span></div>`).join('');
+      const done = new Set();
+      return { done(k) {
+        if (done.has(k)) return; const el = root.querySelector(`[data-k="${k}"]`); if (!el) return;
+        done.add(k); el.classList.add('ok'); el.querySelector('.ck').textContent = '✅'; SoundFX.success();
+        if (done.size === tasks.length) { launchFireworksBurst(false); if (onAll) onAll(); }
+      }, has: (k) => done.has(k) };
+    }
+
+    // --- Симулятор «Файл → Відкрити / Зберегти як / Вставлення → Зображення» ---
+    // makeFileSim(id, {app, tabs, tab, items:[[k,'📂 Відкрити']], ok:['open'], wrongItem, dlgTitle, btn, mode:'pick'|'name',
+    //   folders:{'Папка':[['Назва','🎄'],…]}, want:{folder, name}, sheet, docName, done(sheetEl, file)})
+    // mode 'pick' — обрати файл у папці (відкрити, вставити); 'name' — обрати папку й ввести ім’я (зберегти).
+    function makeFileSim(id, o) {
+      const root = $id(id); root.classList.add('fsim');
+      const tabs = (o.tabs || ['Файл', 'Основне', 'Вигляд']).map(t => t === o.tab
+        ? `<button type="button" class="fs-tab">${t} ▾</button>` : `<span>${t}</span>`).join('');
+      root.innerHTML = `<div class="pw-title"><span class="ttl fs-name">${o.docName || 'Без назви'} — ${o.app || 'Paint'}</span><span>➖ ▢ ✖</span></div>
+        <div class="fs-tabs">${tabs}</div>
+        <div class="fs-drop" hidden>${o.items.map(([k, t]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div>
+        <div class="fs-sheet">${o.sheet || ''}</div>
+        <div class="fs-dlg" hidden>
+          <div class="fs-dt">${o.dlgTitle}<button type="button" class="fs-x" title="Скасувати">✖</button></div>
+          <div class="fs-db"><div class="fs-folders"></div><div class="fs-files"><div class="fs-empty">👈 Обери папку</div></div></div>
+          <div class="fs-bot"><b>Ім’я файлу:</b><input type="text" maxlength="30" ${o.mode === 'pick' ? 'readonly placeholder="клацни на файл"' : 'placeholder="введи ім’я"'}>
+            <button type="button" class="btn btn-sm btn-primary fs-go">${o.btn}</button><button type="button" class="btn btn-sm btn-secondary fs-cancel">Скасувати</button></div>
+        </div>
+        <div class="fs-fb">👆 Почни з вкладки <b>${o.tab}</b></div>`;
+      const q = (s) => root.querySelector(s), fb = q('.fs-fb'), drop = q('.fs-drop'), dlg = q('.fs-dlg'), inp = q('.fs-bot input');
+      let folder = null, file = null, done = false;
+      const say = (t, cls) => { fb.innerHTML = t; fb.className = 'fs-fb ' + (cls || ''); };
+      q('.fs-tab').onclick = () => { if (done) return; SoundFX.click(); drop.hidden = !drop.hidden; if (!drop.hidden) say('👆 Тепер обери потрібну команду'); };
+      drop.querySelectorAll('button').forEach(b => b.onclick = () => {
+        drop.hidden = true;
+        if (!o.ok.includes(b.dataset.k)) { SoundFX.error(); say('❌ ' + (o.wrongItem || 'Це інша команда. Спробуй ще!'), 'bad'); return; }
+        SoundFX.click(); dlg.hidden = false; renderFolders(); say(o.mode === 'pick' ? '📂 Відкрий потрібну папку і клацни на файл' : '📂 Обери папку і введи ім’я файлу');
+      });
+      const close = () => { SoundFX.click(); dlg.hidden = true; say('👆 Почни знову з вкладки <b>' + o.tab + '</b>'); };
+      q('.fs-x').onclick = close; q('.fs-cancel').onclick = close;
+      function renderFolders() {
+        const box = q('.fs-folders'); box.innerHTML = '';
+        Object.keys(o.folders).forEach(f => { const b = document.createElement('button'); b.type = 'button';
+          b.className = 'fs-fold' + (f === folder ? ' on' : ''); b.innerHTML = '📁 ' + f;
+          b.onclick = () => { SoundFX.click(); folder = f; file = null; if (o.mode === 'pick') inp.value = ''; renderFolders(); renderFiles(); };
+          box.appendChild(b); });
+      }
+      function renderFiles() {
+        const box = q('.fs-files'); box.innerHTML = '';
+        const list = o.folders[folder] || [];
+        if (!list.length) box.innerHTML = '<div class="fs-empty">Папка порожня</div>';
+        list.forEach(([n, e]) => { const b = document.createElement('button'); b.type = 'button';
+          b.className = 'fs-file' + (file && file[0] === n ? ' on' : ''); b.innerHTML = `<span>${e}</span>${n}`;
+          if (o.mode === 'pick') b.onclick = () => { SoundFX.click(); file = [n, e]; inp.value = n; renderFiles(); };
+          else b.disabled = true;
+          box.appendChild(b); });
+      }
+      q('.fs-go').onclick = () => {
+        if (done) return;
+        if (!folder) { SoundFX.error(); say('❌ Спершу обери папку зліва', 'bad'); return; }
+        if (o.mode === 'pick') {
+          if (!file) { SoundFX.error(); say('❌ Клацни на файл, щоб його виділити', 'bad'); return; }
+          if (folder !== o.want.folder || !sameText(file[0], o.want.name)) { SoundFX.error(); say(`❌ Це «${file[0]}» з папки «${folder}». Потрібен інший файл!`, 'bad'); return; }
+        } else {
+          const n = inp.value.trim();
+          if (!n) { SoundFX.error(); say('❌ Введи ім’я файлу', 'bad'); inp.focus(); return; }
+          if (folder !== o.want.folder) { SoundFX.error(); say(`❌ Обрано папку «${folder}», а треба «${o.want.folder}»`, 'bad'); return; }
+          if (!sameText(n, o.want.name)) { SoundFX.error(); say(`❌ Ім’я має бути «${o.want.name}»`, 'bad'); return; }
+          file = [o.want.name, '🖼️']; o.folders[folder].push(file); renderFiles();
+        }
+        done = true; dlg.hidden = true; SoundFX.success();
+        if (o.done) o.done(q('.fs-sheet'), file, q('.fs-name'));
+        say('✅ ' + (o.okText || 'Готово!'), 'ok');
+        launchFireworksBurst(false);
+      };
+      return { reset: () => makeFileSim(id, o) };
+    }

@@ -264,3 +264,84 @@
     td > .choice-inline .choice-fb { display: none; }
     .choice-opts.long .choice-btn { min-height: 30px; }
     td > .choice-inline .choice-btn.wrong { font-size: .74rem; }
+
+    /* Міні-Paint (makePaint) — стилі вікна .pw (як у 2 кл. уроці 16) */
+    .pw { border: 3px solid #94a3b8; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(30, 41, 59, .15); }
+    .pw-title { display: flex; align-items: center; gap: 10px; padding: 4px 12px; background: #e2e8f0; font-weight: 800; font-size: .9rem; }
+    .pw-title .ttl { flex: 1; text-align: center; }
+    .pw-ribbon { display: flex; gap: 6px; padding: 5px 8px; background: #fff; border-bottom: 2px solid #e2e8f0; align-items: stretch; flex-wrap: wrap; }
+    .pw-group { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 6px; border-right: 2px solid #e2e8f0; }
+    .pw-group .row { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .pw-group .cap { font-size: .7rem; color: #64748b; font-weight: 800; }
+    .pw-tool { width: 40px; height: 40px; border-radius: 8px; border: 2px solid #cbd5e1; background: #f8fafc; font-size: 1.25rem; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: 900; }
+    .pw-tool.on { border-color: #2563eb; background: #dbeafe; box-shadow: 0 0 0 2px #93c5fd; }
+    .pw-tool.mp-size i { display: block; width: 24px; background: #111827; border-radius: 4px; }
+    .pw-col { width: 28px; height: 28px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 0 0 2px #cbd5e1; cursor: pointer; }
+    .pw-col.on { box-shadow: 0 0 0 3px #2563eb; transform: scale(1.12); }
+    .pw-work { background: #cbd5e1; padding: 8px; display: flex; justify-content: center; }
+    .pw-work canvas { background: #fff; display: block; max-width: 100%; height: auto; cursor: crosshair; touch-action: none; border-radius: 4px; }
+    .mp-save { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 6px 10px; background: #f1f5f9; font-weight: 800; }
+    .mp-save input { height: 42px; font-size: 1.05rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 10px; padding: 0 10px; font-family: inherit; width: 220px; }
+    .mp-save .mp-ext { color: #64748b; }
+    .mp-fb.ok { color: #047857; } .mp-fb.bad { color: #be123c; }
+    .task-list { display: flex; flex-direction: column; gap: 6px; }
+    .tl-item { display: flex; gap: 8px; align-items: center; background: #f8fafc; border: 2.5px solid #e2e8f0; border-radius: 12px; padding: 5px 10px; font-weight: 800; font-size: .95rem; }
+    .tl-item.ok { border-color: #10b981; background: #ecfdf5; }
+    .tl-item .ck { font-size: 1.15rem; }
+
+    /* Блоки Скретчу (.scb) і блок-схеми (.fc) — 4 клас */
+    .scb-col { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .scb { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .98rem; line-height: 1.2; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18); }
+    .scb.ev { background: #ffbf00; color: #5b3a00; border-radius: 18px 18px 8px 8px; }
+    .scb.ctl { background: #ffab19; color: #4a2c00; }
+    .scb.look { background: #9966ff; } .scb.sense { background: #5cb1d6; } .scb.op { background: #59c059; border-radius: 999px; }
+    .scb.motion { background: #4c97ff; } .scb.sound { background: #cf63cf; }
+    .scb .in { background: #fff; color: #1e293b; border-radius: 999px; padding: 1px 8px; font-weight: 800; }
+    .scb .cond { background: #59c059; color: #fff; padding: 2px 12px; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+    .scb-c { display: flex; flex-direction: column; align-items: flex-start; }
+    .scb-c > .inner { margin-left: 18px; padding: 3px 0 3px 6px; border-left: 14px solid #ffab19; display: flex; flex-direction: column; gap: 3px; }
+    .scb-c > .scb.ctl:last-child { padding: 3px 14px; min-width: 60px; }
+    .fc { display: flex; flex-direction: column; align-items: center; gap: 0; font-weight: 800; }
+    .fc .box { background: #e0e7ff; border: 3px solid #6366f1; border-radius: 10px; padding: 6px 14px; text-align: center; }
+    .fc .term { background: #d1fae5; border: 3px solid #10b981; border-radius: 999px; padding: 4px 18px; }
+    .fc .dia { background: #fef3c7; border: 3px solid #f59e0b; padding: 12px 26px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); text-align: center; min-width: 170px; }
+    .fc .arr { width: 3px; height: 16px; background: #475569; position: relative; }
+    .fc .arr::after { content: ''; position: absolute; bottom: -4px; left: -5px; border: 6px solid transparent; border-top-color: #475569; }
+    .fc .branch { display: flex; gap: 26px; align-items: flex-start; }
+    .fc .branch > div { display: flex; flex-direction: column; align-items: center; }
+    .fc .lab { font-size: .8rem; font-weight: 900; color: #475569; }
+
+    /* Симулятор файлових вікон (makeFileSim) */
+    .fsim { position: relative; border: 3px solid #94a3b8; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 8px 24px rgba(30,41,59,.15); }
+    .fs-tabs { display: flex; gap: 4px; padding: 4px 10px; background: #f1f5f9; font-weight: 800; align-items: center; }
+    .fs-tabs span { padding: 4px 12px; color: #64748b; }
+    .fs-tab { font-family: inherit; font-weight: 900; font-size: 1.05rem; padding: 6px 16px; border-radius: 10px; border: 3px solid #2563eb; background: #dbeafe; color: #1d4ed8; cursor: pointer; }
+    .fs-drop { position: absolute; left: 10px; top: 76px; z-index: 5; display: flex; flex-direction: column; background: #fff; border: 3px solid #94a3b8; border-radius: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.2); overflow: hidden; min-width: 240px; }
+    .fs-drop button { font-family: inherit; font-weight: 800; font-size: 1.05rem; text-align: left; padding: 10px 16px; border: 0; border-bottom: 1px solid #e2e8f0; background: #fff; cursor: pointer; }
+    .fs-drop button:hover { background: #dbeafe; }
+    .fs-sheet { height: 220px; background: #cbd5e1; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .fs-sheet .paper { background: #fff; width: 100%; height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 6rem; gap: 10px; }
+    .fs-dlg { position: absolute; left: 50%; top: 44px; transform: translateX(-50%); width: min(720px, 94%); z-index: 6; background: #fff; border: 3px solid #475569; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.3); overflow: hidden; }
+    .fs-dt { display: flex; justify-content: space-between; align-items: center; background: #e2e8f0; padding: 4px 6px 4px 14px; font-weight: 900; }
+    .fs-x { border: 0; background: #fecaca; border-radius: 8px; width: 34px; height: 30px; cursor: pointer; font-weight: 900; }
+    .fs-db { display: grid; grid-template-columns: 210px 1fr; height: 150px; }
+    .fs-folders { display: flex; flex-direction: column; gap: 4px; padding: 6px; background: #f8fafc; border-right: 2px solid #e2e8f0; overflow: auto; }
+    .fs-fold { font-family: inherit; font-weight: 800; font-size: .98rem; text-align: left; padding: 6px 10px; border-radius: 10px; border: 2px solid transparent; background: transparent; cursor: pointer; }
+    .fs-fold:hover { background: #eff6ff; } .fs-fold.on { background: #dbeafe; border-color: #3b82f6; }
+    .fs-files { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; align-content: flex-start; overflow: auto; }
+    .fs-file { font-family: inherit; font-weight: 800; font-size: .85rem; width: 92px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; border-radius: 10px; border: 2px solid transparent; background: #fff; cursor: pointer; color: #1e293b; }
+    .fs-file span { font-size: 2.1rem; line-height: 1.1; }
+    .fs-file:hover { background: #eff6ff; } .fs-file.on { background: #bfdbfe; border-color: #2563eb; }
+    .fs-file:disabled { cursor: default; opacity: .85; }
+    .fs-empty { color: #94a3b8; font-weight: 800; margin: auto; }
+    .fs-bot { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-top: 2px solid #e2e8f0; background: #f8fafc; flex-wrap: wrap; }
+    .fs-bot input { flex: 1; min-width: 150px; height: 42px; font-family: inherit; font-size: 1.05rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 10px; padding: 0 10px; }
+    .fs-fb { padding: 6px 12px; font-weight: 800; background: #eef2ff; color: #3730a3; min-height: 38px; }
+    .fs-fb.bad { background: #fff1f2; color: #be123c; } .fs-fb.ok { background: #ecfdf5; color: #047857; }
+    .fsim { width: 100%; }
+    .fs-drop[hidden], .fs-dlg[hidden] { display: none; }
+    .mp .mp-acts { flex-direction: column; gap: 4px; }
+    .mp .mp-acts .btn { min-height: 34px !important; padding: 2px 10px !important; font-size: .85rem !important; box-shadow: none; animation: none; }
+    .mp .pw-ribbon { flex-wrap: nowrap; }
+    .mp .pw-col { width: 24px; height: 24px; }
+    .mp .mp-cols { max-width: 150px; }

@@ -1,0 +1,300 @@
+<!--META
+{
+  "title": "Урок 16 • Поняття розгалуження (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 16: Поняття розгалуження",
+  "emojis": ["🔀", "☂️", "🌧️", "🐱", "🚦", "❓", "✅", "🤔", "⭐", "🧠"],
+  "topic": "nush4-urok16-rozghaluzhennia",
+  "out": "4-klas/urok-16/index.html"
+}
+-->
+<!--SLIDES-->
+      <style>
+        #rainOrder { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+        #rainOrder .order-pool { margin-top: 0 !important; }
+        #rainOrder .sort-status, #rainOrder .lr-errs { grid-column: 1 / -1; }
+        .magic { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        .magic-steps { display: flex; flex-direction: column; gap: 6px; }
+        .magic-steps div { background: #fff; border: 3px solid #e2e8f0; border-radius: 12px; padding: 5px 12px; font-weight: 800; display: flex; justify-content: space-between; }
+        .magic-steps div b { color: #4f46e5; }
+        .magic input { height: 52px; width: 120px; font-size: 1.5rem; font-weight: 900; text-align: center; border: 3px solid #93c5fd; border-radius: 12px; font-family: inherit; }
+        .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; justify-items: center; }
+        .sim { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+        .stage { background: linear-gradient(#e0f2fe, #fff); border: 3px solid #cbd5e1; border-radius: 16px; min-height: 230px; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 14px; }
+        .stage .cat { font-size: 4.4rem; }
+        .stage .bubble { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); background: #fff; border: 3px solid #475569; border-radius: 16px; padding: 6px 14px; font-weight: 900; font-size: 1.05rem; white-space: nowrap; }
+        .stage .bubble:empty { display: none; }
+        .ask { display: flex; gap: 8px; align-items: center; }
+        .ask input { height: 46px; flex: 1; font-size: 1.15rem; font-weight: 800; border: 3px solid #93c5fd; border-radius: 12px; padding: 0 10px; font-family: inherit; }
+      </style>
+
+      <!-- SLIDE 1 -->
+      <section class="slide active" data-slide="1">
+        <div class="slide-header">
+          <span class="slide-tag">🔀 Урок 16 • Поняття розгалуження</span>
+          <span class="slide-tag" style="background:#fef3c7;color:#92400e;">💡 Натискай на падаючі смайлики!</span>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="hero-grid">
+            <div>
+              <div style="font-size:3.2rem;line-height:1;">🌧️ ➡️ ☂️</div>
+              <h1 class="hero-title">Алгоритми з розгалуженням</h1>
+              <p class="slide-subtitle" style="font-size:1.25rem;margin-bottom:14px;">
+                <b>Якщо</b> на вулиці дощ, <b>то</b> беремо парасольку. Деякі дії виконують лише за певної умови — навчимося складати такі алгоритми!
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="feedback-pill" style="background:#e0e7ff;color:#3730a3;">➡️ Логічне слідування</span>
+                <span class="feedback-pill" style="background:#d1fae5;color:#065f46;">🔀 Розгалуження</span>
+                <span class="feedback-pill" style="background:#fef3c7;color:#92400e;">🐱 «якщо … то» у Скретчі</span>
+              </div>
+            </div>
+            <div class="mission-box">
+              <div style="font-weight:900;font-size:1.2rem;color:#312e81;">🎯 Пригадаймо:</div>
+              <p style="font-size:0.95rem;color:#475569;margin-top:2px;">Натисни, якщо знаєш відповідь:</p>
+              <div class="mission-item" onclick="toggleMission(this)"><span>💬</span><span>Що таке висловлювання?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>✅</span><span>Які бувають висловлювання?</span></div>
+              <div class="mission-item" onclick="toggleMission(this)"><span>🚫</span><span>Що таке заперечення?</span></div>
+              <div class="mission-status" style="margin-top:10px;font-weight:800;font-size:0.95rem;color:#4f46e5;">Виконано: 0 з 3</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Чарівне число -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🎩 Логічна розминка</span>
+            <h2 class="slide-title">Я вгадаю твоє число!</h2>
+            <p class="slide-subtitle">Задумай число від 1 до 20 і виконай дії. Спершу спробуй вгадати, що вийде!</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="magic">
+            <div class="magic-steps">
+              <div>🤔 Задумай число <b id="m0">?</b></div>
+              <div>✖️ Помнож на 2 <b id="m1"></b></div>
+              <div>➕ Додай 4 <b id="m2"></b></div>
+              <div>✖️ Помнож на 4 <b id="m3"></b></div>
+              <div>➖ Відніми 16 <b id="m4"></b></div>
+              <div>➗ Поділи на задумане число <b id="m5"></b></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="tile choice-q" data-opts="4|8|16" data-correct="1" data-explain="Завжди 8 — яке б число ти не задумав!"><span class="ttl">Яке число вийде в кінці?</span></div>
+              <div class="ask" data-step="1"><input type="text" inputmode="numeric" maxlength="2" id="magicIn" placeholder="число" data-lang="any"><button class="btn btn-primary" onclick="magicRun()">🎩 Перевірити</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Логічне слідування -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">➡️ Логічне слідування</span>
+            <h2 class="slide-title">Якщо … то …</h2>
+            <p class="slide-subtitle">За день до дощу Петриків кіт обов’язково чхає. Сьогодні кіт чхнув.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2" style="align-items:center;">
+            <div class="tile choice-q" data-opts="Буде|Не буде|Невідомо" data-correct="0" data-explain="Кіт чхає за день до дощу — отже, завтра дощ."><div class="em">🐱🤧</div><span class="ttl">Отже, завтра буде дощ?</span></div>
+            <div class="def-box" data-step="1" style="font-size:1.05rem;">💡 <b>Логічне слідування</b> — коли з істинності одного висловлювання обов’язково слідує істинність іншого. Записуємо словами <b>«якщо … то …»</b>:<br>«<b>Якщо</b> кіт сьогодні чхнув, <b>то</b> завтра буде дощ».</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: З'єднай стрічки -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧵 З’єднай стрічки</span>
+            <h2 class="slide-title">Добери другу частину</h2>
+            <p class="slide-subtitle">Обери продовження, щоб логічне слідування «якщо … то …» було істинним.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="ifQuiz"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Розгалуження -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🔀 Розгалуження</span>
+            <h2 class="slide-title">Неповне розгалуження</h2>
+            <p class="slide-subtitle"><b>Алгоритм із розгалуженням</b> — команди виконуються залежно від умови. Якщо умова хибна і нічого не виконується — розгалуження <b>неповне</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="two">
+            <div class="fc">
+              <div class="term">Початок</div><div class="arr"></div>
+              <div class="dia">Іде дощ?</div>
+              <div class="branch"><div><span class="lab">Так ✅</span><div class="arr"></div><div class="box">Взяти парасольку ☂️</div></div><div><span class="lab">Ні ❌</span><div class="arr" style="height:44px"></div></div></div>
+              <div class="arr"></div><div class="term">Кінець</div>
+            </div>
+            <div data-step="1" style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+              <div style="font-weight:900;">У Скретчі — команда <b>«якщо … то»</b> з групи <b>Керування</b>:</div>
+              <div class="scb-c"><span class="scb ctl">якщо <span class="cond">іде дощ</span> то</span><div class="inner"><span class="scb look">говорити <span class="in">Візьми парасольку!</span></span></div><span class="scb ctl"></span></div>
+              <div class="tile choice-q" data-step="2" data-opts="Скаже «Візьми парасольку!»|Нічого не зробить|Скаже «Сонце!»" data-correct="1" data-explain="Умова хибна — команди всередині «якщо» не виконуються."><span class="ttl">Що зробить кіт, якщо дощу немає?</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Порядок блоків -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧩 Складаємо програму</span>
+            <h2 class="slide-title">Програма-порадник під час дощу</h2>
+            <p class="slide-subtitle">Розстав команди програми для Скретчу по порядку.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div id="rainOrder"></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Симулятор -->
+      <section class="slide" data-slide="7" data-quest="1">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🐱 Запускаємо програму</span>
+            <h2 class="slide-title">Перевір програму двічі</h2>
+            <p class="slide-subtitle">Натисни 🏁, відповідай коту. Спробуй відповісти <b>«так»</b>, а потім — <b>«ні»</b>.</p>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="sim">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="scb-col">
+                <span class="scb ev">коли натиснуто 🏁</span>
+                <span class="scb sense">запитати <span class="in">Чи йде дощ?</span> і чекати</span>
+                <div class="scb-c"><span class="scb ctl">якщо <span class="cond"><span class="in" style="background:#5cb1d6;color:#fff;">відповідь</span> = <span class="in">так</span></span> то</span><div class="inner"><span class="scb look">говорити <span class="in">Візьми парасольку!</span> 2 секунди</span></div><span class="scb ctl"></span></div>
+              </div>
+              <div id="rainTasks"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="stage"><div class="bubble" id="rcSay"></div><div class="cat">🐱</div></div>
+              <div class="ask"><button class="btn btn-success" onclick="rcStart()">🏁</button><input type="text" id="rcIn" placeholder="твоя відповідь" disabled maxlength="10"><button class="btn btn-primary" id="rcOk" onclick="rcAnswer()" disabled>✔</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Розминка мозку -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🧠 Подумай</span>
+            <h2 class="slide-title">Слова і задача</h2>
+          </div>
+        </div>
+        <div class="slide-body" style="justify-content:center;">
+          <div class="grid g2">
+          <div class="rebus-card" style="align-items:flex-start;"><div style="font-weight:900;font-size:1.2rem;">1️⃣ 🐱 Алгоритм, складений у Скретчі, — це …</div><div class="letter-boxes" id="cwA"></div></div>
+          <div class="rebus-card" data-step="1" style="align-items:flex-start;"><div style="font-weight:900;font-size:1.2rem;">2️⃣ 🤖 Об’єкт, що виконує команди, — …</div><div class="letter-boxes" id="cwB"></div></div>
+          </div>
+          <div class="tile choice-q" data-step="2" data-opts="10 років|12 років|21 рік" data-correct="1" data-explain="1 + 10 + 100 = 111; 111 − 99 = 12"><span class="ttl">Олесь: «Додайте найменші одноцифрове, двоцифрове й трицифрове числа, а від суми відніміть найбільше двоцифрове». Скільки йому років?</span></div>
+          <button class="btn btn-sm btn-secondary t-only" style="align-self:center;" onclick="cw.forEach(c => c.showAnswer())">👁 Показати відповіді</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Фізкультхвилинка -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🤸 Фізкультхвилинка</span>
+            <h2 class="slide-title">Якщо … то!</h2>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="break-grid">
+            <div style="text-align:center;background:#f8fafc;border:2.5px solid #c7d2fe;border-radius:24px;padding:18px;">
+              <div class="timer-circle" id="timerCircle" style="--deg: 360deg;"><div class="timer-inner"><span id="timerText">60</span><span style="font-size:0.75rem;color:#64748b;font-weight:800;">СЕКУНД</span></div></div>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+                <button class="btn btn-success btn-sm" onclick="startBreakTimer()">▶ Старт</button>
+                <button class="btn btn-accent btn-sm" onclick="pauseBreakTimer()">⏸ Пауза</button>
+                <button class="btn btn-secondary btn-sm" onclick="resetBreakTimer()">🔄 Скинути</button>
+              </div>
+            </div>
+            <div style="background:linear-gradient(135deg,#eef2ff,#fff7ed);border:2.5px solid #818cf8;border-radius:24px;padding:16px;text-align:center;">
+              <div class="poem" style="border:none;font-size:1.15rem;line-height:1.6;">
+                <b>Якщо</b> ти в червоному чи синьому — <b>то</b> підстрибни 3 рази! 🔴🔵<br>
+                <b>Якщо</b> в тебе є брат чи сестра — <b>то</b> поплескай у долоні! 👏<br>
+                <b>Якщо</b> ти любиш морозиво — <b>то</b> потягнися вгору! 🍦<br>
+                <b>Якщо</b> ти сьогодні снідав — <b>то</b> присядь і встань! 🥣<br>
+                👀 Уяви колесо велосипеда й стеж очима за точкою на ньому.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Підсумки -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <span class="slide-tag">🏁 Підсумки уроку</span>
+            <h2 class="slide-title">Запитання для самоперевірки</h2>
+          </div>
+          <button class="btn btn-accent" onclick="launchFireworksBurst(true)">🎆 Салют!</button>
+        </div>
+        <div class="slide-body">
+          <div class="grid g3">
+            <div class="tile"><div class="em">🔀</div><div class="ttl">Алгоритм із розгалуженням — це…</div><div class="choice-q choice-inline" data-opts="Команди виконуються залежно від умови|Команди повторюються|Команди йдуть одна за одною" data-correct="0" data-explain="Команди виконуються залежно від умови"></div></div>
+            <div class="tile" data-step="1"><div class="em">🚫</div><div class="ttl">Розгалуження неповне, якщо…</div><div class="choice-q choice-inline" data-opts="При хибній умові нічого не виконується|Умов дві|Немає жодної команди" data-correct="0" data-explain="Коли умова хибна — нічого не виконується"></div></div>
+            <div class="tile" data-step="2"><div class="em">🐱</div><div class="ttl">Де в Скретчі команда «якщо … то»?</div><div class="choice-q choice-inline" data-opts="Керування|Вигляд|Рух" data-correct="0" data-explain="Група «Керування»"></div></div>
+          </div>
+          <div data-step="3" style="background:#f1f5f9;border-radius:16px;padding:11px 14px;">
+            <div style="font-weight:900;font-size:1rem;margin-bottom:6px;">🎤 Гра «Мікрофон»: закінчи речення</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '💡 Я тепер знаю, що таке розгалуження!')">💡 Я тепер знаю…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🛠️ Я тепер умію складати «якщо … то»!')">🛠️ Я тепер умію…</button>
+              <button class="btn btn-sm btn-secondary" onclick="pickReflection(this, '🤔 Ще треба повторити')">🤔 Треба повторити</button>
+            </div>
+            <div id="reflectionReply" style="margin-top:6px;font-weight:800;font-size:0.9rem;color:#059669;"></div>
+          </div>
+          <div class="t-only teacher-note">Практична робота: підручник с. 70–71 (§ 16, с. 68–71). Скретч: <a href="https://scratch.mit.edu/projects/editor/?tutorial=getStarted" target="_blank" rel="noopener">відкрити редактор</a>. 1) Програма «На вулиці дощ» (запитати і чекати, якщо відповідь = так то говорити) — зразок «На вулиці дощ.sb3». 2) Рудий кіт навчає переходу на світлофорі (неповне розгалуження) — зразок «Світлофор.sb3». Вправи LearningApps: <a href="http://learningapps.org/watch?v=p463csttt01" target="_blank" rel="noopener">Алгоритми у Скретч</a>, <a href="http://learningapps.org/watch?v=peiae3p8a01" target="_blank" rel="noopener">Карта скарбів</a>.</div>
+        </div>
+      </section>
+<!--SCRIPT-->
+    // ===== 4 клас, урок 16 =====
+    function magicRun() {
+      const n = parseInt(($id('magicIn').value || '').trim(), 10);
+      if (!(n >= 1 && n <= 99)) { SoundFX.error(); $id('magicIn').focus(); return; }
+      const v = [n, n * 2, n * 2 + 4, (n * 2 + 4) * 4, (n * 2 + 4) * 4 - 16, ((n * 2 + 4) * 4 - 16) / n];
+      v.forEach((x, i) => setTimeout(() => { $id('m' + i).textContent = x; SoundFX.click(); if (i === 5) SoundFX.success(); }, i * 450));
+    }
+
+    makeQuiz('ifQuiz', [
+      { emoji: '🚧', q: '<b>Якщо</b> на дорозі ремонт, <b>то</b>…', options: ['машини їдуть швидше', 'машини об’їжджають це місце', 'світить сонце'], correct: 1, explain: 'Якщо ремонт — то об’їзд.' },
+      { emoji: '🌡️', q: '<b>Якщо</b> вода нагрілася до 100 градусів, <b>то</b>…', options: ['вона закипає', 'вона замерзає', 'вона стає солодкою'], correct: 0, explain: 'При 100 °C вода кипить.' },
+      { emoji: '📅', q: '<b>Якщо</b> сьогодні субота, <b>то</b>…', options: ['завтра понеділок', 'завтра неділя', 'вчора була неділя'], correct: 1, explain: 'Після суботи — неділя.' },
+      { emoji: '🔢', q: '<b>Якщо</b> число закінчується на 0, <b>то</b>…', options: ['воно ділиться на 10', 'воно непарне', 'воно менше за 10'], correct: 0, explain: '10, 20, 130 — усі діляться на 10.' }
+    ], { label: 'Стрічка' });
+
+    makeOrder('rainOrder', ['🏁 Коли натиснуто прапорець', '❓ Запитати «Чи йде дощ?» і чекати', '🔀 Якщо відповідь = так, то…', '☂️ …говорити «Візьми парасольку!»']);
+
+    const cw = [
+      buildRiddle('cwA', 'СКРИПТ', () => $id('cwA').closest('.rebus-card').classList.add('solved')),
+      buildRiddle('cwB', 'ВИКОНАВЕЦЬ', () => $id('cwB').closest('.rebus-card').classList.add('solved'))
+    ];
+
+    // ---- Симулятор «Чи йде дощ?» ----
+    const rcTl = taskList('rainTasks', [{ k: 'yes', t: '✅ Відповідь «так» — кіт радить парасольку' }, { k: 'no', t: '❌ Відповідь «ні» — кіт мовчить' }]);
+    function rcStart() {
+      SoundFX.click(); $id('rcSay').textContent = 'Чи йде дощ?';
+      $id('rcIn').disabled = false; $id('rcOk').disabled = false; $id('rcIn').value = ''; $id('rcIn').focus();
+    }
+    function rcAnswer() {
+      const a = $id('rcIn').value.trim(); if (!a) { SoundFX.error(); return; }
+      $id('rcIn').disabled = true; $id('rcOk').disabled = true;
+      if (sameText(a, 'так')) { $id('rcSay').textContent = 'Візьми парасольку! ☂️'; SoundFX.pop(); rcTl.done('yes'); }
+      else { $id('rcSay').textContent = ''; SoundFX.click(); if (sameText(a, 'ні')) rcTl.done('no'); }
+      setTimeout(() => { if (!$id('rcIn').disabled) return; $id('rcSay').textContent = ''; }, 2000);
+    }
+    $id('rcIn').addEventListener('keydown', (e) => { if (e.key === 'Enter') rcAnswer(); });
