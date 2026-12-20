@@ -5195,9 +5195,9 @@ window.LESSON_VIDEOS = [];
       return { reset: () => makeFileSim(id, o) };
     }
 
-    // --- Слайд не вміщається в екран → трохи зменшуємо його вміст (не менше 70 %); новий слайд починає зі 100 % ---
+    // --- Слайд не вміщається в екран → трохи зменшуємо його вміст (не менше 66 %); новий слайд починає зі 100 % ---
     (() => {
-      const ZS = [.96, .92, .88, .84, .81, .78, .74, .7];
+      const ZS = [.96, .92, .88, .84, .81, .78, .74, .7, .66];
       let last = null, busy = false;
       const over = (s) => s.scrollHeight - s.clientHeight > 2 || [...s.querySelectorAll('.slide-body')].some(b => b.scrollHeight - b.clientHeight > 2);
       const fit = () => {
