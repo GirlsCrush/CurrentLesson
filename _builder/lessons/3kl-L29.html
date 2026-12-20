@@ -1,0 +1,102 @@
+<!--META
+{
+  "title": "Урок 29 • Створення зображень. Координати (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 29: Створення зображень. Координати",
+  "emojis": ["📍", "♟️", "🚢", "✏️", "🐱", "🔺", "🟩", "↔️", "↕️", "🧭"],
+  "topic": "nush3-urok29-koordynaty",
+  "out": "3-klas/urok-29/index.html"
+}
+-->
+<!--COMPACT-->
+@title 📍 ♟️ 🚢 | Де я? Координати! | У шахах, «морському бою» і Скретчі місце задають <b>координатами</b>.
+pills: ↔️ x — уздовж | ↕️ y — угору | 🎯 Центр (0, 0)
+recall: 🐱 Як змінити спрайта? | 🟦 Які команди руху ти знаєш? | ✏️ Як малює спрайт?
+@slide q ♟️ Розминка | Морський бій | Знайди клітинку за координатами: літера — стовпчик, число — рядок.
+<div id="sea"></div>
+@slide 🎯 Дізнаємося | Координати сцени
+<div style="display:grid;grid-template-columns:480px 1fr;gap:20px;align-items:center;"><svg viewBox="-240 -180 480 360" style="width:100%;border:3px solid #cbd5e1;border-radius:14px;background:#fff;font-family:Nunito,sans-serif;font-weight:800;"><path d="M-240 0H240M0 -180V180" stroke="#4338ca" stroke-width="2.5"/><g font-size="15" fill="#4338ca"><text x="196" y="-8">x: 240</text><text x="-236" y="-8">x: −240</text><text x="8" y="-164">y: 180</text><text x="8" y="174">y: −180</text></g><g font-size="17" fill="#1e293b"><circle r="7" fill="#e11d48"/><text x="10" y="22">(0, 0)</text><circle cy="-100" r="7" fill="#16a34a"/><text x="12" y="-95">(0, 100)</text><circle cx="-50" r="7" fill="#f97316"/><text x="-118" y="24">(−50, 0)</text></g></svg>
+<div style="display:flex;flex-direction:column;gap:10px;"><div class="tile info-t"><div class="em">🎯</div><div class="inf"><b>(0, 0)</b> — центр сцени, початок координат.</div></div><div class="tile info-t" data-step="1"><div class="em">↔️</div><div class="inf"><b>Перше число — x</b>: праворуч від центра. Ліворуч — зі знаком «мінус».</div></div><div class="tile info-t" data-step="2"><div class="em">↕️</div><div class="inf"><b>Друге число — y</b>: вгору від центра. Вниз — зі знаком «мінус».</div></div><div class="tile info-t" data-step="3"><div data-scr='[["goxy",[0,100]]]'></div></div></div></div>
+@slide q 📍 Вправа | Влуч у точку! | Натисни на точку з потрібними координатами. Одна клітинка — 50 кроків.
+<div id="xy"></div>
+@quiz ✏️ Вправа | Що робить команда?
+? 📍 «перемістити в x: 0 y: 0»
++ Ставить спрайта в центр сцени
+- Ховає спрайта
+- Повертає спрайта
+! (0, 0) — центр.
+? 🏃 «ковзати 1 с до x: 100 y: 0»
+- Спрайт зникає
++ Спрайт плавно рухається до точки
+- Спрайт говорить
+! «Ковзати» — плавний рух.
+? ↙️ Де точка (−100, −50)?
+- Праворуч угорі
+- У центрі
++ Ліворуч унизу
+! Мінус x — ліворуч, мінус y — вниз.
+@break
+Один-два — всі пірнають, три-чотири — виринають.
+П’ять-шість — на воді кріпнуть крильця молоді.
+Сім-вісім — що є сили всі до берега попливли.
+Дев’ять-десять — обтрусились,
+І за парти знов вмостились!
+eyes: подивись угору, вниз, ліворуч, праворуч — як за координатами.
+@slide q 🔺 Практикум | Намалюй трикутник за вершинами | Вершини: <b>(−100, −50)</b>, <b>(100, −50)</b>, <b>(0, 100)</b>. Постав числа в блоки!
+<div id="s29a"></div>
+@slide q 🐱 Практикум | Шлях кота до мишки | Намалюй шлях: (−150, −100) → (−50, −100) → (−50, 50) → (150, 50).
+<div id="s29b"></div>
+note: Практична робота: підручник, §29 — у Скретчі вибрати тло Xy-grid-20px і намалювати многокутник, квадрат, трикутник за координатами.
+@quiz 💡 Запитання | Подумай!
+? 🍉 6 кавунів і 3 гарбузи врівноважують 3 кавуни і 5 гарбузів. Що легше?
++ Кавун
+- Гарбуз
+- Однакові
+! 3 кавуни = 2 гарбузи, тож кавун легший.
+? 🧩 Як додати групу «Олівець» у Скретчі 3?
+- Купити в магазині
++ Кнопкою «Додати розширення»
+- Клавішею F5
+! Унизу ліворуч — «Додати розширення».
+? 🎬 Де видно координати спрайта?
++ Під сценою
+- У Кошику
+- На годиннику
+! Під сценою є поля x та y.
+@sum
+? 📍 Що задають координати?
++ Місце точки
+- Колір
+- Звук
+! Положення на сцені.
+? 🎯 Які координати має центр сцени?
+- (100, 100)
++ (0, 0)
+- (1, 1)
+! (0, 0).
+? ↔️ Що означає перше число?
+- Угору чи вниз
++ Праворуч чи ліворуч
+- Розмір
+! x — по горизонталі.
+<!--SCRIPT-->
+    (() => { // морський бій
+      const T = ['C1', 'F5', 'B4', 'E2'], L = 'ABCDEF'; let i = 0; const r = $id('sea');
+      r.innerHTML = `<div style="display:flex;gap:30px;align-items:center;justify-content:center;"><div style="display:grid;grid-template-columns:40px repeat(6,62px);gap:4px;" id="seaG"></div><div class="tile" style="width:380px;background:#e0f2fe;border-color:#7dd3fc;"><div class="em">🚢</div><div class="ttl" id="seaT"></div><div class="inf" id="seaF">Корабель ховається в цій клітинці</div></div></div>`;
+      let h = '<b></b>' + [...L].map(c => `<b style="text-align:center;font-size:1.2rem;">${c}</b>`).join('');
+      for (let y = 5; y >= 1; y--) h += `<b style="align-self:center;text-align:center;font-size:1.2rem;">${y}</b>` + [...L].map(c => `<button type="button" data-c="${c + y}" style="height:52px;border:3px solid #38bdf8;border-radius:10px;background:#f0f9ff;font-size:1.6rem;cursor:pointer;"></button>`).join('');
+      $id('seaG').innerHTML = h; const t = () => { $id('seaT').innerHTML = i < T.length ? `Знайди клітинку <b style="font-size:2rem;color:#0369a1;">${T[i]}</b>` : '🎉 Усі кораблі знайдено!'; }; t();
+      r.querySelectorAll('button').forEach(b => b.onclick = () => { if (i >= T.length) return; if (b.dataset.c === T[i]) { b.textContent = '🚢'; b.style.background = '#bbf7d0'; i++; SoundFX.success(); $id('seaF').textContent = 'Влучно!'; t(); if (i === T.length) launchFireworksBurst(false); } else { SoundFX.error(); $id('seaF').textContent = `Це клітинка ${b.dataset.c}. Шукай ще!`; } });
+    })();
+    (() => { // влуч у точку
+      const T = [[100, 50], [0, 100], [-150, 0], [50, -100], [-100, -50]]; let i = 0; const r = $id('xy'), m = (n) => String(n).replace('-', '−');
+      let s = ''; for (let x = -200; x <= 200; x += 50) s += `<path d="M${x} -150V150" stroke="${x ? '#dbe3ec' : '#4338ca'}" stroke-width="2"/>`; for (let y = -150; y <= 150; y += 50) s += `<path d="M-200 ${y}H200" stroke="${y ? '#dbe3ec' : '#4338ca'}" stroke-width="2"/>`;
+      [-200, -100, 100, 200].forEach(x => { s += `<text x="${x}" y="16" text-anchor="middle">${m(x)}</text>`; }); [-100, 100].forEach(y => { s += `<text x="6" y="${-y + 5}">${m(y)}</text>`; });
+      for (let x = -200; x <= 200; x += 50) for (let y = -150; y <= 150; y += 50) s += `<circle cx="${x}" cy="${-y}" r="13" fill="#94a3b8" fill-opacity=".18" data-x="${x}" data-y="${y}" style="cursor:pointer"/>`;
+      r.innerHTML = `<div style="display:flex;gap:26px;align-items:center;justify-content:center;"><svg viewBox="-220 -168 440 336" style="width:500px;background:#fff;border:3px solid #cbd5e1;border-radius:14px;font:800 14px Nunito,sans-serif;" fill="#4338ca">${s}</svg><div class="tile" style="width:380px;background:#fef3c7;border-color:#fcd34d;"><div class="em">📍</div><div class="ttl" id="xyT"></div><div class="inf" id="xyF">Спершу x (вбік), потім y (вгору чи вниз)</div></div></div>`;
+      const t = () => { $id('xyT').innerHTML = i < T.length ? `Точка <b style="font-size:2rem;color:#b45309;">(${m(T[i][0])}, ${m(T[i][1])})</b><br>${i + 1} з ${T.length}` : '🎉 Усі точки знайдено!'; }; t();
+      r.querySelectorAll('circle').forEach(c => c.onclick = () => { if (i >= T.length) return; const x = +c.dataset.x, y = +c.dataset.y; if (x === T[i][0] && y === T[i][1]) { c.setAttribute('fill', '#16a34a'); c.setAttribute('fill-opacity', '1'); i++; SoundFX.success(); $id('xyF').textContent = 'Влучно!'; t(); if (i === T.length) launchFireworksBurst(false); } else { SoundFX.error(); $id('xyF').textContent = `Це точка (${m(x)}, ${m(y)}). Спробуй ще!`; } });
+    })();
+    const G = (x, y) => ['goxy', [x, y]];
+    makeScr('s29a', { pal: ['flag', 'pen', 'up', 'color', 'goxy'], at: [-100, -50], grid: true, target: [['pen'], G(100, -50), G(0, 100), G(-100, -50)], sol: [['flag'], ['pen'], G(100, -50), G(0, 100), G(-100, -50)], hint: '🔺 Кіт уже стоїть у (−100, −50). Опусти олівець і веди його до інших вершин', ok: 'Трикутник за координатами готовий!' });
+    makeScr('s29b', { pal: ['flag', 'pen', 'color', 'goxy', 'glide'], at: [-150, -100], grid: true, goal: { x: 150, y: 50, e: '🐭' }, target: [['pen'], G(-50, -100), G(-50, 50), G(150, 50)], sol: [['flag'], ['pen'], G(-50, -100), G(-50, 50), G(150, 50)], hint: '🐱 Кіт стоїть у (−150, −100)', ok: 'Кіт дійшов до мишки!' });

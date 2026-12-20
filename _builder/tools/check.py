@@ -52,9 +52,9 @@ def one(job):
             pg.on('pageerror', lambda e: errs.append('JS: ' + str(e)[:200]))
             pg.on('console', lambda m: errs.append(m.text[:200]) if m.type == 'error' and not re.search('WebSocket|ERR_|404', m.text) else None)
             pg.goto(base + a.strip('/') + '/index.html?preview=1' + ('&role=teacher' if teacher else ''))
-            pg.wait_for_function("typeof totalSlides !== 'undefined'")
             n, sol = '?', []
             try:
+                pg.wait_for_function("typeof totalSlides !== 'undefined'", timeout=8000)
                 n = pg.evaluate(PREP)
                 pg.evaluate("document.fonts.ready.then(() => 1)")
                 res = []
