@@ -1,0 +1,20 @@
+    /* Планшет: довге натискання замість правої кнопки */
+    [data-rclick], [data-rclick] * { -webkit-touch-callout: none; }
+    [data-rclick] :not(input):not(textarea), [data-rclick] { -webkit-user-select: none; user-select: none; }
+    [data-rclick] { touch-action: manipulation; }
+    .rc-ring { position: fixed; width: 130px; height: 130px; margin: -65px 0 0 -65px; pointer-events: none; z-index: 1500; opacity: 0; animation: rcShow .1s .13s forwards; }
+    .rc-ring[hidden] { display: none; }
+    .rc-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .rc-ring circle { fill: none; stroke: rgba(99,102,241,.22); stroke-width: 9; }
+    .rc-ring .go { stroke: #f97316; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation: rcGo .42s .13s linear forwards; }
+    @keyframes rcShow { to { opacity: 1; } }
+    @keyframes rcGo { to { stroke-dashoffset: 0; } }
+    .rc-chip { margin-left: 8px; padding: 4px 14px; min-height: 0; border: 2px solid #f97316; border-radius: 999px; background: #fff7ed; color: #9a3412; font: 800 .9rem Nunito, sans-serif; cursor: pointer; }
+    .rc-card { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; border-radius: inherit; background: rgba(30,27,75,.45); }
+    .rc-box { width: min(560px, 92%); max-height: 96%; overflow: auto; padding: 18px 26px; border-radius: 26px; background: #fff; border: 4px solid #f97316; text-align: center; box-shadow: 0 20px 50px rgba(30,27,75,.35); }
+    .rc-t { font-size: 1.6rem; font-weight: 900; color: #9a3412; }
+    .rc-box p { margin: 6px 0 12px; font-size: 1.2rem; font-weight: 700; color: #1e293b; }
+    .rc-try { width: 120px; height: 120px; margin: 0 auto; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 3.4rem; background: linear-gradient(135deg, #fdba74, #f97316); border: 5px solid #fff; box-shadow: 0 0 0 5px #fed7aa; cursor: pointer; touch-action: none; }
+    .rc-try span { animation: rcTap 1.8s infinite; pointer-events: none; } .rc-try.ok { background: #22c55e; box-shadow: 0 0 0 5px #bbf7d0; } .rc-try.ok span { animation: none; }
+    @keyframes rcTap { 0%, 100% { transform: translateY(6px); } 25%, 75% { transform: translateY(-4px) scale(.9); } }
+    .rc-fb { margin: 12px 0; font-size: 1.2rem; font-weight: 900; color: #4338ca; }

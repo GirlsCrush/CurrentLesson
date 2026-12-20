@@ -446,6 +446,7 @@
           }
         });
       });
+      sim.dataset.rclick = '';
       sim.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         if (e.target.closest('.desk-icon2') || e.target.closest('.desk-taskbar') || e.target.closest('.ctx-menu')) return;

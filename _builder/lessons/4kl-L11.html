@@ -481,6 +481,7 @@
           view.appendChild(d);
         });
       }
+      view.dataset.rclick = '';
       view.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         if (e.target.closest('.fitem,.cmenu')) return;

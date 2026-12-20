@@ -1209,6 +1209,7 @@
       .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
     }
 
+
     /* ===== sims.js: міні-Скретч, клітинки, міні-PowerPoint ===== */
     .scr { display: grid; grid-template-columns: 250px 1fr 400px; gap: 10px; height: clamp(300px, 55vh, 440px); }
     .scr-pal, .scr-mid { background: #f8fafc; border: 2.5px solid #c7d2fe; border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; align-items: flex-start; }
@@ -5767,10 +5768,12 @@ window.LESSON_VIDEOS = [];
         if (k === 'fwd') { if (t.i < t.h.length - 1) { t.i++; draw(); } return; }
         if (k === 'bm') { const a = adr(); if (!o.sites[a]) return say('⭐ Спершу відкрий сайт', 'bad'); if (!bms.includes(a)) { bms.push(a); draw(); ev('bm'); ev('bm:' + a); } return; } draw();
       });
+      if (JSON.stringify(o.sites).includes('data-img')) root.dataset.rclick = '';
       root.addEventListener('contextmenu', (e) => { const i = e.target.closest('[data-img]'); if (!i) return; e.preventDefault(); const old = pg.querySelector('.br-ctx'); if (old) old.remove(); SoundFX.click(); const d = document.createElement('div'); d.className = 'br-ctx'; d.innerHTML = `<button type="button" data-sv="${i.dataset.img}">💾 Зберегти зображення як…</button>`; i.after(d); });
       root.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (e.target.matches('.br-ad')) q('[data-a=go]').click(); else if (e.target.matches('.br-q')) q('.br-f').click(); else if (e.target.matches('.br-n')) pg.querySelector('[data-ok]').click(); });
       draw(); say(o.hint || '');
     }
+
 
     makeSorter('w4', [{"t": "Котику, розв’яжи задачу!", "b": "b0"}, {"t": "Мишко, надрукуй лист!", "b": "b0"}, {"t": "Праско, заспівай!", "b": "b0"}, {"t": "Друкуй! (принтер вимкнено)", "b": "b1"}, {"t": "Крок уперед! (попереду стіна)", "b": "b1"}, {"t": "Біжи! (нога зламана)", "b": "b1"}], [{"id": "b0", "label": "🤔 Не розумію", "bg": "#eff6ff", "border": "#60a5fa", "color": "#1d4ed8"}, {"id": "b1", "label": "✋ Не можу", "bg": "#fef2f2", "border": "#f87171", "color": "#b91c1c"}]);
     makeQuiz('w9', [{"emoji": "🎮", "q": "Які команди знає Курсор?", "explain": "Це його система команд.", "options": ["Вліво, вправо, вгору, вниз", "Стрибай і плавай", "Малюй і співай"], "correct": 0}, {"emoji": "🧱", "q": "Курсор стоїть біля краю поля праворуч. Яку команду він НЕ може виконати?", "explain": "Праворуч — край поля.", "options": ["Вправо", "Вліво", "Вгору"], "correct": 0}, {"emoji": "🖨️", "q": "Принтер не друкує, бо вимкнений. Що зробити?", "explain": "Змінюємо умову — і команда виконується.", "options": ["Викинути принтер", "Увімкнути і дати команду ще раз", "Кричати «Друк!»"], "correct": 1}], {"label": "Питання"});

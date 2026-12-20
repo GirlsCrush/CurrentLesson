@@ -1209,6 +1209,7 @@
       .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
     }
 
+
     /* ===== sims.js: міні-Скретч, клітинки, міні-PowerPoint ===== */
     .scr { display: grid; grid-template-columns: 250px 1fr 400px; gap: 10px; height: clamp(300px, 55vh, 440px); }
     .scr-pal, .scr-mid { background: #f8fafc; border: 2.5px solid #c7d2fe; border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; align-items: flex-start; }
@@ -5766,10 +5767,12 @@ window.LESSON_VIDEOS = [{"title": "Світ чекає на відкриття. 
         if (k === 'fwd') { if (t.i < t.h.length - 1) { t.i++; draw(); } return; }
         if (k === 'bm') { const a = adr(); if (!o.sites[a]) return say('⭐ Спершу відкрий сайт', 'bad'); if (!bms.includes(a)) { bms.push(a); draw(); ev('bm'); ev('bm:' + a); } return; } draw();
       });
+      if (JSON.stringify(o.sites).includes('data-img')) root.dataset.rclick = '';
       root.addEventListener('contextmenu', (e) => { const i = e.target.closest('[data-img]'); if (!i) return; e.preventDefault(); const old = pg.querySelector('.br-ctx'); if (old) old.remove(); SoundFX.click(); const d = document.createElement('div'); d.className = 'br-ctx'; d.innerHTML = `<button type="button" data-sv="${i.dataset.img}">💾 Зберегти зображення як…</button>`; i.after(d); });
       root.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (e.target.matches('.br-ad')) q('[data-a=go]').click(); else if (e.target.matches('.br-q')) q('.br-f').click(); else if (e.target.matches('.br-n')) pg.querySelector('[data-ok]').click(); });
       draw(); say(o.hint || '');
     }
+
 
     makeQuiz('videoQuiz', [{"emoji": "🐉", "q": "У якій країні винайшли папір?", "explain": "Папір винайшли в Китаї.", "options": ["У Франції", "У Китаї", "В Україні"], "correct": 1}, {"emoji": "🎋", "q": "На чому там писали до появи паперу?", "explain": "Бамбукові дощечки були важкі й незручні.", "options": ["На склі", "На телефоні", "На важких бамбукових дощечках"], "correct": 2}, {"emoji": "🧵", "q": "З чого Цай Лунь зробив папір?", "explain": "Кора, ганчірки, рибальські сітки — і вийшов папір.", "options": ["З піску", "Із заліза", "З кори, старих сіток і ганчірок"], "correct": 2}, {"emoji": "🌳", "q": "Навіщо здавати макулатуру?", "explain": "Зі старого паперу роблять новий — і дерева живуть.", "options": ["Щоб папір став кольоровим", "Щоб було більше сміття", "Щоб зберегти дерева"], "correct": 2}, {"emoji": "🍞", "q": "Чим стирали олівець до появи гумки?", "explain": "Раніше помилки стирали м’якушем хліба.", "options": ["Водою", "Камінцем", "М’яким хлібом"], "correct": 2}, {"emoji": "🌴", "q": "З чого роблять каучук?", "explain": "Білий сік гевеї — це каучук.", "options": ["З білого соку дерева гевеї", "З молока корови", "З графіту"], "correct": 0}, {"emoji": "✏️", "q": "Де зручно прикріпили гумку?", "explain": "Написав, помилився, перевернув олівець — стер.", "options": ["На кінці олівця", "На зошиті", "На лінійці"], "correct": 0}], {"label": "Питання"});
     makeQuiz('w2', [{"emoji": "🚶", "q": "Учень виконав завдання й пішов по класу дивитися, що роблять інші. Чому вчитель зробив зауваження?", "explain": "Без дозволу вчителя по класу не ходимо.", "options": ["Треба бігати, а не ходити", "Він заважає іншим працювати", "Він іде надто повільно"], "correct": 1}, {"emoji": "👀", "q": "Коли людина отримує зорову інформацію?", "explain": "Зорову — очима.", "options": ["Коли п’є чай", "Коли слухає радіо", "Коли розглядає малюнок"], "correct": 2}], {"label": "Питання", "graded": false});

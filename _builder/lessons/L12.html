@@ -322,6 +322,13 @@
         if (n === 3) launchFireworksBurst(false);
       }));
       const t = $id('mTest');
+      t.dataset.rclick = '';
+      // планшет: провести пальцем угору-вниз — замість коліщатка
+      let wy = null;
+      t.style.touchAction = 'none';
+      if (TouchRight.isTablet()) t.children[1].innerHTML = 'Перевір тут: торкнись (ліва),<br>натисни й тримай (права),<br>проведи вгору-вниз (коліщатко)!';
+      t.addEventListener('pointerdown', (e) => { wy = e.pointerType === 'mouse' ? null : e.clientY; });
+      t.addEventListener('pointermove', (e) => { if (wy !== null && Math.abs(e.clientY - wy) > 30) { wy = null; hit('tW'); } });
       const hit = (id) => {
         const el = $id(id);
         if (el.classList.contains('on')) return;

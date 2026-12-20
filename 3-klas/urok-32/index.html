@@ -1209,6 +1209,7 @@
       .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
     }
 
+
     /* ===== sims.js: міні-Скретч, клітинки, міні-PowerPoint ===== */
     .scr { display: grid; grid-template-columns: 250px 1fr 400px; gap: 10px; height: clamp(300px, 55vh, 440px); }
     .scr-pal, .scr-mid { background: #f8fafc; border: 2.5px solid #c7d2fe; border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; align-items: flex-start; }
@@ -5766,10 +5767,12 @@ window.LESSON_VIDEOS = [];
         if (k === 'fwd') { if (t.i < t.h.length - 1) { t.i++; draw(); } return; }
         if (k === 'bm') { const a = adr(); if (!o.sites[a]) return say('⭐ Спершу відкрий сайт', 'bad'); if (!bms.includes(a)) { bms.push(a); draw(); ev('bm'); ev('bm:' + a); } return; } draw();
       });
+      if (JSON.stringify(o.sites).includes('data-img')) root.dataset.rclick = '';
       root.addEventListener('contextmenu', (e) => { const i = e.target.closest('[data-img]'); if (!i) return; e.preventDefault(); const old = pg.querySelector('.br-ctx'); if (old) old.remove(); SoundFX.click(); const d = document.createElement('div'); d.className = 'br-ctx'; d.innerHTML = `<button type="button" data-sv="${i.dataset.img}">💾 Зберегти зображення як…</button>`; i.after(d); });
       root.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (e.target.matches('.br-ad')) q('[data-a=go]').click(); else if (e.target.matches('.br-q')) q('.br-f').click(); else if (e.target.matches('.br-n')) pg.querySelector('[data-ok]').click(); });
       draw(); say(o.hint || '');
     }
+
 
     makeQuiz('w2', [{"emoji": "💧", "q": "ВОДА — рідина. Зміни одну літеру, щоб вийшли «зміни смаків в одязі».", "explain": "Вода → мода.", "options": ["ВОНА", "МОДА", "ВАДА"], "correct": 1}, {"emoji": "👗", "q": "МОДА → засіб спілкування", "explain": "Мода → мова.", "options": ["НОТА", "МОВА", "МОРЕ"], "correct": 1}, {"emoji": "🗣️", "q": "МОВА → птах, що символізує мудрість", "explain": "Мова → сова.", "options": ["МАВА", "ПАВА", "СОВА"], "correct": 2}], {"label": "Питання", "graded": false});
     makeQuiz('w4', [{"emoji": "🔁", "q": "Що означає «завжди»?", "explain": "«Завжди» — повторення без кінця.", "options": ["Програма не запуститься", "Команда виконається раз", "Команди повторюються, доки не натиснемо «Стоп»"], "correct": 2}, {"emoji": "🎭", "q": "Навіщо в русі «наступний образ»?", "explain": "Змінюємо образи — виходить анімація.", "options": ["Щоб рибка зникла", "Щоб рибка «махала» хвостом", "Щоб змінити тло"], "correct": 1}, {"emoji": "🎲", "q": "Чому рух із випадковим поворотом схожий на справжню рибку?", "explain": "Хто ж знає, що у риби на думці?", "options": ["Не можна вгадати, куди вона попливе", "Вона стоїть на місці", "Вона завжди пливе прямо"], "correct": 0}], {"label": "Питання"});

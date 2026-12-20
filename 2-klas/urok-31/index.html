@@ -1209,6 +1209,7 @@
       .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
     }
 
+
     /* ===== sims.js: міні-Скретч, клітинки, міні-PowerPoint ===== */
     .scr { display: grid; grid-template-columns: 250px 1fr 400px; gap: 10px; height: clamp(300px, 55vh, 440px); }
     .scr-pal, .scr-mid { background: #f8fafc; border: 2.5px solid #c7d2fe; border-radius: 16px; padding: 8px; display: flex; flex-direction: column; gap: 5px; overflow-y: auto; min-height: 0; align-items: flex-start; }
@@ -5770,10 +5771,12 @@ window.LESSON_VIDEOS = [{"title": "Корисні підказки 2. Де хо�
         if (k === 'fwd') { if (t.i < t.h.length - 1) { t.i++; draw(); } return; }
         if (k === 'bm') { const a = adr(); if (!o.sites[a]) return say('⭐ Спершу відкрий сайт', 'bad'); if (!bms.includes(a)) { bms.push(a); draw(); ev('bm'); ev('bm:' + a); } return; } draw();
       });
+      if (JSON.stringify(o.sites).includes('data-img')) root.dataset.rclick = '';
       root.addEventListener('contextmenu', (e) => { const i = e.target.closest('[data-img]'); if (!i) return; e.preventDefault(); const old = pg.querySelector('.br-ctx'); if (old) old.remove(); SoundFX.click(); const d = document.createElement('div'); d.className = 'br-ctx'; d.innerHTML = `<button type="button" data-sv="${i.dataset.img}">💾 Зберегти зображення як…</button>`; i.after(d); });
       root.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (e.target.matches('.br-ad')) q('[data-a=go]').click(); else if (e.target.matches('.br-q')) q('.br-f').click(); else if (e.target.matches('.br-n')) pg.querySelector('[data-ok]').click(); });
       draw(); say(o.hint || '');
     }
+
 
     makeQuiz('videoQuiz', [{"emoji": "🌟", "q": "У кого є талант?", "explain": "Кожен у чомусь талановитий.", "options": ["У кожної дитини", "Лише у відмінників", "Лише в дорослих"], "correct": 0}, {"emoji": "🔎", "q": "Як знайти свій талант?", "explain": "Малюй, співай, займайся спортом — пробуй різне.", "options": ["Чекати, поки сам з’явиться", "Пробувати різні заняття", "Нічого не робити"], "correct": 1}, {"emoji": "🏋️", "q": "Що допомагає розвивати талант?", "explain": "Талант розвивають щоденною працею.", "options": ["Постійні заняття", "Довгий сон", "Лінь"], "correct": 0}], {"label": "Питання"});
     makeSorter('w3', [{"t": "Збудувати будинок", "b": "b0"}, {"t": "Підготувати виставу", "b": "b0"}, {"t": "Зіграти у футбол", "b": "b0"}, {"t": "Почистити зуби", "b": "b1"}, {"t": "Написати диктант", "b": "b1"}, {"t": "Зав’язати шнурки", "b": "b1"}], [{"id": "b0", "label": "🤝 Разом", "bg": "#eff6ff", "border": "#60a5fa", "color": "#1d4ed8"}, {"id": "b1", "label": "🧒 Самостійно", "bg": "#fef2f2", "border": "#f87171", "color": "#b91c1c"}]);
