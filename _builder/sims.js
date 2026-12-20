@@ -17,12 +17,13 @@
     const SCR_COL = ['#e11d48', '#f97316', '#eab308', '#16a34a', '#0ea5e9', '#4338ca', '#a21caf', '#1e293b'];
     const scrFlat = (l) => l.flatMap(b => [b[0], ...scrFlat(b[2] || []), ...scrFlat(b[3] || [])]);
     const scrClone = (l) => JSON.parse(JSON.stringify(l || []));
+    const scrLab = (t, v, full) => t.replace(/[#"~?]/g, (c) => c === '#' || c === '"' ? `<span class="in">${v}</span>`
+      : c === '~' ? (full ? `<span class="in" style="background:${v}">&nbsp;&nbsp;</span>` : '🎨') : `<span class="cond">${full ? SCR_COND[v] || v : '…'}</span>`);
     // Блоки для показу прикладу програми: scrHtml([['move',50],…])
     function scrHtml(list) {
       return '<div class="scb-col">' + list.map(b => {
         const d = SCR[b[0]], v = b[1] == null ? d[2] : b[1];
-        const lab = d[1].replace('#', `<span class="in">${v}</span>`).replace('"', () => `<span class="in">${v}</span>`)
-          .replace('~', `<span class="in" style="background:${v}">&nbsp;&nbsp;</span>`).replace('?', `<span class="cond">${SCR_COND[v] || v}</span>`);
+        const lab = scrLab(d[1], v, true);
         const h = `<span class="scb ${d[0]}">${lab}</span>`;
         return d[3] ? `<div class="scb-c">${h}<div class="inner">${scrHtml(b[2] || [])}</div>${d[3] === 2
           ? `<span class="scb ctl">інакше</span><div class="inner">${scrHtml(b[3] || [])}</div>` : ''}<span class="scb ctl">&nbsp;</span></div>` : h;
@@ -98,8 +99,7 @@
       const tgt = o.target ? dry(o.target).lines : [];
       root.innerHTML = `<div class="scr-pal"><div class="scr-h">🧱 Команди</div>${o.pal.map((t, i) => {
           const a = Array.isArray(t) ? t : [t], d = SCR[a[0]], v = a[1] == null ? d[2] : a[1];
-          return `<button type="button" class="scb ${d[0]}" data-i="${i}">${d[1].replace('#', `<span class="in">${v}</span>`).replace('"', () => `<span class="in">${v}</span>`)
-            .replace('~', '🎨').replace('?', '<span class="cond">…</span>')}</button>`; }).join('')}</div>
+          return `<button type="button" class="scb ${d[0]}" data-i="${i}">${scrLab(d[1], v, false)}</button>`; }).join('')}</div>
         <div class="scr-mid"><div class="scr-h">📜 Програма <button type="button" class="scr-x" title="Прибрати всі блоки">🗑 Очистити</button></div><div class="scr-prog"></div></div>
         <div class="scr-right"><div class="scr-bar"><button type="button" class="btn btn-sm btn-success scr-go">🏳️ Запуск</button><button type="button" class="btn btn-sm btn-secondary scr-stop">🛑 Стоп</button>
           ${o.sol ? '<button type="button" class="btn btn-sm btn-secondary t-only scr-sol">👁 Розв’язок</button>' : ''}
@@ -463,4 +463,33 @@
       };
       render();
       return S;
+    }
+
+    // --- Візерунок на клітинках: makePix(id, {rows:['rr..',…], cols:{r:'#dc2626'}, given:K, ok}) — перші K стовпчиків дано, решту продовжити ---
+    function makePix(id, o) {
+      const root = $id(id), H = o.rows.length, W = o.rows[0].length, keys = Object.keys(o.cols);
+      let cur = keys[0], down = false, won = false;
+      const cell = [...Array(H)].map((_, r) => [...Array(W)].map((_, c) => c < o.given ? o.rows[r][c] : '.'));
+      const cs = Math.floor(Math.min(1000 / W, 250 / H));
+      root.innerHTML = `<div style="display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:8px;flex-wrap:wrap;"><b>✏️ Колір:</b>${keys.map(k => `<button type="button" class="px-c" data-k="${k}" style="background:${o.cols[k]}"></button>`).join('')}
+        <button type="button" class="px-c" data-k="." title="Гумка">🧽</button><span class="scr-fb" style="min-width:280px"></span></div><div class="px-g" style="grid-template-columns:repeat(${W},${cs}px)"></div>`;
+      const g = root.querySelector('.px-g'), fb = root.querySelector('.scr-fb');
+      const pal = () => root.querySelectorAll('.px-c').forEach(b => b.classList.toggle('on', b.dataset.k === cur));
+      root.querySelectorAll('.px-c').forEach(b => b.onclick = () => { cur = b.dataset.k; SoundFX.click(); pal(); });
+      for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {
+        const d = document.createElement('span'); d.style.height = cs + 'px'; d.style.background = o.cols[cell[r][c]] || '#fff'; if (c < o.given) d.className = 'gv'; if (c === o.given) d.className = 'st';
+        const put = () => { if (c < o.given || won) return; cell[r][c] = cur; d.style.background = o.cols[cur] || '#fff'; test(); };
+        d.onpointerdown = (e) => { e.preventDefault(); down = true; if (d.hasPointerCapture && d.hasPointerCapture(e.pointerId)) d.releasePointerCapture(e.pointerId); put(); };
+        d.onpointerenter = () => { if (down) put(); };
+        g.appendChild(d);
+      }
+      addEventListener('pointerup', () => { down = false; });
+      const test = () => {
+        let bad = 0, left = 0;
+        for (let r = 0; r < H; r++) for (let c = o.given; c < W; c++) { const w = o.rows[r][c], h = cell[r][c]; if (h !== w) { if (h === '.') left++; else bad++; } }
+        if (!bad && !left) { won = true; fb.className = 'scr-fb ok'; fb.textContent = '✅ ' + (o.ok || 'Орнамент готовий!'); SoundFX.success(); launchFireworksBurst(false); }
+        else { fb.className = 'scr-fb' + (bad ? ' bad' : ''); fb.textContent = bad ? `❌ Не так зафарбовано: ${bad}` : `Залишилося клітинок: ${left}`; }
+      };
+      root.solve = () => { for (let r = 0; r < H; r++) for (let c = o.given; c < W; c++) { cell[r][c] = o.rows[r][c]; g.children[r * W + c].style.background = o.cols[cell[r][c]] || '#fff'; } test(); };
+      pal(); test();
     }

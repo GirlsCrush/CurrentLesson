@@ -5002,7 +5002,8 @@ window.LESSON_VIDEOS = [];
     function makePaint(id, opts = {}) {
       const root = $id(id);
       const TOOLS = { pen: ['✏️', 'Олівець'], brush: ['🖌️', 'Пензель'], eraser: ['🧽', 'Гумка'], fill: ['🪣', 'Заливка'],
-        line: ['╱', 'Лінія'], rect: ['▭', 'Прямокутник'], oval: ['◯', 'Овал'], tri: ['△', 'Трикутник'] };
+        line: ['╱', 'Лінія'], rect: ['▭', 'Прямокутник'], oval: ['◯', 'Овал'], tri: ['△', 'Трикутник'],
+        spray: ['💨', 'Розпилювач'], pick: ['💧', 'Вибір кольорів'] };
       const COLS = ['#111827', '#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#92400e', '#ffffff'];
       const tools = opts.tools || ['pen', 'brush', 'fill', 'eraser'];
       const W = opts.w || 900, H = opts.h || 300;
@@ -5041,6 +5042,7 @@ window.LESSON_VIDEOS = [];
       function clear() { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); }
       function push() { hist.push(x.getImageData(0, 0, W, H)); if (hist.length > 30) hist.shift(); }
       clear();
+      if (opts.init) opts.init(x, W, H);
       if (opts.save) {
         const inp = root.querySelector('.mp-save input'), fb = root.querySelector('.mp-fb');
         root.querySelector('.mp-save .btn').onclick = () => {
@@ -5089,7 +5091,12 @@ window.LESSON_VIDEOS = [];
       }
       cv.addEventListener('pointerdown', (e) => {
         e.preventDefault(); shift = e.shiftKey; const [px, py] = pos(e);
-        if (tool === 'fill') { push(); if (fillAt(px, py)) { SoundFX.pop(); act('fill', { color }); } else hist.pop(); return; }
+        if (tool === 'fill') { push(); if (fillAt(px, py)) { SoundFX.pop(); act('fill', { color, px, py }); } else hist.pop(); return; }
+        if (tool === 'pick') {
+          const d = x.getImageData(px, py, 1, 1).data; color = '#' + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, '0')).join('');
+          root.querySelectorAll('.mp-cols button').forEach(o => o.classList.remove('on')); root.querySelector('.mp-cols').style.boxShadow = `0 0 0 4px ${color}`;
+          SoundFX.pop(); act('pick', { color }); return;
+        }
         push(); down = true; start = [px, py];
         try { cv.setPointerCapture(e.pointerId); } catch (er) {}
         if (SHAPES.includes(tool)) { snap = x.getImageData(0, 0, W, H); return; }
@@ -5098,6 +5105,7 @@ window.LESSON_VIDEOS = [];
       cv.addEventListener('pointermove', (e) => {
         if (!down) return; shift = e.shiftKey; const [px, py] = pos(e);
         if (SHAPES.includes(tool)) { x.putImageData(snap, 0, 0); shape(px, py); return; }
+        if (tool === 'spray') { x.fillStyle = color; const R = size * 3 + 8; for (let i = 0; i < 26; i++) { const a = Math.random() * 7, r = R * Math.sqrt(Math.random()); x.fillRect(px + r * Math.cos(a), py + r * Math.sin(a), 2, 2); } return; }
         x.lineCap = x.lineJoin = 'round';
         x.strokeStyle = tool === 'eraser' ? '#ffffff' : color;
         x.lineWidth = tool === 'pen' ? Math.max(2, size) : tool === 'brush' ? size * 3 + 6 : size * 4 + 12;

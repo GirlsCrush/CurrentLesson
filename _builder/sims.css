@@ -87,3 +87,5 @@
     @keyframes ppFly { from { transform: translateY(300px); } } @keyframes ppSpin { to { transform: rotate(360deg); } } @keyframes ppGrow { 50% { transform: scale(1.5); } }
     .tr-fade { animation: ppFade .9s; } .tr-push { animation: ppPush .6s; } .tr-zoom { animation: ppZoom .6s; }
     .fx-in { animation: ppFade .3s; } .fx-fly { animation: ppFly .7s; } .fx-spin { animation: ppSpin .9s; } .fx-grow { animation: ppGrow .9s; }
+    .px-g { display: grid; gap: 1px; background: #cbd5e1; padding: 1px; width: max-content; margin: 0 auto; touch-action: none; cursor: crosshair; } .px-g .gv { filter: saturate(.9); } .px-g .st { box-shadow: none; }
+    .px-c { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #cbd5e1; cursor: pointer; font-size: 1.2rem; } .px-c.on { border-color: #4338ca; box-shadow: 0 0 0 3px #c7d2fe; }

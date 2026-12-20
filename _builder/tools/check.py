@@ -15,7 +15,7 @@ class H(http.server.SimpleHTTPRequestHandler):
 
 
 PREP = """() => { document.querySelectorAll('.lr-overlay').forEach(o => o.classList.remove('open'));
-  const st = document.createElement('style'); st.textContent = '.lr-overlay,#sidBox{display:none!important} *{animation-duration:.01s!important;transition:none!important}'; document.head.appendChild(st); return totalSlides; }"""
+  const st = document.createElement('style'); st.textContent = '.lr-overlay,#sidBox{display:none!important} *{animation-duration:.01s!important;transition:none!important}'; document.head.appendChild(st); launchFireworksBurst = () => {}; return totalSlides; }"""
 STEP = """async (n) => {
   renderSlide(n, true, 999); renderSlide(n, true, 999);
   const s = document.querySelector('.slide.active'); if (s !== document.querySelectorAll('section.slide')[n - 1]) return {n, err: 'не показано'};
