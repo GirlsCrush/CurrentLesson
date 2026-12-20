@@ -1,0 +1,101 @@
+<!--META
+{
+  "title": "Урок 4 • Поняття символу. Кодування і декодування (3 клас НУШ)",
+  "pill": "НУШ • 3 КЛАС",
+  "brand": "Урок 4: Поняття символу. Кодування і декодування",
+  "emojis": ["🔣", "🕊️", "🦁", "🌹", "🚩", "📡", "🎵", "♻️", "🔤", "🆘"],
+  "topic": "nush3-urok04-kodyvannia",
+  "out": "3-klas/urok-04/index.html"
+}
+-->
+<!--COMPACT-->
+@title 🔣 🕊️ 📡 | Що таке символ? | <b>Символ</b> — умовне позначення предмета, поняття чи явища. Символами можна закодувати ціле повідомлення!
+pills: 🕊️ Символи | 🔤 Алфавіт | 📡 Азбука Морзе
+recall: ⚙️ Які дії виконують з інформацією? | ✅ Якою має бути інформація? | 👋 Що таке умовний сигнал?
+@quiz! 🚪 Розминка | Де Маринчині двері?
+? 🚪 Двері в ряд: мої — ліворуч від дверей Бориса й Катрусі, але не крайні. Є ще Василь. Котрі двері Маринчині?
+- Перші зліва
++ Другі зліва
+- Четверті
+! Василь — перший, Маринка — друга, далі Борис і Катруся.
+@quiz 🕊️ Дізнаємося | Що означає символ?
+? 🕊️ Голуб
++ Мир
+- Швидкість
+- Холод
+! Символ миру.
+? 🦁 Лев
+- Лінь
++ Сила і сміливість
+- Хитрість
+! Символ сили.
+? 🐕 Собака
+- Краса
+- Мудрість
++ Відданість
+! Вірний друг.
+? ♻️ Стрілки по колу (стрічка Мебіуса)
++ Вторинна переробка
+- Поворот праворуч
+- Карусель
+! Річ можна переробити.
+@sort 🔣 Вправа | Де потрібні ці символи? | Розклади символи за предметами.
+# ➗ Математика
++ і =; 7 і 12
+# 🎵 Музика
+Ноти; Скрипковий ключ
+# 🔤 Мова
+Ґ, Є, Ї; Кома і крапка
+@info 📡 Дізнаємося | Кодування повідомлень
+🔐 | Кодування | Подання повідомлення за допомогою <b>умовних сигналів, жестів, символів</b>.
+🔓 | Декодування | Перетворення закодованого на <b>зрозумілий вигляд</b>.
+🚩 | Семафорна азбука | Моряки «пишуть» прапорцями: кожна літера — положення рук.
+📡 | Азбука Морзе | Літери з <b>крапок і тире</b>. Передають звуком або світлом.
+@break
+— Де ваші долоні? — Тут-тут-тут!
+А в долонях пальчики живуть.
+Працювали пальчики, не лінувалися: ліпили, ліпили, малювали,
+Будували, будували — зупинилися.
+А потім, а потім, а потім стомилися.
+@slide q 📡 Практикум | Азбука Морзе: декодуй | Знайди кожну літеру в таблиці й надрукуй слово.
+<div id="mz"></div>
+@slide q 🔐 Практикум | Тепер закодуй сам! | Закодуй слово КІТ крапками і тире.
+<div id="mk"></div>
+note: Практична робота: підручник с. 18, програма GCompris. Додаткове завдання — закодувати своє ім’я.
+@quiz 💡 Запитання | Перевір себе
+? 🆘 Який сигнал лиха знають в усьому світі?
++ SOS
+- OK
+- ABC
+! Три крапки, три тире, три крапки.
+? 🎵 Чим кодують музику?
+- Цифрами
++ Нотами
+- Прапорцями
+! Ноти — символи звуків.
+? 🍽️ Чи зрозуміє іноземець знак «виделка і ложка»?
++ Так, графічні символи зрозумілі без мови
+- Ні, лише українці
+! Це міжнародний символ: тут можна поїсти.
+@sum
+? 🔣 Символ — це…
++ умовне позначення
+- вид комп’ютера
+- довгий текст
+! Знак, зрозумілий певній групі людей.
+? 🔐 Записати слово крапками й тире — це…
++ кодування
+- декодування
+! Кодування.
+? 🔓 Прочитати азбуку Морзе — це…
+- кодування
++ декодування
+! Зрозумілий вигляд.
+<!--SCRIPT-->
+    const MZ = { А: '·−', Г: '−−·', Д: '−··', Е: '·', И: '−·−−', І: '··', К: '−·−', Л: '·−··', М: '−−', О: '−−−', Р: '·−·', С: '···', Т: '−' };
+    const mzTable = `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">${Object.entries(MZ).map(([k, v]) => `<div style="background:#eef2ff;border-radius:10px;padding:5px;text-align:center;font-weight:900;font-size:1.1rem;">${k}<br><span style="font-size:1.5rem;letter-spacing:2px;">${v}</span></div>`).join('')}</div>`;
+    (() => { const r = $id('mz'), W = ['МИР', 'САД', 'ЛІТО']; r.innerHTML = mzTable + `<div style="display:flex;gap:16px;justify-content:center;margin-top:16px;">${W.map((w, i) => `<div class="tile" style="flex:1;"><div style="font-size:1.9rem;font-weight:900;letter-spacing:2px;">${[...w].map(c => MZ[c]).join('&nbsp;&nbsp;/&nbsp;&nbsp;')}</div><input type="text" data-i="${i}" maxlength="6" placeholder="слово" style="font:800 1.3rem Nunito,sans-serif;width:150px;text-align:center;border:3px solid #a5b4fc;border-radius:12px;padding:6px;margin-top:8px;"></div>`).join('')}</div><div class="scr-fb" style="text-align:center;margin-top:8px;">⌨️ Одна літера — між рисками</div>`;
+      const fb = r.querySelector('.scr-fb'); let n = 0; r.querySelectorAll('input').forEach(x => x.oninput = () => { const w = W[x.dataset.i]; if (x.readOnly || normText(x.value).length < w.length) return; if (sameText(x.value, w)) { x.readOnly = true; x.style.background = '#bbf7d0'; SoundFX.success(); fb.className = 'scr-fb ok'; fb.textContent = `✅ ${w}!`; if (++n === 3) launchFireworksBurst(false); } else { SoundFX.error(); fb.className = 'scr-fb bad'; fb.textContent = '🤔 Перевір кожну літеру за таблицею'; } }); })();
+    (() => { const r = $id('mk'), W = ['К', 'І', 'Т']; let i = 0, c = '', done = ['', '', '']; r.innerHTML = mzTable + '<div class="sl" style="display:flex;gap:14px;justify-content:center;margin:16px 0;"></div><div style="display:flex;gap:14px;justify-content:center;"><button type="button" class="btn btn-primary" data-s="·" style="font-size:1.6rem;min-width:120px;justify-content:center;">· крапка</button><button type="button" class="btn btn-primary" data-s="−" style="font-size:1.6rem;min-width:120px;justify-content:center;">− тире</button></div><div class="scr-fb" style="text-align:center;margin-top:10px;">👆 Почни з літери К</div>';
+      const fb = r.querySelector('.scr-fb'), draw = () => { r.querySelector('.sl').innerHTML = W.map((w, k) => `<div class="tile" style="width:170px;${k < i ? 'background:#bbf7d0' : k === i ? 'background:#fef08a' : ''}"><div style="font-weight:900;font-size:1.6rem;">${w}</div><div style="font-size:1.8rem;font-weight:900;min-height:40px;letter-spacing:3px;">${k < i ? MZ[w] : k === i ? c : ''}</div></div>`).join(''); }; draw();
+      r.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { if (i > 2) return; c += b.dataset.s; if (!MZ[W[i]].startsWith(c)) { c = ''; SoundFX.error(); fb.className = 'scr-fb bad'; fb.textContent = `🤔 Не так. Почни літеру ${W[i]} спочатку`; } else if (c === MZ[W[i]]) { i++; c = ''; SoundFX.success(); fb.className = 'scr-fb ok'; fb.textContent = i > 2 ? '✅ КІТ закодовано!' : `👏 Далі — літера ${W[i]}`; if (i > 2) launchFireworksBurst(false); } else SoundFX.pop(); draw(); }); })();

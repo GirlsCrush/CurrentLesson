@@ -1303,6 +1303,15 @@
     .fx-in { animation: ppFade .3s; } .fx-fly { animation: ppFly .7s; } .fx-spin { animation: ppSpin .9s; } .fx-grow { animation: ppGrow .9s; }
     .px-g { display: grid; gap: 1px; background: #cbd5e1; padding: 1px; width: max-content; margin: 0 auto; touch-action: none; cursor: crosshair; } .px-g .gv { filter: saturate(.9); } .px-g .st { box-shadow: none; }
     .px-c { width: 46px; height: 46px; border-radius: 50%; border: 4px solid #cbd5e1; cursor: pointer; font-size: 1.2rem; } .px-c.on { border-color: #4338ca; box-shadow: 0 0 0 3px #c7d2fe; }
+    .ty { display: flex; flex-direction: column; gap: 10px; align-items: center; } .ty-top { display: flex; gap: 14px; align-items: center; } .ty-win { position: relative; width: min(900px, 100%); height: 130px; border: 3px solid #c7d2fe; border-radius: 16px; background: #f8fafc; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .ty-win b { position: absolute; font-size: 1.7rem; color: #4338ca; background: #e0e7ff; border-radius: 10px; padding: 0 10px; } .ty-line { font: 800 2rem/1.3 monospace; } .ty-line span { padding: 2px 3px; border-radius: 6px; color: #475569; } .ty-line .ok { color: #16a34a; } .ty-line .cur { background: #facc15; color: #1e293b; }
+    .ty-kb > div { display: flex; gap: 5px; margin-bottom: 5px; } .ty-kb span { min-width: 42px; height: 42px; border-radius: 9px; border: 2px solid #94a3b8; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1e293b; } .ty-kb .home { border-bottom: 6px solid #475569; } .ty-kb .sp { width: 260px; margin: 0 auto; background: #e2e8f0; }
+    .ty-kb .need { outline: 4px solid #e11d48; transform: scale(1.08); } .ty-kb .hit { background: #4338ca !important; color: #fff; }
+    .fw { display: grid; grid-template-columns: auto 260px; gap: 26px; justify-content: center; align-items: center; } .fw-g { display: grid; gap: 4px; } .fw-g button { width: 46px; height: 46px; border: 2px solid #c7d2fe; border-radius: 9px; background: #fff; font: 900 1.25rem Nunito, sans-serif; color: #1e293b; cursor: pointer; } .fw-g .sel { background: #facc15; } .fw-g .ok { background: #86efac; border-color: #16a34a; } .fw-s { display: flex; flex-direction: column; gap: 8px; }
+    .br { display: grid; grid-template-columns: 1fr 300px; gap: 14px; } .br-win { border: 3px solid #475569; border-radius: 14px; overflow: hidden; background: #fff; display: flex; flex-direction: column; height: clamp(300px, 52vh, 420px); min-width: 0; } .br-tabs { display: flex; gap: 4px; background: #cbd5e1; padding: 6px 8px 0; } .br-tabs span { background: #e2e8f0; border-radius: 10px 10px 0 0; padding: 6px 12px; font-weight: 800; cursor: pointer; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px; } .br-tabs .on { background: #fff; } .br i { font-style: normal; color: #b91c1c; padding: 0 4px; }
+    .br-bar { display: flex; gap: 6px; padding: 6px 8px; } .br-bar button { border: 2px solid #cbd5e1; background: #f1f5f9; border-radius: 10px; min-width: 42px; min-height: 40px; font: 800 1rem Nunito, sans-serif; cursor: pointer; } .br-bar .on { background: #fde047; } .br input { border: 2px solid #94a3b8; border-radius: 18px; padding: 4px 14px; font: 700 1rem Nunito, sans-serif; min-width: 0; } .br-ad { flex: 1; } .br-bm { display: flex; gap: 6px; padding: 2px 10px 6px; border-bottom: 2px solid #e2e8f0; min-height: 30px; } .br-bm span { background: #fef9c3; border-radius: 8px; padding: 2px 8px; font-weight: 800; font-size: .88rem; cursor: pointer; }
+    .br-pg { flex: 1; overflow: auto; padding: 12px 18px; position: relative; font-size: 1.02rem; } .br-pg h3 { margin: 0 0 6px; font-size: 1.35rem; } .br-pg p { margin: 5px 0; } .br-pg a { color: #1d4ed8; text-decoration: underline; cursor: pointer; font-weight: 800; } .br-pg [data-img] { font-size: 4.2rem; cursor: context-menu; display: inline-block; } .br-s { text-align: center; margin-bottom: 8px; } .br-s > b { font-size: 1.5rem; } .br-s > div { display: flex; gap: 8px; justify-content: center; } .br-q { width: 330px; } .br-r { display: flex; flex-direction: column; padding: 4px 0; } .br-r small { color: #047857; }
+    .br-ctx { display: inline-block; vertical-align: top; margin: 8px; background: #fff; border: 2px solid #94a3b8; border-radius: 10px; padding: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.25); } .br-ctx [data-sv] { border: none; background: none; font: 800 1rem Nunito, sans-serif; cursor: pointer; min-height: 38px; }
 
 
     /* ===== Поступова подача ===== */
@@ -5674,7 +5683,91 @@ window.LESSON_VIDEOS = [];
         const k = K.find(x => x[2] === e.key); if (!k || !(on || Date.now() < quiet) || !svg.getClientRects().length || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
         e.preventDefault(); e.stopPropagation(); if (on) step(k[0]);
       }, true);
-      start(); spawn(); draw(); say(o.hint || '👈 x — вправо і вліво, y — вгору і вниз');
+      if (o.free) { K.forEach(k => { q(`[data-k="${k[0]}0"]`).value = k[3]; q(`[data-k="${k[0]}1"]`).value = k[4] * st; }); root.querySelectorAll('.kg-side .scb-col,.kg-side .scr-h,.kg-sol').forEach(e => e.style.display = 'none'); root.style.gridTemplateColumns = '150px 1fr 230px'; q('.kg-side').style.justifyContent = 'center'; }  // free — без складання програми, просто гра стрілками
+      start(); spawn(); draw(); say(o.hint || (o.free ? '👈 Натисни «🏳️ Грати»' : '👈 x — вправо і вліво, y — вгору і вниз'));
+    }
+
+    // --- Клавіатурний тренажер. makeType(id, {lines:['фіва олдж', …]}) — друкуємо рядки;
+    //     {fall:'фівапролджє', need:15} — літери падають, треба встигнути натиснути. Мова Windows не важить (фізичні клавіші). ---
+    function makeType(id, o) {
+      const R = [['KeyQй', 'KeyWц', 'KeyEу', 'KeyRк', 'KeyTе', 'KeyYн', 'KeyUг', 'KeyIш', 'KeyOщ', 'KeyPз', 'BracketLeftх', 'BracketRightї'], ['KeyAф', 'KeySі', 'KeyDв', 'KeyFа', 'KeyGп', 'KeyHр', 'KeyJо', 'KeyKл', 'KeyLд', 'Semicolonж', 'Quoteє', 'Backslashґ'], ['KeyZя', 'KeyXч', 'KeyCс', 'KeyVм', 'KeyBи', 'KeyNт', 'KeyMь', 'Commaб', 'Periodю']];
+      const C = ['#fecaca', '#fed7aa', '#fef08a', '#bbf7d0', '#bbf7d0', '#bae6fd', '#bae6fd', '#ddd6fe', '#fbcfe8', '#fecaca', '#fecaca', '#fecaca'], M = { Space: ' ' }; R.flat().forEach(k => { M[k.slice(0, -1)] = k.slice(-1); });
+      const root = $id(id); root.classList.add('ty');
+      root.innerHTML = `<div class="ty-top"><button type="button" class="btn btn-success ty-go">▶ Почати</button><div class="scr-fb">Постав пальці на основний ряд: ф і в а — о л д ж</div></div><div class="ty-win"></div><div class="ty-kb">${R.map((r, i) => `<div style="padding-left:${i * 22}px">${r.map((k, c) => `<span data-c="${k.slice(0, -1)}" class="${/[ао]$/.test(k) ? 'home' : ''}" style="background:${C[c]}">${k.slice(-1).toUpperCase()}</span>`).join('')}</div>`).join('')}<div><span data-c="Space" class="sp">пропуск</span></div></div>`;
+      const q = (s) => root.querySelector(s), win = q('.ty-win'), fb = q('.scr-fb'); let on = false, won = false, li = 0, pos = 0, miss = 0, hit = 0, drops = [], tm = 0, left = 0;
+      const say = (t, c) => { fb.innerHTML = t; fb.className = 'scr-fb ' + (c || ''); };
+      const mark = (ch) => root.querySelectorAll('.ty-kb span').forEach(k => k.classList.toggle('need', ch != null && M[k.dataset.c] === ch));
+      const fin = (t) => { on = false; clearInterval(tm); mark(null); SoundFX.success(); say('✅ ' + t, 'ok'); q('.ty-go').textContent = '🔄 Ще раз'; if (!won) { won = true; launchFireworksBurst(false); } };
+      const line = () => { const L = o.lines[li]; win.innerHTML = `<div class="ty-line">${[...L].map((c, i) => `<span class="${i < pos ? 'ok' : i === pos ? 'cur' : ''}">${c === ' ' ? '␣' : c}</span>`).join('')}</div>`; mark(L[pos]); };
+      const fall = () => { win.innerHTML = drops.map(d => `<b style="left:${d.x}%;top:${d.y}%">${d.c.toUpperCase()}</b>`).join(''); };
+      const tick = () => { if (!win.getClientRects().length) return; if (++left % 26 === 1) drops.push({ c: o.fall[Math.floor(Math.random() * o.fall.length)], x: 4 + Math.random() * 88, y: 0 }); drops.forEach(d => { d.y += .9; }); const n = drops.length; drops = drops.filter(d => d.y < 84); miss += n - drops.length; mark(drops[0] ? drops[0].c : null); fall(); };
+      q('.ty-go').onclick = () => { clearInterval(tm); document.activeElement.blur(); SoundFX.click(); on = true; li = pos = miss = hit = left = 0; drops = []; if (o.fall) { say(`⌨️ Злови ${o.need} літер`); tm = setInterval(tick, 50); } else { say(`⌨️ Рядок 1 з ${o.lines.length}`); line(); } };
+      document.addEventListener('keydown', (e) => {
+        if (!on || e.ctrlKey || e.altKey || e.metaKey || !root.getClientRects().length || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        const ch = M[e.code]; if (!ch) return; e.preventDefault(); e.stopPropagation(); if (e.repeat) return;
+        const k = q(`[data-c="${e.code}"]`); k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 140);
+        if (o.fall) { if (ch === ' ') return; const i = drops.findIndex(d => d.c === ch); if (i < 0) { SoundFX.error(); return; } drops.splice(i, 1); hit++; SoundFX.pop(); say(`⌨️ Спіймано: ${hit} з ${o.need}`); fall(); if (hit >= o.need) { win.innerHTML = ''; fin('Усі літери спіймано!'); } return; }
+        if (ch !== o.lines[li][pos]) { miss++; SoundFX.error(); return say(`🤔 Потрібна клавіша «${o.lines[li][pos] === ' ' ? 'пропуск' : o.lines[li][pos].toUpperCase()}» — вона світиться`, 'bad'); }
+        if (++pos === o.lines[li].length) { pos = 0; if (++li === o.lines.length) { li--; win.innerHTML = '<div class="ty-line">🏆</div>'; return fin(`Готово! Помилок: ${miss}`); } SoundFX.success(); say(`👏 Рядок ${li + 1} з ${o.lines.length}`, 'ok'); }
+        line();
+      }, true);
+      if (!o.fall) line();
+    }
+
+    // --- Пошук слів у прямокутнику. makeFind(id, {w, h, words:['СЛОВО', …]}) — клацнути першу й останню літеру слова. ---
+    function makeFind(id, o) {
+      const root = $id(id), A = 'АБВГДЕИКЛМНОПРСТУ', g = [...Array(o.h)].map(() => Array(o.w).fill('')), sp = {}, rnd = (n) => Math.floor(Math.random() * n); root.classList.add('fw');
+      o.words.slice().sort((a, b) => b.length - a.length).forEach(w => { for (let t = 0; t < 3000; t++) { const v = w.length <= o.h && rnd(2), x = rnd(o.w - (v ? 0 : w.length - 1)), y = rnd(o.h - (v ? w.length - 1 : 0)), at = [...w].map((c, i) => [x + (v ? 0 : i), y + (v ? i : 0), c]); if (at.every(([a, b, c]) => !g[b][a] || (g[b][a] === c && !Object.values(sp).some(z => z.v === !!v)))) { at.forEach(([a, b, c]) => { g[b][a] = c; }); sp[w] = { at, v: !!v }; break; } } });
+      root.innerHTML = `<div class="fw-g" style="grid-template-columns:repeat(${o.w},1fr)">${g.map((r, y) => r.map((c, x) => `<button type="button" data-x="${x}" data-y="${y}">${c || A[rnd(A.length)]}</button>`).join('')).join('')}</div><div class="fw-s"><div class="scr-h">🔎 Знайди слова</div>${o.words.map(w => `<div class="tl-item" data-w="${w}"><span class="ck">⬜</span><span>${w}</span></div>`).join('')}<div class="scr-fb">👆 Клацни першу і останню літеру слова</div></div>`;
+      const fb = root.querySelector('.scr-fb'), cell = (x, y) => root.querySelector(`[data-x="${x}"][data-y="${y}"]`); let a = null; const got = new Set();
+      root.querySelectorAll('.fw-g button').forEach(b => b.onclick = () => {
+        SoundFX.click(); const p = [+b.dataset.x, +b.dataset.y]; if (!a) { a = p; b.classList.add('sel'); return; }
+        cell(...a).classList.remove('sel'); const k = [a, p].map(String).sort().join('|'); a = null;
+        const w = Object.keys(sp).find(z => !got.has(z) && [sp[z].at[0], sp[z].at[z.length - 1]].map(t => t.slice(0, 2)).map(String).sort().join('|') === k);
+        if (!w) { SoundFX.error(); fb.className = 'scr-fb bad'; fb.textContent = '🤔 Тут слова немає. Шукай далі!'; return; }
+        got.add(w); sp[w].at.forEach(t => cell(t[0], t[1]).classList.add('ok')); const el = root.querySelector(`[data-w="${w}"]`); el.classList.add('ok'); el.querySelector('.ck').textContent = '✅'; SoundFX.success(); fb.className = 'scr-fb ok'; fb.textContent = `✅ «${w}» — знайдено!`; if (got.size === o.words.length) launchFireworksBurst(false);
+      });
+    }
+
+    // --- Навчальний браузер (справжній Інтернет не відкриває). makeBrowser(id, {sites:{'адреса':{t,e,html}}, finds:[{k:['слово'],need,a}], bm:true, tasks:[{k,t,on|ok}]})
+    // у html сторінки: <a data-go="адреса">…</a>, <span data-img="Назва">🐬</span> (права кнопка → «Зберегти зображення як…»). Події: go:адреса, type, link, find, find:адреса, back, tab, bm, bmgo, img, img:Назва ---
+    function makeBrowser(id, o) {
+      const root = $id(id); root.classList.add('br'); let tabs = [{ h: [''], i: 0 }], cur = 0; const bms = [];
+      root.innerHTML = `<div class="br-win"><div class="br-tabs"></div><div class="br-bar"><button type="button" data-a="back" title="Назад">⬅</button><button type="button" data-a="fwd" title="Уперед">➡</button><button type="button" data-a="re" title="Перезавантажити">🔄</button><input type="text" class="br-ad" data-lang="en" placeholder="Адреса сайту" autocomplete="off" spellcheck="false"><button type="button" data-a="go">Перейти</button>${o.bm ? '<button type="button" data-a="bm" title="Зробити закладку">⭐</button>' : ''}</div>${o.bm ? '<div class="br-bm"></div>' : ''}<div class="br-pg"></div></div><div><div id="${id}_tl"></div><div class="scr-fb" style="margin-top:8px"></div></div>`;
+      const q = (s) => root.querySelector(s), pg = q('.br-pg'), fb = q('.scr-fb'), tl = taskList(id + '_tl', o.tasks), T = () => tabs[cur], adr = () => T().h[T().i], clean = (s) => s.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
+      const say = (t, c) => { fb.innerHTML = t; fb.className = 'scr-fb ' + (c || ''); }, ev = (e) => o.tasks.forEach(t => { if ([].concat(t.on).includes(e)) tl.done(t.k); });
+      const name = (a) => a.startsWith('?') ? '🔎 ' + a.slice(1) : o.sites[a] ? o.sites[a].e + ' ' + o.sites[a].t : a ? '⚠️ Не знайдено' : '🏠 Нова вкладка';
+      const open = (a, how) => { const t = T(); t.h = t.h.slice(0, t.i + 1); t.h.push(a); t.i++; draw(); if (how) ev(how); ev('go:' + a); };
+      const find = (s) => { if (!s.trim()) return say('⌨️ Спершу введи ключові слова', 'bad'); open('?' + s.trim()); };
+      function draw() {
+        const a = adr(); q('.br-tabs').innerHTML = tabs.map((t, i) => `<span class="${i === cur ? 'on' : ''}" data-tab="${i}">${name(t.h[t.i])}${tabs.length > 1 ? ` <i data-x="${i}">✕</i>` : ''}</span>`).join('') + '<span data-tab="new" title="Нова вкладка">＋</span>';
+        q('.br-ad').value = a.startsWith('?') ? 'poshuk.test' : a; if (o.bm) { q('.br-bm').innerHTML = bms.length ? bms.map((b, i) => `<span data-bm="${b}">${name(b)} <i data-bx="${i}">✕</i></span>`).join('') : '<small>Панель закладок: тут з’являться закладки ⭐</small>'; q('[data-a=bm]').classList.toggle('on', bms.includes(a)); }
+        if (!a || a.startsWith('?')) { const s = a.slice(1), w = s.toLowerCase().split(/[^a-zа-яіїєґ’'0-9]+/i), r = (o.finds || []).filter(f => s && f.k.filter(k => w.some(z => z.startsWith(k))).length >= (f.need || 1));
+          pg.innerHTML = `<div class="br-s"><b>🔎 Пошук</b><div><input type="text" class="br-q" placeholder="Ключові слова" autocomplete="off"><button type="button" class="btn btn-sm btn-primary br-f">Знайти</button></div></div>` + (s ? r.length ? r.map(f => `<div class="br-r"><a data-go="${f.a}">${o.sites[f.a].e} ${o.sites[f.a].t}</a><small>${f.a}</small></div>`).join('') : '<p>😕 Нічого не знайдено. Перевір слова або добери інші.</p>' : ''); pg.querySelector('.br-q').value = s; if (r.length) { ev('find'); r.forEach(f => ev('find:' + f.a)); } }
+        else pg.innerHTML = o.sites[a] ? o.sites[a].html : '<p style="font-size:1.1rem">⚠️ Такої сторінки немає. Перевір, чи правильно введено адресу.</p>';
+        pg.scrollTop = 0;
+      }
+      root.addEventListener('click', (e) => {
+        const c = (s) => e.target.closest(s); let x; const m = pg.querySelector('.br-ctx');
+        if ((x = c('[data-sv]'))) { const im = x.dataset.sv; SoundFX.click(); m.innerHTML = `<b>Ім’я файлу:</b> <input type="text" class="br-n" style="width:150px"> <button type="button" class="btn btn-sm btn-success" data-ok="${im}">Зберегти</button>`; m.querySelector('input').focus(); return; }
+        if ((x = c('[data-ok]'))) { const n = m.querySelector('input').value.trim(); if (!n) { SoundFX.error(); return say('⌨️ Введи ім’я файлу', 'bad'); } m.remove(); say(`💾 Збережено: ${n.replace(/[<>&]/g, '')}.png`, 'ok'); ev('img'); ev('img:' + x.dataset.ok); return; }
+        if (m && !c('.br-ctx')) m.remove();
+        if ((x = c('[data-x]'))) { const i = +x.dataset.x; tabs.splice(i, 1); cur = Math.min(cur > i ? cur - 1 : cur, tabs.length - 1); SoundFX.click(); return draw(); }
+        if ((x = c('[data-bx]'))) { bms.splice(+x.dataset.bx, 1); SoundFX.click(); draw(); return ev('bmx'); }
+        if ((x = c('[data-tab]'))) { SoundFX.click(); if (x.dataset.tab === 'new') { if (tabs.length > 3) return; tabs.push({ h: [''], i: 0 }); cur = tabs.length - 1; draw(); return ev('tab'); } cur = +x.dataset.tab; return draw(); }
+        if ((x = c('[data-bm]'))) { SoundFX.click(); return open(x.dataset.bm, 'bmgo'); }
+        if ((x = c('[data-go]'))) { SoundFX.click(); return open(x.dataset.go, 'link'); }
+        if (c('.br-f')) { SoundFX.click(); return find(pg.querySelector('.br-q').value); }
+        if (c('[data-img]')) return say('👉 Для малюнка потрібна права кнопка миші');
+        if (!(x = c('[data-a]'))) return; const t = T(), k = x.dataset.a; SoundFX.click();
+        if (k === 'go') { const a = clean(q('.br-ad').value); if (!a) return say('⌨️ Введи адресу сайту', 'bad'); return open(a, o.sites[a] ? 'type' : ''); }
+        if (k === 'back') { if (!t.i) return say('⬅ Попередньої сторінки ще немає'); t.i--; draw(); return ev('back'); }
+        if (k === 'fwd') { if (t.i < t.h.length - 1) { t.i++; draw(); } return; }
+        if (k === 'bm') { const a = adr(); if (!o.sites[a]) return say('⭐ Спершу відкрий сайт', 'bad'); if (!bms.includes(a)) { bms.push(a); draw(); ev('bm'); ev('bm:' + a); } return; } draw();
+      });
+      root.addEventListener('contextmenu', (e) => { const i = e.target.closest('[data-img]'); if (!i) return; e.preventDefault(); const old = pg.querySelector('.br-ctx'); if (old) old.remove(); SoundFX.click(); const d = document.createElement('div'); d.className = 'br-ctx'; d.innerHTML = `<button type="button" data-sv="${i.dataset.img}">💾 Зберегти зображення як…</button>`; i.after(d); });
+      root.addEventListener('keydown', (e) => { if (e.key !== 'Enter') return; if (e.target.matches('.br-ad')) q('[data-a=go]').click(); else if (e.target.matches('.br-q')) q('.br-f').click(); else if (e.target.matches('.br-n')) pg.querySelector('[data-ok]').click(); });
+      draw(); say(o.hint || '');
     }
 
     makeSorter('w2', [{"t": "Зміна дня і ночі", "b": "b0"}, {"t": "Зміна пір року", "b": "b0"}, {"t": "Щоденне вмивання", "b": "b0"}, {"t": "Биття серця", "b": "b0"}, {"t": "Розбилася чашка", "b": "b1"}, {"t": "Народження кошеняти", "b": "b1"}], [{"id": "b0", "label": "🔁 Циклічний процес", "bg": "#eff6ff", "border": "#60a5fa", "color": "#1d4ed8"}, {"id": "b1", "label": "1️⃣ Відбувається раз", "bg": "#fef2f2", "border": "#f87171", "color": "#b91c1c"}]);

@@ -33,7 +33,7 @@ def build(path):
     engine_js = engine_js.replace('__EMOJIS__', json.dumps(meta['emojis'], ensure_ascii=False))
     engine_js = engine_js.replace("'__TOPIC__'", json.dumps(meta['topic']))
     engine_js = engine_js.replace("'__TOPIC___'", json.dumps(meta['topic'].replace('-', '_') + '_'))
-    sims = re.search(r'\b(makeScr|scrHtml|makeCells|makePP|makePix|makeKeyGame)\(|data-scr=|className = .kg', slides + script)  # великі тренажери — лише де потрібні
+    sims = re.search(r'\b(makeScr|scrHtml|makeCells|makePP|makePix|makeKeyGame|makeType|makeFind|makeBrowser)\(|data-scr=|className = .kg', slides + script)  # великі тренажери — лише де потрібні
     html = read('template.html')
     for key, val in {
         '__TITLE__': meta['title'],
