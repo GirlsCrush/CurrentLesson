@@ -200,16 +200,35 @@ def expand(t, meta):
     return pre + ''.join(S), ''.join(J)
 
 
+def watch_slide(v, i):
+    """«Дивимося відео»: учні бачать лише назву й «дивись на великий екран»; посилання / файл — тільки в учителя."""
+    t = re.sub(r'\s*\([^)]*\)$', '', v['title'])
+    link = (f'<a class="btn btn-accent" href="{v["url"]}" target="_blank" rel="noopener">▶ Відкрити відео</a>' if v.get('url') else '')
+    file = f'<span>📁 {v["file"]}</span>' if v.get('file') else ''
+    wait = '🤸 Повторюй рухи разом з усіма!' if 'ізкультхвилинка' in t else '👀 Дивись уважно!' if v.get('noq') else '👀 Дивись уважно: потім будуть питання!'
+    return sect(0, head('🎬 Відео', 'Дивимося відео разом') + body(
+        f'<div class="watch"><div class="w-scr"><div class="w-ic">🎬</div><div class="w-t">«{t}»</div>{f"<div class=w-d>⏱ {v['dur']}</div>" if v.get('dur') else ''}</div>'
+        f'<div class="w-look">📺 Дивись на великий екран</div><div class="w-wait">{wait}</div>'
+        f'<div class="t-only teacher-note"><div class="w-tn"><b>Увімкніть відео на великому екрані.</b> {link}{file}</div></div></div>'), ' data-video')
+
+
 def add_video_slide(slides, script, meta):
-    """Слайд «Питання по відео» перед останнім слайдом (META videoQuiz: [[«🎬 Питання», «+прав.», «-непр.», «!пояснення»], …])."""
-    vq = meta.get('videoQuiz')
-    if not vq:
+    """Відео уроку (META videos) → слайди «Дивимося відео» і «Питання по відео».
+    Місце відео: "after": N — після слайда N джерела; інакше noq (руханка) — перед фізкультхвилинкою, решта — перед питаннями.
+    Питання (META videoQuiz: [[«🎬 Питання», «+прав.», «-непр.», «!пояснення»], …]) — перед останнім слайдом."""
+    vs, vq = meta.get('videos', []), meta.get('videoQuiz')
+    if not vs and not vq:
         return slides, script
-    nums = [int(x) for x in re.findall(r'<section class="slide[^"]*" data-slide="(\d+)"', slides)]
-    last = max(nums)
-    i = slides.rindex('<section class="slide')
-    names = ' і '.join(f'«{v["title"]}»' for v in meta.get('videos', []) if not v.get('noq'))
-    new = sect(last, head('🎬 Питання по відео', 'Що ти запам’ятав(-ла) з відео?', names) + body('<div id="videoQuiz"></div>')).replace('class="slide active"', 'class="slide"')
-    rest = slides[i:].replace(f'data-slide="{last}"', f'data-slide="{last + 1}"', 1)
-    qs = questions([l for q in vq for l in (['?' + q[0]] + q[1:])])
-    return slides[:i] + new + rest, quiz_js('videoQuiz', qs, True) + script
+    pre, *secs = re.split(r'(?=<section class="slide)', slides)
+    brk = next((i for i, x in enumerate(secs) if 'startBreakTimer()' in x), len(secs) - 1)
+    put = {}
+    for i, v in enumerate(vs):
+        at = v['after'] if v.get('after') else brk if v.get('noq') else len(secs) - 1
+        put.setdefault(at, []).append(watch_slide(v, i))
+    if vq:
+        names = ' і '.join(f'«{v["title"]}»' for v in vs if not v.get('noq'))
+        put.setdefault(len(secs) - 1, []).append(sect(0, head('🎬 Питання по відео', 'Що ти запам’ятав(-ла) з відео?', names) + body('<div id="videoQuiz"></div>')))
+        script = quiz_js('videoQuiz', questions([l for q in vq for l in (['?' + q[0]] + q[1:])]), True) + script
+    out = ''.join(''.join(put.get(i, [])) + x for i, x in enumerate(secs)) + ''.join(put.get(len(secs), []))
+    n = iter(range(1, 99))
+    return pre + re.sub(r'(<section class="slide[^>]*? data-slide=")\d+"', lambda m: f'{m[1]}{next(n)}"', out), script

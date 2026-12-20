@@ -1,5 +1,5 @@
 {
-  "version": "13257d5428",
+  "version": "78b3ebce27",
   "classes": [
     {
       "id": "2-klas",
@@ -9,7 +9,7 @@
           "num": 1,
           "title": "Правила поведінки та безпеки",
           "path": "2-klas/urok-01/",
-          "slides": 14
+          "slides": 16
         },
         {
           "num": 2,
@@ -21,19 +21,19 @@
           "num": 3,
           "title": "Об’єкти навколишнього світу та їх властивості",
           "path": "2-klas/urok-03/",
-          "slides": 13
+          "slides": 14
         },
         {
           "num": 4,
           "title": "Види інформації за способом подання",
           "path": "2-klas/urok-04/",
-          "slides": 11
+          "slides": 13
         },
         {
           "num": 5,
           "title": "Дії з інформацією. Правдива і неправдива інформація",
           "path": "2-klas/urok-05/",
-          "slides": 11
+          "slides": 13
         },
         {
           "num": 6,
@@ -45,7 +45,7 @@
           "num": 7,
           "title": "Комп’ютерна техніка",
           "path": "2-klas/urok-07/",
-          "slides": 10
+          "slides": 12
         },
         {
           "num": 8,
@@ -87,25 +87,25 @@
           "num": 14,
           "title": "Комп’ютерна графіка",
           "path": "2-klas/urok-14/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 15,
           "title": "Графічні зображення",
           "path": "2-klas/urok-15/",
-          "slides": 12
+          "slides": 13
         },
         {
           "num": 16,
           "title": "Графічний редактор",
           "path": "2-klas/urok-16/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 17,
           "title": "Відкриття та збереження малюнків",
           "path": "2-klas/urok-17/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 18,
@@ -117,7 +117,7 @@
           "num": 19,
           "title": "Інструменти для малювання фігур",
           "path": "2-klas/urok-19/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 20,
@@ -189,7 +189,7 @@
           "num": 31,
           "title": "Навчальний проєкт",
           "path": "2-klas/urok-31/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 32,
@@ -225,19 +225,19 @@
           "num": 1,
           "title": "Правила безпечної роботи з комп’ютерними пристроями",
           "path": "3-klas/urok-01/",
-          "slides": 10
+          "slides": 12
         },
         {
           "num": 2,
           "title": "Способи подання повідомлень, носії повідомлень",
           "path": "3-klas/urok-02/",
-          "slides": 10
+          "slides": 11
         },
         {
           "num": 3,
           "title": "Роль інформації в житті людини. Дії з інформацією",
           "path": "3-klas/urok-03/",
-          "slides": 10
+          "slides": 11
         },
         {
           "num": 4,
@@ -273,13 +273,13 @@
           "num": 9,
           "title": "Файли і папки",
           "path": "3-klas/urok-09/",
-          "slides": 12
+          "slides": 13
         },
         {
           "num": 10,
           "title": "Мережа Інтернет",
           "path": "3-klas/urok-10/",
-          "slides": 12
+          "slides": 13
         },
         {
           "num": 11,
@@ -291,7 +291,7 @@
           "num": 12,
           "title": "Авторське право",
           "path": "3-klas/urok-12/",
-          "slides": 12
+          "slides": 13
         },
         {
           "num": 13,
@@ -303,7 +303,7 @@
           "num": 14,
           "title": "Види об’єктів. Уведення символів",
           "path": "3-klas/urok-14/",
-          "slides": 12
+          "slides": 13
         },
         {
           "num": 15,
@@ -375,7 +375,7 @@
           "num": 26,
           "title": "Способи подання алгоритму",
           "path": "3-klas/urok-26/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 27,
@@ -441,13 +441,13 @@
           "num": 1,
           "title": "Правила поведінки та безпеки",
           "path": "4-klas/urok-01/",
-          "slides": 9
+          "slides": 10
         },
         {
           "num": 2,
           "title": "Інформація навколо нас. Дії з інформацією",
           "path": "4-klas/urok-02/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 3,
@@ -459,7 +459,7 @@
           "num": 4,
           "title": "Пошук інформації в мережі Інтернет",
           "path": "4-klas/urok-04/",
-          "slides": 10
+          "slides": 11
         },
         {
           "num": 5,

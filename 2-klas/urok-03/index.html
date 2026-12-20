@@ -1209,6 +1209,13 @@
       .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
     }
 
+    /* Слайд «Дивимося відео»: саме відео — лише на великому екрані вчителя */
+    .watch { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .w-scr { width: min(760px, 94%); padding: 22px 28px; border-radius: 24px; border: 10px solid #1e1b4b; background: linear-gradient(135deg, #312e81, #4f46e5); color: #fff; box-shadow: 0 14px 34px rgba(30,27,75,.3); }
+    .w-ic { font-size: 3.2rem; } .w-t { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 900; line-height: 1.25; } .w-d { margin-top: 6px; font-weight: 800; font-size: 1.1rem; opacity: .9; }
+    .w-look { font-size: 1.8rem; font-weight: 900; color: #4338ca; } .w-wait { font-size: 1.2rem; font-weight: 800; color: #475569; }
+    .w-tn { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; }
+
 
 
 
@@ -1649,7 +1656,11 @@
       </section>
 
       <!-- SLIDE 10: Фізкультхвилинка -->
-      <section class="slide" data-slide="10">
+            <!-- SLIDE 0 -->
+      <section class="slide" data-slide="10" data-video>
+<div class="slide-header"><div><span class="slide-tag">🎬 Відео</span><h2 class="slide-title">Дивимося відео разом</h2></div></div><div class="slide-body" style="justify-content:center;"><div class="watch"><div class="w-scr"><div class="w-ic">🎬</div><div class="w-t">«Фізкультхвилинка. Дружний клас»</div><div class=w-d>⏱ 1:05</div></div><div class="w-look">📺 Дивись на великий екран</div><div class="w-wait">🤸 Повторюй рухи разом з усіма!</div><div class="t-only teacher-note"><div class="w-tn"><b>Увімкніть відео на великому екрані.</b> <span>📁 папка «№3 Об’єкти навколишнього світу»</span></div></div></div></div>
+      </section>
+<section class="slide" data-slide="11">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🤸 Фізкультхвилинка</span>
@@ -1690,7 +1701,7 @@
       </section>
 
       <!-- SLIDE 11: Групи -->
-      <section class="slide" data-slide="11">
+      <section class="slide" data-slide="12">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧺 Групуємо</span>
@@ -1703,7 +1714,7 @@
       </section>
 
       <!-- SLIDE 12: Хто зайвий -->
-      <section class="slide" data-slide="12">
+      <section class="slide" data-slide="13">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🧩 Хто зайвий?</span>
@@ -1717,7 +1728,7 @@
       </section>
 
       <!-- SLIDE 13: Підсумки -->
-      <section class="slide" data-slide="13">
+      <section class="slide" data-slide="14">
         <div class="slide-header">
           <div>
             <span class="slide-tag">🎨 Творча хвилинка • Підсумки</span>
@@ -1768,7 +1779,7 @@
       <button class="btn btn-secondary" id="btnPrev" onclick="changeSlide(-1)">⬅ Назад</button>
       <button class="btn btn-sm btn-secondary t-nav" id="btnSlidesSetup" title="Вибрати слайди й завдання на оцінку">⚙️ Слайди</button>
       <div style="display:flex;align-items:center;gap:12px;flex:1;justify-content:center;">
-        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 13</span>
+        <span style="font-weight:900;font-size:0.95rem;color:var(--primary-dark);" id="slideIndicator">Слайд 1 / 14</span>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
       </div>
       <button class="btn btn-sm btn-finish t-nav" id="btnFinishLesson" title="Зупинити показ слайдів і показати учням оцінки">🏁 Завершити урок</button>
@@ -4051,11 +4062,12 @@ window.LESSON_VIDEOS = [{"title": "Фізкультхвилинка. Дружн�
         const vs = window.LESSON_VIDEOS || [];
         if (!vs.length) return '';
         const el = document.getElementById('videoQuiz'), sl = el && el.closest('.slide');
+        const ws = [...document.querySelectorAll('.slide[data-video]')].map(s => s.dataset.slide).join(', ');
         return `<div class="lr-videos"><div class="lr-v-h">🎬 До цього уроку є відео${vs.length > 1 ? ` (${vs.length})` : ''} — підготуйте його заздалегідь:</div>
           ${vs.map(v => `<div class="lr-v"><b>«${esc(v.title)}»</b>${v.dur ? `<span>⏱ ${esc(v.dur)}</span>` : ''}
             ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">▶ Відкрити відео</a>` : ''}
             ${v.file ? `<span>📁 ${esc(v.file)}</span>` : ''}${v.noq ? '<span>без питань</span>' : ''}</div>`).join('')}
-          ${sl ? `<div class="lr-v-n">Питання по відео — слайд ${sl.dataset.slide}. Якщо відео не показуватимете, приберіть ✓ з цього слайда.</div>` : ''}</div>`;
+          <div class="lr-v-n">📺 Відео вмикаєте лише ви, на великому екрані; учні бачать його назву — слайд ${ws}.${sl ? ` Питання — слайд ${sl.dataset.slide}.` : ''} Не показуватимете — приберіть ✓ з ${sl || ws.includes(',') ? 'цих слайдів' : 'цього слайда'}.</div></div>`;
       }
       function openSetup(isStart) {
         if (!isTeacher) return;

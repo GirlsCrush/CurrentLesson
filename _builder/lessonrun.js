@@ -606,11 +606,12 @@
         const vs = window.LESSON_VIDEOS || [];
         if (!vs.length) return '';
         const el = document.getElementById('videoQuiz'), sl = el && el.closest('.slide');
+        const ws = [...document.querySelectorAll('.slide[data-video]')].map(s => s.dataset.slide).join(', ');
         return `<div class="lr-videos"><div class="lr-v-h">🎬 До цього уроку є відео${vs.length > 1 ? ` (${vs.length})` : ''} — підготуйте його заздалегідь:</div>
           ${vs.map(v => `<div class="lr-v"><b>«${esc(v.title)}»</b>${v.dur ? `<span>⏱ ${esc(v.dur)}</span>` : ''}
             ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">▶ Відкрити відео</a>` : ''}
             ${v.file ? `<span>📁 ${esc(v.file)}</span>` : ''}${v.noq ? '<span>без питань</span>' : ''}</div>`).join('')}
-          ${sl ? `<div class="lr-v-n">Питання по відео — слайд ${sl.dataset.slide}. Якщо відео не показуватимете, приберіть ✓ з цього слайда.</div>` : ''}</div>`;
+          <div class="lr-v-n">📺 Відео вмикаєте лише ви, на великому екрані; учні бачать його назву — слайд ${ws}.${sl ? ` Питання — слайд ${sl.dataset.slide}.` : ''} Не показуватимете — приберіть ✓ з ${sl || ws.includes(',') ? 'цих слайдів' : 'цього слайда'}.</div></div>`;
       }
       function openSetup(isStart) {
         if (!isTeacher) return;
