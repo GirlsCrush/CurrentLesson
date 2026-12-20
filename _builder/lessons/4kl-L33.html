@@ -1,0 +1,106 @@
+<!--META
+{
+  "title": "Урок 33 • Навчальний проєкт. Гра «Арканоїд» (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 33: Навчальний проєкт. Гра «Арканоїд»",
+  "emojis": ["🎮", "🏓", "⚽", "🧱", "⬅️", "➡️", "🏆", "🧩", "🔁", "💥"],
+  "topic": "nush4-urok33-arkanoid",
+  "out": "4-klas/urok-33/index.html"
+}
+-->
+<!--COMPACT-->
+@title 🎮 🏓 🧱 | Створюємо гру «Арканоїд» | М’яч літає, платформа його відбиває. Розберемо гру на <b>алгоритми</b> і складемо її!
+pills: 🏓 Платформа | ⚽ М’яч | 🔴 Лінія
+recall: 🎮 Як керувати спрайтом стрілками? | 🔁 Що робить «завжди»? | 🔀 Як працює «якщо … то»?
+@info 🎮 Дізнаємося | Із чого складається гра?
+🏓 | Платформа | Рухається вліво і вправо <b>за стрілками</b>.
+⚽ | М’яч | Весь час летить і <b>відбивається</b> від країв і платформи.
+🔴 | Лінія внизу | Якщо м’яч її торкнувся — <b>гру завершено</b>.
+@sort 🧩 Вправа | Чий це алгоритм? | Розклади частини програми за спрайтами.
+# 🏓 Платформа
+коли натиснуто ⬅, змінити x на −20; коли натиснуто ➡, змінити x на 20
+# ⚽ М’яч
+завжди: перемістити на 10; якщо на межі, відбити; якщо торкається платформи, відскочити; якщо торкається лінії, зупинити все
+@quiz 🔍 Вправа | Що станеться, якщо…
+? 🔁 …забути «завжди» для м’яча?
++ М’яч зробить один крок і зупиниться
+- М’яч стане більшим
+- Нічого не зміниться
+! Рух треба повторювати.
+? ↩️ …забути «якщо на межі, відбити»?
+- М’яч полетить швидше
++ М’яч застрягне біля краю
+- Гра закінчиться перемогою
+! Немає відбивання — немає гри.
+? 🔴 …забути про лінію?
+- Платформа зникне
+- М’яч лусне
++ Гру неможливо програти
+! Умова завершення потрібна кожній грі.
+@break
+Буратіно потягнувся, раз нагнувся, два нагнувся.
+Руки в сторони розвів, мабуть, ключик загубив.
+А щоб ключик відшукати, треба нам навшпиньки стати.
+eyes: подивись вправо, вліво, вгору, вниз, собі на ніс!
+@slide q 🎮 Практикум | Склади гру і зіграй! | Добери команди — без них гра не працюватиме. Розбий усі цеглинки стрілками ⬅ ➡.
+<div id="ark"></div>
+note: Практична робота: проєкт «Арканоїд» у Скретчі; додатково — <a href="https://studio.code.org/hoc/16" target="_blank" rel="noopener">«Година коду», крок 16</a>.
+@order 📋 План | Як створити гру у Скретчі? | Розстав кроки.
+💡 Описати правила гри
+🖌️ Додати спрайти: платформу, м’яч, лінію
+🏓 Скласти скрипт платформи
+⚽ Скласти скрипт м’яча
+🔍 Зіграти й знайти помилки
+⭐ Додати рахунок і рівні
+@quiz 💡 Запитання | Ідеї для гри
+? 🏃 Як зробити гру складнішою?
++ Збільшити швидкість м’яча
+- Прибрати м’яч
+- Вимкнути звук
+! Або зменшити платформу.
+? 🔢 Що показує рахунок?
+- Час на годиннику
++ Скільки цеглинок розбито
+- Номер класу
+! Рахунок додає азарту.
+? 🧪 Навіщо дати гру другові?
+- Щоб похвалитися
++ Він знайде помилки, яких ти не помітив(-ла)
+- Щоб її видалили
+! Це називають тестуванням.
+@sum
+? 🎮 Які структури має гра?
++ Повторення і розгалуження
+- Лише слідування
+- Жодних
+! «Завжди» + «якщо … то».
+? 🏓 Яка координата змінюється в платформи?
++ x
+- y
+- Обидві
+! Вона рухається лише вбік.
+? 🔴 Що робить команда «зупинити все»?
+- Змінює тло
++ Завершує програму
+- Додає м’яч
+! Гру завершено.
+<!--SCRIPT-->
+    (() => { const r = $id('ark'), Q = [['⬅ Платформа', ['змінити x на −20', 'змінити y на −20', 'змінити x на 20']], ['➡ Платформа', ['змінити y на 20', 'змінити x на 20', 'змінити x на −20']], ['⚽ торкається краю', ['відбити', 'сховати', 'говорити «Ой!»']], ['⚽ торкається 🏓', ['зупинити все', 'відскочити вгору', 'змінити тло']], ['⚽ торкається 🔴', ['відскочити вгору', 'наступний образ', 'зупинити все']]], A = [0, 1, 0, 1, 2];
+      r.className = 'kg'; r.innerHTML = `<div class="kg-side"><div class="scr-h">🧩 Добери команду до події</div>${Q.map((q, i) => `<div style="display:flex;gap:6px;align-items:center;"><b style="width:118px;font-size:.88rem;">${q[0]}</b><select data-i="${i}" style="border:2px solid #c7d2fe;flex:1;min-height:38px;"><option value="">обери…</option>${q[1].map((o, k) => `<option value="${k}">${o}</option>`).join('')}</select></div>`).join('')}<div style="display:flex;gap:8px;"><button type="button" class="btn btn-sm btn-success kg-go">🏳️ Грати</button><button type="button" class="btn btn-sm btn-secondary t-only kg-sol">👁 Розв’язок</button></div></div><div class="kg-mid"><svg class="scr-stage" viewBox="-240 -180 480 360"></svg></div><div class="kg-ctl"><div class="scr-fb">👈 Спершу склади програму</div><div class="kg-pad" style="grid-template-areas:'l r'"><button type="button" class="btn btn-primary" data-d="0" style="grid-area:l">⬅</button><button type="button" class="btn btn-primary" data-d="1" style="grid-area:r">➡</button></div></div>`;
+      const q = (s) => r.querySelector(s), svg = q('svg'), fb = q('.scr-fb'); let P = [0, -140], b, br, on = false, tm = 0, won = false; const val = (i) => q(`select[data-i="${i}"]`).value;
+      const say = (t, c) => { fb.className = 'scr-fb ' + (c || ''); fb.textContent = t; };
+      const init = () => { P = [0, -140]; b = { x: 0, y: -60, dx: 3.2, dy: 4 }; br = []; for (let c = 0; c < 6; c++) for (let k = 0; k < 2; k++) br.push([-205 + c * 70, 120 + k * 28, ['#f97316', '#a21caf'][k]]); };
+      const draw = () => { svg.innerHTML = '<rect x="-240" y="-180" width="480" height="360" fill="#0f172a"/><rect x="-240" y="168" width="480" height="8" fill="#ef4444"/>' + br.map(z => `<rect x="${z[0]}" y="${-z[1] - 20}" width="60" height="20" rx="5" fill="${z[2]}"/>`).join('') + `<rect x="${P[0] - 50}" y="${-P[1] - 6}" width="100" height="14" rx="7" fill="#38bdf8"/><circle cx="${b.x}" cy="${-b.y}" r="10" fill="#fde047"/>`; };
+      let quiet = 0; const stop = () => { if (on) quiet = Date.now() + 1500; on = false; clearInterval(tm); };
+      const tick = () => { if (!svg.getClientRects().length) return; b.x += b.dx; b.y += b.dy;
+        if (Math.abs(b.x) > 230) b.dx = -Math.sign(b.x) * Math.abs(b.dx); if (b.y > 170) b.dy = -Math.abs(b.dy);
+        if (b.dy < 0 && Math.abs(b.y - P[1] - 12) < 9 && Math.abs(b.x - P[0]) < 60) { b.dy = Math.abs(b.dy); b.dx = (b.x - P[0]) / 11 || 2; SoundFX.click(); }
+        const i = br.findIndex(z => b.x > z[0] - 8 && b.x < z[0] + 68 && b.y > z[1] - 8 && b.y < z[1] + 28); if (i >= 0) { br.splice(i, 1); b.dy = -b.dy; SoundFX.pop(); say('🧱 Залишилося цеглинок: ' + br.length); }
+        if (!br.length) { stop(); say('✅ Усі цеглинки розбито! Гра працює!', 'ok'); SoundFX.success(); if (!won) { won = true; launchFireworksBurst(false); } }
+        else if (b.y < -165) { stop(); say(`🔴 М’яч торкнувся лінії. Лишилося ${br.length}. Натисни «Грати» ще раз!`, 'bad'); SoundFX.error(); } draw(); };
+      const mv = (k) => { if (!on) return; P[0] = Math.max(-190, Math.min(190, P[0] + (k ? 24 : -24))); draw(); };
+      q('.kg-go').onclick = () => { for (let i = 0; i < 5; i++) if (+val(i) !== A[i] || val(i) === '') { SoundFX.error(); return say(val(i) === '' ? `🤔 Добери команду: «${Q[i][0]}»` : `🤔 «${Q[i][0]}» → «${Q[i][1][val(i)]}» — гра не працюватиме. Подумай ще!`, 'bad'); } stop(); document.activeElement.blur(); SoundFX.click(); init(); on = true; say('🎮 Керуй стрілками ⬅ ➡'); tm = setInterval(tick, 25); };
+      q('.kg-sol').onclick = () => A.forEach((a, i) => { q(`select[data-i="${i}"]`).value = a; });
+      r.querySelectorAll('.kg-pad button').forEach(x => x.onclick = () => mv(+x.dataset.d));
+      document.addEventListener('keydown', (e) => { if (!(on || Date.now() < quiet) || !svg.getClientRects().length || !/^Arrow(Left|Right)$/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); mv(e.key === 'ArrowRight' ? 1 : 0); }, true);
+      init(); draw(); })();

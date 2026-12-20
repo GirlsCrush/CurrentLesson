@@ -1235,7 +1235,10 @@
     .scr-stage { width: 100%; flex: 1 1 0; min-height: 120px; border: 3px solid #94a3b8; border-radius: 14px; background: #fff; touch-action: none; }
     .scr-fb { font-weight: 800; color: #475569; min-height: 24px; font-size: .98rem; }
     .scr-fb.ok { color: #047857; } .scr-fb.bad { color: #b91c1c; }
-    .scr-right .tl-item { padding: 2px 8px; font-size: .86rem; } .scr-right .task-list { gap: 3px; }
+    .scr-mid .task-list { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: 100%; flex: none; } .scr-mid .tl-item { padding: 3px 8px; font-size: .88rem; border-width: 2px; line-height: 1.2; }
+    .kg { display: grid; grid-template-columns: 330px 1fr 230px; gap: 12px; height: clamp(300px, 55vh, 440px); } .kg-side { display: flex; flex-direction: column; gap: 7px; min-height: 0; } .kg-side .scb { font-size: .92rem; padding: 4px 10px; }
+    .kg-side select { font: inherit; border: none; border-radius: 8px; padding: 1px 4px; min-width: 52px; background: #fff; color: #1e293b; } .kg-mid { display: flex; min-height: 0; min-width: 0; }
+    .kg-ctl { display: flex; flex-direction: column; gap: 12px; justify-content: center; } .kg-pad { display: grid; grid-template-areas: '. u .' 'l d r'; gap: 6px; } .kg-pad .btn { justify-content: center; font-size: 1.4rem; min-height: 56px; padding: 4px; }
     .cells { display: flex; gap: 26px; justify-content: center; align-items: center; }
     .cl-grid { display: grid; gap: 2px; background: #94a3b8; padding: 2px; border-radius: 8px; width: max-content; flex: none; }
     .cl-c { background: #fff; display: flex; align-items: center; justify-content: center; line-height: 1; overflow: hidden; }
@@ -5221,12 +5224,12 @@ window.LESSON_VIDEOS = [];
       root.innerHTML = `<div class="scr-pal"><div class="scr-h">🧱 Команди</div>${o.pal.map((t, i) => {
           const a = Array.isArray(t) ? t : [t], d = SCR[a[0]], v = a[1] == null ? d[2] : a[1];
           return `<button type="button" class="scb ${d[0]}" data-i="${i}">${scrLab(d[1], v, false)}</button>`; }).join('')}</div>
-        <div class="scr-mid"><div class="scr-h">📜 Програма <button type="button" class="scr-x" title="Прибрати всі блоки">🗑 Очистити</button></div><div class="scr-prog"></div></div>
+        <div class="scr-mid"><div class="scr-h">📜 Програма <button type="button" class="scr-x" title="Прибрати всі блоки">🗑 Очистити</button></div><div class="scr-prog"></div>${o.tasks ? `<div id="${id}_tl"></div>` : ''}</div>
         <div class="scr-right"><div class="scr-bar"><button type="button" class="btn btn-sm btn-success scr-go">🏳️ Запуск</button><button type="button" class="btn btn-sm btn-secondary scr-stop">🛑 Стоп</button>
           ${o.sol ? '<button type="button" class="btn btn-sm btn-secondary t-only scr-sol">👁 Розв’язок</button>' : ''}
           ${o.sprites ? `<select class="scr-spr" title="Обрати спрайт">${o.sprites.map(s => `<option>${s}</option>`).join('')}</select>` : ''}
           ${o.backs ? `<select class="scr-back" title="Обрати тло">${o.backs.map(b => `<option value="${b}">${SCR_BACK[b] || b}</option>`).join('')}</select>` : ''}</div>
-          <svg class="scr-stage" viewBox="-240 -180 480 360"></svg><div class="scr-fb"></div>${o.tasks ? `<div id="${id}_tl"></div>` : ''}</div>`;
+          <svg class="scr-stage" viewBox="-240 -180 480 360"></svg><div class="scr-fb"></div></div>`;
       const q = (s) => root.querySelector(s), fb = q('.scr-fb'), stage = q('.scr-stage'), pbox = q('.scr-prog');
       const tl = o.tasks ? taskList(id + '_tl', o.tasks) : null;
       const ev = (e) => { if (tl) o.tasks.forEach(t => { if ((t.on || t.k) === e) tl.done(t.k); }); };
@@ -5618,6 +5621,61 @@ window.LESSON_VIDEOS = [];
       };
       root.solve = () => { for (let r = 0; r < H; r++) for (let c = o.given; c < W; c++) { cell[r][c] = o.rows[r][c]; g.children[r * W + c].style.background = o.cols[cell[r][c]] || '#fff'; } test(); };
       pal(); test();
+    }
+
+    // --- Гра, якою керують стрілками. Учень сам добирає «змінити x/y на …» для кожної стрілки, потім грає.
+    // makeKeyGame(id, {me, at:[x,y], goal:{x,y,e}, walls:[[x,y,ширина,висота]] (лівий нижній кут), items:[{x,y,e}], mobs:[{e,x,y,v}], levels, back, step, ok}) ---
+    function makeKeyGame(id, o) {
+      const root = $id(id); root.classList.add('kg');
+      const K = [['r', '➡', 'ArrowRight', 'x', 1], ['l', '⬅', 'ArrowLeft', 'x', -1], ['u', '⬆', 'ArrowUp', 'y', 1], ['d', '⬇', 'ArrowDown', 'y', -1]], st = o.step || 10;
+      const sel = (k, j, l) => `<select data-k="${k}${j}"><option value="">?</option>${l.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`;
+      root.innerHTML = `<div class="kg-side"><div class="scr-h">🧩 Добери команди для стрілок</div>${K.map(k => `<div class="scb-col"><span class="scb ev">коли натиснуто ${k[1]}</span><span class="scb motion">змінити ${sel(k[0], 0, [['x', 'x'], ['y', 'y']])} на ${sel(k[0], 1, [[st, st], [-st, '−' + st]])}</span></div>`).join('')}
+        <div style="display:flex;gap:8px;"><button type="button" class="btn btn-sm btn-success kg-go">🏳️ Грати</button><button type="button" class="btn btn-sm btn-secondary t-only kg-sol">👁 Розв’язок</button></div></div>
+        <div class="kg-mid"><svg class="scr-stage" viewBox="-240 -180 480 360"></svg></div>
+        <div class="kg-ctl"><div class="scr-fb"></div><div class="kg-pad">${['u', 'l', 'd', 'r'].map(k => `<button type="button" class="btn btn-primary" data-p="${k}" style="grid-area:${k}">${K.find(x => x[0] === k)[1]}</button>`).join('')}</div></div>`;
+      const q = (s) => root.querySelector(s), svg = q('.scr-stage'), fb = q('.scr-fb');
+      const say = (t, c) => { fb.innerHTML = t; fb.className = 'scr-fb ' + (c || ''); };
+      let p, got, lvl = 1, on = false, won = false, mobs = [], trail = [], timer = 0;
+      const L = o.levels || 1, start = () => { p = o.at.slice(); got = new Set(); trail = [p.slice()]; };
+      const spawn = () => { mobs = (o.mobs || []).slice(0, o.levels ? lvl : 99).map(m => ({ ...m })); };
+      const hitWall = (x, y) => (o.walls || []).some(w => x > w[0] - 12 && x < w[0] + w[2] + 12 && y > w[1] - 12 && y < w[1] + w[3] + 12);
+      const T = (e, x, y, s) => `<text x="${x}" y="${-y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+      const draw = () => {
+        svg.innerHTML = `<rect x="-240" y="-180" width="480" height="360" fill="${o.back || '#fff'}"/>` + (o.walls || []).map(w => `<rect x="${w[0]}" y="${-w[1] - w[3]}" width="${w[2]}" height="${w[3]}" rx="6" fill="${o.wallC || '#92400e'}"/>`).join('')
+          + (o.trail ? `<polyline points="${trail.map(t => t[0] + ',' + -t[1]).join(' ')}" fill="none" stroke="#e11d48" stroke-width="4" stroke-linejoin="round"/>` : '')
+          + (o.items || []).map((b, i) => got.has(i) ? '' : T(b.e, b.x, b.y, 30)).join('') + (o.goal ? T(o.goal.e, o.goal.x, o.goal.y, 38) : '') + mobs.map(m => T(m.e, m.x, m.y, 38)).join('') + T(o.me, p[0], p[1], 32);
+      };
+      const bump = (t) => { SoundFX.error(); start(); draw(); say('💥 ' + t + ' — повертаємося на початок', 'bad'); };
+      let quiet = 0; const stop = () => { if (on) quiet = Date.now() + 1500; on = false; clearInterval(timer); };  // після фінішу стрілки ще мить не гортають слайди
+      const test = () => {
+        if (hitWall(p[0], p[1])) return bump('Торкнулися стіни');
+        if (mobs.some(m => Math.hypot(m.x - p[0], m.y - p[1]) < 30)) return bump('Торкнулися ' + mobs[0].e);
+        (o.items || []).forEach((b, i) => { if (!got.has(i) && Math.hypot(b.x - p[0], b.y - p[1]) < 26) { got.add(i); SoundFX.pop(); } });
+        const left = (o.items || []).length - got.size;
+        if (o.goal ? Math.hypot(o.goal.x - p[0], o.goal.y - p[1]) < 26 : !left) {
+          if (left) return say(`Спершу збери все! Залишилося: ${left}`, 'bad');
+          if (lvl < L) { lvl++; start(); spawn(); SoundFX.success(); return say(`🎉 Рівень ${lvl} з ${L}! Стало складніше`, 'ok'); }
+          stop(); SoundFX.success(); say('✅ ' + (o.ok || 'Гру пройдено!'), 'ok'); if (!won) { won = true; launchFireworksBurst(false); }
+        }
+      };
+      const step = (k) => {
+        if (!on) return say('👆 Спершу натисни «🏳️ Грати»');
+        const ax = q(`[data-k="${k}0"]`).value, n = +q(`[data-k="${k}1"]`).value, i = ax === 'x' ? 0 : 1, m = i ? 165 : 225;
+        p[i] = Math.max(-m, Math.min(m, p[i] + n)); trail.push(p.slice()); test(); draw();
+      };
+      q('.kg-go').onclick = () => {
+        if ([...root.querySelectorAll('select')].some(s => !s.value)) { SoundFX.error(); return say('🤔 Добери x або y і число для кожної стрілки', 'bad'); }
+        stop(); SoundFX.click(); document.activeElement.blur(); lvl = 1; start(); spawn(); on = true; draw(); say('🎮 Керуй стрілками на клавіатурі або кнопками' + (L > 1 ? `. Рівень 1 з ${L}` : ''));
+        if (mobs.length) timer = setInterval(() => { if (!svg.getClientRects().length) return; mobs.forEach(m => { m.y += m.v; if (Math.abs(m.y) > 150) { m.v = -m.v; m.y += 2 * m.v; } }); test(); draw(); }, 60);
+      };
+      root.querySelectorAll('select').forEach(s => s.onchange = () => { SoundFX.click(); });
+      q('.kg-sol').onclick = () => { K.forEach(k => { q(`[data-k="${k[0]}0"]`).value = k[3]; q(`[data-k="${k[0]}1"]`).value = k[4] * st; }); SoundFX.click(); };
+      root.querySelectorAll('.kg-pad button').forEach(b => b.onclick = () => step(b.dataset.p));
+      document.addEventListener('keydown', (e) => {
+        const k = K.find(x => x[2] === e.key); if (!k || !(on || Date.now() < quiet) || !svg.getClientRects().length || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+        e.preventDefault(); e.stopPropagation(); if (on) step(k[0]);
+      }, true);
+      start(); spawn(); draw(); say(o.hint || '👈 x — вправо і вліво, y — вгору і вниз');
     }
 
     makeQuiz('w2', [{"emoji": "🧦", "q": "Багатоніжка на 1-шу ногу вдягла 1 шкарпетку, на 2-гу — 2, на 3-тю — 3… Усього 36. Скільки в неї ніг?", "explain": "1+2+3+4+5+6+7+8 = 36", "options": ["6", "8", "10"], "correct": 1}, {"emoji": "🐰", "q": "За парканом видно 24 вуха зайців. Скільки там зайців?", "explain": "У кожного зайця два вуха: 24 : 2 = 12.", "options": ["6", "12", "24"], "correct": 1}, {"emoji": "🔢", "q": "Що зайве: 10, 20, 37, 80, 40, 90?", "explain": "Решта чисел закінчуються нулем.", "options": ["20", "37", "80"], "correct": 1}], {"label": "Питання", "graded": false});

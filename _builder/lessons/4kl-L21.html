@@ -1,0 +1,86 @@
+<!--META
+{
+  "title": "Урок 21 • Секрети програмування. Анімація (4 клас НУШ)",
+  "pill": "НУШ • 4 КЛАС",
+  "brand": "Урок 21: Секрети програмування. Анімація",
+  "emojis": ["🎬", "🎭", "🏞️", "🚗", "💡", "🎥", "🐎", "🌆", "🦋", "🍿"],
+  "topic": "nush4-urok21-animatsiia-skretch",
+  "out": "4-klas/urok-21/index.html"
+}
+-->
+<!--COMPACT-->
+@title 🎬 🎭 🏞️ | Як оживити героя і пейзаж? | Рух і зміна зовнішнього вигляду об’єктів — це <b>анімація</b>. Відкриємо її секрети!
+pills: 🎭 Образи | 🏞️ Тло | 💡 Привид | 🎥 Прокручування
+recall: 🔢 Коли беремо «повторити … разів»? | 🏁 Що таке умова завершення? | 🎭 Що таке образ спрайта?
+@info 🎬 Дізнаємося | Секрети анімації
+🎭 | Анімація героя | Швидко змінюємо <b>образи</b> + команди групи «Рух».
+🏞️ | Анімація тла | Тло не рухається! Змінюємо <b>кілька схожих зображень</b> тла.
+💡 | Ефект «привид» | Верхній спрайт поступово <b>стає прозорим</b>, і з’являється нижнє тло.
+🎥 | Прокручування | Два спрайти-пейзажі рухаються один за одним — здається, що їде <b>камера</b>.
+@sort 🧩 Вправа | Що оживляє команда? | Анімація героя чи тла?
+# 🎭 Анімація героя
+наступний образ; перемістити на 10 кроків; якщо на межі, відбити
+# 🏞️ Анімація тла
+наступне тло; змінити тло на «Ніч»
+@slide q 🐎 Практикум | Оживи героя | Герой має рухатися і змінювати образ без зупину.
+<div id="s21"></div>
+@slide q 💡 Практикум | Увімкни світло в театрі | Чорний прямокутник закриває сцену. Добери ефект, щоб світло вмикалося <b>плавно</b>.
+<div id="gh"></div>
+@break
+Один — піднести руки вгору,
+Два — нагнутися додолу.
+Не згинайте, діти, ноги,
+Не торкайтеся підлоги.
+Три, чотири — прямо стати,
+Будемо відпочивати.
+eyes: закрий очі (рахуй до 3), відкрий і подивись далеко (рахуй до 5). Повтори 5 разів.
+@slide q 🎥 Практикум | Пейзаж, що рухається | Два однакові пейзажі шириною 480 їдуть ліворуч. Де має стояти <b>другий</b>, щоб не було щілини?
+<div id="sc"></div>
+note: Практична робота: підручник с. 92–93 — прокручування у Скретчі. Спрайт не виходить за межі сцени повністю, тому для другого беруть x = 464 замість 480.
+@quiz 💡 Запитання | Логіка
+? 📚 Сашкова книжка не про спорт, Мишкова — ні про природу, ні про спорт, а ще є Єгор. Хто читає про спорт?
++ Єгор
+- Сашко
+- Мишко
+! Мишко — мандри, Сашко — природа, Єгор — спорт.
+? 🟥 Зелений квадрат ліворуч від жовтого, червоний — крайній зліва, синій — ліворуч від зеленого. Який порядок?
+- Синій, червоний, жовтий, зелений
++ Червоний, синій, зелений, жовтий
+- Червоний, зелений, синій, жовтий
+! Усі висловлювання істинні.
+? 🍿 Що додає 4D-кіно до об’ємного зображення?
++ Запахи, рух крісел, бризки
+- Чорно-білий колір
+- Субтитри
+! Глядач відчуває те, що відбувається на екрані.
+@sum
+? 🎬 Що таке анімація?
++ Рух або зміна вигляду об’єктів
+- Нерухомий малюнок
+- Назва програми
+! Анімація — «оживлення».
+? 🏞️ Чи може тло у Скретчі рухатися командами руху?
+- Так
++ Ні, його лише змінюють
+! Тому рух тла імітують.
+? 🎥 Скільки спрайтів беруть для прокручування?
+- Один
++ Два
+- Десять
+! Два — один за одним.
+<!--SCRIPT-->
+    makeScr('s21', { pal: ['flag', ['move', 20], 'next', ['wait', 0.2], 'bounce', 'ever', ['size', 10]], at: [-200, -80], sprites: ['🐎', '🦋', '🏃', '🐉'], backs: ['#bbf7d0', '#bae6fd', '#0f172a', '#fde68a'],
+      tasks: [{ k: 'm', on: 'use:move', t: '🐾 Герой рухається' }, { k: 'n', on: 'use:next', t: '🎭 Змінює образи' }, { k: 'b', on: 'use:bounce', t: '↩️ Відбивається від межі' }, { k: 'l', on: 'loop', t: '♾️ Усе — всередині «завжди»' }, { k: 'back', t: '🏞️ Зміни тло' }] });
+    (() => { const r = $id('gh'), O = [['Змінити ефект «привид» на 100 — один раз', [0, 100]], ['Повторити 20 разів: змінити ефект «привид» на 5', [...Array(21)].map((_, i) => i * 5)], ['Повторити 20 разів: змінити ефект «привид» на 0', [0, 0, 0, 0]], ['Повторити 4 рази: змінити ефект «привид» на −5', [0, 0, 0]]]; let tm = 0, won = false;
+      r.innerHTML = `<div style="display:grid;grid-template-columns:420px 1fr;gap:22px;align-items:center;"><div style="position:relative;height:260px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 75%,#fef9c3 0 22%,#7c2d12 60%,#450a0a);display:flex;align-items:flex-end;justify-content:center;font-size:5rem;">🕺<div id="ghB" style="position:absolute;inset:0;background:#000;"></div></div><div style="display:flex;flex-direction:column;gap:10px;">${O.map((o, i) => `<button type="button" class="scb look" data-i="${i}" style="border:none;font-size:1.05rem;min-height:52px;cursor:pointer;text-align:left;">${o[0]}</button>`).join('')}<div class="scr-fb">👆 Обери команду і подивись, що буде</div></div></div>`;
+      const fb = r.querySelector('.scr-fb');
+      r.querySelectorAll('button').forEach(b => b.onclick = () => { clearInterval(tm); const a = O[b.dataset.i][1]; let k = 0; SoundFX.click(); fb.className = 'scr-fb'; fb.textContent = '▶ …'; $id('ghB').style.opacity = 1;
+        tm = setInterval(() => { $id('ghB').style.opacity = 1 - a[k] / 100; if (++k < a.length) return; clearInterval(tm);
+          const T = ['Світло ввімкнулося різко, а треба плавно', '', 'Нічого не змінюється: додаємо 0', 'Від’ємне число не робить прямокутник прозорим']; const i = +b.dataset.i;
+          if (i === 1) { fb.className = 'scr-fb ok'; fb.textContent = '✅ Світло вмикається плавно!'; SoundFX.success(); if (!won) { won = true; launchFireworksBurst(false); } } else { fb.className = 'scr-fb bad'; fb.textContent = '🤔 ' + T[i]; SoundFX.error(); } }, 90); }); })();
+    (() => { const r = $id('sc'); let tm = 0, won = false; const land = (c, e) => `<div class="ln" style="position:absolute;top:0;width:100.5%;height:100%;background:linear-gradient(#bae6fd 0 62%,${c} 62%);font-size:3.2rem;display:flex;align-items:center;justify-content:space-around;padding-top:70px;box-sizing:border-box;">${e}</div>`;
+      r.innerHTML = `<div style="display:grid;grid-template-columns:480px 1fr;gap:22px;align-items:center;"><div style="position:relative;height:250px;border:3px solid #94a3b8;border-radius:14px;overflow:hidden;background:#fff;">${land('#86efac', '<span>🌳</span><span>🏠</span><span>🌲</span>')}${land('#86efac', '<span>🌻</span><span>🏰</span><span>🌴</span>')}<div style="position:absolute;bottom:8px;left:42%;font-size:3.6rem;transform:scaleX(-1);">🚗</div></div><div><div class="ttl" style="font-weight:900;font-size:1.15rem;margin-bottom:8px;">Початкове місце другого спрайта (x):</div><div style="display:flex;gap:10px;flex-wrap:wrap;">${[0, 240, 480, 700].map(x => `<button type="button" class="btn btn-secondary" data-x="${x}" style="font-size:1.2rem;">x = ${x}</button>`).join('')}</div><div class="scr-fb" style="margin-top:12px;">👆 Обери число і подивись на дорогу</div></div></div>`;
+      const L = r.querySelectorAll('.ln'), fb = r.querySelector('.scr-fb'), put = (a, b) => { L[0].style.left = a / 4.8 + '%'; L[1].style.left = b / 4.8 + '%'; }; put(0, 480);
+      r.querySelectorAll('button').forEach(b => b.onclick = () => { clearInterval(tm); SoundFX.click(); const x = +b.dataset.x; let t = 0; const ok = x === 480;
+        fb.className = 'scr-fb ' + (ok ? 'ok' : 'bad'); fb.textContent = ok ? '✅ Пейзаж суцільний: другий стоїть одразу за першим!' : x < 480 ? '🤔 Другий спрайт закриває перший' : '🤔 Між спрайтами щілина'; (ok ? SoundFX.success : SoundFX.error).call(SoundFX); if (ok && !won) { won = true; launchFireworksBurst(false); }
+        tm = setInterval(() => { if (!r.getClientRects().length) return clearInterval(tm); t += 4; const W = ok ? 960 : 1200, m = (v) => { let z = (v - t) % W; if (z < -480) z += W; return z; }; put(m(0), m(x)); if (t > 4800) clearInterval(tm); }, 30); }); })();

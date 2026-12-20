@@ -89,7 +89,7 @@ def main():
         del args[i:i + 2]
         os.makedirs(shots, exist_ok=True)
     total = 0
-    with ProcessPoolExecutor(min(4, len(args))) as ex:
+    with ProcessPoolExecutor(min(10, len(args))) as ex:
         for bad, lines in ex.map(one, [(a, shots) for a in args]):
             total += bad
             print(*lines, sep='\n', flush=True)
