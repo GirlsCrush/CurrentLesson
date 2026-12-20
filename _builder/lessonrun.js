@@ -601,6 +601,17 @@
       // Для якого класу проводиться урок (ClassMark, classmark.js); порожньо — тестовий запуск
       const CLS_KEY = 'lr_cls_' + LESSON_TOPIC;
       let runCls = safeStorageGet(CLS_KEY, '') || '';
+      // Відео до уроку (META «videos» → window.LESSON_VIDEOS): назва, тривалість, посилання або файл у папці вчителя
+      function videosHtml() {
+        const vs = window.LESSON_VIDEOS || [];
+        if (!vs.length) return '';
+        const el = document.getElementById('videoQuiz'), sl = el && el.closest('.slide');
+        return `<div class="lr-videos"><div class="lr-v-h">🎬 До цього уроку є відео${vs.length > 1 ? ` (${vs.length})` : ''} — підготуйте його заздалегідь:</div>
+          ${vs.map(v => `<div class="lr-v"><b>«${esc(v.title)}»</b>${v.dur ? `<span>⏱ ${esc(v.dur)}</span>` : ''}
+            ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">▶ Відкрити відео</a>` : ''}
+            ${v.file ? `<span>📁 ${esc(v.file)}</span>` : ''}${v.noq ? '<span>без питань</span>' : ''}</div>`).join('')}
+          ${sl ? `<div class="lr-v-n">Питання по відео — слайд ${sl.dataset.slide}. Якщо відео не показуватимете, приберіть ✓ з цього слайда.</div>` : ''}</div>`;
+      }
       function openSetup(isStart) {
         if (!isTeacher) return;
         if (isStart) { phase = 'setup'; saveT(); publishState(); runCls = ''; }
@@ -630,6 +641,7 @@
               Натискайте «📝 На оцінку», щоб вирішити, які завдання рахуються в оцінку.</p></div>
               ${isStart ? '' : '<button class="btn btn-sm btn-secondary" type="button" id="lrClose">✕</button>'}</div>
             ${ClassMark.fieldHtml(runCls)}
+            ${videosHtml()}
             <div class="lr-grid">${cards}</div>
             <div class="lr-foot">
               <div class="lr-sum">Слайдів: <b>${v} з ${totalSlides}</b> • Завдань на оцінку: <b>${nt}</b> • Усього балів: <b>${pts}</b></div>

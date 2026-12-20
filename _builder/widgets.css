@@ -345,3 +345,19 @@
     .mp .pw-ribbon { flex-wrap: nowrap; }
     .mp .pw-col { width: 24px; height: 24px; }
     .mp .mp-cols { max-width: 150px; }
+
+    /* Короткий формат уроків (compact.py) */
+    .ord2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+    .ord2 .order-pool { margin-top: 0 !important; }
+    .ord2 .order-slot { min-height: 46px; padding: 5px 12px; }
+    .ord2 .sort-status { margin-top: 4px !important; }
+    .ord2 .sort-status, .ord2 .lr-errs { grid-column: 1 / -1; }
+    .info-t { flex-direction: row !important; text-align: left; justify-content: flex-start; gap: 14px; align-items: center; padding: 12px 16px; }
+    .info-t .em { font-size: 2.4rem; flex: none; }
+    .info-t .inf { font-weight: 700; font-size: 1.02rem; color: #334155; margin-top: 2px; line-height: 1.35; }
+    @media (max-height: 820px) {
+      .quiz-emoji { font-size: 2.9rem; }
+      .opt-btn { min-height: 58px; padding: 10px 22px; }
+      .opt-btn.big { min-height: 64px; padding: 12px 28px; }
+      .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
+    }

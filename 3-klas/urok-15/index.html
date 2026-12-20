@@ -1193,6 +1193,23 @@
     .mp .pw-col { width: 24px; height: 24px; }
     .mp .mp-cols { max-width: 150px; }
 
+    /* Короткий формат уроків (compact.py) */
+    .ord2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+    .ord2 .order-pool { margin-top: 0 !important; }
+    .ord2 .order-slot { min-height: 46px; padding: 5px 12px; }
+    .ord2 .sort-status { margin-top: 4px !important; }
+    .ord2 .sort-status, .ord2 .lr-errs { grid-column: 1 / -1; }
+    .info-t { flex-direction: row !important; text-align: left; justify-content: flex-start; gap: 14px; align-items: center; padding: 12px 16px; }
+    .info-t .em { font-size: 2.4rem; flex: none; }
+    .info-t .inf { font-weight: 700; font-size: 1.02rem; color: #334155; margin-top: 2px; line-height: 1.35; }
+    @media (max-height: 820px) {
+      .quiz-emoji { font-size: 2.9rem; }
+      .opt-btn { min-height: 58px; padding: 10px 22px; }
+      .opt-btn.big { min-height: 64px; padding: 12px 28px; }
+      .quiz-fb .btn { margin-top: 4px; min-height: 48px; padding: 8px 22px; }
+    }
+
+
 
     /* ===== Поступова подача ===== */
     .step-hidden { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
@@ -1339,6 +1356,12 @@
     .lr-count { color: #b91c1c !important; font-weight: 900 !important; font-size: 1.4rem !important; }
     .lr-count-cell { color: #b91c1c; font-size: 1.15rem; }
     .lr-blocked { background: #dc2626; font-size: .8rem; }
+
+    .lr-videos { background: #fff7ed; border: 2.5px solid #fdba74; border-radius: 16px; padding: 8px 14px; display: flex; flex-direction: column; gap: 4px; flex: none; }
+    .lr-v-h { font-weight: 900; color: #9a3412; }
+    .lr-v { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-weight: 700; color: #475569; font-size: .95rem; }
+    .lr-v b { color: #1e1b4b; } .lr-v a { color: #4338ca; font-weight: 900; }
+    .lr-v-n { font-weight: 700; color: #9a3412; font-size: .88rem; }
 
     /* ===== Учень: ім’я та мова клавіатури ===== */
     .kb-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 12px; font-family: inherit;
@@ -1699,6 +1722,7 @@
   </div>
 
   <script>
+window.LESSON_VIDEOS = [];
 
     /* =====================================================================
        0. ПОСТУПОВА ПОДАЧА: елементи з data-step відкриває вчитель кнопкою «Далі»
@@ -3948,6 +3972,17 @@
       // Для якого класу проводиться урок (ClassMark, classmark.js); порожньо — тестовий запуск
       const CLS_KEY = 'lr_cls_' + LESSON_TOPIC;
       let runCls = safeStorageGet(CLS_KEY, '') || '';
+      // Відео до уроку (META «videos» → window.LESSON_VIDEOS): назва, тривалість, посилання або файл у папці вчителя
+      function videosHtml() {
+        const vs = window.LESSON_VIDEOS || [];
+        if (!vs.length) return '';
+        const el = document.getElementById('videoQuiz'), sl = el && el.closest('.slide');
+        return `<div class="lr-videos"><div class="lr-v-h">🎬 До цього уроку є відео${vs.length > 1 ? ` (${vs.length})` : ''} — підготуйте його заздалегідь:</div>
+          ${vs.map(v => `<div class="lr-v"><b>«${esc(v.title)}»</b>${v.dur ? `<span>⏱ ${esc(v.dur)}</span>` : ''}
+            ${v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">▶ Відкрити відео</a>` : ''}
+            ${v.file ? `<span>📁 ${esc(v.file)}</span>` : ''}${v.noq ? '<span>без питань</span>' : ''}</div>`).join('')}
+          ${sl ? `<div class="lr-v-n">Питання по відео — слайд ${sl.dataset.slide}. Якщо відео не показуватимете, приберіть ✓ з цього слайда.</div>` : ''}</div>`;
+      }
       function openSetup(isStart) {
         if (!isTeacher) return;
         if (isStart) { phase = 'setup'; saveT(); publishState(); runCls = ''; }
@@ -3977,6 +4012,7 @@
               Натискайте «📝 На оцінку», щоб вирішити, які завдання рахуються в оцінку.</p></div>
               ${isStart ? '' : '<button class="btn btn-sm btn-secondary" type="button" id="lrClose">✕</button>'}</div>
             ${ClassMark.fieldHtml(runCls)}
+            ${videosHtml()}
             <div class="lr-grid">${cards}</div>
             <div class="lr-foot">
               <div class="lr-sum">Слайдів: <b>${v} з ${totalSlides}</b> • Завдань на оцінку: <b>${nt}</b> • Усього балів: <b>${pts}</b></div>
@@ -5138,6 +5174,28 @@
       };
       return { reset: () => makeFileSim(id, o) };
     }
+
+    // --- Слайд не вміщається в екран → трохи зменшуємо його вміст (не менше 70 %); новий слайд починає зі 100 % ---
+    (() => {
+      const ZS = [.96, .92, .88, .84, .81, .78, .74, .7];
+      let last = null, busy = false;
+      const over = (s) => s.scrollHeight - s.clientHeight > 2 || [...s.querySelectorAll('.slide-body')].some(b => b.scrollHeight - b.clientHeight > 2);
+      const fit = () => {
+        busy = false;
+        const s = document.querySelector('.slide.active'), b = s && s.querySelector('.slide-body');
+        if (!b || !s.clientHeight) return;
+        if (s.querySelector('.task-intro')) { b.style.zoom = ''; last = null; return; } // картка «Прочитай завдання» підлаштовується сама
+        if (s !== last) { b.style.zoom = ''; last = s; }
+        let z = parseFloat(b.style.zoom) || 1;
+        for (const k of ZS) { if (!over(s)) break; if (k < z) { z = k; b.style.zoom = k; } }
+      };
+      const ask = () => { if (!busy) { busy = true; requestAnimationFrame(fit); } };
+      window.fitSlide = fit;
+      new MutationObserver(ask).observe(document.querySelector('.slide').parentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+      addEventListener('resize', () => { last = null; ask(); });
+      ask();
+    })();
+
 
 
     // ===== 3 клас, урок 15 =====

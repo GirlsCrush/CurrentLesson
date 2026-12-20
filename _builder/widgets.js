@@ -741,3 +741,24 @@
       };
       return { reset: () => makeFileSim(id, o) };
     }
+
+    // --- Слайд не вміщається в екран → трохи зменшуємо його вміст (не менше 70 %); новий слайд починає зі 100 % ---
+    (() => {
+      const ZS = [.96, .92, .88, .84, .81, .78, .74, .7];
+      let last = null, busy = false;
+      const over = (s) => s.scrollHeight - s.clientHeight > 2 || [...s.querySelectorAll('.slide-body')].some(b => b.scrollHeight - b.clientHeight > 2);
+      const fit = () => {
+        busy = false;
+        const s = document.querySelector('.slide.active'), b = s && s.querySelector('.slide-body');
+        if (!b || !s.clientHeight) return;
+        if (s.querySelector('.task-intro')) { b.style.zoom = ''; last = null; return; } // картка «Прочитай завдання» підлаштовується сама
+        if (s !== last) { b.style.zoom = ''; last = s; }
+        let z = parseFloat(b.style.zoom) || 1;
+        for (const k of ZS) { if (!over(s)) break; if (k < z) { z = k; b.style.zoom = k; } }
+      };
+      const ask = () => { if (!busy) { busy = true; requestAnimationFrame(fit); } };
+      window.fitSlide = fit;
+      new MutationObserver(ask).observe(document.querySelector('.slide').parentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+      addEventListener('resize', () => { last = null; ask(); });
+      ask();
+    })();

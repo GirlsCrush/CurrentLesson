@@ -1,5 +1,5 @@
 {
-  "version": "49afaa976a",
+  "version": "e2efe1b63f",
   "classes": [
     {
       "id": "2-klas",
@@ -9,7 +9,7 @@
           "num": 1,
           "title": "Правила поведінки та безпеки",
           "path": "2-klas/urok-01/",
-          "slides": 13
+          "slides": 14
         },
         {
           "num": 2,
@@ -69,13 +69,13 @@
           "num": 15,
           "title": "Графічні зображення",
           "path": "2-klas/urok-15/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 16,
           "title": "Графічний редактор",
           "path": "2-klas/urok-16/",
-          "slides": 10
+          "slides": 11
         },
         {
           "num": 17,
@@ -93,7 +93,7 @@
           "num": 19,
           "title": "Інструменти для малювання фігур",
           "path": "2-klas/urok-19/",
-          "slides": 10
+          "slides": 11
         }
       ]
     },
@@ -111,13 +111,13 @@
           "num": 9,
           "title": "Файли і папки",
           "path": "3-klas/urok-09/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 10,
           "title": "Мережа Інтернет",
           "path": "3-klas/urok-10/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 11,
@@ -129,7 +129,7 @@
           "num": 12,
           "title": "Авторське право",
           "path": "3-klas/urok-12/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 13,
@@ -141,7 +141,7 @@
           "num": 14,
           "title": "Види об’єктів. Уведення символів",
           "path": "3-klas/urok-14/",
-          "slides": 11
+          "slides": 12
         },
         {
           "num": 15,

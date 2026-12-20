@@ -138,3 +138,9 @@
     .lr-count { color: #b91c1c !important; font-weight: 900 !important; font-size: 1.4rem !important; }
     .lr-count-cell { color: #b91c1c; font-size: 1.15rem; }
     .lr-blocked { background: #dc2626; font-size: .8rem; }
+
+    .lr-videos { background: #fff7ed; border: 2.5px solid #fdba74; border-radius: 16px; padding: 8px 14px; display: flex; flex-direction: column; gap: 4px; flex: none; }
+    .lr-v-h { font-weight: 900; color: #9a3412; }
+    .lr-v { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-weight: 700; color: #475569; font-size: .95rem; }
+    .lr-v b { color: #1e1b4b; } .lr-v a { color: #4338ca; font-weight: 900; }
+    .lr-v-n { font-weight: 700; color: #9a3412; font-size: .88rem; }
