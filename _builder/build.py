@@ -109,18 +109,19 @@ def build_shell():
 
 
 # Класи з особливою назвою (папка → назва в каталозі вчителя)
-CLASS_NAMES = {'5c-klas': '5-С (Cambridge)'}
+CLASS_NAMES = {'5c-klas': '5-С (Cambridge)', '6-klas': '6 клас • Математика'}
 
 
 def lesson_label(t):
     """Cambridge-уроки: «Unit 1.6 • Part 1 • …» → підпис «Unit 1.6 • Part 1» замість «Урок N»."""
-    m = re.match(r'\s*(Unit\s*[\d.]+(?:\s*•\s*Part\s*\d+)?)\s*•', t)
+    m = re.match(r'\s*(Unit\s*[\d.]+(?:\s*•\s*Part\s*\d+)?|Картка\s*\d+)\s*•', t)
     return m.group(1) if m else None
 
 
 def clean_title(t):
     t = re.sub(r'^\s*Unit\s*[\d.]+\s*•\s*(Part\s*\d+\s*•\s*)?', '', t)
     t = re.sub(r'^\s*Урок\s*\d+\s*[.•:]\s*', '', t)
+    t = re.sub(r'^\s*Картка\s*\d+\s*•\s*', '', t)  # математика 6 кл.: «Картка 12 • …»
     t = re.split(r'\s+—\s+|\s+\(', t)[0]
     return t.strip()
 
