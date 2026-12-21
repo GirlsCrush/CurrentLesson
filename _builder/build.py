@@ -75,6 +75,27 @@ def build_legacy():
         print(f'OK  legacy {item["src"]} -> {item["out"]}')
 
 
+# Тренажер друку: окрема сторінка для кожної групи (typing/g2 … typing/g5), джерела в _builder/typing/
+TYPING_GROUPS = {2: '2-klas', 3: '3-klas', 4: '4-klas', 5: '5c-klas'}
+TYPING_JS = ['content.js', 'core.js', 'kb.js', 'app.js', 'teacher.js']
+
+
+def build_typing():
+    tpl = read('typing/typing.html')
+    css = read('typing/typing.css') + '\n' + read('student.css')
+    js = read('inputlang.js') + '\n' + read('student.js') + '\n' + '\n'.join(read('typing/' + f) for f in TYPING_JS)
+    for g in TYPING_GROUPS:
+        html = (tpl.replace('__TITLE__', f'⌨️ Тренажер друку • {g} клас')
+                   .replace('__GROUP__', str(g))
+                   .replace('/*__CSS__*/', css)
+                   .replace('/*__JS__*/', js))
+        out = os.path.join(REPO, 'typing', f'g{g}', 'index.html')
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, 'w', encoding='utf8', newline='\n') as f:
+            f.write(html)
+    print(f'OK  тренажер друку -> typing/g2…g5 ({len(html)//1024} КБ)')
+
+
 def build_shell():
     """Головна сторінка репозиторію: каталог для вчителя + екран учня."""
     engine = read('engine.js')
@@ -132,6 +153,13 @@ def build_manifest():
                 item['label'] = label
             lessons.append(item)
         lessons.sort(key=lambda l: (l['num'], l['path']))
+        # Тренажер друку — окремий урок на початку каталогу класу
+        tg = next((g for g, c in TYPING_GROUPS.items() if c == cdir), None)
+        tf = os.path.join(REPO, 'typing', f'g{tg}', 'index.html') if tg else ''
+        if tg and os.path.isfile(tf):
+            digest.update(open(tf, encoding='utf8').read().encode('utf8'))
+            lessons.insert(0, {'num': 0, 'title': 'Тренажер друку: вправи, ігри, змагання', 'path': f'typing/g{tg}/',
+                               'slides': 0, 'label': '⌨️ Тренажер друку', 'typing': True})
         classes.append({'id': cdir, 'name': CLASS_NAMES.get(cdir, f'{m.group(1)} клас'), 'lessons': lessons})
     with open(os.path.join(REPO, 'lessons.json'), 'w', encoding='utf8', newline='\n') as f:
         # version — відбиток усіх уроків: головна сторінка додає ?v=… до адреси уроку,
@@ -148,5 +176,6 @@ if __name__ == '__main__':
             build(os.path.join(d, fn))
     if not want:
         build_legacy()
+    build_typing()
     build_shell()
     build_manifest()

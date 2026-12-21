@@ -1,0 +1,2499 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⌨️ Тренажер друку • 3 клас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===== ТРЕНАЖЕР ДРУКУ: дві теми — урок (theme-lesson) і «Пригоди на карті» (theme-map) ===== */
+    :root {
+      --primary: #4f46e5; --primary-dark: #3730a3; --primary-light: #e0e7ff;
+      --accent: #f59e0b; --success: #10b981; --success-light: #d1fae5; --danger: #f43f5e;
+      --text: #1e293b; --muted: #475569; --card: rgba(255, 255, 255, .95); --line: rgba(99, 102, 241, .2);
+      --bg: linear-gradient(135deg, #eef6ff 0%, #f5f3ff 48%, #fff7ed 100%);
+      --f-L5: #fda4af; --f-L4: #fde68a; --f-L3: #86efac; --f-L2: #93c5fd; --f-R2: #c4b5fd; --f-R3: #86efac; --f-R4: #fde68a; --f-R5: #fda4af; --f-T: #e2e8f0;
+      --txt-size: 36px;
+    }
+    body.theme-map {
+      --primary: #b45309; --primary-dark: #7c2d12; --primary-light: #fef3c7; --line: rgba(120, 53, 15, .25);
+      --bg: radial-gradient(circle at 20% 10%, #fef9c3 0%, #fde68a 35%, #bbf7d0 100%);
+      --card: rgba(255, 251, 235, .96);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: 'Nunito', 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); user-select: none; }
+    body.theme-map { font-family: 'Nunito', 'Segoe UI', sans-serif; }
+    button { font-family: inherit; }
+    .hidden { display: none !important; }
+
+    #app { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .tt-top { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--card); border-bottom: 2px solid var(--line);
+      min-height: 58px; flex: none; }
+    .tt-title { font-weight: 900; font-size: 1.15rem; color: var(--primary-dark); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tt-title small { font-weight: 800; color: var(--muted); font-size: .85rem; margin-left: 8px; }
+    .tt-chip { background: var(--primary-light); color: var(--primary-dark); font-weight: 900; border-radius: 999px; padding: 6px 12px; font-size: .95rem; white-space: nowrap; }
+    .tt-main { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 16px; gap: 10px; position: relative; }
+
+    .btn { border: 0; border-radius: 16px; font-weight: 900; font-size: 1.05rem; padding: 12px 20px; cursor: pointer; min-height: 52px;
+      background: var(--primary); color: #fff; box-shadow: 0 5px 0 var(--primary-dark); transition: transform .08s, box-shadow .08s; }
+    .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-dark); }
+    .btn:focus-visible { outline: 4px solid #facc15; outline-offset: 2px; }
+    .btn-sm { min-height: 40px; font-size: .9rem; padding: 7px 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--primary-dark); }
+    .btn-big { min-height: 78px; font-size: 1.45rem; padding: 16px 30px; border-radius: 22px; }
+    .btn-ok { background: var(--success); box-shadow: 0 5px 0 #047857; }
+    .btn-soft { background: #fff; color: var(--primary-dark); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
+    .btn-warn { background: var(--accent); box-shadow: 0 5px 0 #b45309; }
+    .btn-red { background: var(--danger); box-shadow: 0 5px 0 #be123c; }
+    .btn[disabled] { opacity: .45; cursor: default; }
+    .pulse { animation: pulse 1.6s infinite; }
+    @keyframes pulse { 50% { transform: scale(1.05); } }
+
+    .card { background: var(--card); border: 3px solid var(--line); border-radius: 28px; padding: 22px 26px; box-shadow: 0 18px 40px -12px rgba(30, 41, 59, .18);
+      max-width: 860px; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .card h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; color: var(--primary-dark); }
+    .card p { font-size: 1.2rem; font-weight: 700; color: var(--muted); }
+    .big-emoji { font-size: 4rem; line-height: 1; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+    /* ===== Текст вправи ===== */
+    .tt-text { width: min(1100px, 100%); background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 12px 20px;
+      display: flex; flex-direction: column; gap: 4px; font-family: 'Consolas', 'Cascadia Mono', 'Courier New', monospace; }
+    .tt-line { font-size: calc(var(--txt-size) * .62); font-weight: 700; color: #94a3b8; white-space: pre; line-height: 1.35; min-height: 1.3em; overflow: hidden; }
+    .tt-line.cur { font-size: var(--txt-size); color: var(--text); }
+    .tt-line.past { color: #10b981; }
+    .tt-line span { display: inline-block; min-width: .6em; text-align: center; border-radius: 6px; }
+    .tt-line span.ok { color: #059669; }
+    .tt-line span.fix { color: #d97706; }
+    .tt-line span.now { background: #fde047; color: #1e293b; box-shadow: 0 3px 0 #ca8a04; animation: blink 1.1s infinite; }
+    .tt-line span.now.err { background: #fecaca; animation: shake .25s; }
+    .tt-line span.sp { color: #cbd5e1; }
+    @keyframes blink { 50% { box-shadow: 0 3px 0 #ca8a04, 0 0 0 4px rgba(250, 204, 21, .35); } }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    .tt-hint { font-weight: 800; font-size: 1.05rem; color: var(--muted); min-height: 1.6em; text-align: center; }
+    .tt-hint b { color: var(--primary-dark); }
+
+    /* ===== Клавіатура й руки ===== */
+    .kbw { position: relative; width: min(980px, 100%); flex: none; }
+    .kb { display: flex; flex-direction: column; gap: 5px; padding: 10px; background: #334155; border-radius: 18px; }
+    .kb-row { display: flex; gap: 5px; }
+    .key { flex-basis: 0; height: 42px; border-radius: 9px; background: #f8fafc; display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1.15rem; color: #1e293b; position: relative; box-shadow: 0 3px 0 rgba(0, 0, 0, .35); cursor: pointer; }
+    .key small { position: absolute; top: 1px; left: 5px; font-size: .62rem; color: #475569; font-weight: 800; }
+    .key.fn { font-size: .72rem; color: #475569; background: #cbd5e1; }
+    .key.bump::after { content: ''; position: absolute; bottom: 6px; width: 14px; height: 3px; border-radius: 2px; background: #475569; }
+    .key.need { outline: 4px solid #facc15; outline-offset: -2px; transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, .35), 0 0 18px #fde047; z-index: 2; }
+    .key.need-shift { outline: 4px dashed #facc15; outline-offset: -2px; }
+    .key.hit { transform: translateY(3px); box-shadow: none; }
+    .key.miss { background: #fecaca !important; }
+    .kb.plain .key:not(.fn) { background: #f8fafc !important; }
+    .kb-spacer { flex-basis: 0; }
+    .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+    .hands path { fill: none; stroke-linecap: round; transition: d .16s ease-out, opacity .2s; }
+    .hands .fg { stroke: rgba(255, 237, 213, .55); }
+    .hands .fg-edge { stroke: rgba(154, 52, 18, .45); }
+    .hands .fg.on { stroke: rgba(253, 186, 116, .85); }
+    .hands .palm { fill: rgba(255, 237, 213, .5); stroke: rgba(154, 52, 18, .45); stroke-width: 2; }
+    .hands .tip { fill: none; stroke: #ea580c; stroke-width: 3; opacity: 0; transition: cx .16s, cy .16s, opacity .2s; }
+    .hands .tip.on { opacity: 1; }
+
+    .tt-toggles { display: flex; gap: 8px; }
+    .tt-stats { display: flex; gap: 8px; }
+
+    /* ===== Карта рівнів ===== */
+    .map-wrap { width: min(1150px, 100%); flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; }
+    .strip { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: nowrap; width: 100%; }
+    .node { width: 82px; height: 82px; border-radius: 50%; border: 4px solid #cbd5e1; background: #f1f5f9; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; font-weight: 900; color: #64748b; position: relative; cursor: default; flex: none; font-size: 1.5rem; }
+    .node small { font-size: .7rem; letter-spacing: 1px; }
+    .node.open { background: #fff; border-color: var(--primary); color: var(--primary-dark); cursor: pointer; box-shadow: 0 5px 0 var(--line); }
+    .node.done { background: var(--success-light); border-color: var(--success); color: #065f46; }
+    .node.cur { box-shadow: 0 0 0 6px rgba(250, 204, 21, .6); }
+    .node .hero { position: absolute; top: -40px; font-size: 2.2rem; animation: bob 1.4s infinite; }
+    @keyframes bob { 50% { transform: translateY(-5px); } }
+    .link { flex: 1; height: 6px; border-radius: 3px; background: #cbd5e1; min-width: 6px; }
+    .link.done { background: var(--success); }
+    .advmap { position: relative; width: 100%; flex: 1; min-height: 300px; max-height: 470px; border-radius: 28px; border: 4px solid #92400e;
+      background: linear-gradient(180deg, #bbf7d0 0%, #86efac 45%, #fde68a 100%); overflow: hidden; box-shadow: inset 0 0 40px rgba(120, 53, 15, .25); }
+    .advmap svg.path { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .advmap .deco { position: absolute; font-size: 2.2rem; pointer-events: none; }
+    .advmap .node { position: absolute; transform: translate(-50%, -50%); width: 70px; height: 70px; font-size: 1.3rem; }
+    .lv-panel { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .lv-panel .card { padding: 14px 18px; gap: 8px; }
+    .ex-list { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .ex-item { border: 3px solid var(--line); border-radius: 16px; padding: 8px 12px; font-weight: 800; background: #fff; min-width: 140px; }
+    .ex-item.done { border-color: var(--success); background: var(--success-light); }
+    .ex-item.next { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(245, 158, 11, .3); }
+    .stars { color: #f59e0b; letter-spacing: 2px; }
+    .stars .off { color: #cbd5e1; }
+
+    /* ===== Підсумок ===== */
+    .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+    .sum-box { background: #fff; border: 3px solid var(--line); border-radius: 18px; padding: 10px; }
+    .sum-box b { display: block; font-size: 2rem; color: var(--primary-dark); }
+    .sum-box span { font-weight: 800; color: var(--muted); }
+    .big-stars { font-size: 3.4rem; letter-spacing: 6px; }
+    .praise { font-size: 1.35rem !important; color: #047857 !important; font-weight: 900 !important; }
+    .badge-new { background: #fef3c7; border: 3px solid #f59e0b; border-radius: 18px; padding: 8px 14px; font-weight: 900; font-size: 1.1rem; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .badge { background: #fff; border: 2px solid var(--line); border-radius: 999px; padding: 6px 12px; font-weight: 800; }
+
+    /* ===== Ігри ===== */
+    .fall { position: relative; width: min(1100px, 100%); flex: 1; min-height: 260px; border-radius: 24px; overflow: hidden;
+      background: linear-gradient(180deg, #e0f2fe, #f0f9ff 70%, #bbf7d0); border: 3px solid var(--line); }
+    .fall .it { position: absolute; transform: translateX(-50%); font-weight: 900; font-size: 2rem; background: #fff; border-radius: 14px; padding: 4px 12px;
+      border: 3px solid #38bdf8; box-shadow: 0 4px 0 #0284c7; white-space: nowrap; font-family: Consolas, monospace; }
+    .fall .it u { text-decoration: none; color: #10b981; }
+    .fall .it.pop { animation: pop .3s forwards; }
+    @keyframes pop { to { transform: translateX(-50%) scale(1.6); opacity: 0; } }
+    .track { width: min(1100px, 100%); display: flex; flex-direction: column; gap: 8px; background: #475569; border-radius: 22px; padding: 12px; }
+    .lane { position: relative; height: 54px; background: repeating-linear-gradient(90deg, #64748b 0 40px, #5b6b80 40px 80px); border-radius: 14px; }
+    .lane::after { content: '🏁'; position: absolute; right: 6px; top: 8px; font-size: 1.9rem; }
+    .car { position: absolute; top: 4px; font-size: 2.3rem; transition: left .25s linear; transform: scaleX(-1); }
+    .lane .nm { position: absolute; left: 8px; top: 15px; color: #fff; font-weight: 900; font-size: .9rem; opacity: .8; }
+    .lane.me { outline: 3px solid #facc15; }
+    .count { font-size: 7rem; font-weight: 900; color: var(--primary-dark); animation: pop2 1s; }
+    @keyframes pop2 { from { transform: scale(1.8); opacity: .2; } }
+    .castle { font-size: 5rem; line-height: 1; letter-spacing: 4px; }
+    .bar { width: min(700px, 100%); height: 28px; background: #e2e8f0; border-radius: 14px; overflow: hidden; border: 3px solid var(--line); }
+    .bar i { display: block; height: 100%; background: linear-gradient(90deg, #34d399, #10b981); transition: width .4s; }
+
+    /* ===== Накладні вікна ===== */
+    .ov { position: fixed; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+    .toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: #fef3c7; border: 3px solid #f59e0b; border-radius: 18px; padding: 10px 18px;
+      font-weight: 900; font-size: 1.15rem; z-index: 60; box-shadow: 0 10px 30px rgba(0, 0, 0, .2); animation: pop2 .4s; }
+    canvas#fx { position: fixed; inset: 0; pointer-events: none; z-index: 70; }
+
+    /* ===== Вчитель ===== */
+    .tch { width: 100%; height: 100%; display: flex; flex-direction: column; }
+    .tch-body { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px; display: grid; grid-template-columns: 340px 1fr; gap: 14px; align-items: start; }
+    .tch-side { display: flex; flex-direction: column; gap: 12px; }
+    .panel { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .panel h3 { font-size: 1.05rem; font-weight: 900; color: var(--primary-dark); }
+    .panel p, .panel label { font-weight: 700; color: var(--muted); font-size: .92rem; }
+    .panel select, .panel input { font: inherit; font-weight: 800; padding: 8px 10px; border-radius: 12px; border: 2px solid var(--line); background: #fff; }
+    table.tt-tab { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border-radius: 16px; overflow: hidden; border: 2px solid var(--line); }
+    .tt-tab th { background: var(--primary-light); color: var(--primary-dark); font-weight: 900; font-size: .85rem; padding: 8px 6px; text-align: left; }
+    .tt-tab td { padding: 6px; border-top: 1px solid #e2e8f0; font-weight: 700; font-size: .92rem; }
+    .tt-tab td select { font: inherit; font-size: .8rem; padding: 3px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    .tt-tab tr.idle td { background: #fff7ed; }
+    .tt-tab tr.off td { color: #94a3b8; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; margin-right: 5px; }
+    .dot.on { background: #10b981; }
+    .dot.idle { background: #f59e0b; }
+    .up { color: #059669; font-weight: 900; }
+    .t-status { font-weight: 900; padding: 6px 12px; border-radius: 999px; background: #e2e8f0; }
+    .t-status.run { background: var(--success-light); color: #065f46; }
+    .t-status.pause { background: #fef3c7; color: #92400e; }
+
+    @media (max-height: 700px) { .key { height: 34px; font-size: 1rem; } .tt-top { min-height: 50px; } .btn-big { min-height: 64px; font-size: 1.2rem; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+    /* ===== Учень: ім’я та мова клавіатури ===== */
+    .kb-badge { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 5px 12px; font-family: inherit;
+      font-weight: 900; font-size: .95rem; border: 2.5px solid; cursor: pointer; line-height: 1.1; white-space: nowrap; }
+    .kb-badge span { letter-spacing: .5px; }
+    .kb-UA { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .kb-EN { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+    .kb-RU { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; animation: kbPulse 1.4s ease-in-out infinite; }
+    .kb-X { background: #f1f5f9; border-color: #94a3b8; color: #475569; }
+    @keyframes kbPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+
+    .kbh-overlay { position: fixed; inset: 0; z-index: 2000; display: none; align-items: center; justify-content: center; padding: 14px;
+      background: rgba(15, 23, 42, .45); }
+    .kbh-overlay.open { display: flex; }
+    .kbh-card { background: #fff; border: 3px solid #c7d2fe; border-radius: 26px; padding: 18px 22px; width: 100%; max-width: 720px;
+      max-height: calc(100vh - 28px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; text-align: left;
+      box-shadow: 0 20px 50px rgba(49, 46, 129, .25); }
+    .kbh-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .kbh-head h3 { font-weight: 900; font-size: 1.4rem; color: #1e1b4b; }
+    .kbh-now { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 800; color: #334155; font-size: 1.05rem; }
+    .kbv { display: flex; flex-direction: column; gap: 5px; align-items: center; background: #e2e8f0; border-radius: 16px; padding: 10px; }
+    .kbv-row { display: flex; gap: 5px; }
+    .kbv-key { min-width: 38px; height: 40px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      background: #fff; border-radius: 8px; box-shadow: 0 3px 0 #94a3b8; font-weight: 800; color: #94a3b8; font-size: .9rem; }
+    .kbv-wide { min-width: 96px; } .kbv-mid { min-width: 58px; } .kbv-space { min-width: 220px; }
+    .kbv-hot { background: #fde047; color: #713f12; box-shadow: 0 3px 0 #ca8a04, 0 0 0 4px #f59e0b; animation: kbPulse 1.2s ease-in-out infinite; }
+    .kbv-hot b { background: #dc2626; color: #fff; border-radius: 999px; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; }
+    .kbh-steps { padding-left: 24px; display: flex; flex-direction: column; gap: 4px; font-weight: 700; color: #334155; font-size: 1.05rem; }
+    .kbh-k { display: inline-block; background: #fde047; border-radius: 6px; padding: 0 8px; font-weight: 900; color: #713f12; box-shadow: 0 2px 0 #ca8a04; }
+    .kbh-note { font-weight: 700; color: #475569; font-size: .95rem; }
+    .kbh-ok { align-self: center; min-height: 52px; padding: 10px 26px; font-size: 1.1rem; }
+
+    .sid-form, .sid-hello { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; width: 100%; max-width: 560px; margin: 0 auto; }
+    .sid-big { font-size: 4rem; line-height: 1; }
+    .sid-form h2, .sid-hello h2 { font-weight: 900; color: #1e1b4b; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .sid-form p, .sid-hello p { font-weight: 700; color: #475569; font-size: 1.1rem; }
+    .sid-lang { display: flex; align-items: center; gap: 8px; font-weight: 800; color: #334155; }
+    .sid-input { width: 100%; font-family: inherit; font-size: 1.5rem; font-weight: 800; padding: 12px 18px; border-radius: 18px;
+      border: 3px solid #a5b4fc; outline: none; text-align: center; color: #1e1b4b; background: #fff; }
+    .sid-input:focus { border-color: #6366f1; box-shadow: 0 0 0 5px rgba(99, 102, 241, .2); }
+    .sid-msg { min-height: 1.4em; font-weight: 800; color: #b45309; }
+    .sid-msg button, .sid-how { font-family: inherit; font-weight: 900; border: 2px solid #f59e0b; background: #fef3c7; color: #92400e; border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+    .sid-go { min-height: 60px; font-size: 1.25rem; padding: 12px 34px; }
+    .sid-change { font-family: inherit; font-weight: 800; font-size: .95rem; background: none; border: none; color: #6366f1; text-decoration: underline; cursor: pointer; }
+
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.TT_GROUP = 3;
+
+    /* =====================================================================
+       МОВА ВВЕДЕННЯ ЗАВДАНЬ (InputLang)
+       ---------------------------------------------------------------------
+       Незалежно від мови, увімкненої в Windows, у полях введення уроку
+       з’являються літери тієї мови, якої потребує завдання: за фізичною
+       клавішею (e.code) береться символ із потрібної розкладки.
+         • за замовчуванням — українська (ЙЦУКЕН); клас 5-С Cambridge
+           (шлях /5c-klas/) — англійська (QWERTY);
+         • окреме поле / блок може вказати свою мову атрибутом
+           data-lang="uk" | "en" | "any" (any — не чіпати, як у Windows).
+       Працює для <input> (text/search/без type), <textarea> і contenteditable.
+       Подія 'input-lang-remap' (bubbles) — коли літеру було підмінено.
+       ===================================================================== */
+    var InputLang = (() => {
+      // code: [звичайний, із Shift]
+      const UK = {
+        Backquote: ["'", "ʼ"], Digit1: ['1', '!'], Digit2: ['2', '"'], Digit3: ['3', '№'], Digit4: ['4', ';'],
+        Digit5: ['5', '%'], Digit6: ['6', ':'], Digit7: ['7', '?'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'],
+        Minus: ['-', '_'], Equal: ['=', '+'],
+        KeyQ: 'й', KeyW: 'ц', KeyE: 'у', KeyR: 'к', KeyT: 'е', KeyY: 'н', KeyU: 'г', KeyI: 'ш', KeyO: 'щ', KeyP: 'з',
+        BracketLeft: 'х', BracketRight: 'ї', Backslash: 'ґ',
+        KeyA: 'ф', KeyS: 'і', KeyD: 'в', KeyF: 'а', KeyG: 'п', KeyH: 'р', KeyJ: 'о', KeyK: 'л', KeyL: 'д',
+        Semicolon: 'ж', Quote: 'є',
+        KeyZ: 'я', KeyX: 'ч', KeyC: 'с', KeyV: 'м', KeyB: 'и', KeyN: 'т', KeyM: 'ь', Comma: 'б', Period: 'ю',
+        Slash: ['.', ','], IntlBackslash: ['/', '|']
+      };
+      const EN = {
+        Backquote: ['`', '~'], Digit1: ['1', '!'], Digit2: ['2', '@'], Digit3: ['3', '#'], Digit4: ['4', '$'],
+        Digit5: ['5', '%'], Digit6: ['6', '^'], Digit7: ['7', '&'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'],
+        Minus: ['-', '_'], Equal: ['=', '+'],
+        BracketLeft: ['[', '{'], BracketRight: [']', '}'], Backslash: ['\\', '|'],
+        Semicolon: [';', ':'], Quote: ["'", '"'], Comma: [',', '<'], Period: ['.', '>'], Slash: ['/', '?'],
+        IntlBackslash: ['\\', '|']
+      };
+      'qwertyuiopasdfghjklzxcvbnm'.split('').forEach(c => { EN['Key' + c.toUpperCase()] = c; });
+      const MAPS = { uk: UK, en: EN };
+
+      const DEFAULT = /\/5c-klas\//i.test(location.pathname) ? 'en' : 'uk';
+      const TEXT_TYPES = { text: 1, search: 1, '': 1 };
+
+      function langFor(el) {
+        const own = el.closest && el.closest('[data-lang]');
+        const l = own ? own.getAttribute('data-lang') : '';
+        return (MAPS[l] || l === 'any') ? l : DEFAULT;
+      }
+      function editable(el) {
+        if (!el || el.disabled || el.readOnly) return false;
+        if (el.tagName === 'TEXTAREA') return true;
+        if (el.tagName === 'INPUT') return !!TEXT_TYPES[(el.getAttribute('type') || '').toLowerCase()];
+        return !!el.isContentEditable;
+      }
+      function charFor(lang, e) {
+        const m = MAPS[lang] && MAPS[lang][e.code];
+        if (!m) return '';
+        if (typeof m === 'string') {               // літера: Shift і Caps Lock
+          const caps = e.getModifierState && e.getModifierState('CapsLock');
+          return (e.shiftKey !== !!caps) ? m.toUpperCase() : m;
+        }
+        return e.shiftKey ? m[1] : m[0];
+      }
+      function insert(el, ch) {
+        if (el.isContentEditable && el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA') {
+          document.execCommand('insertText', false, ch);
+          return;
+        }
+        const s = el.selectionStart, en = el.selectionEnd;
+        if (s == null) return;
+        const max = el.maxLength;
+        if (max > 0 && el.value.length - (en - s) + ch.length > max) return;
+        el.setRangeText(ch, s, en, 'end');
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: ch }));
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+        if (!e.key || e.key.length !== 1) return;
+        const el = e.target;
+        if (!editable(el)) return;
+        const lang = langFor(el);
+        if (lang === 'any') return;
+        const ch = charFor(lang, e);
+        if (!ch || ch === e.key) return;          // і так потрібна мова — браузер надрукує сам
+        e.preventDefault();
+        insert(el, ch);
+        try { el.dispatchEvent(new CustomEvent('input-lang-remap', { bubbles: true, detail: { lang, typed: e.key, ch } })); } catch (err) {}
+      }, true);
+
+      return { get default() { return DEFAULT; }, langFor, editable };
+    })();
+
+
+    /* =====================================================================
+       УЧЕНЬ: ім’я та мова введення (спільне для уроків і головної сторінки)
+       ---------------------------------------------------------------------
+       StudentID — ім’я учня в localStorage ('student_name'); форма введення.
+       KbLang    — значок «⌨️ УКР / ENG» з мовою, якою пише ЗАВДАННЯ (InputLang),
+                   а не мовою Windows: поле у фокусі → його мова, інакше мова уроку.
+       ===================================================================== */
+    var KbLang = (() => {
+      const badges = [];          // [{ b, ctx }]
+      const NAMES = { uk: 'УКР', en: 'ENG' };
+      const FULL = { uk: 'українською', en: 'англійською' };
+      const CLS = { uk: 'UA', en: 'EN' };
+
+      function langOf(ctx) {
+        const el = document.activeElement;
+        let l = (el && InputLang.editable(el)) ? InputLang.langFor(el) : (ctx ? InputLang.langFor(ctx) : InputLang.default);
+        return NAMES[l] ? l : InputLang.default;
+      }
+      function paint(item) {
+        const l = langOf(item.ctx);
+        item.b.className = 'kb-badge kb-' + CLS[l];
+        item.b.innerHTML = `⌨️ <span>${NAMES[l]}</span>`;
+        item.b.title = `Тут пишемо ${FULL[l]}. Перемикати мову не потрібно.`;
+      }
+      const repaint = () => badges.forEach(paint);
+      document.addEventListener('focusin', repaint);
+      document.addEventListener('focusout', () => setTimeout(repaint, 0));
+
+      // Значок мови (ctx — елемент, мову якого показувати, коли жодне поле не у фокусі)
+      function badge(ctx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.addEventListener('mousedown', (e) => e.preventDefault());   // не забирати фокус з поля
+        const item = { b, ctx };
+        b.onclick = (e) => { e.stopPropagation(); help(langOf(ctx)); };
+        badges.push(item);
+        paint(item);
+        return b;
+      }
+      function help(l) {
+        l = l || langOf();
+        let m = document.getElementById('kbHelp');
+        if (!m) {
+          m = document.createElement('div');
+          m.id = 'kbHelp';
+          m.className = 'kbh-overlay';
+          document.body.appendChild(m);
+          m.onclick = (e) => { if (e.target === m || e.target.closest('.kbh-x, .kbh-ok')) m.classList.remove('open'); };
+        }
+        m.innerHTML = `<div class="kbh-card" role="dialog" aria-label="Мова введення">
+            <div class="kbh-head"><h3>⌨️ Мова: ${NAMES[l]}</h3>
+              <button type="button" class="btn btn-sm btn-secondary kbh-x">✕</button></div>
+            <p class="kbh-now">У цьому завданні пишемо ${FULL[l]}.</p>
+            <p class="kbh-note">Перемикати мову на клавіатурі не потрібно — літери самі будуть ${l === 'uk' ? 'українські' : 'англійські'}.</p>
+            <button type="button" class="btn btn-primary kbh-ok">Зрозуміло 👍</button></div>`;
+        m.classList.add('open');
+      }
+      return { badge, help, get lang() { return langOf(); } };
+    })();
+
+    var StudentID = (() => {
+      const KEY = 'student_name';
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+      function get() { try { return (localStorage.getItem(KEY) || '').trim(); } catch (e) { return ''; } }
+      function set(v) {
+        try { localStorage.setItem(KEY, v); } catch (e) {}
+        try { window.dispatchEvent(new Event('student-name')); } catch (e) {}
+      }
+      function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+      const clean = (v) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+
+      // Малює в контейнері форму імені (або привітання, якщо ім’я вже є).
+      // opts: { wait: 'текст під привітанням', onDone(name), force: показати форму навіть коли ім’я є }
+      function mount(box, opts) {
+        opts = opts || {};
+        const name = get();
+        if (name && !opts.force) {
+          box.innerHTML = `<div class="sid-hello">
+            <div class="sid-big">👋</div>
+            <h2>Привіт, ${esc(name)}!</h2>
+            ${opts.wait ? `<p>${opts.wait}</p>` : ''}
+            <button type="button" class="sid-change">✏️ Це не я — змінити ім’я</button></div>`;
+          box.querySelector('.sid-change').onclick = () => mount(box, Object.assign({}, opts, { force: true }));
+          return;
+        }
+        box.innerHTML = `<form class="sid-form" autocomplete="off">
+          <div class="sid-big">🙋</div>
+          <h2>Як тебе звати?</h2>
+          <p>Напиши своє <b>ім’я та прізвище</b> українською.</p>
+          <div class="sid-lang"></div>
+          <input class="sid-input" type="text" data-lang="uk" maxlength="40" placeholder="Наприклад: Оксана Петренко" value="${esc(name)}" />
+          <div class="sid-msg"></div>
+          <button type="submit" class="btn btn-primary sid-go">✅ Готово</button></form>`;
+        const f = box.querySelector('form');
+        const inp = f.querySelector('.sid-input');
+        const msg = f.querySelector('.sid-msg');
+        const lb = f.querySelector('.sid-lang');
+        lb.append('Мова: ', KbLang.badge(inp));
+        const check = () => {
+          const v = inp.value;
+          if (/[a-z]/i.test(v)) {
+            msg.textContent = '❗ Напиши ім’я українськими літерами.';
+            return false;
+          }
+          msg.textContent = '';
+          return true;
+        };
+        inp.addEventListener('input', check);
+        // Поле імені завжди пише українською (InputLang, data-lang="uk")
+        f.onsubmit = (e) => {
+          e.preventDefault();
+          const v = clean(inp.value);
+          if (!check()) return;
+          if (v.replace(/[^А-Яа-яІіЇїЄєҐґ]/g, '').length < 2) { msg.textContent = '✍️ Напиши ім’я, будь ласка.'; inp.focus(); return; }
+          set(v);
+          if (typeof SoundFX !== 'undefined') try { SoundFX.success(); } catch (err) {}
+          if (opts.onDone) opts.onDone(v);
+          else mount(box, Object.assign({}, opts, { force: false }));
+        };
+        setTimeout(() => { try { inp.focus(); } catch (e) {} }, 50);
+      }
+      return { get, set, clear, mount };
+    })();
+
+    /* =====================================================================
+       ТРЕНАЖЕР ДРУКУ — ЗМІСТ (слова, речення, тексти)
+       ---------------------------------------------------------------------
+       Програма сама бере з цих списків лише те, що можна надрукувати на
+       рівні дитини (перелік дозволених знаків — TT.charset). Додавати нові
+       слова й тексти можна без програмування: просто дописати в список.
+       Апостроф — лише звичайний ' (у вправі він рівний ’ і ʼ).
+       Не вживати «» — – … та нерозривні пропуски: їх не надрукуєш.
+       ===================================================================== */
+    var TT_CONTENT = {
+      // Слова з малої літери (програма відбирає ті, що складаються з вивчених літер)
+      words: (
+        'вал лава олово вола лов ' +
+        'вода дід лід діва ліва дала вада дав вдало долі ' +
+        'жар опора правда парад фара пір жаль дощ поле рідна вафля ліжко пора рада ' +
+        'ріка рука нога кіно кіт ' +
+        'вікно ворона гора долоня дорога жаба жук ' +
+        'кава кавун казка калина капуста кара кашкет квітка клас коло ' +
+        'кора корова кораблик край кран крапля крило круг кулька кухня ' +
+        'лампа лапа ласка лелека лис лисиця ліжко ліс лопата луг луна ' +
+        'мама малюнок мапа марка мед миша мишка мова море мороз музика мураха ' +
+        'небо нора ніч ніжка новина ' +
+        'обід овочі огірок око олень олівець онук оса осінь ' +
+        'пава пальто папір парта пенал пес пиріг пісня плита площа поїзд ' +
+        'пошта птах пташка ' +
+        'радість ранок рис ріг рік річка робот рожа руда ' +
+        'сад сало село сир сито сік сніг сова сонце сорока стіл стовп ' +
+        'тато тиша трава травень трамвай тролейбус тюльпан ' +
+        'урок учень учитель ' +
+        'фарба фея фото ' +
+        'хата хліб хмара хокей ' +
+        'цибуля цукор цвях ' +
+        'час чай чашка черепаха читання чобіт ' +
+        'шафа шапка школа шкіра шовк шоколад ' +
+        'щастя щука щока щітка ' +
+        'юнак ягода яблуко ялинка ящик ящірка ' +
+        'білка бабуся банан батько берег береза бджола бочка брат булка буря ' +
+        'гусак гусінь голуб гриб груша гудзик ' +
+        'дощик дзвоник дятел дерево день друг дружба ' +
+        'ґанок ґудзик ґава ґрунт ' +
+        'зайчик зебра зерно зима змія зуб ' +
+        'їжак їжа їжачок ' +
+        'єнот єдність ' +
+        'клавіша миша екран принтер файл папка ' +
+        'м\'яч сім\'я п\'ять пір\'я м\'ята дев\'ять комп\'ютер здоров\'я м\'ясо об\'єм ' +
+        'біжить вчить грає дивиться думає йде їде летить малює пише читає співає ' +
+        'співати писати читати грати малювати друкувати думати ' +
+        'білий великий веселий гарний добрий зелений малий новий рідний синій теплий швидкий'
+      ).split(/\s+/).filter(Boolean),
+
+      // Слова з великої літери: імена, міста, річки
+      caps: (
+        'Оля Іра Ліда Ада Роман Павло Олег Ірина Олена Марко Тарас Софія Надія Петро Галина Юрко Ярема Богдан Микола Василь Дарина Зоряна Ганна ' +
+        'Київ Львів Одеса Полтава Житомир Чернігів Ужгород Харків Дніпро Суми Рівне Луцьк Вінниця Черкаси Херсон ' +
+        'Десна Рось Прут Дунай Буг Інгул Карпати Говерла'
+      ).split(/\s+/).filter(Boolean),
+
+      // Речення (загадки, прислів’я, короткі думки). Лише знаки, які можна надрукувати.
+      sentences: [
+        'Вода тече в річці.',
+        'Діти малюють сонце.',
+        'Кіт спить на печі.',
+        'Ліс шумить, птахи співають.',
+        'Мама пече смачний пиріг.',
+        'Тато читає казку.',
+        'На небі пливе хмара.',
+        'Взимку йде сніг.',
+        'Восени листя жовте.',
+        'Весною цвітуть квіти.',
+        'Влітку тепло і сонячно.',
+        'У класі світло і тихо.',
+        'Я вчуся друкувати.',
+        'Пальці стоять на основному ряду.',
+        'Клавіатура допомагає писати.',
+        'Миша бігає по столу.',
+        'Їжак несе яблуко.',
+        'Білка гризе горішки.',
+        'Сова не спить уночі.',
+        'Бджола збирає мед.',
+        'Без праці нема колача.',
+        'Друзі пізнаються в біді.',
+        'Хто рано встає, тому Бог дає.',
+        'Тиха вода греблю рве.',
+        'Не кажи гоп, поки не перескочиш.',
+        'Знання - сила.',
+        'Вчення - світ, а невчення - тьма.',
+        'Сім раз відміряй, один раз відріж.',
+        'Під лежачий камінь вода не тече.',
+        'Слово не горобець, вилетить - не впіймаєш.',
+        'Взимку і влітку одним кольором.',
+        'Без вікон, без дверей, повна хата людей.',
+        'Хто швидко біжить?',
+        'Чи любиш ти читати?',
+        'Як гарно навколо!',
+        'Ура, ми перемогли!',
+        'Де живе їжачок?',
+        'Ой, який великий сніговик!',
+        'Оля і Марко пішли до школи.',
+        'Тарас читає нову книжку.',
+        'Київ - столиця України.',
+        'Дніпро - велика річка.',
+        'У Карпатах високі гори.',
+        'Говерла - найвища гора України.',
+        'Софія малює квітку, а Петро - кота.',
+        'У мене є 2 олівці і 5 зошитів.',
+        'У тижні 7 днів.',
+        'У році 12 місяців.',
+        'Уроки починаються о 8 годині.',
+        'На парті лежить 3 книжки.',
+        'Мама сказала: "Пора спати!"',
+        'Учитель спитав: "Хто готовий?"',
+        '- Привіт, Олю! - Привіт, Тарасе!',
+        '- Ти вже поснідав? - Так, дякую.',
+        '- Котра година? - Уже 9 година.',
+        'Марко крикнув: "Дивіться, веселка!"',
+        'Діти відповіли: "Ми готові!"',
+        'Комп\'ютер допомагає вчитися.',
+        'М\'яч котиться по траві.',
+        'Наша сім\'я любить гуляти.',
+        'Ґава сидить на ґанку.'
+      ],
+
+      // Короткі тексти (4–5 клас)
+      texts: [
+        'Настала осінь. Дерева вкрилися жовтим листям. Діти збирають каштани і роблять з них іграшки.',
+        'Наш клас пішов у парк. Ми бачили білку, яка ховала горіхи. Потім ми годували качок на ставку.',
+        'Комп\'ютер має клавіатуру, мишу і монітор. Клавіатура допомагає вводити текст. Миша допомагає вибирати.',
+        'Зранку випав перший сніг. Діти виліпили сніговика. Замість носа в нього морква, а замість очей вуглинки.',
+        'Бджоли працюють цілий день. Вони літають від квітки до квітки і збирають нектар. З нектару виходить мед.',
+        'Їжачок ішов лісом і ніс на спині яблуко. Назустріч йому вибігла білка. Вони разом пішли додому.',
+        'Друкувати швидко може кожен. Головне - ставити пальці правильно і не поспішати. Точність важливіша за швидкість.',
+        'Влітку ми їздили до бабусі в село. Там є річка, ліс і великий сад. Я допомагав збирати вишні.',
+        'Україна - велика і гарна країна. У ній є гори, моря, ліси і степи. Столиця України - місто Київ.',
+        'Сьогодні на уроці ми вчилися друкувати. Спочатку було складно, але потім пальці самі знаходили потрібні клавіші. Я надрукував 3 рядки без жодної помилки!',
+        'Мій друг Тарас любить читати. Щотижня він бере в бібліотеці нову книжку. Найбільше йому подобаються казки про драконів і лицарів. Коли він виросте, то сам напише книжку.',
+        'Взимку птахам важко знайти їжу. Тому ми зробили годівничку і повісили її на дереві біля школи. Щоранку ми насипаємо туди насіння. Тепер до нас прилітають синиці і горобці.',
+        'Комп\'ютер виконує команди дуже швидко. Але він робить лише те, що йому скажуть. Програму для комп\'ютера пише людина. Тому важливо вчитися думати, планувати і перевіряти свою роботу.',
+        'У нашій школі є комп\'ютерний клас. Там стоїть 15 комп\'ютерів. На уроках інформатики ми малюємо, пишемо тексти і граємо в навчальні ігри. Найцікавіше - змагатися, хто швидше надрукує текст!',
+        'Мама сказала: "Час прибирати кімнату!" Я склав книжки на полицю, а іграшки поклав у коробку. Потім витер пил і полив квіти. Мама подивилася і сказала: "Молодець!"',
+        '- Куди ти йдеш? - спитала Оля. - До бібліотеки, - відповів Марко. - Хочу взяти книжку про космос. - Можна з тобою? - Звісно! Підемо разом.'
+      ]
+    };
+
+    /* =====================================================================
+       ТРЕНАЖЕР ДРУКУ — ЛОГІКА (без інтерфейсу; перевіряється тестами)
+       ---------------------------------------------------------------------
+       Розкладка ЙЦУКЕН за фізичними клавішами (e.code), пальці, рівні груп,
+       складання вправ, підрахунок швидкості й точності, розминка, зірочки,
+       значки, пари для перегонів, «привид», сховище TypingStore.
+       ===================================================================== */
+    var TT = (() => {
+      /* ---------- Розкладка: e.code → [звичайний, із Shift] ---------- */
+      const UK = {
+        Backquote: ["'", "'"], Digit1: ['1', '!'], Digit2: ['2', '"'], Digit3: ['3', '№'], Digit4: ['4', ';'],
+        Digit5: ['5', '%'], Digit6: ['6', ':'], Digit7: ['7', '?'], Digit8: ['8', '*'], Digit9: ['9', '('], Digit0: ['0', ')'],
+        Minus: ['-', '_'], Equal: ['=', '+'],
+        KeyQ: 'й', KeyW: 'ц', KeyE: 'у', KeyR: 'к', KeyT: 'е', KeyY: 'н', KeyU: 'г', KeyI: 'ш', KeyO: 'щ', KeyP: 'з',
+        BracketLeft: 'х', BracketRight: 'ї', Backslash: 'ґ',
+        KeyA: 'ф', KeyS: 'і', KeyD: 'в', KeyF: 'а', KeyG: 'п', KeyH: 'р', KeyJ: 'о', KeyK: 'л', KeyL: 'д',
+        Semicolon: 'ж', Quote: 'є',
+        KeyZ: 'я', KeyX: 'ч', KeyC: 'с', KeyV: 'м', KeyB: 'и', KeyN: 'т', KeyM: 'ь', Comma: 'б', Period: 'ю',
+        Slash: ['.', ','], IntlBackslash: ['/', '|'], Space: [' ', ' ']
+      };
+      // Рядки екранної клавіатури: [code, ширина]
+      const ROWS = [
+        [['Backquote', 1], ['Digit1', 1], ['Digit2', 1], ['Digit3', 1], ['Digit4', 1], ['Digit5', 1], ['Digit6', 1], ['Digit7', 1], ['Digit8', 1], ['Digit9', 1], ['Digit0', 1], ['Minus', 1], ['Equal', 1], ['Backspace', 2]],
+        [['Tab', 1.5], ['KeyQ', 1], ['KeyW', 1], ['KeyE', 1], ['KeyR', 1], ['KeyT', 1], ['KeyY', 1], ['KeyU', 1], ['KeyI', 1], ['KeyO', 1], ['KeyP', 1], ['BracketLeft', 1], ['BracketRight', 1], ['Backslash', 1.5]],
+        [['CapsLock', 1.75], ['KeyA', 1], ['KeyS', 1], ['KeyD', 1], ['KeyF', 1], ['KeyG', 1], ['KeyH', 1], ['KeyJ', 1], ['KeyK', 1], ['KeyL', 1], ['Semicolon', 1], ['Quote', 1], ['Enter', 2.25]],
+        [['ShiftLeft', 2.25], ['KeyZ', 1], ['KeyX', 1], ['KeyC', 1], ['KeyV', 1], ['KeyB', 1], ['KeyN', 1], ['KeyM', 1], ['Comma', 1], ['Period', 1], ['Slash', 1], ['ShiftRight', 2.75]],
+        [['Space', 15]]
+      ];
+      const LABELS = { Backspace: '⌫', Tab: 'Tab', CapsLock: 'Caps', Enter: 'Enter', ShiftLeft: 'Shift', ShiftRight: 'Shift', Space: '' };
+
+      /* ---------- Пальці ---------- */
+      const FINGER_KEYS = {
+        L5: 'Backquote Digit1 KeyQ KeyA KeyZ ShiftLeft Tab CapsLock IntlBackslash',
+        L4: 'Digit2 KeyW KeyS KeyX',
+        L3: 'Digit3 KeyE KeyD KeyC',
+        L2: 'Digit4 Digit5 KeyR KeyT KeyF KeyG KeyV KeyB',
+        R2: 'Digit6 Digit7 KeyY KeyU KeyH KeyJ KeyN KeyM',
+        R3: 'Digit8 KeyI KeyK Comma',
+        R4: 'Digit9 KeyO KeyL Period',
+        R5: 'Digit0 Minus Equal KeyP BracketLeft BracketRight Backslash Semicolon Quote Slash ShiftRight Enter Backspace',
+        T: 'Space'
+      };
+      const FINGER = {};
+      Object.keys(FINGER_KEYS).forEach(f => FINGER_KEYS[f].split(' ').forEach(c => { FINGER[c] = f; }));
+      const HOME = { L5: 'KeyA', L4: 'KeyS', L3: 'KeyD', L2: 'KeyF', R2: 'KeyJ', R3: 'KeyK', R4: 'KeyL', R5: 'Semicolon', T: 'Space' };
+      const FINGER_NAMES = {
+        L5: 'лівий мізинець', L4: 'лівий підмізинний', L3: 'лівий середній', L2: 'лівий вказівний',
+        R2: 'правий вказівний', R3: 'правий середній', R4: 'правий підмізинний', R5: 'правий мізинець', T: 'великий палець'
+      };
+
+      /* ---------- Символи ---------- */
+      // Апострофи ’ ʼ ` рахуються як '
+      const normCh = (c) => (c === '’' || c === 'ʼ' || c === '`' || c === '‘') ? "'" : c;
+      const normText = (s) => [...String(s)].map(normCh).join('');
+      // Символ за натисканням (e.code + Shift + CapsLock)
+      function charFor(code, shift, caps) {
+        const m = UK[code];
+        if (!m) return '';
+        if (typeof m === 'string') return (shift !== !!caps) ? m.toUpperCase() : m;
+        return shift ? m[1] : m[0];
+      }
+      // Як надрукувати символ: { code, shift }
+      const CHAR_KEY = {};
+      Object.keys(UK).forEach(code => {
+        const m = UK[code];
+        if (typeof m === 'string') { CHAR_KEY[m] = { code, shift: false }; CHAR_KEY[m.toUpperCase()] = { code, shift: true }; }
+        else {
+          if (!CHAR_KEY[m[0]]) CHAR_KEY[m[0]] = { code, shift: false };
+          if (!CHAR_KEY[m[1]]) CHAR_KEY[m[1]] = { code, shift: true };
+        }
+      });
+      function keyFor(ch) {
+        const k = CHAR_KEY[normCh(ch)];
+        if (!k) return null;
+        const f = FINGER[k.code];
+        return { code: k.code, shift: k.shift, finger: f, shiftCode: k.shift ? (f && f[0] === 'L' ? 'ShiftRight' : 'ShiftLeft') : null };
+      }
+      const LOWER = 'абвгґдеєжзиіїйклмнопрстуфхцчшщьюя';
+
+      /* ---------- Групи й рівні ---------- */
+      // add — нові літери; caps — великі літери; punct — нові розділові знаки; digits; kind — вид змісту
+      const GROUPS = {
+        2: { name: '2 клас', min: 15, line: [10, 15], lines: 3, levels: [
+          { add: 'ао', t: 'а о і пропуск' }, { add: 'вл', t: 'в і л' }, { add: 'ід', t: 'і та д' }, { add: 'фжпрє', t: 'ф ж п р є' },
+          { add: 'кенг', t: 'к е н г' }, { add: 'уш', t: 'у та ш' }, { add: 'мить', t: 'м и т ь' }, { add: 'ся', t: 'с і я' },
+          { add: 'зйхїцщ', t: 'з й х ї ц щ' }, { add: "бчюґ'", t: 'б ч ю ґ та апостроф' }] },
+        3: { name: '3 клас', min: 25, line: [15, 25], lines: 3, levels: [
+          { add: 'аовл', t: 'а о в л' }, { add: 'ідфж', t: 'і д ф ж' }, { add: 'прє', t: 'п р є' }, { add: 'кенг', t: 'к е н г' },
+          { add: 'ушмить', t: 'у ш м и т ь' }, { add: 'сязй', t: 'с я з й' }, { add: 'хїцщ', t: 'х ї ц щ' }, { add: "бчюґ'", t: 'б ч ю ґ та апостроф' },
+          { caps: true, punct: '.,', t: 'Великі літери, крапка й кома' }, { kind: 'sent', t: 'Короткі речення' }] },
+        4: { name: '4 клас', min: 35, line: [25, 40], lines: 3, levels: [
+          { add: 'фівапролджє', t: 'Основний ряд' }, { add: 'кенгуш', t: 'к е н г у ш' }, { add: 'миться', t: 'м и т ь с я' },
+          { add: 'зйхїцщ', t: 'з й х ї ц щ' }, { add: "бчюґ'", t: 'б ч ю ґ та апостроф' }, { caps: true, t: 'Великі літери' },
+          { punct: '.,!?', t: 'Розділові знаки' }, { kind: 'sent', t: 'Речення' }, { digits: true, t: 'Цифри' },
+          { kind: 'text', max: 150, t: 'Текст до 150 знаків' }] },
+        5: { name: '5 клас', min: 50, line: [35, 60], lines: 3, levels: [
+          { add: 'фівапролджєйцукенгшщзхї', t: 'Основний і верхній ряди' }, { add: 'ячсмитьбю', t: 'Нижній ряд' },
+          { add: "ґ'", t: 'ґ та апостроф' }, { caps: true, t: 'Великі літери' }, { punct: '.,!?-:', t: 'Розділові знаки' },
+          { digits: true, t: 'Цифри' }, { kind: 'sent', t: 'Речення' }, { kind: 'dialog', punct: '"', t: 'Діалоги й лапки' },
+          { kind: 'text', max: 200, t: 'Текст до 200 знаків' }, { kind: 'text', max: 300, t: 'Текст до 300 знаків' }] }
+      };
+
+      // Накопичені властивості рівня (1..10)
+      function levelInfo(g, n) {
+        const G = GROUPS[g];
+        let letters = '', caps = false, punct = '', digits = false, kind = 'letters', max = 0, fresh = '';
+        for (let i = 0; i < n; i++) {
+          const L = G.levels[i];
+          if (L.add) { letters += L.add; if (i === n - 1) fresh = L.add; }
+          if (L.caps) caps = true;
+          if (L.punct) punct += L.punct;
+          if (L.digits) digits = true;
+        }
+        const L = G.levels[n - 1];
+        if (L.add) kind = 'letters';
+        else if (L.caps) kind = L.punct ? 'capsPunct' : 'caps';
+        else if (L.punct && !L.kind) kind = 'punct';
+        else if (L.digits) kind = 'digits';
+        else kind = L.kind || 'letters';
+        if (L.max) max = L.max;
+        // текстові рівні та речення: усі знаки, вивчені на попередніх рівнях
+        return { g, n, title: L.t, letters, fresh, caps, punct, digits, kind, max, charset: charset(letters, caps, punct, digits) };
+      }
+      function charset(letters, caps, punct, digits) {
+        const s = new Set([' ']);
+        [...letters].forEach(c => { s.add(c); if (caps && c !== "'") s.add(c.toUpperCase()); });
+        [...punct].forEach(c => s.add(c));
+        if (digits) '0123456789'.split('').forEach(c => s.add(c));
+        return s;
+      }
+      const fits = (text, cs) => [...normText(text)].every(c => cs.has(c));
+
+      /* ---------- Випадковість з насінням (щоб тести й пари були відтворювані) ---------- */
+      function rng(seed) {
+        let s = (seed >>> 0) || 1;
+        return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+      }
+      const pick = (r, a) => a[Math.floor(r() * a.length)];
+      function shuffle(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+      /* ---------- Складання рядків ---------- */
+      function fillLine(r, len, nextToken) {
+        let s = '', last = '';
+        for (let guard = 0; guard < 60; guard++) {
+          const t = nextToken();
+          if (!t) break;
+          if (t === last && guard < 50) continue;   // те саме слово двічі поспіль — нецікаво
+          last = t;
+          const add = (s ? ' ' : '') + t;
+          if (s && (s + add).length > len[1]) { if (s.length >= len[0]) break; continue; }
+          s += add;
+          if (s.length >= len[0] && r() < 0.5) break;
+        }
+        return s;
+      }
+      // Послідовності літер: ааа ооо аоа
+      function drillToken(r, fresh, known) {
+        const pool = r() < 0.65 || !known.length ? fresh : known.concat(fresh);
+        const n = 2 + Math.floor(r() * 3);
+        if (r() < 0.35) { const c = pick(r, pool); return c.repeat(n); }
+        let t = '';
+        for (let i = 0; i < n; i++) t += pick(r, pool);
+        return t;
+      }
+      const VOWELS = 'аоіеуиїєюя';
+      function syllable(r, letters) {
+        const v = letters.filter(c => VOWELS.includes(c)), k = letters.filter(c => !VOWELS.includes(c) && c !== "'" && c !== 'ь');
+        if (!v.length) return pick(r, letters).repeat(2);
+        if (!k.length) return pick(r, v) + pick(r, v);
+        return r() < 0.5 ? pick(r, k) + pick(r, v) : pick(r, k) + pick(r, v) + pick(r, k);
+      }
+      function wordsFor(info, needFresh) {
+        const cs = charset(info.letters, false, '', false);
+        let w = TT_CONTENT.words.map(normText).filter(x => fits(x, cs));
+        if (needFresh && info.fresh) {
+          const f = w.filter(x => [...info.fresh].some(c => x.includes(c)));
+          if (f.length >= 4) w = f;
+        }
+        return [...new Set(w)];
+      }
+      function capsFor(info) {
+        const cs = charset(info.letters, true, '', false);
+        return TT_CONTENT.caps.map(normText).filter(x => fits(x, cs));
+      }
+      function sentencesFor(info, kind) {
+        const all = TT_CONTENT.sentences.map(normText).filter(x => fits(x, info.charset));
+        if (kind === 'dialog') { const d = all.filter(x => /"|^- /.test(x)); if (d.length >= 3) return d; }
+        return all;
+      }
+      function textsFor(info) {
+        return TT_CONTENT.texts.map(normText).filter(x => fits(x, info.charset) && x.length <= info.max);
+      }
+      // Розбити довгий текст на рядки потрібної довжини
+      function wrap(text, width) {
+        const out = []; let cur = '';
+        text.split(' ').forEach(w => {
+          if (cur && (cur + ' ' + w).length > width) { out.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+        });
+        if (cur) out.push(cur);
+        return out;
+      }
+
+      // Перелік вправ рівня: [{kind, title}]
+      function exercisesOf(g, n) {
+        const info = levelInfo(g, n);
+        const k = info.kind;
+        if (k === 'letters') return [{ kind: 'new', title: 'Нові клавіші' }, { kind: 'mix', title: 'Разом із вивченими' }, { kind: 'words', title: 'Склади та слова' }, { kind: 'words2', title: 'Слова' }];
+        if (k === 'caps') return [{ kind: 'caps', title: 'Великі літери' }, { kind: 'caps', title: 'Імена та міста' }, { kind: 'capsWords', title: 'Слова з великої' }];
+        if (k === 'capsPunct') return [{ kind: 'caps', title: 'Великі літери' }, { kind: 'capsWords', title: 'Слова з великої' }, { kind: 'sent', title: 'Речення' }];
+        if (k === 'punct') return [{ kind: 'punctWords', title: 'Розділові знаки' }, { kind: 'sent', title: 'Речення' }, { kind: 'sent', title: 'Ще речення' }];
+        if (k === 'digits') return [{ kind: 'digits', title: 'Цифри' }, { kind: 'digits', title: 'Числа й слова' }, { kind: 'sent', title: 'Речення з числами' }];
+        if (k === 'sent') return [{ kind: 'sent', title: 'Речення' }, { kind: 'sent', title: 'Загадки й прислів’я' }, { kind: 'sent', title: 'Ще речення' }];
+        if (k === 'dialog') return [{ kind: 'dialog', title: 'Діалог' }, { kind: 'dialog', title: 'Лапки' }, { kind: 'dialog', title: 'Ще діалог' }];
+        if (k === 'text') return [{ kind: 'text', title: 'Текст' }, { kind: 'text', title: 'Ще текст' }];
+        return [{ kind: 'mix', title: 'Вправа' }];
+      }
+
+      // Скласти рядки вправи. seed — щоб кожна спроба була трохи іншою.
+      function makeLines(g, n, kind, seed, extra) {
+        const G = GROUPS[g], info = levelInfo(g, n), r = rng(seed), len = G.line;
+        const letters = [...new Set([...info.letters])];
+        const fresh = [...new Set([...(info.fresh || '')])];
+        const known = letters.filter(c => !fresh.includes(c));
+        const lines = [];
+        const N = G.lines;
+        const wordsLine = (words) => fillLine(r, len, () => pick(r, words));
+        if (kind === 'new' || kind === 'mix') {
+          const fr = kind === 'new' ? (fresh.length ? fresh : letters) : (fresh.length ? fresh : letters);
+          const kn = kind === 'new' ? known.slice(-4) : known;
+          for (let i = 0; i < N; i++) lines.push(fillLine(r, len, () => drillToken(r, fr, kind === 'new' && i === 0 ? [] : kn)));
+        } else if (kind === 'words' || kind === 'words2') {
+          const w = wordsFor(info, true);
+          for (let i = 0; i < N; i++) {
+            if (w.length >= 6 && (kind === 'words2' || i > 0)) lines.push(wordsLine(w));
+            else lines.push(fillLine(r, len, () => (w.length && r() < 0.4) ? pick(r, w) : syllable(r, letters)));
+          }
+        } else if (kind === 'hard') {
+          const keys = (extra || []).filter(c => info.charset.has(c) || info.charset.has(c.toLowerCase()));
+          const hk = keys.length ? keys : fresh.length ? fresh : letters;
+          const w = wordsFor(info, false).filter(x => hk.some(c => x.includes(c)));
+          for (let i = 0; i < N; i++) lines.push(i === 0 || w.length < 4 ? fillLine(r, len, () => drillToken(r, hk, letters)) : wordsLine(w));
+        } else if (kind === 'caps' || kind === 'capsWords') {
+          const c = capsFor(info), w = wordsFor(info, false);
+          const cap = (x) => x[0].toUpperCase() + x.slice(1);
+          for (let i = 0; i < N; i++) {
+            if (kind === 'caps' && c.length >= 4) lines.push(fillLine(r, len, () => r() < 0.75 ? pick(r, c) : pick(r, w)));
+            else lines.push(fillLine(r, len, () => r() < 0.5 ? cap(pick(r, w)) : pick(r, c.length ? c : w)));
+          }
+        } else if (kind === 'punctWords') {
+          const w = wordsFor(info, false), marks = [...info.punct].filter(m => m !== '"' && m !== '-');
+          for (let i = 0; i < N; i++) lines.push(fillLine(r, len, () => pick(r, w) + (r() < 0.6 ? pick(r, marks) : '')));
+        } else if (kind === 'digits') {
+          const w = wordsFor(info, false);
+          for (let i = 0; i < N; i++) lines.push(fillLine(r, len, () => r() < 0.5 ? String(1 + Math.floor(r() * (i ? 99 : 9))) : (1 + Math.floor(r() * 20)) + ' ' + pick(r, w)));
+        } else if (kind === 'sent' || kind === 'dialog') {
+          const s = shuffle(r, sentencesFor(info, kind));
+          // для молодших — короткі речення
+          const short = s.filter(x => x.length <= len[1] + 10);
+          const src = short.length >= N ? short : s;
+          for (let i = 0; i < N && i < src.length; i++) wrap(src[i], len[1] + 8).forEach(l => lines.push(l));
+          if (!lines.length) return makeLines(g, n, 'words2', seed);
+        } else if (kind === 'text') {
+          const t = textsFor(info);
+          if (!t.length) return makeLines(g, n, 'sent', seed);
+          return wrap(pick(r, t), len[1] + 10);
+        } else if (kind === 'warm') {
+          // розминка: по одному рядку з кожного рівня, від легкого до складного
+          for (let lv = 1; lv <= G.levels.length; lv++) {
+            const ex = exercisesOf(g, lv);
+            const k2 = ex[Math.min(ex.length - 1, 2)].kind;
+            const L = makeLines(g, lv, k2 === 'text' ? 'sent' : k2, seed + lv);
+            lines.push(L[0].length > len[1] + 8 ? wrap(L[0], len[1] + 8)[0] : L[0]);
+          }
+          return lines;
+        }
+        return lines.filter(Boolean).map(l => l.trim()).filter(Boolean).slice(0, 8);
+      }
+
+      /* ---------- Статистика спроби ---------- */
+      // Підрахунок: швидкість = правильні знаки / хвилини; точність = з першого разу / усі × 100
+      function newStats(text) {
+        return { text, pos: 0, chars: [...text].length, firstOk: 0, errors: 0, start: 0, end: 0, lastT: 0, wrongHere: false,
+          keys: {}, rec: [], errs: [], paused: 0, pauseStart: 0 };
+      }
+      // Натиснуто символ ch у момент t (мс). Повертає {ok, done}
+      function press(st, ch, t) {
+        if (st.pos >= st.chars) return { ok: false, done: true };
+        const need = normCh([...st.text][st.pos]);
+        ch = normCh(ch);
+        if (!st.start) st.start = t;
+        const k = need.toLowerCase();
+        st.keys[k] = st.keys[k] || { hits: 0, errors: 0 };
+        if (ch === need) {
+          if (!st.wrongHere) st.firstOk++;
+          st.keys[k].hits++;
+          st.wrongHere = false;
+          st.pos++;
+          st.rec.push(Math.round(t - st.start - st.paused));
+          st.lastT = t;
+          if (st.pos >= st.chars) { st.end = t; return { ok: true, done: true }; }
+          return { ok: true, done: false };
+        }
+        if (!st.wrongHere) { st.errors++; st.keys[k].errors++; st.errs.push(st.pos); }
+        st.wrongHere = true;
+        return { ok: false, done: false };
+      }
+      function elapsed(st, now) {
+        if (!st.start) return 0;
+        const end = st.end || now || st.lastT || st.start;
+        return Math.max(1, end - st.start - st.paused);
+      }
+      function cpm(st, now) {
+        const ms = elapsed(st, now);
+        return ms ? Math.round(st.pos / (ms / 60000)) : 0;
+      }
+      function accuracy(st) {
+        const n = st.end ? st.chars : st.pos + (st.wrongHere ? 1 : 0);
+        return n ? Math.round(st.firstOk / n * 100) : 100;
+      }
+      function summary(st) {
+        const top = Object.keys(st.keys).filter(k => st.keys[k].errors > 0 && k !== ' ')
+          .sort((a, b) => st.keys[b].errors - st.keys[a].errors).slice(0, 3);
+        return { cpm: cpm(st), acc: accuracy(st), ms: elapsed(st), errors: st.errors, chars: st.chars, top, keys: st.keys };
+      }
+
+      /* ---------- Розминка: добір рівня ---------- */
+      // results: [{level, cpm, acc}] — по рядку на рівень. Повертає стартовий рівень (1..10).
+      function placement(g, results) {
+        const min = GROUPS[g].min;
+        let lv = 1;
+        for (const x of results) {
+          if (x.acc >= 85 && x.cpm >= min) lv = Math.max(lv, Math.min(x.level + 1, GROUPS[g].levels.length));
+          else break;
+        }
+        return lv;
+      }
+
+      /* ---------- Зірочки ---------- */
+      // base — попередня спроба того самого виду або розминка ({cpm, acc}) чи null
+      function stars(sum, base) {
+        let s = 1;
+        const accOk = sum.acc >= 95 || (base && sum.acc >= base.acc);
+        if (accOk) { s = 2; if (base ? sum.cpm >= base.cpm : sum.acc >= 98) s = 3; }
+        return s;
+      }
+
+      /* ---------- Пари для перегонів ---------- */
+      // ids → [[a,b], [c,d,e]]: випадково; непарна кількість — одна трійка
+      function makePairs(ids, seed) {
+        const a = shuffle(rng(seed || Date.now()), ids);
+        if (a.length < 2) return a.length ? [a] : [];
+        const out = [];
+        for (let i = 0; i + 1 < a.length; i += 2) out.push([a[i], a[i + 1]]);
+        if (a.length % 2) out[out.length - 1].push(a[a.length - 1]);
+        return out;
+      }
+      function raceWinner(fins) {
+        // fins: [{id, ms, errors}] — хто раніше дійшов до кінця; до 0,5 с різниці — менше помилок; інакше нічия
+        const s = fins.slice().sort((a, b) => a.ms - b.ms);
+        if (!s.length) return null;
+        if (s.length > 1 && s[1].ms - s[0].ms <= 500) {
+          if (s[0].errors === s[1].errors) return { draw: true, ids: [s[0].id, s[1].id] };
+          return { id: s[0].errors < s[1].errors ? s[0].id : s[1].id };
+        }
+        return { id: s[0].id };
+      }
+
+      /* ---------- «Привид» (комп’ютер) ---------- */
+      // Темп привида: мс на знак за кращим результатом дитини (cpm) × коефіцієнт
+      function ghostPace(bestCpm, factor) {
+        const c = Math.max(8, bestCpm || 20);
+        return 60000 / c / (factor || 1);
+      }
+      // Позиція за записом rec (час кожного знака) у момент t
+      function posAt(rec, t) {
+        let lo = 0, hi = rec.length;
+        while (lo < hi) { const m = (lo + hi) >> 1; if (rec[m] <= t) lo = m + 1; else hi = m; }
+        return lo;
+      }
+      function adjustFactor(f, history) {
+        // history: останні результати ['win'|'lose'] дитини проти комп’ютера
+        const last2 = history.slice(-2);
+        if (last2.length === 2 && last2.every(x => x === 'lose')) return Math.max(0.6, f * 0.95);
+        if (last2.length === 2 && last2.every(x => x === 'win')) return Math.min(1.6, f * 1.05);
+        return f;
+      }
+
+      /* ---------- Сховище (TypingStore) ---------- */
+      // Зараз — localStorage у межах проведення; пізніше можна замінити на базу даних.
+      const TypingStore = (() => {
+        const key = (ch) => 'typ_' + ch;
+        const read = (ch) => { try { return JSON.parse(localStorage.getItem(key(ch)) || 'null'); } catch (e) { return null; } };
+        const write = (ch, v) => { try { localStorage.setItem(key(ch), JSON.stringify(v)); } catch (e) {} };
+        return {
+          async getSession(ch, runId, studentId, name) {
+            const s = read(ch);
+            if (s && s.runId === runId && s.studentId === studentId && s.name === name) return s;
+            return { schema: 1, runId, studentId, name, attempts: [], badges: [], warm: null, level: 0, unlocked: 0, done: {}, best: {}, cpu: { f: 1, h: [] }, team: 0, hardKeys: {} };
+          },
+          async saveSession(ch, s) { write(ch, s); },
+          async saveAttempt(ch, s, attempt) { s.attempts.push(attempt); if (s.attempts.length > 200) s.attempts.shift(); write(ch, s); },
+          async getAttempts(ch) { const s = read(ch); return s ? s.attempts : []; },
+          async clearRun(ch) { try { localStorage.removeItem(key(ch)); } catch (e) {} }
+        };
+      })();
+
+      /* ---------- Значки ---------- */
+      const BADGES = {
+        clean: { e: '🎯', t: 'Без помилок' },
+        ten: { e: '🔟', t: '10 слів поспіль без помилок' },
+        level: { e: '🗝️', t: 'Усі літери рівня' },
+        faster: { e: '⚡', t: 'Швидше, ніж на початку' },
+        tamed: { e: '🦁', t: 'Приборкав важку клавішу' },
+        team: { e: '🤝', t: 'Командний гравець' },
+        racer: { e: '🏁', t: 'Учасник перегонів' }
+      };
+
+      // Найпроблемніші клавіші за всіма спробами уроку
+      function hardKeys(attempts, min) {
+        const tot = {};
+        attempts.forEach(a => Object.keys(a.keys || {}).forEach(k => {
+          if (k === ' ') return;
+          tot[k] = tot[k] || { hits: 0, errors: 0 };
+          tot[k].hits += a.keys[k].hits; tot[k].errors += a.keys[k].errors;
+        }));
+        const all = Object.keys(tot).reduce((s, k) => s + tot[k].errors, 0);
+        if (all < (min || 5)) return [];
+        return Object.keys(tot).filter(k => tot[k].errors > 0).sort((a, b) => tot[b].errors - tot[a].errors).slice(0, 5);
+      }
+
+      return {
+        UK, ROWS, LABELS, FINGER, HOME, FINGER_NAMES, GROUPS, BADGES, LOWER,
+        normCh, normText, charFor, keyFor, levelInfo, charset, fits, exercisesOf, makeLines, wrap, rng, shuffle,
+        newStats, press, cpm, accuracy, elapsed, summary, placement, stars, makePairs, raceWinner,
+        ghostPace, posAt, adjustFactor, hardKeys, TypingStore
+      };
+    })();
+
+    /* =====================================================================
+       ТРЕНАЖЕР ДРУКУ — ЕКРАННА КЛАВІАТУРА З РУКАМИ, ЗВУК, САЛЮТ, ЗВ’ЯЗОК
+       ===================================================================== */
+    var TTKb = (() => {
+      // Клавіатура: кольорові зони пальців, підсвічена наступна клавіша, контури рук
+      function create(host, opts) {
+        opts = opts || {};
+        const wrap = document.createElement('div');
+        wrap.className = 'kbw';
+        const kb = document.createElement('div');
+        kb.className = 'kb';
+        TT.ROWS.forEach((row, ri) => {
+          const r = document.createElement('div');
+          r.className = 'kb-row';
+          const items = ri === 4 ? [['_s', 4.5], ['Space', 6], ['_s', 4.5]] : row;
+          items.forEach(([code, w]) => {
+            const k = document.createElement('div');
+            if (code === '_s') { k.className = 'kb-spacer'; k.style.flexGrow = w; r.appendChild(k); return; }
+            k.className = 'key';
+            k.dataset.code = code;
+            k.style.flexGrow = w;
+            const m = TT.UK[code];
+            const f = TT.FINGER[code];
+            if (code in TT.LABELS) { k.classList.add('fn'); k.textContent = TT.LABELS[code]; }
+            else if (typeof m === 'string') k.textContent = m.toUpperCase();
+            else if (m) { k.innerHTML = `${m[1] !== m[0] && m[1] !== "'" ? `<small>${m[1]}</small>` : ''}${m[0]}`; }
+            if (f && code !== 'Space' && !(code in TT.LABELS)) k.style.background = `var(--f-${f})`;
+            if (code === 'Space') k.style.background = 'var(--f-T)';
+            if (code === 'KeyF' || code === 'KeyJ') k.classList.add('bump');
+            k.addEventListener('mousedown', (e) => { e.preventDefault(); if (opts.onTap) opts.onTap(code); });
+            r.appendChild(k);
+          });
+          kb.appendChild(r);
+        });
+        wrap.appendChild(kb);
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'hands');
+        wrap.appendChild(svg);
+        host.appendChild(wrap);
+
+        const keyEl = (code) => kb.querySelector(`[data-code="${code}"]`);
+        let geo = null, curTarget = null, shown = { kb: true, hands: true };
+        const FINGERS = ['L5', 'L4', 'L3', 'L2', 'T', 'R2', 'R3', 'R4', 'R5'];
+        const paths = {}, edges = {}, tips = {};
+        let palmL, palmR;
+
+        function center(code) {
+          const el = keyEl(code), b = wrap.getBoundingClientRect(), r = el.getBoundingClientRect();
+          return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height };
+        }
+        function layout() {
+          if (!wrap.getClientRects().length) return;
+          const b = wrap.getBoundingClientRect();
+          svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
+          svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
+          const u = center('KeyF').w;
+          const bottom = b.height + u * 0.9;
+          geo = {
+            u,
+            // основа кожного пальця (на долоні)
+            base: {
+              L5: { x: center('KeyA').x + u * 0.55, y: bottom - u * 0.55 }, L4: { x: center('KeyS').x + u * 0.55, y: bottom - u * 0.75 },
+              L3: { x: center('KeyD').x + u * 0.5, y: bottom - u * 0.8 }, L2: { x: center('KeyF').x + u * 0.35, y: bottom - u * 0.7 },
+              T: { x: center('KeyG').x + u * 0.2, y: bottom - u * 0.05 },
+              R2: { x: center('KeyJ').x - u * 0.35, y: bottom - u * 0.7 }, R3: { x: center('KeyK').x - u * 0.5, y: bottom - u * 0.8 },
+              R4: { x: center('KeyL').x - u * 0.55, y: bottom - u * 0.75 }, R5: { x: center('Semicolon').x - u * 0.55, y: bottom - u * 0.55 }
+            }
+          };
+          if (!svg.firstChild) {
+            palmL = document.createElementNS(svgNS, 'ellipse'); palmL.setAttribute('class', 'palm');
+            palmR = document.createElementNS(svgNS, 'ellipse'); palmR.setAttribute('class', 'palm');
+            svg.appendChild(palmL); svg.appendChild(palmR);
+            FINGERS.forEach(f => {
+              edges[f] = document.createElementNS(svgNS, 'path'); edges[f].setAttribute('class', 'fg-edge');
+              paths[f] = document.createElementNS(svgNS, 'path'); paths[f].setAttribute('class', 'fg');
+              tips[f] = document.createElementNS(svgNS, 'circle'); tips[f].setAttribute('class', 'tip');
+              svg.appendChild(edges[f]); svg.appendChild(paths[f]); svg.appendChild(tips[f]);
+            });
+          }
+          const pl = { x: (center('KeyS').x + center('KeyF').x) / 2 + u * 0.4, y: bottom + u * 0.25 };
+          const pr = { x: (center('KeyJ').x + center('KeyL').x) / 2 - u * 0.4, y: bottom + u * 0.25 };
+          [[palmL, pl], [palmR, pr]].forEach(([e, p]) => { e.setAttribute('cx', p.x); e.setAttribute('cy', p.y); e.setAttribute('rx', u * 2.3); e.setAttribute('ry', u * 1.1); });
+          FINGERS.forEach(f => {
+            const wdt = f === 'T' ? u * 0.62 : f.endsWith('5') ? u * 0.5 : u * 0.58;
+            paths[f].style.strokeWidth = wdt; edges[f].style.strokeWidth = wdt + 3;
+          });
+          draw();
+        }
+        // Кінчик пальця: на клавіші, але трохи нижче центру, щоб не закривати літеру
+        function tipFor(f, code) {
+          const c = center(code);
+          return { x: c.x, y: c.y + c.h * 0.42 };
+        }
+        function draw() {
+          if (!geo) return;
+          const need = curTarget;
+          FINGERS.forEach(f => {
+            let code = TT.HOME[f];
+            if (need && need.finger === f) code = need.code;
+            if (need && need.shiftCode && TT.FINGER[need.shiftCode] === f) code = need.shiftCode;
+            const b = geo.base[f], t = tipFor(f, code);
+            const d = `path("M ${b.x.toFixed(1)} ${b.y.toFixed(1)} L ${t.x.toFixed(1)} ${t.y.toFixed(1)}")`;
+            paths[f].style.d = d; edges[f].style.d = d;
+            const on = need && (need.finger === f || (need.shiftCode && TT.FINGER[need.shiftCode] === f));
+            paths[f].classList.toggle('on', !!on);
+            const c = center(code);
+            tips[f].setAttribute('cx', c.x); tips[f].setAttribute('cy', c.y); tips[f].setAttribute('r', c.h * 0.62);
+            tips[f].classList.toggle('on', !!on);
+          });
+        }
+        // Показати, яку клавішу натискати далі (ch — символ або null)
+        function target(ch) {
+          kb.querySelectorAll('.need, .need-shift').forEach(k => k.classList.remove('need', 'need-shift'));
+          curTarget = ch == null ? null : TT.keyFor(ch);
+          if (curTarget) {
+            const k = keyEl(curTarget.code); if (k) k.classList.add('need');
+            if (curTarget.shiftCode) { const s = keyEl(curTarget.shiftCode); if (s) s.classList.add('need-shift'); }
+          }
+          draw();
+          return curTarget;
+        }
+        function flash(code, bad) {
+          const k = keyEl(code);
+          if (!k) return;
+          k.classList.add(bad ? 'miss' : 'hit');
+          setTimeout(() => k.classList.remove('hit', 'miss'), bad ? 260 : 120);
+        }
+        function show(what, on) {
+          shown[what] = on;
+          if (what === 'kb') { kb.style.visibility = on ? '' : 'hidden'; svg.style.display = on && shown.hands ? '' : 'none'; }
+          if (what === 'hands') svg.style.display = on && shown.kb ? '' : 'none';
+        }
+        const ro = new ResizeObserver(() => layout());
+        ro.observe(wrap);
+        requestAnimationFrame(layout);
+        return { el: wrap, target, flash, show, layout, get shown() { return shown; } };
+      }
+      return { create };
+    })();
+
+    /* ---------- Звук: короткі звуки без музики (типово вимкнені, вмикає вчитель) ---------- */
+    var TTSound = (() => {
+      let ctx = null, teacherOn = false, localOff = false;
+      function tone(f, d, type, vol) {
+        if (!teacherOn || localOff) return;
+        try {
+          ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+          if (ctx.state === 'suspended') ctx.resume();
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = type || 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(vol || 0.06, ctx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d);
+          o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + d);
+        } catch (e) {}
+      }
+      return {
+        key: () => tone(660, 0.05, 'triangle', 0.04),
+        err: () => tone(180, 0.12, 'square', 0.03),
+        ok: () => { tone(523, 0.12); setTimeout(() => tone(784, 0.18), 110); },
+        set teacher(v) { teacherOn = !!v; }, get teacher() { return teacherOn; },
+        set local(v) { localOff = !v; }, get local() { return !localOff; }
+      };
+    })();
+
+    /* ---------- Салют ---------- */
+    var TTFx = (() => {
+      let cv = null, parts = [], raf = 0;
+      function burst(n) {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!cv) { cv = document.createElement('canvas'); cv.id = 'fx'; document.body.appendChild(cv); }
+        cv.width = innerWidth; cv.height = innerHeight;
+        const cols = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#facc15'];
+        for (let b = 0; b < (n || 3); b++) {
+          const x = innerWidth * (0.2 + Math.random() * 0.6), y = innerHeight * (0.2 + Math.random() * 0.3);
+          for (let i = 0; i < 40; i++) {
+            const a = Math.random() * Math.PI * 2, s = 2 + Math.random() * 5;
+            parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 60 + Math.random() * 30, c: cols[(Math.random() * cols.length) | 0] });
+          }
+        }
+        if (!raf) loop();
+      }
+      function loop() {
+        const g = cv.getContext('2d');
+        g.clearRect(0, 0, cv.width, cv.height);
+        parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += 0.08; p.life--; g.fillStyle = p.c; g.globalAlpha = Math.max(0, p.life / 90); g.fillRect(p.x, p.y, 5, 5); });
+        parts = parts.filter(p => p.life > 0);
+        raf = parts.length ? requestAnimationFrame(loop) : 0;
+        if (!raf) g.clearRect(0, 0, cv.width, cv.height);
+      }
+      return { burst };
+    })();
+
+    /* ---------- Зв’язок: усі MQTT-брокери одразу + BroadcastChannel, без дублікатів ---------- */
+    var TTNet = (() => {
+      const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
+      function fnv(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+      let base = '', subs = [], handler = null, bc = null;
+      const clients = [], seen = new Set(), seenQ = [];
+      const listeners = [];
+      function dedupe(m) {
+        if (!m || !m._m) return true;
+        if (seen.has(m._m)) return false;
+        seen.add(m._m); seenQ.push(m._m);
+        if (seenQ.length > 3000) seen.delete(seenQ.shift());
+        return true;
+      }
+      function deliver(sub, m) { if (handler && dedupe(m)) try { handler(sub, m); } catch (e) { console.error(e); } }
+      function start(channel, subscriptions, onMsg) {
+        base = 'informatyka_typ_' + fnv(channel);
+        subs = subscriptions; handler = onMsg;
+        try { bc = new BroadcastChannel(base); bc.onmessage = (e) => { const d = e.data || {}; if (d.sub) deliver(d.sub, d.m); }; } catch (e) {}
+        (function load(urls, i) {
+          if (i >= urls.length) return;
+          if (window.mqtt) return connect();
+          const s = document.createElement('script');
+          s.src = urls[i]; s.async = true;
+          s.onload = connect; s.onerror = () => load(urls, i + 1);
+          document.head.appendChild(s);
+        })(['https://unpkg.com/mqtt@5/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js'], 0);
+      }
+      function connect() {
+        if (!window.mqtt) return;
+        BROKERS.forEach(url => {
+          try {
+            const c = window.mqtt.connect(url, { clientId: 'typ_' + Math.random().toString(36).slice(2, 10), clean: true, connectTimeout: 8000, reconnectPeriod: 5000 });
+            c.on('connect', () => { subs.forEach(s => c.subscribe(base + '/' + s, { qos: 0 })); listeners.forEach(f => f()); });
+            c.on('message', (t, msg) => {
+              try { const s = msg.toString(); if (!s) return; deliver(t.slice(base.length + 1), JSON.parse(s)); } catch (e) {}
+            });
+            c.on('error', () => {});
+            clients.push(c);
+          } catch (e) {}
+        });
+      }
+      // sub — підтема (ctl, st/<id>, race, fin/<id>), m — об’єкт; retain — лише без імен!
+      function pub(sub, m, retain) {
+        m = Object.assign({ _m: Math.random().toString(36).slice(2, 12) }, m);
+        seen.add(m._m); seenQ.push(m._m);
+        const s = JSON.stringify(m);
+        try { if (bc) bc.postMessage({ sub, m }); } catch (e) {}
+        clients.forEach(c => { try { if (c.connected) c.publish(base + '/' + sub, s, { qos: 0, retain: !!retain }); } catch (e) {} });
+        return m;
+      }
+      const online = () => clients.some(c => c.connected);
+      return { start, pub, online, onConnect: (f) => listeners.push(f), fnv };
+    })();
+
+    // Безпечний текст для HTML (дані з мережі — лише як текст)
+    function ttEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+
+    /* =====================================================================
+       ТРЕНАЖЕР ДРУКУ — ЕКРАНИ УЧНЯ
+       ---------------------------------------------------------------------
+       Адреса: typing/g<N>/  (N — група 2..5)
+         ?embed=1      — відкрито з уроку (стиль уроку); інакше «Пригоди на карті»
+         ?ch=<канал>   — канал зв’язку (з уроку — тема уроку); ?run=<проведення>
+         ?role=teacher — екран учителя (teacher.js); ?solo=1 — без учителя (перевірка)
+       ===================================================================== */
+    const TP = new URLSearchParams(location.search);
+    const G = window.TT_GROUP || 3;
+    const IS_T = TP.get('role') === 'teacher';
+    const EMBED = TP.get('embed') === '1';
+    const SOLO = TP.get('solo') === '1' || TP.get('preview') === '1';   // перегляд із каталогу — без учителя
+    const CH = (TP.get('ch') || ('page:' + location.pathname.replace(/index\.html$/i, ''))) + ':g' + G;
+    const GI = TT.GROUPS[G];
+    document.body.classList.add(EMBED ? 'theme-lesson' : 'theme-map');
+    const $ = (s, r) => (r || document).querySelector(s);
+    const now = () => performance.now();
+    const fmtTime = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' с' : Math.floor(s / 60) + ' хв ' + (s % 60) + ' с'; };
+    const starStr = (n, max) => '★'.repeat(n) + `<span class="off">${'★'.repeat(Math.max(0, (max || 3) - n))}</span>`;
+    function toast(t, ms) {
+      const d = document.createElement('div');
+      d.className = 'toast'; d.innerHTML = t;
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), ms || 2600);
+    }
+    const devId = (() => {
+      let v = ''; try { v = localStorage.getItem('student_dev_id') || ''; } catch (e) {}
+      if (!v) { v = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); try { localStorage.setItem('student_dev_id', v); } catch (e) {} }
+      return v;
+    })();
+
+    var Student = (() => {
+      const app = $('#app');
+      let ctl = SOLO ? { status: 'run', run: 'solo', sound: false, task: { k: 'free', ts: 0 }, per: {}, ts: 1 } : null;
+      let sess = null, screen = '', keyHandler = null, cleanup = [], pendingTask = null, lastTaskTs = 0;
+      let doing = 'wait', exTitle = '', lastKey = Date.now(), live = { cpm: 0, acc: 0 }, race = null, raceWant = false;
+      const store = TT.TypingStore;
+
+      /* ---------- Загальне ---------- */
+      function clearScreen() {
+        cleanup.forEach(f => { try { f(); } catch (e) {} });
+        cleanup = []; keyHandler = null;
+        app.innerHTML = '';
+      }
+      function top(title, extra) {
+        const name = StudentID.get();
+        return `<header class="tt-top"><div class="tt-title">${title}</div>${extra || ''}
+          ${sess ? `<span class="tt-chip" title="Зірочки за урок">⭐ ${totalStars()}</span>` : ''}
+          ${TTSound.teacher ? `<button class="btn btn-sm btn-soft" id="sndBtn">${TTSound.local ? '🔊' : '🔇'}</button>` : ''}
+          ${name ? `<span class="tt-chip">👤 ${ttEsc(name)}</span>` : ''}</header>`;
+      }
+      function bindTop() {
+        const b = $('#sndBtn');
+        if (b) b.onclick = () => { TTSound.local = !TTSound.local; b.textContent = TTSound.local ? '🔊' : '🔇'; b.blur(); };
+      }
+      function totalStars() {
+        if (!sess) return 0;
+        return Object.keys(sess.best).reduce((s, k) => s + (sess.best[k].stars || 0), 0);
+      }
+      const save = () => sess && store.saveSession(CH, sess);
+
+      // Клавіші: одна точка входу (capture), щоб пропуск і стрілки не гортали сторінку
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.altKey || e.metaKey) return;
+        const t = e.target;
+        if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+        if (!keyHandler) return;
+        if (/^(Arrow|Page|Home|End|Tab)/.test(e.code) || e.code === 'Space' || e.code === 'Backspace' || e.code === 'Quote' || e.code === 'Slash' || e.code === 'Backquote' || TT.UK[e.code]) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        if (e.repeat) return;
+        keyHandler(e);
+      }, true);
+      document.addEventListener('mousedown', () => { try { window.focus(); } catch (e) {} });
+
+      /* ---------- Поле друку (спільне для вправ, розминки, ігор) ---------- */
+      // lines — рядки; o: {kb, onDone(sum, st), onLine(i, res), timeLimit, onTick(st), endless}
+      function TypingBox(host, lines, o) {
+        o = o || {};
+        const text = lines.join(' ');
+        const st = TT.newStats(text);
+        const starts = []; let acc = 0;
+        lines.forEach(l => { starts.push(acc); acc += [...l].length + 1; });
+        const box = document.createElement('div');
+        box.className = 'tt-text';
+        const hint = document.createElement('div');
+        hint.className = 'tt-hint';
+        host.appendChild(box); host.appendChild(hint);
+        let kb = null;
+        if (o.kb !== false) {
+          // Екранна клавіатура (планшет): Shift робить наступну літеру великою
+          kb = TTKb.create(host, { onTap: (code) => { if (code.startsWith('Shift')) shiftTap = true; else typed(TT.charFor(code, shiftTap, false), code); } });
+          const pref = G >= 4 ? JSON.parse(localStorage.getItem('typ_kbpref') || '{"kb":true,"hands":true}') : { kb: true, hands: true };
+          kb.show('kb', pref.kb); kb.show('hands', pref.hands);
+        }
+        let shiftTap = false, done = false, paused = false, line = 0, lineErr = 0, lineT = 0, wrong = false;
+        const chars = [...text];
+        function lineOf(pos) { let i = 0; while (i + 1 < starts.length && starts[i + 1] <= pos) i++; return i; }
+        function render() {
+          const cur = lineOf(Math.min(st.pos, chars.length - 1));
+          const from = Math.max(0, Math.min(cur - 1, lines.length - 3));
+          let html = '';
+          for (let i = from; i < Math.min(lines.length, from + 3); i++) {
+            const L = [...lines[i]], s0 = starts[i];
+            if (i !== cur) { html += `<div class="tt-line ${i < cur ? 'past' : ''}">${ttEsc(lines[i])}</div>`; continue; }
+            let h = '';
+            L.forEach((c, j) => {
+              const p = s0 + j;
+              const cls = p < st.pos ? (st.errs.includes(p) ? 'fix' : 'ok') : p === st.pos ? 'now' + (wrong ? ' err' : '') : '';
+              h += `<span class="${cls}${c === ' ' ? ' sp' : ''}">${c === ' ' ? '␣' : ttEsc(c)}</span>`;
+            });
+            if (i < lines.length - 1) h += `<span class="${st.pos === s0 + L.length ? 'now' + (wrong ? ' err' : '') : 'sp'}">␣</span>`;
+            html += `<div class="tt-line cur">${h}</div>`;
+          }
+          box.innerHTML = html;
+          const need = chars[st.pos];
+          const k = kb ? kb.target(done ? null : need) : TT.keyFor(need || ' ');
+          if (done) hint.innerHTML = '';
+          else if (need === ' ') hint.innerHTML = 'Натисни <b>пропуск</b> великим пальцем';
+          else if (k) hint.innerHTML = `Клавіша <b>«${ttEsc(need)}»</b> — ${TT.FINGER_NAMES[k.finger]}${k.shiftCode ? ` + <b>Shift</b> ${k.shiftCode === 'ShiftLeft' ? 'ліворуч' : 'праворуч'}` : ''}`;
+        }
+        function typed(ch, code) {
+          if (done || paused || !ch) return;
+          shiftTap = false;
+          lastKey = Date.now();
+          const t = now();
+          if (!st.start) lineT = t;
+          const r = TT.press(st, ch, t);
+          if (kb && code) kb.flash(code, !r.ok);
+          if (!r.ok) { wrong = true; lineErr++; TTSound.err(); render(); if (o.onError) o.onError(ch); return; }
+          wrong = false;
+          TTSound.key();
+          if (o.onChar) o.onChar(st);
+          const nl = lineOf(Math.min(st.pos, chars.length - 1));
+          if ((nl !== line || r.done) && o.onLine) {
+            const len = (starts[line + 1] || chars.length) - starts[line];
+            const ms = Math.max(1, t - lineT);
+            o.onLine(line, { cpm: Math.round(len / (ms / 60000)), acc: Math.round(Math.max(0, len - lineErr) / len * 100) });
+            line = nl; lineErr = 0; lineT = t;
+          }
+          if (r.done) { done = true; render(); if (o.onDone) o.onDone(TT.summary(st), st); return; }
+          render();
+        }
+        const api = {
+          st, kb,
+          key(e) {
+            if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'CapsLock') return;
+            const caps = e.getModifierState && e.getModifierState('CapsLock');
+            const ch = TT.charFor(e.code, e.shiftKey, caps);
+            if (ch) typed(ch, e.code);
+          },
+          pause(p) {
+            if (p === paused) return;
+            paused = p;
+            if (p) st.pauseStart = now(); else if (st.pauseStart) { if (st.start) st.paused += now() - st.pauseStart; st.pauseStart = 0; }
+          },
+          finish() { if (!done) { done = true; st.end = st.lastT || now(); } return TT.summary(st); },
+          get done() { return done; }
+        };
+        render();
+        return api;
+      }
+      // Клавіатура на екрані: Shift на дотик (для планшета)
+      // (натискання Shift на екранній клавіатурі робить наступну літеру великою)
+
+      function kbToggles(box) {
+        if (G < 4 || !box || !box.kb) return '';
+        return `<div class="tt-toggles"><button class="btn btn-sm btn-soft" id="tgKb">⌨️ Клавіатура</button><button class="btn btn-sm btn-soft" id="tgHands">✋ Руки</button></div>`;
+      }
+      function bindToggles(box) {
+        const sv = () => localStorage.setItem('typ_kbpref', JSON.stringify(box.kb.shown));
+        const a = $('#tgKb'), b = $('#tgHands');
+        if (a) a.onclick = () => { box.kb.show('kb', !box.kb.shown.kb); sv(); a.blur(); };
+        if (b) b.onclick = () => { box.kb.show('hands', !box.kb.shown.hands); sv(); b.blur(); };
+      }
+
+      /* ---------- Екрани ---------- */
+      function showName() {
+        clearScreen(); doing = 'name';
+        app.innerHTML = `${top('⌨️ Тренажер друку')}<main class="tt-main"><div class="card" id="nameBox"></div></main>`;
+        StudentID.mount($('#nameBox'), { force: true, onDone: () => route(true) });
+      }
+      function showWait(text) {
+        clearScreen(); doing = 'wait';
+        app.innerHTML = `${top('⌨️ Тренажер друку • ' + GI.name)}<main class="tt-main">
+          <div class="card"><div class="big-emoji">⌨️</div><h2>${text || 'Чекаємо, коли вчитель запустить тренажер'}</h2>
+          <p>Поки що постав пальці на основний ряд: <b>Ф І В А</b> — ліва рука, <b>О Л Д Ж</b> — права. На клавішах <b>А</b> і <b>О</b> є виступи — знайди їх наосліп.</p></div>
+          <div id="kbHost" style="width:100%;display:flex;justify-content:center"></div></main>`;
+        bindTop();
+        const kb = TTKb.create($('#kbHost'));
+        kb.target(null);
+      }
+      function showPause() {
+        let o = $('#pauseOv');
+        if (o) return;
+        o = document.createElement('div');
+        o.id = 'pauseOv'; o.className = 'ov';
+        o.innerHTML = `<div class="card"><div class="big-emoji">👀</div><h2>Подивись на вчителя</h2><p>Тренажер на паузі. Час вправи не рахується.</p></div>`;
+        document.body.appendChild(o);
+      }
+      function hidePause() { const o = $('#pauseOv'); if (o) o.remove(); }
+
+      /* ---------- Розминка ---------- */
+      function showWarm() {
+        clearScreen(); doing = 'warm'; exTitle = 'Розминка';
+        app.innerHTML = `${top('🔥 Розминка для пальців', '<span class="tt-chip" id="tLeft">60 с</span>')}<main class="tt-main" id="m">
+          <div class="card" id="intro"><div class="big-emoji">🔥</div><h2>Розімнемо пальці!</h2>
+          <p>Друкуй рядки один за одним. Не поспішай — головне влучати в потрібні клавіші. Розминка триває до однієї хвилини.</p>
+          <button class="btn btn-big btn-ok pulse" id="go">▶ Почати розминку</button><p style="font-size:1rem">або натисни пропуск</p></div></main>`;
+        bindTop();
+        const begin = () => {
+          $('#intro').remove();
+          const lines = TT.makeLines(G, 1, 'warm', Date.now() % 100000);
+          const res = [];
+          let finished = false;
+          const end = () => {
+            if (finished) return; finished = true;
+            clearInterval(tm);
+            const sum = box.finish();
+            const lv = TT.placement(G, res);
+            sess.warm = { cpm: sum.cpm, acc: sum.acc, ms: sum.ms, at: Date.now(), lines: res.length };
+            const forced = forcedLevel();
+            sess.level = forced || Math.max(sess.level || 0, lv);
+            sess.unlocked = Math.max(sess.unlocked || 0, sess.level);
+            store.saveAttempt(CH, sess, attemptOf('warm', 0, sum, box.st, 0));
+            warmDone(sum, lv);
+          };
+          const box = TypingBox($('#m'), lines, {
+            onLine: (i, r) => res.push({ level: i + 1, cpm: r.cpm, acc: r.acc }),
+            onDone: () => end()
+          });
+          keyHandler = (e) => box.key(e);
+          pauseTarget = box;
+          let t0 = 0;
+          const tm = setInterval(() => {
+            if (!box.st.start) return;
+            if (!t0) t0 = now();
+            const left = 60 - Math.floor((now() - box.st.start - box.st.paused) / 1000);
+            $('#tLeft').textContent = Math.max(0, left) + ' с';
+            if (left <= 0) end();
+          }, 250);
+          cleanup.push(() => clearInterval(tm));
+        };
+        $('#go').onclick = begin;
+        keyHandler = (e) => { if (e.code === 'Space' || e.code === 'Enter') begin(); };
+      }
+      function warmDone(sum, lv) {
+        clearScreen(); doing = 'map';
+        const forced = forcedLevel();
+        app.innerHTML = `${top('🔥 Розминку завершено')}<main class="tt-main"><div class="card">
+          <div class="big-emoji">💪</div><h2>Пальці готові!</h2>
+          <div class="sum-grid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="sum-box"><b>${sum.cpm}</b><span>знаків за хвилину</span></div>
+            <div class="sum-box"><b>${sum.acc}%</b><span>точність</span></div></div>
+          <p>${forced ? `Учитель обрав для тебе <b>рівень ${forced}</b>.` : `Починаємо з <b>рівня ${sess.level}</b>: ${ttEsc(TT.levelInfo(G, sess.level).title)}.`}
+          Цей результат — твоя точка відліку: далі порівнюємо тебе лише з тобою!</p>
+          <button class="btn btn-big btn-ok pulse" id="go">🗺 До карти рівнів</button></div></main>`;
+        bindTop();
+        $('#go').onclick = () => route(true);
+        keyHandler = (e) => { if (e.code === 'Space' || e.code === 'Enter') route(true); };
+      }
+
+      /* ---------- Рівні й вправи ---------- */
+      function myTask() {
+        if (!ctl) return { k: 'free' };
+        const p = ctl.per && ctl.per[devId];
+        return p && p.k ? p : (ctl.task || { k: 'free' });
+      }
+      function forcedLevel() {
+        const t = myTask();
+        return t && t.lv ? Math.min(10, Math.max(1, +t.lv)) : 0;
+      }
+      const exKey = (lv, i) => lv + ':' + i;
+      function levelDone(lv) { return TT.exercisesOf(G, lv).every((e, i) => sess.done[exKey(lv, i)]); }
+      function nextEx(lv) {
+        const ex = TT.exercisesOf(G, lv);
+        const i = ex.findIndex((e, j) => !sess.done[exKey(lv, j)]);
+        return i < 0 ? 0 : i;
+      }
+      function attemptOf(kind, lv, sum, st, stars) {
+        return { id: 'a' + Date.now().toString(36), schema: 1, runId: sess.runId, studentId: devId, group: G, level: lv, kind, lang: 'uk',
+          startedAt: Date.now() - sum.ms, durationMs: sum.ms, chars: sum.chars, errors: sum.errors, cpm: sum.cpm, accuracy: sum.acc, keys: sum.keys, stars };
+      }
+
+      function showMap(sel) {
+        clearScreen(); doing = 'map'; exTitle = '';
+        const t = myTask();
+        if (t.k === 'ex' && t.lv) sel = forcedLevel();
+        const cur = sess.level || 1;
+        sel = sel || cur;
+        const levels = GI.levels;
+        const nodeHtml = (i) => {
+          const n = i + 1, open = n <= sess.unlocked, done = levelDone(n);
+          const st = TT.exercisesOf(G, n).reduce((s, e, j) => s + ((sess.best[exKey(n, j)] || {}).stars || 0), 0);
+          return `<div class="node ${open ? 'open' : ''} ${done ? 'done' : ''} ${n === sel ? 'cur' : ''}" data-lv="${n}" title="${ttEsc(levels[i].t)}">
+            ${n === cur ? `<span class="hero">${EMBED ? '🦊' : '🧙'}</span>` : ''}${open ? n : '🔒'}<small>${st ? '★' + st : ''}</small></div>`;
+        };
+        let mapHtml;
+        if (EMBED) {
+          mapHtml = `<div class="strip">${levels.map((L, i) => nodeHtml(i) + (i < levels.length - 1 ? `<div class="link ${levelDone(i + 1) ? 'done' : ''}"></div>` : '')).join('')}</div>`;
+        } else {
+          // «Пригоди на карті»: стежка від лісу через гори до замку
+          const P = [[7, 78], [17, 58], [27, 76], [37, 52], [47, 70], [56, 42], [65, 62], [74, 36], [84, 54], [93, 28]];
+          const d = P.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+          const deco = [['🌲', 3, 40], ['🌳', 12, 85], ['🌲', 22, 40], ['🍄', 31, 88], ['🌲', 40, 82], ['⛰️', 52, 18], ['🏔️', 62, 20], ['⛰️', 70, 74], ['🌊', 80, 80],
+            ['🏰', 93, 10], ['☁️', 30, 8], ['☁️', 75, 6], ['🦌', 9, 60], ['🐻', 45, 30]];
+          mapHtml = `<div class="advmap"><svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="${d}" fill="none" stroke="#92400e" stroke-width="1.2" stroke-dasharray="2 1.6" vector-effect="non-scaling-stroke" style="stroke-width:5px"/></svg>
+            ${deco.map(([e, x, y]) => `<span class="deco" style="left:${x}%;top:${y}%">${e}</span>`).join('')}
+            ${levels.map((L, i) => nodeHtml(i).replace('class="node', `style="left:${P[i][0]}%;top:${P[i][1]}%" class="node`)).join('')}</div>`;
+        }
+        const ex = TT.exercisesOf(G, sel), nx = nextEx(sel);
+        const hk = TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm'));
+        const locked = t.k === 'ex';
+        app.innerHTML = `${top((EMBED ? '⌨️ Тренажер друку' : '🗺 Пригоди на карті') + ` <small>${GI.name}</small>`)}
+          <main class="tt-main"><div class="map-wrap">${mapHtml}
+          <div class="lv-panel"><div class="card" style="max-width:none">
+            <h2 style="font-size:1.4rem">Рівень ${sel}: ${ttEsc(levels[sel - 1].t)}</h2>
+            <div class="ex-list">${ex.map((e, i) => { const b = sess.best[exKey(sel, i)]; return `<div class="ex-item ${sess.done[exKey(sel, i)] ? 'done' : ''} ${i === nx ? 'next' : ''}">${ttEsc(e.title)}<br><span class="stars">${starStr(b ? b.stars : 0)}</span></div>`; }).join('')}</div>
+            <div class="row">
+              <button class="btn btn-big btn-ok pulse" id="train">🎯 Потренуватися</button>
+              ${locked ? '' : `<button class="btn btn-big btn-warn" id="race">🏁 Позмагатися</button>`}
+            </div>
+            ${locked ? '<p>Учитель дав завдання: виконай вправи цього рівня.</p>' : `<div class="row">
+              <button class="btn btn-sm btn-soft" id="fall">🎈 Гра «Падаючі літери»</button>
+              <button class="btn btn-sm btn-soft" id="hard" ${hk.length ? '' : 'disabled title="З’явиться, коли будуть помилки"'}>🧩 Мої важкі клавіші${hk.length ? ': ' + hk.slice(0, 3).join(' ').toUpperCase() : ''}</button>
+              <button class="btn btn-sm btn-soft" id="ach">🏅 Мої досягнення</button></div>`}
+          </div></div></div></main>`;
+        bindTop();
+        app.querySelectorAll('.node.open').forEach(n => n.onclick = () => { if (!locked) showMap(+n.dataset.lv); });
+        $('#train').onclick = () => startEx(sel, nx);
+        if (!locked) {
+          $('#race').onclick = chooseRace;
+          $('#fall').onclick = () => showFall();
+          $('#hard').onclick = () => startEx(sel, -1);
+          $('#ach').onclick = () => showEnd(true);
+        }
+        keyHandler = (e) => { if (e.code === 'Space' || e.code === 'Enter') startEx(sel, nx); };
+        applyPending();
+      }
+
+      // i = -1 — «Мої важкі клавіші»
+      function startEx(lv, i) {
+        clearScreen(); doing = 'ex';
+        const hard = i < 0;
+        const ex = TT.exercisesOf(G, lv);
+        const e = hard ? { kind: 'hard', title: 'Мої важкі клавіші' } : ex[i];
+        exTitle = e.title;
+        const hk = TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm'));
+        const lines = TT.makeLines(G, lv, e.kind, (Date.now() % 1000000) + i, hk);
+        app.innerHTML = `${top(`Рівень ${lv} • ${ttEsc(e.title)}`, `<span class="tt-chip" id="lv1">⚡ 0 зн/хв</span><span class="tt-chip" id="lv2">🎯 100%</span>
+          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}<main class="tt-main" id="m"></main>`;
+        bindTop();
+        const box = TypingBox($('#m'), lines, {
+          onDone: (sum, st) => setTimeout(() => finishEx(lv, i, e, sum, st), 350)
+        });
+        const tg = kbToggles(box);
+        if (tg) { $('.tt-top').insertAdjacentHTML('beforeend', tg); bindToggles(box); }
+        keyHandler = (ev) => box.key(ev);
+        pauseTarget = box;
+        $('#toMap').onclick = () => showMap(lv);
+        const tm = setInterval(() => {
+          live = { cpm: TT.cpm(box.st, box.st.end ? 0 : now()), acc: TT.accuracy(box.st) };
+          $('#lv1').textContent = `⚡ ${live.cpm} зн/хв`; $('#lv2').textContent = `🎯 ${live.acc}%`;
+        }, 1000);
+        cleanup.push(() => clearInterval(tm));
+      }
+
+      function praiseFor(sum, base) {
+        const first = sess.warm;
+        if (first && sum.cpm >= first.cpm + 1) return `Ти друкуєш на <b>${sum.cpm - first.cpm}</b> зн/хв швидше, ніж на початку уроку! 🚀`;
+        if (first && sum.acc >= first.acc) return `Точність не нижча, ніж на розминці — молодець! 🎯`;
+        if (sum.errors === 0) return 'Жодної помилки! 🎯';
+        return 'Вправу виконано! Кожна спроба тренує пальці. 💪';
+      }
+      function award(id) {
+        if (sess.badges.includes(id)) return null;
+        sess.badges.push(id);
+        return TT.BADGES[id];
+      }
+      // Слова поспіль без помилок (для значка «10 слів»)
+      function wordStreak(st) {
+        let s = sess.streak || 0, bad = false;
+        const ch = [...st.text];
+        ch.forEach((c, p) => {
+          if (st.errs.includes(p)) bad = true;
+          if (c === ' ' || p === ch.length - 1) { s = bad ? 0 : s + 1; bad = false; }
+        });
+        return s;
+      }
+
+      function finishEx(lv, i, e, sum, st) {
+        const hard = i < 0;
+        const prev = sess.attempts.filter(a => a.kind === e.kind && a.kind !== 'warm').slice(-1)[0];
+        const base = prev ? { cpm: prev.cpm, acc: prev.accuracy } : sess.warm;
+        const stars = TT.stars(sum, base);
+        store.saveAttempt(CH, sess, attemptOf(e.kind, lv, sum, st, stars));
+        const news = [];
+        if (sum.errors === 0 && sum.chars >= 10) news.push(award('clean'));
+        sess.streak = wordStreak(st);
+        if (sess.streak >= 10) news.push(award('ten'));
+        if (sess.warm && sum.cpm >= sess.warm.cpm + 5) news.push(award('faster'));
+        if (hard && sum.acc >= 90) news.push(award('tamed'));
+        let levelUp = false;
+        if (!hard) {
+          const k = exKey(lv, i);
+          sess.done[k] = true;
+          if (!sess.best[k] || stars > sess.best[k].stars || (stars === sess.best[k].stars && sum.cpm > sess.best[k].cpm)) sess.best[k] = { stars, cpm: sum.cpm, acc: sum.acc };
+          if (levelDone(lv)) {
+            news.push(award('level'));
+            if (lv < GI.levels.length && sess.unlocked <= lv) { sess.unlocked = lv + 1; levelUp = true; }
+            if (lv === sess.level && lv < GI.levels.length && !forcedLevel()) sess.level = lv + 1;
+          }
+        }
+        sess.bestCpm = Math.max(sess.bestCpm || 0, sum.cpm);
+        save();
+        TTSound.ok();
+        if (stars === 3 || levelUp) TTFx.burst(levelUp ? 5 : 2);
+        clearScreen(); doing = 'sum';
+        const ex = TT.exercisesOf(G, lv);
+        const nextI = hard ? -2 : (i + 1 < ex.length ? i + 1 : -2);
+        const nb = news.filter(Boolean);
+        const extra = sum.acc < 80 && !hard && TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm')).length;
+        app.innerHTML = `${top('🎉 Вправу виконано')}<main class="tt-main"><div class="card">
+          <div class="big-stars stars">${starStr(stars)}</div>
+          <p class="praise">${praiseFor(sum, base)}</p>
+          <div class="sum-grid">
+            <div class="sum-box"><b>${sum.cpm}</b><span>зн/хв</span></div>
+            <div class="sum-box"><b>${sum.acc}%</b><span>точність</span></div>
+            <div class="sum-box"><b>${fmtTime(sum.ms)}</b><span>час</span></div>
+            <div class="sum-box"><b>${sum.top.length ? sum.top.map(c => c === "'" ? 'ʼ' : c.toUpperCase()).join(' ') : '—'}</b><span>${sum.top.length ? 'потренуй ці клавіші' : 'важких клавіш немає'}</span></div></div>
+          ${levelUp ? `<div class="badge-new">🗝️ Відкрито рівень ${lv + 1}!</div>` : ''}
+          ${nb.length ? `<div class="badges">${nb.map(b => `<span class="badge-new">${b.e} Новий значок: ${b.t}</span>`).join('')}</div>` : ''}
+          ${extra ? '<p>Порада: спробуй вправу «🧩 Мої важкі клавіші» — вона допоможе з помилками.</p>' : ''}
+          <div class="row">
+            <button class="btn btn-big btn-ok pulse" id="next">➡ Далі</button>
+            <button class="btn btn-soft" id="again">🔁 Ще раз</button>
+            <button class="btn btn-soft" id="map">🗺 Карта</button></div></div></main>`;
+        bindTop();
+        const goNext = () => {
+          if (applyPending(true)) return;
+          if (nextI >= 0) startEx(lv, nextI);
+          else if (levelUp && !forcedLevel()) showMap(lv + 1);
+          else showMap(lv);
+        };
+        $('#next').onclick = goNext;
+        $('#again').onclick = () => startEx(lv, i);
+        $('#map').onclick = () => showMap(lv);
+        setTimeout(() => { keyHandler = (ev) => { if (ev.code === 'Enter' || ev.code === 'Space') goNext(); }; }, 600);
+      }
+
+      /* ---------- Гра «Падаючі літери» ---------- */
+      function showFall() {
+        clearScreen(); doing = 'fall'; exTitle = 'Падаючі літери';
+        const info = TT.levelInfo(G, Math.max(1, sess.level));
+        const letters = [...new Set([...info.letters])].filter(c => c !== "'");
+        const words = TT_CONTENT.words.map(TT.normText).filter(w => TT.fits(w, TT.charset(info.letters, false, '', false)));
+        const useWords = (G >= 4 && words.length >= 6) ? 1 : (G === 3 && words.length >= 6) ? 0.4 : 0;
+        const shortW = words.filter(w => w.length <= (G === 3 ? 4 : 7));
+        const prevBest = Math.max(0, ...sess.attempts.filter(a => a.kind === 'fall').map(a => a.chars));
+        app.innerHTML = `${top('🎈 Падаючі літери', `<span class="tt-chip" id="fc">Спіймано: 0</span><span class="tt-chip" id="ft">75 с</span>
+          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}
+          <main class="tt-main"><div class="fall" id="fa"><div class="card" id="intro" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:620px">
+          <div class="big-emoji">🎈</div><h2>Злови літери!</h2><p>Друкуй ${useWords ? 'слова й літери' : 'літери'}, поки вони не впали. Те, що впаде, повернеться згори — повільніше.</p>
+          <button class="btn btn-big btn-ok pulse" id="go">▶ Почати</button></div></div></main>`;
+        bindTop();
+        $('#toMap').onclick = () => showMap();
+        const fa = $('#fa');
+        let items = [], caught = 0, mul = 1, raf = 0, lastT = 0, spawnT = 0, left = 75000, running = false, target = null, typedN = 0;
+        const base = { 2: 0.045, 3: 0.055, 4: 0.06, 5: 0.07 }[G];
+        function spawn() {
+          const isW = useWords && Math.random() < useWords && shortW.length;
+          const txt = isW ? shortW[(Math.random() * shortW.length) | 0] : letters[(Math.random() * letters.length) | 0];
+          const el = document.createElement('div');
+          el.className = 'it';
+          items.push({ txt, x: 8 + Math.random() * 84, y: -8, el, slow: 1 });
+          el.textContent = txt.toUpperCase();
+          fa.appendChild(el);
+        }
+        function paint(it) {
+          it.el.style.left = it.x + '%'; it.el.style.top = it.y + '%';
+          if (it === target) it.el.innerHTML = `<u>${ttEsc(it.txt.slice(0, typedN).toUpperCase())}</u>${ttEsc(it.txt.slice(typedN).toUpperCase())}`;
+        }
+        function frame(t) {
+          if (!running) return;
+          const dt = Math.min(60, t - (lastT || t)); lastT = t;
+          if (!paused) {
+            left -= dt;
+            spawnT -= dt;
+            if (spawnT <= 0 && items.length < 6) { spawn(); spawnT = (useWords ? 2600 : 1700) / mul; }
+            items.forEach(it => {
+              it.y += base * mul * it.slow * dt / 16;
+              if (it.y > 92) { it.y = -8; it.slow = Math.max(0.5, it.slow * 0.8); mul = Math.max(0.5, mul * 0.92); if (it === target) { target = null; typedN = 0; it.el.textContent = it.txt.toUpperCase(); } }
+              paint(it);
+            });
+            $('#ft').textContent = Math.max(0, Math.ceil(left / 1000)) + ' с';
+            if (left <= 0) return end();
+          }
+          raf = requestAnimationFrame(frame);
+        }
+        let paused = false;
+        pauseTarget = { pause: (p) => { paused = p; } };
+        function hit(it) {
+          caught++; TTSound.ok();
+          mul = Math.min(2.2, mul * 1.04);
+          it.el.classList.add('pop');
+          setTimeout(() => it.el.remove(), 300);
+          items = items.filter(x => x !== it);
+          $('#fc').textContent = 'Спіймано: ' + caught;
+          lastKey = Date.now();
+        }
+        function key(e) {
+          if (!running || paused) return;
+          const ch = TT.charFor(e.code, e.shiftKey, false).toLowerCase();
+          if (!ch || ch === ' ') return;
+          if (!target) {
+            const cands = items.filter(it => it.txt[0] === ch).sort((a, b) => b.y - a.y);
+            if (!cands.length) { TTSound.err(); return; }
+            target = cands[0]; typedN = 0;
+          }
+          if (target.txt[typedN] === ch) {
+            typedN++; TTSound.key();
+            if (typedN >= target.txt.length) { hit(target); target = null; typedN = 0; } else paint(target);
+          } else TTSound.err();
+        }
+        function end() {
+          running = false; cancelAnimationFrame(raf);
+          const sum = { cpm: 0, acc: 100, ms: 75000, errors: 0, chars: caught, keys: {}, top: [] };
+          store.saveAttempt(CH, sess, attemptOf('fall', sess.level, sum, null, 0));
+          TTFx.burst(2);
+          clearScreen(); doing = 'sum';
+          app.innerHTML = `${top('🎈 Гру завершено')}<main class="tt-main"><div class="card"><div class="big-emoji">🎈</div>
+            <h2>Спіймано: ${caught}</h2>
+            <p class="praise">${prevBest ? (caught > prevBest ? `Новий рекорд! Минулого разу — ${prevBest}. 🏆` : `Твій рекорд на цьому уроці — ${prevBest}. Спробуєш ще?`) : 'Чудовий початок! 🎉'}</p>
+            <div class="row"><button class="btn btn-big btn-ok" id="again">🔁 Ще раз</button><button class="btn btn-big btn-soft" id="map">🗺 Карта</button></div></div></main>`;
+          bindTop();
+          $('#again').onclick = showFall; $('#map').onclick = () => showMap();
+          applyPending();
+        }
+        const go = () => { if (running) return; $('#intro').remove(); running = true; raf = requestAnimationFrame(frame); keyHandler = key; };
+        $('#go').onclick = go;
+        keyHandler = (e) => { if (e.code === 'Space' || e.code === 'Enter') go(); };
+        cleanup.push(() => { running = false; cancelAnimationFrame(raf); });
+      }
+
+      /* ---------- Перегони ---------- */
+      function chooseRace() {
+        const o = document.createElement('div');
+        o.className = 'ov';
+        o.innerHTML = `<div class="card"><div class="big-emoji">🏁</div><h2>З ким змагатися?</h2>
+          <div class="row"><button class="btn btn-big btn-ok" id="cpu">🤖 З комп’ютером</button>
+          <button class="btn btn-big btn-warn" id="cls">👫 З однокласниками</button></div>
+          <button class="btn btn-soft" id="no">↩ Назад</button></div>`;
+        document.body.appendChild(o);
+        const close = () => o.remove();
+        o.querySelector('#cpu').onclick = () => { close(); startCpuRace(); };
+        o.querySelector('#cls').onclick = () => { close(); waitRace(); };
+        o.querySelector('#no').onclick = close;
+        cleanup.push(close);
+      }
+      function raceLines(lv) {
+        const ex = TT.exercisesOf(G, lv);
+        const k = ex[ex.length - 1].kind;
+        const L = TT.makeLines(G, lv, k === 'text' ? 'sent' : k, Date.now() % 100000);
+        return L.slice(0, 2);
+      }
+      function lane(name, car, me) {
+        return `<div class="lane ${me ? 'me' : ''}"><span class="nm">${ttEsc(name)}</span><span class="car" style="left:0%">${car}</span></div>`;
+      }
+      const CARS = ['🚗', '🚙', '🏎️', '🚕'];
+      function countdown(host, then) {
+        let n = 3;
+        const tick = () => {
+          if (n === 0) { host.innerHTML = ''; then(); return; }
+          host.innerHTML = `<div class="count">${n}</div>`; n--;
+          const t = setTimeout(tick, 900); cleanup.push(() => clearTimeout(t));
+        };
+        tick();
+      }
+      // Змагання з комп’ютером: насправді «привид» самої дитини
+      function startCpuRace() {
+        clearScreen(); doing = 'cpu'; exTitle = 'Перегони з комп’ютером';
+        const lv = Math.max(1, sess.level);
+        const lines = raceLines(lv);
+        const text = lines.join(' ');
+        const n = [...text].length;
+        const best = Math.max(sess.bestCpm || 0, sess.warm ? sess.warm.cpm : 0) || GI.min;
+        const pace = TT.ghostPace(best, sess.cpu.f);
+        let tt = 0; const ghost = [];
+        for (let i = 0; i < n; i++) { tt += pace * (0.8 + Math.random() * 0.4); ghost.push(tt); }
+        app.innerHTML = `${top('🏁 Перегони з комп’ютером', '<button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>')}<main class="tt-main" id="m">
+          <div class="track">${lane(StudentID.get() || 'Я', '🚗', true)}${lane('Комп’ютер', '🤖', false)}</div><div id="cd"></div></main>`;
+        bindTop();
+        $('#toMap').onclick = () => showMap();
+        const cars = app.querySelectorAll('.car');
+        countdown($('#cd'), () => {
+          const t0 = now();
+          let ghostDone = 0, raf = 0, paused0 = 0, pauseAt = 0;
+          const box = TypingBox($('#m'), lines, {
+            onChar: (st) => { cars[0].style.left = (st.pos / n * 88) + '%'; },
+            onDone: (sum, st) => {
+              cancelAnimationFrame(raf);
+              const myMs = now() - t0 - paused0;
+              const win = myMs <= ghost[n - 1];
+              sess.cpu.h.push(win ? 'win' : 'lose');
+              sess.cpu.f = TT.adjustFactor(sess.cpu.f, sess.cpu.h);
+              store.saveAttempt(CH, sess, attemptOf('race', lv, sum, st, 0));
+              sess.bestCpm = Math.max(sess.bestCpm || 0, sum.cpm);
+              save();
+              if (win) TTFx.burst(3);
+              setTimeout(() => raceResult(win, sum), 500);
+            }
+          });
+          pauseTarget = { pause: (p) => { box.pause(p); if (p) pauseAt = now(); else if (pauseAt) { paused0 += now() - pauseAt; pauseAt = 0; } } };
+          keyHandler = (e) => box.key(e);
+          const step = () => {
+            if (!pauseAt) {
+              const p = TT.posAt(ghost, now() - t0 - paused0);
+              cars[1].style.left = (Math.min(p, n) / n * 88) + '%';
+            }
+            raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+          cleanup.push(() => cancelAnimationFrame(raf));
+        });
+      }
+      function raceResult(win, sum) {
+        clearScreen(); doing = 'sum';
+        app.innerHTML = `${top('🏁 Фініш!')}<main class="tt-main"><div class="card"><div class="big-emoji">${win ? '🏆' : '🚗'}</div>
+          <h2>${win ? 'Ти фінішував(-ла) першим(-ою)!' : 'Комп’ютер фінішував трішки раніше'}</h2>
+          <p class="praise">${win ? 'Чудова їзда! 🎉' : praiseFor(sum)}</p>
+          <div class="sum-grid" style="grid-template-columns:repeat(3,1fr)"><div class="sum-box"><b>${sum.cpm}</b><span>зн/хв</span></div>
+          <div class="sum-box"><b>${sum.acc}%</b><span>точність</span></div><div class="sum-box"><b>${sum.errors}</b><span>помилок</span></div></div>
+          <div class="row"><button class="btn btn-big btn-ok" id="again">🔁 Ще заїзд</button><button class="btn btn-big btn-soft" id="map">🗺 Карта</button></div></div></main>`;
+        bindTop();
+        $('#again').onclick = startCpuRace; $('#map').onclick = () => showMap();
+        applyPending();
+      }
+
+      // Змагання з однокласниками: очікування пари
+      function waitRace() {
+        clearScreen(); doing = 'wait-race'; raceWant = true; exTitle = '';
+        app.innerHTML = `${top('👫 Змагання з однокласниками', '<button class="btn btn-sm btn-soft" id="cancel">↩ Передумав(-ла)</button>')}
+          <main class="tt-main" id="m"><div class="card" style="padding:14px"><h2 style="font-size:1.5rem">⏳ Чекаємо, поки вчитель складе пари</h2>
+          <p>Поки чекаєш — розімни пальці на цих рядках (вони не рахуються).</p></div></main>`;
+        bindTop();
+        sendStatus();
+        $('#cancel').onclick = () => { raceWant = false; sendStatus(); showMap(); };
+        const practice = () => {
+          const box = TypingBox($('#m'), TT.makeLines(G, Math.max(1, sess.level), 'mix', Date.now() % 9999), {
+            onDone: () => setTimeout(() => { if (doing === 'wait-race') { $('#m').querySelectorAll('.tt-text,.tt-hint,.kbw').forEach(x => x.remove()); practice(); } }, 300)
+          });
+          keyHandler = (e) => box.key(e);
+        };
+        practice();
+      }
+      // Учитель склав пари: m = {id, members:[{dev,name,pace}], lines}
+      function onRace(m) {
+        if (!m || !m.members || !m.members.some(x => x.dev === devId)) return;
+        if (race && race.id === m.id) return;
+        if (m.solo) { raceWant = false; toast('Пари не знайшлося — змагаймося з комп’ютером! 🤖'); startCpuRace(); return; }
+        raceWant = false;
+        race = { id: m.id, members: m.members, lines: m.lines, fins: {}, firstFin: 0, closed: false, startAt: Date.now() };
+        sendStatus();
+        clearScreen(); doing = 'race'; exTitle = 'Змагання';
+        const others = m.members.filter(x => x.dev !== devId);
+        const text = m.lines.join(' '), n = [...text].length;
+        app.innerHTML = `${top('🏁 Змагання: ' + m.members.map(x => ttEsc(x.name)).join(' • '))}<main class="tt-main" id="m">
+          <div class="track">${m.members.map((x, i) => lane(x.dev === devId ? x.name + ' (я)' : x.name, CARS[i % CARS.length], x.dev === devId)).join('')}</div><div id="cd"></div></main>`;
+        bindTop();
+        const cars = {};
+        app.querySelectorAll('.lane').forEach((l, i) => { cars[m.members[i].dev] = l.querySelector('.car'); });
+        countdown($('#cd'), () => {
+          const t0 = now();
+          // Умовний рух суперників: темп їхньої розминки з коливаннями, не далі 95 % до справжнього фінішу
+          const sim = others.map(x => ({ dev: x.dev, pace: 60000 / Math.max(8, x.pace || GI.min), pos: 0 }));
+          let raf = 0, paused0 = 0, pauseAt = 0;
+          const step = () => {
+            if (!pauseAt) {
+              const t = now() - t0 - paused0;
+              sim.forEach(s => {
+                if (race.fins[s.dev]) { cars[s.dev].style.left = '88%'; return; }
+                const wob = 1 + 0.12 * Math.sin(t / 1700 + s.pace);
+                s.pos = Math.min(n * 0.95, t / s.pace * wob);
+                cars[s.dev].style.left = (s.pos / n * 88) + '%';
+              });
+            }
+            raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+          cleanup.push(() => cancelAnimationFrame(raf));
+          const box = TypingBox($('#m'), m.lines, {
+            onChar: (st) => { cars[devId].style.left = (st.pos / n * 88) + '%'; },
+            onDone: (sum, st) => {
+              const ms = Math.round(now() - t0 - paused0);
+              const mine = { id: race.id, dev: devId, name: StudentID.get(), ms, errors: sum.errors, cpm: sum.cpm, acc: sum.acc, rec: st.rec, errs: st.errs };
+              race.fins[devId] = mine;
+              race.mySum = sum;
+              if (!race.firstFin) race.firstFin = Date.now();
+              store.saveAttempt(CH, sess, attemptOf('race', sess.level, sum, st, 0));
+              const b = award('racer');
+              save();
+              TTNet.pub('fin/' + devId, mine);
+              raceWaitScreen(b);
+            }
+          });
+          pauseTarget = { pause: (p) => { box.pause(p); if (p) pauseAt = now(); else if (pauseAt) { paused0 += now() - pauseAt; pauseAt = 0; } } };
+          keyHandler = (e) => box.key(e);
+        });
+        // поки заїзд не закрито — повторюємо свій фініш (повідомлення можуть губитися)
+        const rep = setInterval(() => {
+          if (!race || race.closed) return clearInterval(rep);
+          if (race.fins[devId]) TTNet.pub('fin/' + devId, race.fins[devId]);
+          checkRaceClose();
+        }, 3000);
+      }
+      function onFin(m) {
+        if (!race || !m || m.id !== race.id || race.closed) return;
+        if (!race.members.some(x => x.dev === m.dev)) return;
+        if (!race.fins[m.dev]) {
+          race.fins[m.dev] = m;
+          if (!race.firstFin) race.firstFin = Date.now();
+        }
+        checkRaceClose();
+      }
+      function checkRaceClose(force) {
+        if (!race || race.closed) return;
+        const all = race.members.every(x => race.fins[x.dev]);
+        const late = race.firstFin && Date.now() - race.firstFin > 90000;
+        const tooLong = Date.now() - race.startAt > 240000;
+        if (!all && !late && !tooLong && !force) {
+          if (doing === 'race-wait') {
+            const w = $('#waitList');
+            if (w) w.innerHTML = race.members.map(x => `${race.fins[x.dev] ? '✅' : '⌨️'} ${ttEsc(x.name)}`).join(' &nbsp; ');
+          }
+          return;
+        }
+        if (!race.fins[devId]) { // учитель завершив заїзд, а я ще друкую
+          race.closed = true;
+          showReplay(race);
+          return;
+        }
+        race.closed = true;
+        showReplay(race);
+      }
+      function raceWaitScreen(newBadge) {
+        clearScreen(); doing = 'race-wait';
+        app.innerHTML = `${top('🏁 Фініш!')}<main class="tt-main"><div class="card"><div class="big-emoji">⏳</div><h2>Чекаємо на друзів</h2>
+          <p id="waitList"></p>${newBadge ? `<span class="badge-new">${newBadge.e} Новий значок: ${newBadge.t}</span>` : ''}
+          <p>Коли всі доїдуть, ти побачиш повтор заїзду.</p></div></main>`;
+        bindTop();
+        checkRaceClose();
+      }
+      // Повтор за справжніми записами + переможець (лише для учасників)
+      function showReplay(r) {
+        clearScreen(); doing = 'replay';
+        const fins = r.members.map(x => r.fins[x.dev]).filter(Boolean);
+        const n = [...r.lines.join(' ')].length;
+        const maxMs = Math.max(1000, ...fins.map(f => f.ms));
+        const speed = Math.max(1, maxMs / 12000);
+        app.innerHTML = `${top('🎬 Повтор заїзду')}<main class="tt-main"><div class="track">${r.members.map((x, i) => lane(x.name + (x.dev === devId ? ' (я)' : '') + (r.fins[x.dev] ? '' : ' — не доїхав(-ла)'), CARS[i % CARS.length], x.dev === devId)).join('')}</div>
+          <div class="card" id="res" style="padding:14px"><h2 style="font-size:1.4rem">Дивимося, як їхали насправді…</h2></div></main>`;
+        bindTop();
+        const cars = app.querySelectorAll('.car');
+        const t0 = now();
+        let raf = 0;
+        const step = () => {
+          const t = (now() - t0) * speed;
+          r.members.forEach((x, i) => {
+            const f = r.fins[x.dev];
+            if (!f) return;
+            const rec = Array.isArray(f.rec) ? f.rec : [];
+            const p = rec.length ? TT.posAt(rec, t * (rec[rec.length - 1] / Math.max(1, f.ms))) : (t >= f.ms ? n : 0);
+            cars[i].style.left = (Math.min(p, n) / n * 88) + '%';
+          });
+          if (t < maxMs + 600) raf = requestAnimationFrame(step); else done();
+        };
+        raf = requestAnimationFrame(step);
+        cleanup.push(() => cancelAnimationFrame(raf));
+        function done() {
+          const w = TT.raceWinner(fins.map(f => ({ id: f.dev, ms: f.ms, errors: f.errors })));
+          const name = (d) => (r.members.find(x => x.dev === d) || {}).name || '';
+          const meWin = w && (w.id === devId || (w.draw && w.ids.includes(devId)));
+          const mine = r.fins[devId];
+          let praise = '';
+          if (mine && !meWin) {
+            const fewest = Math.min(...fins.map(f => f.errors));
+            if (mine.errors === fewest) praise = 'У тебе найменше помилок! 🎯';
+            else if (sess.warm && mine.cpm > sess.warm.cpm) praise = `Ти друкуєш швидше, ніж на розминці: ${mine.cpm} зн/хв! 🚀`;
+            else praise = 'Гарна їзда! Ще трохи практики — і буде ще швидше. 💪';
+          }
+          if (meWin) TTFx.burst(4);
+          $('#res').innerHTML = `${w ? (w.draw ? `<h2>🤝 Нічия: ${w.ids.map(d => ttEsc(name(d))).join(' і ')}!</h2>` : `<h2>🏆 Переможець: ${ttEsc(name(w.id))}!</h2>`) : '<h2>Заїзд завершено</h2>'}
+            ${praise ? `<p class="praise">${praise}</p>` : ''}
+            <table class="tt-tab" style="max-width:640px"><tr><th>Учасник</th><th>Час</th><th>зн/хв</th><th>Помилки</th></tr>
+            ${r.members.map(x => { const f = r.fins[x.dev]; return `<tr><td>${ttEsc(x.name)}</td><td>${f ? fmtTime(f.ms) : '—'}</td><td>${f ? f.cpm : '—'}</td><td>${f ? f.errors : '—'}</td></tr>`; }).join('')}</table>
+            <div class="row"><button class="btn btn-big btn-ok" id="again">🔁 Ще змагатися</button><button class="btn btn-big btn-soft" id="map">🗺 Карта</button></div>`;
+          $('#again').onclick = waitRace; $('#map').onclick = () => showMap();
+          race = null;
+          sendStatus();
+          applyPending();
+        }
+      }
+
+      /* ---------- Командна гра класу ---------- */
+      let teamCount = 0, teamId = '', teamSent = 0;
+      function showTeam() {
+        clearScreen(); doing = 'team'; exTitle = 'Командна гра';
+        const T = ctl.team;
+        if (teamId !== T.id) { teamId = T.id; teamCount = (sess.teamCounts && sess.teamCounts[T.id]) || 0; }
+        app.innerHTML = `${top('🤝 Командна гра: будуємо замок разом!')}<main class="tt-main" id="m">
+          <div class="castle" id="cs">🏗️</div><div class="bar"><i id="bar" style="width:0%"></i></div>
+          <div class="tt-hint" id="tot"></div></main>`;
+        bindTop();
+        const paint = () => {
+          const total = Math.max(ctl.team.total || 0, 0) + Math.max(0, teamCount - teamSent);
+          const p = Math.min(1, total / Math.max(1, ctl.team.goal));
+          $('#bar').style.width = (p * 100) + '%';
+          const stages = ['🏗️', '🧱', '🧱🧱', '🏠', '🏯', '🏰', '🏰🎉'];
+          $('#cs').textContent = stages[Math.min(stages.length - 1, Math.floor(p * (stages.length - 1)))];
+          $('#tot').innerHTML = `Клас разом зібрав <b>${total}</b> з <b>${ctl.team.goal}</b> літер. Ти додав(-ла) <b>${teamCount}</b>!`;
+          if (p >= 1 && !sess['teamWin_' + teamId]) { sess['teamWin_' + teamId] = 1; TTFx.burst(6); toast('🏰 Ми побудували замок! Ура!', 4000); }
+        };
+        const more = () => {
+          const box = TypingBox($('#m'), TT.makeLines(G, Math.max(1, sess.level), 'words2', Date.now() % 99999), {
+            onChar: () => { teamCount++; sess.teamCounts = sess.teamCounts || {}; sess.teamCounts[teamId] = teamCount; paint(); },
+            onDone: () => setTimeout(() => { if (doing === 'team') { $('#m').querySelectorAll('.tt-text,.tt-hint:not(#tot),.kbw').forEach(x => x.remove()); more(); } }, 250)
+          });
+          keyHandler = (e) => box.key(e);
+          pauseTarget = box;
+        };
+        more();
+        const tm = setInterval(paint, 1000);
+        cleanup.push(() => clearInterval(tm));
+        cleanup.push(() => { if (teamCount >= 30) { award('team'); save(); } });
+        paint();
+      }
+      function teamEnded() {
+        const total = (ctl.team && ctl.team.total) || 0;
+        clearScreen(); doing = 'sum';
+        app.innerHTML = `${top('🤝 Командну гру завершено')}<main class="tt-main"><div class="card"><div class="big-emoji">🏰</div>
+          <h2>Ми разом зібрали ${total} літер!</h2><p class="praise">Твій внесок — ${teamCount} літер. Дякуємо, командо! 🤝</p>
+          <button class="btn btn-big btn-ok" id="map">🗺 До карти</button></div></main>`;
+        bindTop();
+        $('#map').onclick = () => showMap();
+      }
+
+      /* ---------- Досягнення / кінець ---------- */
+      function showEnd(fromMap) {
+        clearScreen(); doing = fromMap ? 'map' : 'end';
+        const at = sess.attempts.filter(a => a.kind !== 'warm' && a.kind !== 'fall' && a.cpm);
+        const best = Math.max(0, ...at.map(a => a.cpm));
+        const levels = [...Array(GI.levels.length).keys()].filter(i => levelDone(i + 1)).length;
+        app.innerHTML = `${top(fromMap ? '🏅 Мої досягнення' : '🏁 Тренажер завершено')}<main class="tt-main"><div class="card">
+          <div class="big-emoji">🏅</div><h2>${ttEsc(StudentID.get())}, ось що ти зробив(-ла) на уроці</h2>
+          <div class="sum-grid">
+            <div class="sum-box"><b>⭐ ${totalStars()}</b><span>зірочок</span></div>
+            <div class="sum-box"><b>${best || '—'}</b><span>найкраща швидкість, зн/хв</span></div>
+            <div class="sum-box"><b>${sess.warm && best ? (best >= sess.warm.cpm ? '+' : '') + (best - sess.warm.cpm) : '—'}</b><span>від розминки, зн/хв</span></div>
+            <div class="sum-box"><b>${levels}</b><span>рівнів пройдено</span></div></div>
+          <div class="badges">${sess.badges.length ? sess.badges.map(b => `<span class="badge">${TT.BADGES[b].e} ${TT.BADGES[b].t}</span>`).join('') : '<p>Значки ще попереду!</p>'}</div>
+          ${fromMap ? '<button class="btn btn-big btn-ok" id="map">🗺 До карти</button>' : '<p>Молодець! Дякуємо за роботу.</p>'}</div></main>`;
+        bindTop();
+        if (fromMap) $('#map').onclick = () => showMap();
+      }
+
+      /* ---------- Завдання від учителя ---------- */
+      function applyPending(fromNext) {
+        if (!pendingTask) return false;
+        const t = pendingTask; pendingTask = null;
+        doTask(t);
+        return true;
+      }
+      function doTask(t) {
+        if (!sess || !sess.warm) return route();
+        if (t.k === 'ex' && t.lv) { sess.level = +t.lv; sess.unlocked = Math.max(sess.unlocked, +t.lv); save(); return startEx(+t.lv, nextEx(+t.lv)); }
+        if (t.k === 'fall') return showFall();
+        if (t.k === 'cpu') return startCpuRace();
+        if (t.k === 'hard') return TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm')).length ? startEx(sess.level, -1) : startEx(sess.level, nextEx(sess.level));
+        if (t.k === 'free' && t.lv) { sess.level = +t.lv; sess.unlocked = Math.max(sess.unlocked, +t.lv); save(); }
+        return showMap();
+      }
+      // Учитель змінив завдання: на карті чи підсумку — одразу, у вправі — після неї
+      function taskChanged() {
+        const t = myTask();
+        const ts = (t && t.ts) || 0;
+        if (ts === lastTaskTs) return;
+        lastTaskTs = ts;
+        if (!sess || !sess.warm) return;
+        if (['map', 'sum', 'wait'].includes(doing)) { if (doing !== 'map' || t.k !== 'free' || t.lv) { toast('📌 Учитель дав нове завдання'); doTask(t); } }
+        else if (['ex', 'fall', 'cpu'].includes(doing)) { pendingTask = t; toast('📌 Учитель дав нове завдання — воно почнеться після цієї вправи'); }
+      }
+
+      /* ---------- Маршрут ---------- */
+      let pauseTarget = null;
+      async function route(force) {
+        if (!StudentID.get()) return showName();
+        if (!ctl || !ctl.run) return showWait();
+        if (!sess || sess.runId !== ctl.run || sess.name !== StudentID.get()) {
+          sess = await store.getSession(CH, ctl.run, devId, StudentID.get());
+          sess.runId = ctl.run; sess.name = StudentID.get();
+          save();
+        }
+        if (ctl.status === 'stop') return showEnd(false);
+        if (ctl.status === 'wait') return showWait();
+        if (ctl.team && ctl.team.on && sess.warm && doing !== 'team') return showTeam();
+        if (!force && ['ex', 'warm', 'fall', 'cpu', 'race', 'race-wait', 'replay', 'team', 'wait-race'].includes(doing)) return;
+        if (!sess.warm) return showWarm();
+        const t = myTask();
+        lastTaskTs = (t && t.ts) || 0;
+        if (t.k !== 'free' && force !== 'map') return doTask(t);
+        showMap();
+      }
+
+      /* ---------- Повідомлення від учителя ---------- */
+      function onCtl(m) {
+        if (!m || typeof m.ts !== 'number') return;
+        if (ctl && m.ts < ctl.ts) return;
+        const prev = ctl;
+        ctl = m;
+        TTSound.teacher = !!m.sound;
+        const sb = $('#sndBtn');
+        if (!!sb !== TTSound.teacher && doing !== 'ex' && doing !== 'warm') { /* перемальовується на наступному екрані */ }
+        if (!prev || prev.run !== m.run || prev.status !== m.status) {
+          if (m.status === 'pause') { showPause(); if (pauseTarget) pauseTarget.pause(true); return; }
+          hidePause(); if (pauseTarget) pauseTarget.pause(false);
+          if (prev && prev.status === 'pause' && m.status === 'run' && prev.run === m.run) return;
+          route(true);
+          return;
+        }
+        if (m.status === 'pause') { showPause(); if (pauseTarget) pauseTarget.pause(true); }
+        const wasTeam = prev && prev.team && prev.team.on, isTeam = m.team && m.team.on;
+        if (isTeam && (!wasTeam || prev.team.id !== m.team.id) && sess && sess.warm) { pendingTask = null; showTeam(); return; }
+        if (wasTeam && !isTeam && doing === 'team') { teamEnded(); return; }
+        taskChanged();
+      }
+      function sendStatus() {
+        if (IS_T || !StudentID.get()) return;
+        const last = sess ? sess.attempts.filter(a => a.kind !== 'warm' && a.kind !== 'fall' && a.cpm).slice(-1)[0] : null;
+        TTNet.pub('st/' + devId, {
+          dev: devId, name: StudentID.get(), run: ctl ? ctl.run : '', g: G, lv: sess ? sess.level : 0, doing, ex: exTitle,
+          cpm: last ? last.cpm : 0, acc: last ? last.accuracy : 0, base: sess && sess.warm ? sess.warm.cpm : 0, best: sess ? sess.bestCpm || 0 : 0,
+          stars: sess ? totalStars() : 0, idle: Math.round((Date.now() - lastKey) / 1000), race: raceWant ? 'want' : '', raceId: race ? race.id : '',
+          pace: sess ? Math.max(sess.bestCpm || 0, sess.warm ? sess.warm.cpm : 0) : 0,
+          team: teamCount, teamId, ts: Date.now()
+        });
+        teamSent = teamCount;
+      }
+
+      function start() {
+        window.addEventListener('student-name', () => { sess = null; route(true); });
+        if (!SOLO) {
+          TTNet.start(CH, ['ctl', 'race', 'fin/+', 'endrace'], (sub, m) => {
+            if (sub === 'ctl') onCtl(m);
+            else if (sub === 'race') onRace(m);
+            else if (sub.startsWith('fin/')) onFin(m);
+            else if (sub === 'endrace' && race && m.id === race.id) checkRaceClose(true);
+          });
+          TTNet.onConnect(() => sendStatus());
+          setInterval(sendStatus, 4000);
+          // Немає вчителя в BroadcastChannel / брокерах — чекаємо
+        }
+        route();
+        setTimeout(() => { try { window.focus(); } catch (e) {} }, 300);
+      }
+      return { start, get sess() { return sess; }, get doing() { return doing; }, onCtl, onRace, onFin };
+    })();
+
+    /* =====================================================================
+       ТРЕНАЖЕР ДРУКУ — ЕКРАН УЧИТЕЛЯ
+       ---------------------------------------------------------------------
+       Почати / Пауза / Зупинити для всіх, завдання класу чи окремій дитині,
+       таблиця наживо, звук, пари для змагань, командна гра.
+       Стан (ctl) — retained і БЕЗ імен: діти позначені лише ідентифікатором комп’ютера.
+       Тренажер не потрапляє в оцінювання уроку.
+       ===================================================================== */
+    var Teacher = (() => {
+      const app = document.getElementById('app');
+      const KEY = 'typ_t_' + CH;
+      const LESSON_RUN = TP.get('run') || '';
+      let ctl = null, hideTable = false, lastPub = 0, lastTotal = -1;
+      const st = new Map();            // dev → останній статус
+      const races = [];                // {id, members, lines, at, fins:{}, closed}
+      const raceWins = {};             // dev → кількість перемог (лише для вчителя)
+      const DOING = {
+        name: '✍️ вводить ім’я', wait: '⏳ чекає', warm: '🔥 розминка', map: '🗺 на карті', ex: '⌨️ вправа', sum: '🎉 підсумок', fall: '🎈 падаючі літери',
+        cpu: '🤖 перегони з комп’ютером', 'wait-race': '👫 чекає пару', race: '🏁 змагається', 'race-wait': '🏁 чекає друзів', replay: '🎬 повтор заїзду', team: '🤝 командна гра', end: '🏁 завершив(-ла)'
+      };
+
+      function load() {
+        try { ctl = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { ctl = null; }
+        if (!ctl) ctl = { ts: Date.now(), run: '', status: 'wait', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: false, team: null };
+        if (LESSON_RUN && ctl.run !== LESSON_RUN) {
+          // нове проведення уроку — новий стан тренажера
+          ctl = { ts: Date.now(), run: LESSON_RUN, status: 'run', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: false, team: null };
+        }
+        if (EMBED && ctl.status === 'wait' && ctl.run) ctl.status = 'run';
+      }
+      function save() { try { localStorage.setItem(KEY, JSON.stringify(ctl)); } catch (e) {} }
+      function publish() {
+        ctl.ts = Math.max(Date.now(), (ctl.ts || 0) + 1);
+        save();
+        lastPub = Date.now();
+        TTNet.pub('ctl', ctl, true);
+      }
+      const online = (s) => s && Date.now() - s.seen < 15000;
+      const rows = () => [...st.values()].filter(s => s.run === ctl.run).sort((a, b) => String(a.name).localeCompare(String(b.name), 'uk'));
+
+      /* ---------- Каркас ---------- */
+      function render() {
+        app.innerHTML = `<div class="tch">
+          <header class="tt-top"><div class="tt-title">⌨️ Тренажер друку • ${GI.name} <small>екран учителя</small></div>
+            <span class="t-status" id="tStatus"></span>
+            <button class="btn btn-sm btn-ok" id="bStart">▶ Почати</button>
+            <button class="btn btn-sm btn-warn" id="bPause">⏸ Пауза</button>
+            <button class="btn btn-sm btn-red" id="bStop">⏹ Зупинити</button>
+            <button class="btn btn-sm btn-soft" id="bSound"></button>
+            ${EMBED ? '<button class="btn btn-sm" id="bBack">↩ Повернутися до уроку</button>' : ''}
+          </header>
+          <div class="tch-body">
+            <div class="tch-side">
+              <div class="panel"><h3>📌 Завдання класу</h3>
+                <label>Що роблять діти:</label>
+                <select id="tKind"><option value="free">Вільна робота (діти обирають самі)</option><option value="ex">Вправи рівня</option>
+                  <option value="fall">Гра «Падаючі літери»</option><option value="cpu">Перегони з комп’ютером</option><option value="hard">Мої важкі клавіші</option></select>
+                <label>Рівень:</label>
+                <select id="tLv"><option value="0">За розминкою (сам підбирається)</option>${GI.levels.map((L, i) => `<option value="${i + 1}">${i + 1}. ${ttEsc(L.t)}</option>`).join('')}</select>
+                <button class="btn btn-sm" id="bTask">📌 Дати завдання класу</button>
+                <p id="tTaskNow"></p></div>
+              <div class="panel"><h3>👫 Змагання з однокласниками</h3>
+                <p id="rWant"></p>
+                <button class="btn btn-sm btn-warn" id="bPairs">🏁 Скласти пари й почати</button>
+                <div id="rList"></div></div>
+              <div class="panel"><h3>🤝 Командна гра класу</h3>
+                <label>Мета — літер для всього класу:</label>
+                <input type="number" id="tGoal" min="20" step="10" data-lang="any">
+                <div class="row" style="justify-content:flex-start"><button class="btn btn-sm btn-ok" id="bTeam">🤝 Почати</button><button class="btn btn-sm btn-red" id="bTeamStop">⏹ Завершити</button></div>
+                <p id="tTeam"></p></div>
+              ${EMBED ? '' : '<div class="panel"><h3>🔁 Проведення</h3><p>Нове проведення починає все з нуля (розминка, рівні).</p><button class="btn btn-sm btn-soft" id="bNew">🔁 Нове проведення</button></div>'}
+            </div>
+            <div class="panel" style="min-width:0">
+              <div class="row" style="justify-content:space-between"><h3 id="tCount">Учні</h3><button class="btn btn-sm btn-soft" id="bHide">🙈 Сховати таблицю</button></div>
+              <div id="tTable"></div>
+              <p>Тренажер не ставить оцінок і не потрапляє в таблицю оцінок уроку. Імена бачите лише ви.</p></div>
+          </div></div>`;
+        const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = (e) => { f(e); b.blur(); }; };
+        on('bStart', () => { if (!ctl.run) ctl.run = 'r' + Date.now().toString(36); ctl.status = 'run'; publish(); paint(); });
+        on('bPause', () => { if (ctl.status !== 'run' && ctl.status !== 'pause') return; ctl.status = ctl.status === 'pause' ? 'run' : 'pause'; publish(); paint(); });
+        on('bStop', () => { if (!confirm('Зупинити тренажер для всіх? Діти побачать свої досягнення.')) return; ctl.status = 'stop'; if (ctl.team) ctl.team.on = false; publish(); paint(); });
+        on('bSound', () => { ctl.sound = !ctl.sound; publish(); paint(); });
+        on('bBack', () => { try { parent.postMessage({ typ: 'close' }, '*'); } catch (e) {} });
+        on('bNew', () => { if (!confirm('Почати нове проведення? Розминка й рівні в учнів почнуться з нуля.')) return; ctl.run = 'r' + Date.now().toString(36); ctl.status = 'run'; ctl.per = {}; ctl.team = null; ctl.task = { k: 'free', ts: Date.now() }; st.clear(); publish(); paint(); });
+        on('bTask', () => { ctl.task = { k: document.getElementById('tKind').value, lv: +document.getElementById('tLv').value || 0, ts: Date.now() }; publish(); paint(); });
+        on('bPairs', makeRaces);
+        on('bTeam', () => {
+          const goal = Math.max(20, +document.getElementById('tGoal').value || suggestGoal());
+          ctl.team = { id: 'm' + Date.now().toString(36), on: true, goal, total: 0 }; lastTotal = 0; publish(); paint();
+        });
+        on('bTeamStop', () => { if (ctl.team) { ctl.team.on = false; publish(); paint(); } });
+        on('bHide', () => { hideTable = !hideTable; paint(); });
+        document.getElementById('tGoal').value = suggestGoal();
+        document.getElementById('tKind').value = ctl.task.k || 'free';
+        document.getElementById('tLv').value = ctl.task.lv || 0;
+        paint();
+      }
+      function suggestGoal() {
+        const r = rows().filter(online);
+        const n = Math.max(1, r.length);
+        const avg = r.length ? r.reduce((s, x) => s + (x.pace || GI.min), 0) / r.length : GI.min;
+        return Math.max(50, Math.round(n * Math.max(GI.min, avg) * 3 / 10) * 10);
+      }
+      const TASKS = (t) => {
+        if (!t || !t.k || t.k === 'free') return t && t.lv ? `Вільна робота з рівня ${t.lv}` : 'Вільна робота';
+        return { ex: 'Вправи рівня ' + (t.lv || 'за розминкою'), fall: 'Падаючі літери', cpu: 'Перегони з комп’ютером', hard: 'Мої важкі клавіші' }[t.k] || t.k;
+      };
+
+      function paint() {
+        const S = { wait: ['⏳ Не запущено', ''], run: ['🟢 Працює', 'run'], pause: ['⏸ Пауза', 'pause'], stop: ['⏹ Зупинено', ''] }[ctl.status] || ['', ''];
+        const ts = document.getElementById('tStatus');
+        if (!ts) return;
+        ts.textContent = S[0]; ts.className = 't-status ' + S[1];
+        document.getElementById('bSound').textContent = ctl.sound ? '🔊 Звук: увімк.' : '🔇 Звук: вимк.';
+        document.getElementById('bPause').textContent = ctl.status === 'pause' ? '▶ Продовжити' : '⏸ Пауза';
+        document.getElementById('bStart').textContent = ctl.status === 'stop' ? '▶ Продовжити' : '▶ Почати';
+        document.getElementById('tTaskNow').innerHTML = `Зараз: <b>${TASKS(ctl.task)}</b>`;
+        const R = rows();
+        const want = R.filter(s => online(s) && s.race === 'want' && !s.raceId);
+        document.getElementById('rWant').innerHTML = want.length ? `Готові змагатися: <b>${want.length}</b> — ${want.map(s => ttEsc(s.name)).join(', ')}` : 'Поки ніхто не обрав «Позмагатися з однокласниками».';
+        document.getElementById('bPairs').disabled = !want.length;
+        document.getElementById('rList').innerHTML = races.filter(r => !r.closed).map(r => `<div class="row" style="justify-content:space-between;gap:6px">
+            <span>🏁 ${r.members.map(m => `${r.fins[m.dev] ? '✅' : '⌨️'} ${ttEsc(m.name)}`).join(' • ')}</span>
+            <button class="btn btn-sm btn-soft" data-end="${r.id}">Завершити заїзд</button></div>`).join('');
+        document.querySelectorAll('[data-end]').forEach(b => b.onclick = () => endRace(b.dataset.end));
+        const T = ctl.team;
+        document.getElementById('tTeam').innerHTML = T ? `${T.on ? '🟢 Іде' : '⏹ Завершено'}: зібрано <b>${T.total}</b> з <b>${T.goal}</b>${T.total >= T.goal ? ' — мету досягнуто! 🏰' : ''}` : 'Учні разом набирають літери до спільної мети.';
+        const n = R.filter(online).length;
+        document.getElementById('tCount').textContent = `Учні онлайн: ${n}`;
+        const box = document.getElementById('tTable');
+        document.getElementById('bHide').textContent = hideTable ? '👁 Показати таблицю' : '🙈 Сховати таблицю';
+        if (hideTable) { box.innerHTML = '<p>Таблицю сховано (наприклад, коли екран на проєкторі).</p>'; return; }
+        if (!R.length) { box.innerHTML = `<p>${ctl.run ? 'Учні з’являться тут, щойно відкриють тренажер.' : 'Натисніть «▶ Почати», щоб учні могли працювати.'}</p>`; return; }
+        const opt = (v, t, cur) => `<option value="${v}" ${cur === v ? 'selected' : ''}>${t}</option>`;
+        box.innerHTML = `<table class="tt-tab"><tr><th>№</th><th>Учень</th><th>Зараз</th><th>Рівень</th><th>зн/хв</th><th>Точність</th><th>Покращення</th><th>⭐</th><th>🏁</th><th>Завдання</th></tr>
+          ${R.map((s, i) => {
+            const on = online(s), idle = on && s.idle > 60 && !['wait', 'end', 'race-wait', 'replay', 'sum', 'map', 'wait-race'].includes(s.doing);
+            const p = ctl.per[s.dev] || {};
+            const cur = p.k ? (p.k === 'ex' ? 'ex' + p.lv : p.k) : '';
+            const imp = s.base && s.best ? s.best - s.base : null;
+            return `<tr class="${on ? (idle ? 'idle' : '') : 'off'}"><td>${i + 1}</td>
+              <td><span class="dot ${on ? (idle ? 'idle' : 'on') : ''}"></span>${ttEsc(s.name)}</td>
+              <td>${on ? (DOING[s.doing] || ttEsc(s.doing)) + (s.ex && s.doing === 'ex' ? `: ${ttEsc(s.ex)}` : '') + (idle ? '<br>⚠️ Можливо, потрібна допомога' : '') : 'немає зв’язку'}</td>
+              <td>${s.lv || '—'}</td><td>${s.cpm || '—'}</td><td>${s.cpm ? s.acc + '%' : '—'}</td>
+              <td>${imp != null ? `<span class="${imp > 0 ? 'up' : ''}">${imp > 0 ? '+' : ''}${imp}</span>` : '—'}</td><td>${s.stars || 0}</td><td>${raceWins[s.dev] ? '🏆'.repeat(Math.min(3, raceWins[s.dev])) : ''}</td>
+              <td><select data-dev="${ttEsc(s.dev)}">${opt('', 'як у класу', cur)}${opt('free', 'вільна робота', cur)}${GI.levels.map((L, j) => opt('ex' + (j + 1), 'рівень ' + (j + 1), cur)).join('')}
+                ${opt('fall', 'падаючі літери', cur)}${opt('cpu', 'з комп’ютером', cur)}${opt('hard', 'важкі клавіші', cur)}</select></td></tr>`;
+          }).join('')}</table>`;
+        box.querySelectorAll('select[data-dev]').forEach(sel => sel.onchange = () => {
+          const v = sel.value, d = sel.dataset.dev;
+          if (!v) delete ctl.per[d];
+          else ctl.per[d] = v.startsWith('ex') ? { k: 'ex', lv: +v.slice(2), ts: Date.now() } : { k: v, ts: Date.now() };
+          publish();
+        });
+      }
+
+      /* ---------- Змагання ---------- */
+      function makeRaces() {
+        const want = rows().filter(s => online(s) && s.race === 'want' && !s.raceId);
+        if (!want.length) return;
+        const groups = TT.makePairs(want.map(s => s.dev), Date.now());
+        groups.forEach(g => {
+          const members = g.map(d => { const s = st.get(d); return { dev: d, name: s.name, pace: s.pace || GI.min }; });
+          const lv = Math.max(1, Math.min(...g.map(d => st.get(d).lv || 1)));
+          const ex = TT.exercisesOf(G, lv);
+          const k = ex[ex.length - 1].kind;
+          const lines = TT.makeLines(G, lv, k === 'text' ? 'sent' : k, Date.now() % 100000 + g.length).slice(0, 2);
+          const r = { id: 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), members, lines, at: Date.now(), fins: {}, closed: false, solo: g.length < 2 };
+          races.push(r);
+          sendRace(r);
+          g.forEach(d => { st.get(d).race = ''; });
+        });
+        paint();
+      }
+      function sendRace(r) { TTNet.pub('race', { id: r.id, members: r.members, lines: r.lines, solo: r.solo || undefined }); }
+      function endRace(id) {
+        const r = races.find(x => x.id === id);
+        if (!r) return;
+        r.closed = true;
+        TTNet.pub('endrace', { id });
+        paint();
+      }
+      function onFin(m) {
+        const r = races.find(x => x.id === m.id);
+        if (!r || r.fins[m.dev]) return;
+        r.fins[m.dev] = m;
+        if (r.members.every(x => r.fins[x.dev])) {
+          r.closed = true;
+          const w = TT.raceWinner(Object.values(r.fins).map(f => ({ id: f.dev, ms: f.ms, errors: f.errors })));
+          if (w) (w.draw ? w.ids : [w.id]).forEach(d => { raceWins[d] = (raceWins[d] || 0) + 1; });
+        }
+        paint();
+      }
+      // Пари ще не підтвердили (статус без raceId) — надіслати ще раз; заїзд, що триває 4 хв — закрити
+      function raceTick() {
+        races.forEach(r => {
+          if (r.closed || r.solo) return;
+          const acked = r.members.every(m => { const s = st.get(m.dev); return s && s.raceId === r.id; });
+          if (!acked && Date.now() - r.at < 30000) sendRace(r);
+          const first = Object.keys(r.fins).length;
+          if (Date.now() - r.at > 240000 || (first && Date.now() - r.at > 90000 + 30000 && Object.keys(r.fins).length < r.members.length && r.members.every(m => !online(st.get(m.dev)) || r.fins[m.dev]))) endRace(r.id);
+        });
+      }
+
+      /* ---------- Командна гра: підсумок класу ---------- */
+      function teamTick() {
+        const T = ctl.team;
+        if (!T || !T.on) return;
+        const total = [...st.values()].filter(s => s.teamId === T.id).reduce((a, s) => a + (s.team || 0), 0);
+        if (total !== lastTotal && Date.now() - lastPub > 2500) { T.total = total; lastTotal = total; publish(); paint(); }
+      }
+
+      function start() {
+        load();
+        TTNet.start(CH, ['st/+', 'fin/+'], (sub, m) => {
+          if (sub.startsWith('st/')) {
+            if (!m || !m.dev) return;
+            m.seen = Date.now();
+            m.name = String(m.name || '').slice(0, 40);
+            const prev = st.get(m.dev);
+            // учень щойно отримав пару — не повертаємо його в чергу
+            if (prev && prev.race === '' && m.race === 'want' && races.some(r => !r.closed && r.members.some(x => x.dev === m.dev) && Date.now() - r.at < 8000)) m.race = '';
+            st.set(m.dev, m);
+          } else if (sub.startsWith('fin/')) onFin(m);
+        });
+        TTNet.onConnect(() => publish());
+        render();
+        if (ctl.run) publish();
+        setInterval(() => { if (Date.now() - lastPub > 10000 && ctl.run) publish(); }, 2000);
+        setInterval(() => { raceTick(); teamTick(); }, 2000);
+        setInterval(paint, 2000);
+      }
+      return { start };
+    })();
+
+    if (IS_T && TP.get('preview') !== '1') Teacher.start(); else Student.start();
+  </script>
+</body>
+</html>

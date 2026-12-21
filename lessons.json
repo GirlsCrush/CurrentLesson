@@ -1,10 +1,18 @@
 {
-  "version": "78b3ebce27",
+  "version": "f5e11fbacb",
   "classes": [
     {
       "id": "2-klas",
       "name": "2 клас",
       "lessons": [
+        {
+          "num": 0,
+          "title": "Тренажер друку: вправи, ігри, змагання",
+          "path": "typing/g2/",
+          "slides": 0,
+          "label": "⌨️ Тренажер друку",
+          "typing": true
+        },
         {
           "num": 1,
           "title": "Правила поведінки та безпеки",
@@ -222,6 +230,14 @@
       "name": "3 клас",
       "lessons": [
         {
+          "num": 0,
+          "title": "Тренажер друку: вправи, ігри, змагання",
+          "path": "typing/g3/",
+          "slides": 0,
+          "label": "⌨️ Тренажер друку",
+          "typing": true
+        },
+        {
           "num": 1,
           "title": "Правила безпечної роботи з комп’ютерними пристроями",
           "path": "3-klas/urok-01/",
@@ -438,6 +454,14 @@
       "name": "4 клас",
       "lessons": [
         {
+          "num": 0,
+          "title": "Тренажер друку: вправи, ігри, змагання",
+          "path": "typing/g4/",
+          "slides": 0,
+          "label": "⌨️ Тренажер друку",
+          "typing": true
+        },
+        {
           "num": 1,
           "title": "Правила поведінки та безпеки",
           "path": "4-klas/urok-01/",
@@ -653,6 +677,14 @@
       "id": "5c-klas",
       "name": "5-С (Cambridge)",
       "lessons": [
+        {
+          "num": 0,
+          "title": "Тренажер друку: вправи, ігри, змагання",
+          "path": "typing/g5/",
+          "slides": 0,
+          "label": "⌨️ Тренажер друку",
+          "typing": true
+        },
         {
           "num": 16,
           "title": "Roles in making computer programs",
