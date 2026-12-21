@@ -1,6 +1,6 @@
 import sys
 from playwright.sync_api import sync_playwright
-S = sys.argv[1] if len(sys.argv) > 1 else '.'
+S = sys.argv[1] if len(sys.argv) > 1 else None   # папка для знімків (необов'язково)
 sys.stdout.reconfigure(encoding='utf8')
 fails = []
 def ok(c, m):
@@ -19,7 +19,7 @@ with sync_playwright() as p:
     pg.evaluate("window.dispatchEvent(new KeyboardEvent('keyup', {code: 'CapsLock', key: 'CapsLock', modifierCapsLock: true}))"); pg.wait_for_timeout(200)
     caps = pg.evaluate("document.body.classList.contains('caps-on')")
     ok(caps, 'підказка «Caps Lock увімкнено» з’являється')
-    pg.screenshot(path=f'{S}/caps.png')
+    if S: pg.screenshot(path=f'{S}/caps.png')
     before = pg.evaluate("document.querySelectorAll('.tt-line span.ok').length")
     for _ in range(5):
         need = pg.evaluate("(() => { const n = document.querySelector('.tt-line span.now'); return n.textContent === '␣' ? ' ' : n.textContent; })()")
@@ -52,7 +52,7 @@ with sync_playwright() as p:
     if all(c.lower() in lat for c in rest):
         t.keyboard.insert_text(''.join(lat[c.lower()] for c in rest)); t.wait_for_timeout(300)
         ok(t.evaluate("document.querySelectorAll('.tt-line span.ok').length") == 9, 'англійська розкладка планшета теж працює (за місцем клавіші)')
-    t.screenshot(path=f'{S}/touch.png')
+    if S: t.screenshot(path=f'{S}/touch.png')
     ok(not errs, 'помилки JS: ' + '; '.join(errs[:3]))
     b.close()
 print('Помилок:', len(fails))
