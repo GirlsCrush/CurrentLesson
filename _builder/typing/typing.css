@@ -97,13 +97,13 @@
     .key.miss { background: #fecaca !important; }
     .kb.plain .key:not(.fn) { background: #f8fafc !important; }
     .kb-spacer { flex-basis: 0; }
-    .hands { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+    .hands { position: absolute; left: 0; top: 0; pointer-events: none; overflow: hidden; z-index: 5; }   /* висота — клавіатура + місце під долоні (kb.js) */
     .hands .hand { transform-origin: 0 0; transition: transform .22s ease-out; }
     .hands .h-edge, .hands .h-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
     .hands .h-edge { stroke: #1e293b; stroke-width: 5.5px; opacity: .75; }
     .hands .h-line { stroke: #ffffff; stroke-width: 3px; }
-    .hands .fz { fill: transparent; transition: fill .15s; }
-    .hands .fz.on { fill: rgba(249, 115, 22, .5); }
+    .hands .fz { fill: none; stroke: transparent; stroke-width: 6px; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
+    .hands .fz.on { stroke: #16a34a; filter: drop-shadow(0 0 3px #4ade80); }
 
     .tt-toggles { display: flex; gap: 8px; }
     .tt-stats { display: flex; gap: 8px; }
