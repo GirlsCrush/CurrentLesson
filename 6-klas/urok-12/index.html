@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Картка 12 • Раціональні числа. Самостійна робота</title>
+<meta name="claude:search" content="Інтерактивна самостійна робота з математики для 6 класу на тему «Раціональні числа» з 15 різними варіантами. Учень отримує випадковий вільний варіант і проходить три частини: порівняння чисел з вибором знака, впорядкування чисел дотиками на планшеті та задачі на рух у протилежних напрямках за шаблоном із короткою умовою. Після помилки з'являється пояснення і таймер, в кінці — оцінка за 12-бальною шкалою.">
+<style>:root{color-scheme:light}</style>
+<style>
+:root{--x:#2563eb;--y:#7c3aed;--p:#ea580c;--ok:#16a34a;--bad:#dc2626;--bg:#f3f5fa;--ink:#1e293b;--mut:#64748b;--line:#cbd5e1}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 16px}
+.hrow{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:17px}
+.hrow b{font-size:18px}
+.agent{padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:16px}
+.ag-x{background:var(--x)}.ag-y{background:var(--y)}.ag-p{background:var(--p)}
+.bar{flex:1;min-width:160px;height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--x),var(--y),var(--p));transition:width .6s}
+main{max-width:940px;margin:0 auto;padding:18px 14px 300px}
+.card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 4px 18px rgba(15,23,42,.07);margin-bottom:16px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 10px}h3{font-size:21px;margin:14px 0 8px}
+.mut{color:var(--mut)}
+.btn{min-height:58px;padding:0 28px;border:0;border-radius:16px;font-size:22px;font-weight:700;cursor:pointer;background:var(--x);color:#fff;touch-action:manipulation}
+.btn.y{background:var(--y)}.btn.p{background:var(--p)}.btn.ok{background:var(--ok)}.btn.gray{background:#e2e8f0;color:var(--ink)}
+.btn.sm{min-height:46px;font-size:18px;padding:0 18px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.center{text-align:center}
+.vargrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}
+.vargrid button{height:72px;font-size:30px;font-weight:800;border-radius:16px;border:3px solid #c7d2fe;background:#eef2ff;color:#3730a3;cursor:pointer}
+.vargrid button.on{background:#4338ca;color:#fff;border-color:#4338ca}
+.in{font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:52px;background:#fff;color:var(--ink);font-family:inherit;max-width:100%}
+.in:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px #c7d2fe}
+.in.wide{width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.cmp{display:flex;align-items:center;justify-content:center;gap:26px;font-size:50px;font-weight:700;margin:18px 0 22px;flex-wrap:wrap}
+.qbox{min-width:92px;height:92px;border:4px dashed var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--mut)}
+.qbox.ok{border:4px solid var(--ok);color:var(--ok)}
+.opts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.opt{min-width:120px;height:96px;font-size:46px;font-weight:800;border-radius:20px;border:3px solid #93c5fd;background:#eff6ff;color:#1d4ed8;cursor:pointer;padding:0 22px;touch-action:manipulation}
+.opt.num{font-size:38px}
+.opt.wrong{border-color:#dc2626;color:#b91c1c;opacity:1;
+  background:linear-gradient(to top right,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),
+  linear-gradient(to top left,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),#fee2e2}
+.opt.right{background:#dcfce7;border-color:var(--ok);color:#15803d}
+.opt:disabled{cursor:not-allowed}
+.fb{border-radius:14px;padding:14px 18px;margin-top:18px;font-size:19px}
+.fb.bad{background:#fef2f2;border-left:7px solid var(--bad)}
+.fb.good{background:#f0fdf4;border-left:7px solid var(--ok)}
+.fb ul{margin:6px 0 0;padding-left:22px}.fb li{margin:4px 0}
+.lockmsg{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700;color:#b91c1c}
+.pbar{height:16px;border-radius:99px;background:#fee2e2;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;transition:width .25s linear;
+  background:repeating-linear-gradient(45deg,#ef4444 0 14px,#f87171 14px 28px);background-size:40px 40px;animation:pstripe 1s linear infinite}
+.pbar.ok{background:#dcfce7}.pbar.ok i{background:repeating-linear-gradient(45deg,#16a34a 0 14px,#4ade80 14px 28px);background-size:40px 40px}
+@keyframes pstripe{to{background-position:40px 0}}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none}}
+.lockhint{font-size:16px;color:#b91c1c;margin-top:6px}
+.nm{white-space:nowrap}
+.level{font-size:16px;font-weight:700;color:var(--x);text-transform:uppercase;letter-spacing:.05em}
+.rule{font-size:23px;background:#eff6ff;border-radius:14px;padding:16px 18px;margin:12px 0}
+.rule.y{background:#f5f3ff}.rule.p{background:#fff7ed}
+.ex{font-size:26px;font-weight:700;margin-top:6px}
+/* Агент Y */
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:86px;padding:12px;background:#f5f3ff;border-radius:16px;margin:12px 0}
+.slot{min-width:92px;height:70px;border:3px dashed #c4b5fd;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:#fff;cursor:pointer;padding:0 8px}
+.slot.full{border-style:solid;border-color:var(--y)}
+.slot.good{border-color:var(--ok);background:#dcfce7}
+.slot.badp{border-color:var(--bad);background:#fee2e2}
+.sep{font-size:28px;font-weight:800;color:var(--y)}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.tile{min-width:92px;height:70px;font-size:26px;font-weight:700;background:#fff;border:3px solid var(--y);color:#4c1d95;border-radius:14px;cursor:pointer;padding:0 10px;touch-action:manipulation}
+.tile.used{visibility:hidden}
+/* Агент π */
+.task{font-size:21px;background:#fff7ed;border-radius:14px;padding:14px 18px}
+.diag{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;margin:12px 0 4px}
+.side{text-align:center}
+.side .lab{font-weight:700;margin-bottom:4px}
+.arrow{height:4px;background:var(--p);position:relative;margin-top:8px}
+.arrow.l::before,.arrow.r::after{content:"";position:absolute;top:-8px;border:10px solid transparent}
+.arrow.l::before{left:-14px;border-right-color:var(--p)}
+.arrow.r::after{right:-14px;border-left-color:var(--p)}
+.mid{text-align:center;padding:0 6px}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--ink);margin:6px auto 0}
+.sline{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.brace{border:3px solid var(--p);border-top:0;height:16px;border-radius:0 0 12px 12px;margin:6px 0 4px}
+.in.n{width:120px;text-align:center}
+.in.f{width:90px;text-align:center}
+select.in{padding:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border:2px solid #fed7aa;border-radius:14px;margin:10px 0;background:#fffbf5}
+.row .no{font-weight:800;color:var(--p);min-width:30px}
+.row .e{width:230px}.row .r{width:130px}.row .x{flex:1;min-width:220px}
+.row .del{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hint{font-size:16px;color:var(--mut)}
+.done-grade{font-size:72px;font-weight:900;color:#4338ca;line-height:1}
+table.res{border-collapse:collapse;width:100%;font-size:19px;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
+/* клавіатура */
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#e2e8f0;padding:8px;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#kp .g{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#kp button{height:56px;font-size:26px;font-weight:700;border:0;border-radius:12px;background:#fff;color:var(--ink);touch-action:manipulation}
+#kp button.op{background:#ffedd5;color:#9a3412}
+#kp button.go{background:var(--ok);color:#fff;font-size:20px;grid-column:span 2}
+/* ключ */
+.key{font-size:15px}.key .card{padding:14px 18px;break-inside:avoid}
+.key h2{font-size:20px}.key ol{margin:4px 0;padding-left:24px}
+@media (max-width:640px){body{font-size:18px}.cmp{font-size:38px}.opt{min-width:96px;height:80px;font-size:38px}.vargrid{grid-template-columns:repeat(3,1fr)}.diag{grid-template-columns:1fr}.arrow{display:none}}
+@media print{header,#kp{display:none}main{padding:0}}
+</style>
+</head>
+<body>
+<header id="hdr" hidden></header>
+<main id="app"></main>
+<div id="kp" hidden><div class="g">
+  <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="·">·</button><button class="op" data-k=":">:</button><button class="op" data-k="BS">⌫</button>
+  <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="+">+</button><button class="op" data-k="−">−</button><button class="op" data-k="?">?</button>
+  <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="(">(</button><button class="op" data-k=")">)</button><button class="op" data-k="/">/</button>
+  <button data-k="0">0</button><button data-k=",">,</button><button class="op" data-k="L">◀</button><button class="op" data-k="R">▶</button><button class="go" data-k="OK">Готово ✓</button>
+</div></div>
+<script>
+'use strict';
+/* ===================== налаштування ===================== */
+const LOCK_SEC = {x: 10, y: 15, p: 20};   // скільки секунд чекати після помилки
+const TEACHER_CODE = '1212';                // код для скидання відповідей на планшеті
+const STORE = 'm6_k12_samost_v1';
+
+/* ===================== точна арифметика ===================== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function lcm(a,b){return a/gcd(a,b)*b}
+function R(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}}
+const rAdd=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d), rSub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d);
+const rMul=(a,b)=>R(a.n*b.n,a.d*b.d), rDiv=(a,b)=>R(a.n*b.d,a.d*b.n);
+const rCmp=(a,b)=>Math.sign(a.n*b.d-b.n*a.d), rEq=(a,b)=>a.n===b.n&&a.d===b.d, rVal=r=>r.n/r.d;
+function terminates(d){while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1}
+function places(d){let k=0,p=1;while(p%d!==0&&k<9){p*=10;k++}return k}
+function rFix(r,k){const neg=r.n<0,v=Math.round(Math.abs(r.n)*10**k/r.d);const s=String(v).padStart(k+1,'0');
+  return (neg?'−':'')+s.slice(0,s.length-k)+(k?','+s.slice(s.length-k):'')}
+function rStr(r){return terminates(r.d)?rFix(r,places(r.d)):(r.n<0?'−':'')+Math.abs(r.n)+'/'+r.d}
+function decR(s){s=String(s).replace(/[−–]/g,'-').replace('.',',');const neg=s[0]==='-';if(neg)s=s.slice(1);
+  const [i,f='']=s.split(',');return R((neg?-1:1)*parseInt(i+f,10),10**f.length)}
+// безпечний розбір виразу: числа, + − · : / ( )
+function parseExpr(src){
+  const s=String(src).replace(/\s+/g,'').replace(/[−–—]/g,'-').replace(/[·×*xхХX⋅∙]/g,'*').replace(/[:÷]/g,'/').replace(/\./g,',');
+  if(!s) throw new Error('empty');
+  let i=0;
+  const num=()=>{const m=/^\d+(,\d+)?/.exec(s.slice(i));if(!m)throw new Error('num');i+=m[0].length;return decR(m[0])};
+  const fac=()=>{if(s[i]==='-'){i++;const v=fac();return R(-v.n,v.d)}
+    if(s[i]==='('){i++;const v=expr();if(s[i]!==')')throw new Error(')');i++;return v}return num()};
+  const term=()=>{let v=fac();while(s[i]==='*'||s[i]==='/'){const o=s[i++],w=fac();
+    if(o==='*')v=rMul(v,w);else{if(w.n===0)throw new Error('div0');v=rDiv(v,w)}}return v};
+  const expr=()=>{let v=term();while(s[i]==='+'||s[i]==='-'){const o=s[i++],w=term();v=o==='+'?rAdd(v,w):rSub(v,w)}return v};
+  const v=expr();if(i!==s.length)throw new Error('tail');return v;
+}
+function tryExpr(s){try{return parseExpr(s)}catch(e){return null}}
+
+/* ===================== числа для порівняння ===================== */
+const mstr=n=>(n<0?'−':'')+Math.abs(n);
+function NI(n){return {k:'int',v:R(n),t:mstr(n)}}
+function ND(r){return {k:'dec',v:r,t:rStr(r)}}
+function NF(s,w,a,b){return {k:'frac',s,w,a,b,v:R(s*(w*b+a),b),t:(s<0?'−':'')+(w?w+' ':'')+a+'/'+b}}
+function NP(s){return {k:'pi',s,v:null,ap:s*Math.PI,t:s<0?'−π':'π'}}
+const val=x=>x.v?rVal(x.v):x.ap;
+const sgn=x=>Math.sign(val(x));
+function cmpN(a,b){return a.v&&b.v?rCmp(a.v,b.v):Math.sign(val(a)-val(b))}
+function sym(a,b){const c=cmpN(a,b);return c>0?'>':c<0?'<':'='}
+const frH=(p,q)=>`<span class="fr"><span>${p}</span><span>${q}</span></span>`;
+function html(x){if(x.k==='frac')return (x.s<0?'−':'')+(x.w?x.w:'')+frH(x.a,x.b);return x.t}
+function absN(x){if(x.k==='frac')return NF(1,x.w,x.a,x.b);if(x.k==='pi')return NP(1);
+  const r=R(Math.abs(x.v.n),x.v.d);return x.k==='int'?NI(r.n):ND(r)}
+const H=x=>`<b class="nm">${html(x)}</b>`;
+const approx=x=>'≈ '+String(Math.round(val(x)*100)/100).replace('.',',');
+function howCmp(A,B){
+  const s=sym(A,B);
+  if(A.k==='pi'||B.k==='pi'){
+    let t='π ≈ 3,14. ';[A,B].forEach(x=>{if(x.k==='frac')t+=`${html(x)} ${approx(x)}. `});
+    return {s,txt:t+`Порівнюємо: ${H(A)} ${s} ${H(B)}.`};
+  }
+  if(A.k==='int'&&B.k==='int')return {s,txt:`${H(A)} ${s} ${H(B)}.`};
+  if(terminates(A.v.d)&&terminates(B.v.d)){
+    let t='';[A,B].forEach(x=>{if(x.k==='frac')t+=`Переведемо в десятковий дріб: ${html(x)} = ${rStr(x.v)}. `});
+    const ia=Math.floor(rVal(A.v)),ib=Math.floor(rVal(B.v));
+    if(ia!==ib)return {s,txt:t+`Порівнюємо цілі частини: ${ia} ${s} ${ib}, тому ${rStr(A.v)} ${s} ${rStr(B.v)}.`};
+    const k=Math.max(places(A.v.d),places(B.v.d)),a2=rFix(A.v,k),b2=rFix(B.v,k),ad=rStr(A.v),bd=rStr(B.v);
+    if(a2!==ad||b2!==bd)t+=`Допишемо нулі, щоб після коми було порівну цифр: ${ad} = ${a2}, ${bd} = ${b2}. `;
+    return {s,txt:t+`Цілі частини однакові, порівнюємо розряд за розрядом: ${a2} ${s} ${b2}.`};
+  }
+  const L=lcm(A.v.d,B.v.d),p=A.v.n*L/A.v.d,q=B.v.n*L/B.v.d;
+  return {s,txt:`Зведемо до спільного знаменника ${L}: ${html(A)} = ${frH(p,L)}, ${html(B)} = ${frH(q,L)}. ${frH(p,L)} ${s} ${frH(q,L)}.`};
+}
+function explain(a,b){
+  const s=sym(a,b),sa=sgn(a),sb=sgn(b);
+  if(s==='=')return `Ці числа рівні. ${howCmp(absN(a),absN(b)).txt} Тому ${H(a)} = ${H(b)}.`;
+  if(sa!==sb){
+    if(sa===0||sb===0)return `Нуль більший за будь-яке від’ємне число і менший за будь-яке додатне. Тому ${H(a)} ${s} ${H(b)}.`;
+    return `Будь-яке додатне число більше за будь-яке від’ємне. Тому ${H(a)} ${s} ${H(b)}.`;
+  }
+  const A=absN(a),B=absN(b),hc=howCmp(A,B);
+  if(sa>0)return `Обидва числа додатні: більше те, що стоїть правіше на координатній прямій. ${hc.txt} Тому ${H(a)} ${s} ${H(b)}.`;
+  return `Обидва числа від’ємні: більше те, у якого <u>модуль менший</u>. |${html(a)}| = ${html(A)}, |${html(b)}| = ${html(B)}. ${hc.txt} `+
+    `Модуль числа ${H(a)} ${hc.s==='<'?'менший':'більший'}, тому ${H(a)} ${s} ${H(b)}.`;
+}
+
+/* ===================== генерація 15 варіантів ===================== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rnd=mulberry32(612202612);
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)), pick=a=>a[Math.floor(rnd()*a.length)], coin=()=>rnd()<.5;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pair=(a,b)=>coin()?[a,b]:[b,a];
+const coprime=(a,b)=>gcd(a,b)===1;
+
+const LEVELS={
+ 1:{t:'Розминка: додатні числа',rule:'На координатній прямій більше число стоїть <b>правіше</b>. З двох натуральних чисел більше те, у якого більше розрядів, а при однаковій кількості — порівнюємо розряди зліва направо.',ex:'98 &gt; 89 &nbsp;&nbsp; 105 &gt; 100'},
+ 2:{t:'Числа з різними знаками і нуль',rule:'Будь-яке <b>додатне</b> число більше за нуль, а нуль більший за будь-яке <b>від’ємне</b>.',ex:'−82 &lt; 28 &nbsp;&nbsp; −5 &lt; 0 &lt; 3'},
+ 3:{t:'Два від’ємних числа',rule:'З двох від’ємних чисел більше те, у якого <b>модуль менший</b>. Чим далі від нуля вліво, тим число менше!',ex:'|−6| = 6 &lt; |−15| = 15, тому −6 &gt; −15'},
+ 4:{t:'Десяткові дроби',rule:'Щоб порівняти десяткові дроби, <b>зрівняй кількість цифр після коми</b>, дописавши нулі, і порівнюй розряд за розрядом. Для від’ємних — порівнюй модулі.',ex:'1,02 і 1,1 = 1,10 → 1,02 &lt; 1,1'},
+ 5:{t:'Звичайні дроби і мішані числа',rule:'Зведи дроби до <b>спільного знаменника</b> або переведи звичайний дріб у <b>десятковий</b>. Не забувай про знак!',ex:'−<span class="fr"><span>1</span><span>2</span></span> = −<span class="fr"><span>3</span><span>6</span></span>, −<span class="fr"><span>1</span><span>3</span></span> = −<span class="fr"><span>2</span><span>6</span></span> → −<span class="fr"><span>1</span><span>2</span></span> &lt; −<span class="fr"><span>1</span><span>3</span></span>'}
+};
+// генератори пар: [рівень, тип питання, функція]
+const XGEN=[
+ [1,'sign',()=>{let a,b;do{a=ri(1,9);b=ri(1,9)}while(a===b);return pair(NI(10*a+b),NI(10*b+a))}],
+ [1,'sign',()=>{const x=ri(100,980);return pair(NI(x),NI(x+ri(1,9)))}],
+ [2,'sign',()=>{const n=ri(5,99);return pair(NI(n),NI(-n))}],
+ [2,'sign',()=>{const m=ri(20,99);return pair(NI(-m),NI(ri(2,m-1)))}],
+ [2,'sign',()=>pair(NI(-ri(1,60)),NI(0))],
+ [3,'sign',()=>pair(NI(-ri(2,9)),NI(-ri(11,39)))],
+ [3,'sign',()=>{const x=ri(11,89);return pair(NI(-x),NI(-(x+10)))}],
+ [3,'big',()=>{let a,b,c;do{a=ri(1,9);b=ri(0,9);c=ri(0,9)}while(b===c);return pair(NI(-(100*a+10*b+c)),NI(-(100*a+10*c+b)))}],
+ [4,'sign',()=>{const w=ri(0,9);return pair(ND(R(w*100+ri(1,9),100)),ND(R(w*10+ri(1,9),10)))}],
+ [4,'sign',()=>{let x;do{x=ri(11,99)}while(x%10===0);return pair(ND(R(-x,10)),NI(-x))}],
+ [4,'small',()=>{if(coin()){let a,b;do{a=ri(1,9);b=ri(1,9)}while(a===b);return pair(ND(R(-(10*a+b),10)),ND(R(-(10*b+a),10)))}
+   const d=ri(1,9);return pair(ND(R(-d,100)),ND(R(-(10+d),100)))}],
+ [4,'sign',()=>{const w=ri(1,9);return pair(ND(R(-(w*1000+ri(2,9)),1000)),ND(R(-(w*100+ri(1,9)),100)))}],
+ [5,'sign',()=>{const p=ri(2,9),q=ri(p+1,12);return pair(NF(-1,0,1,p),NF(-1,0,1,q))}],
+ [5,'sign',()=>{const den=pick([10,2,4,5,20,25]);let num;do{num=ri(1,den-1)}while(!coprime(num,den));const w=ri(1,5);
+   return pair(NF(-1,w,num,den),ND(R(-(w*10*den+num),10*den)))}],
+ [5,'sign',()=>{const den=pick([2,4,5,8,20,25]);let num;do{num=ri(1,den-1)}while(!coprime(num,den));
+   const f=NF(coin()?-1:1,coin()?ri(1,3):0,num,den);return pair(f,ND(rnd()<.6?f.v:rAdd(f.v,R(pick([-1,1]),100))))}],
+];
+const pairKey=(a,b)=>[a.t,b.t].sort().join('|');
+
+const CTX=[
+ {id:'car',two:'два автомобілі',from:'З одного міста',went:'виїхали',First:'Перший автомобіль',firstG:'першого автомобіля',one:'автомобіль',between:'між автомобілями',place:'Місто',ic:'🚗',lo:40,hi:110},
+ {id:'bus',two:'два автобуси',from:'З одного автовокзалу',went:'вирушили',First:'Перший автобус',firstG:'першого автобуса',one:'автобус',between:'між автобусами',place:'Автовокзал',ic:'🚌',lo:40,hi:90},
+ {id:'train',two:'два поїзди',from:'З однієї станції',went:'вирушили',First:'Перший поїзд',firstG:'першого поїзда',one:'поїзд',between:'між поїздами',place:'Станція',ic:'🚆',lo:50,hi:120},
+ {id:'ship',two:'два кораблі',from:'З одного порту',went:'відпливли',First:'Перший корабель',firstG:'першого корабля',one:'корабель',between:'між кораблями',place:'Порт',ic:'🚢',lo:18,hi:48},
+ {id:'bike',two:'два велосипедисти',from:'З одного селища',went:'виїхали',First:'Перший велосипедист',firstG:'першого велосипедиста',one:'велосипедист',between:'між велосипедистами',place:'Селище',ic:'🚲',lo:10,hi:28},
+ {id:'moto',two:'два мотоциклісти',from:'З одного містечка',went:'виїхали',First:'Перший мотоцикліст',firstG:'першого мотоцикліста',one:'мотоцикліст',between:'між мотоциклістами',place:'Містечко',ic:'🏍️',lo:40,hi:100},
+ {id:'heli',two:'два гелікоптери',from:'З одного аеродрому',went:'вилетіли',First:'Перший гелікоптер',firstG:'першого гелікоптера',one:'гелікоптер',between:'між гелікоптерами',place:'Аеродром',ic:'🚁',lo:120,hi:260},
+ {id:'plane',two:'два літаки',from:'З одного аеропорту',went:'вилетіли',First:'Перший літак',firstG:'першого літака',one:'літак',between:'між літаками',place:'Аеропорт',ic:'✈️',lo:400,hi:900},
+ {id:'boat',two:'два катери',from:'З однієї пристані',went:'відпливли',First:'Перший катер',firstG:'першого катера',one:'катер',between:'між катерами',place:'Пристань',ic:'🚤',lo:20,hi:50},
+ {id:'ski',two:'два лижники',from:'З однієї турбази',went:'вирушили',First:'Перший лижник',firstG:'першого лижника',one:'лижник',between:'між лижниками',place:'Турбаза',ic:'⛷️',lo:8,hi:21},
+ {id:'tram',two:'два трамваї',from:'З одного депо',went:'виїхали',First:'Перший трамвай',firstG:'першого трамвая',one:'трамвай',between:'між трамваями',place:'Депо',ic:'🚋',lo:15,hi:40},
+];
+const FRACS=[[2,3],[3,4],[3,5],[4,5],[5,6],[5,7],[6,7],[7,8],[8,9],[4,7],[2,5],[7,9],[3,8],[5,8],[7,10],[9,10],[4,9]];
+
+function genPi(ctx,type,ask){
+  for(let tries=0;tries<500;tries++){
+    const [a,b]=pick(FRACS);let v1,v2,k;
+    if(type==='A'){const k0=Math.ceil(ctx.lo/a),k1=Math.floor(ctx.hi/b);if(k0>k1)continue;k=ri(k0,k1);v1=a*k;v2=b*k}
+    else{const k0=Math.ceil(ctx.lo/b),k1=Math.floor(ctx.hi/b);if(k0>k1)continue;k=ri(k0,k1);v1=b*k;v2=a*k}
+    const t=R(10*(ctx.lo>=300?ri(1,3):ri(2,6))+ri(1,9),10),vs=v1+v2,S=rMul(R(vs),t);
+    return {ctx:ctx.id,type,ask,a,b,v1,v2,vs,t,S,part:type==='A'?v1/a:v1/b};
+  }
+}
+function buildVariants(){
+  const used=new Set(),V=[];
+  for(let v=1;v<=15;v++){
+    const x=[];
+    XGEN.forEach(([lvl,type,g])=>{let p,key,n=0;do{p=g();key=pairKey(p[0],p[1]);n++}while(used.has(key)&&n<200);used.add(key);x.push({lvl,type,a:p[0],b:p[1]})});
+    // Агент Y
+    const y=[];
+    {let s;do{const ints=new Set();while(ints.size<6)ints.add(ri(-40,40)||7);
+      const nums=[...ints].map(NI);nums.push(NI(0));
+      while(nums.length<9){const d=ND(R((coin()?-1:1)*(10*ri(1,15)+ri(1,9)),10));if(!nums.some(z=>cmpN(z,d)===0))nums.push(d)}
+      s=shuffle(nums)}while(used.has('y1'+s.map(z=>z.t).sort().join()));
+     used.add('y1'+s.map(z=>z.t).sort().join());y.push({dir:'desc',nums:s})}
+    {let s;do{const k=ri(2,6),c=[NI(0),NI(-k),ND(R(-(100*k-1),100)),ND(R(-(10*k+ri(1,9)),10)),ND(R(ri(1,9),10)),
+        ND(R(-ri(1,9),10)),ND(R(ri(1,9),1000)),NI(ri(1,9)),ND(R(-(10*(k-1)+ri(1,9)),10))];
+      const u=[];c.forEach(z=>{if(!u.some(w=>cmpN(w,z)===0))u.push(z)});s=shuffle(u).slice(0,8)}
+     while(s.length<8||used.has('y2'+s.map(z=>z.t).sort().join()));
+     used.add('y2'+s.map(z=>z.t).sort().join());y.push({dir:'asc',nums:s})}
+    {let s,ok;do{const sg=()=>coin()?-1:1,c=[NP(1),NP(-1),ND(R(sg()*pick([31,32,33]),10))];
+      const mk=()=>{const b=ri(2,9);let a;do{a=ri(1,b-1)}while(!coprime(a,b));return NF(sg(),ri(1,3),a,b)};
+      c.push(mk(),mk());{const b=ri(3,9);let a;do{a=ri(1,b-1)}while(!coprime(a,b));c.push(NF(sg(),0,a,b))}
+      c.push(NI(sg()*ri(1,4)),ND(R(sg()*(100*ri(1,3)+ri(1,99)),100)));
+      s=shuffle(c);ok=true;
+      for(let i=0;i<s.length;i++)for(let j=i+1;j<s.length;j++)if(Math.abs(val(s[i])-val(s[j]))<0.03)ok=false;
+     }while(!ok||used.has('y3'+s.map(z=>z.t).sort().join()));
+     used.add('y3'+s.map(z=>z.t).sort().join());y.push({dir:v%2?'asc':'desc',nums:s})}
+    // Агент π
+    const p=[];let c1,c2,pa,pb;
+    do{c1=pick(CTX);do{c2=pick(CTX)}while(c2===c1);
+      pa=genPi(c1,'A','S');pb=genPi(c2,'B',v%2?'S':'t')}
+    while(used.has(piKey(pa))||used.has(piKey(pb)));
+    used.add(piKey(pa));used.add(piKey(pb));p.push(pa,pb);
+    V.push({v,x,y,p});
+  }
+  return V;
+}
+const piKey=q=>q.ctx+q.type+q.v1+'/'+q.a+'/'+q.b+'/'+q.t.n;
+const VARS=buildVariants();
+const ctxOf=q=>CTX.find(c=>c.id===q.ctx);
+function piText(q){
+  const c=ctxOf(q),fr=frH(q.a,q.b);
+  const head=`${c.from} в протилежних напрямках одночасно ${c.went} ${c.two}. `;
+  const body=q.type==='A'?`${c.First} рухався зі швидкістю ${q.v1} км/год, що становить ${fr} швидкості другого. `
+                         :`Швидкість ${c.firstG} — ${q.v1} км/год, а другого — ${fr} швидкості першого. `;
+  const ask=q.ask==='S'?`Яка відстань буде між ними через ${rStr(q.t)} год після початку руху?`
+                       :`Через скільки годин відстань між ними буде ${rStr(q.S)} км?`;
+  return head+body+ask;
+}
+function piModel(q){
+  const op=q.type==='A'?`${q.v1} : ${q.a} · ${q.b}`:`${q.v1} : ${q.b} · ${q.a}`;
+  const L=[`${op} = ${q.v2} (км/год) — швидкість другого`,`${q.v1} + ${q.v2} = ${q.vs} (км/год) — швидкість віддалення`];
+  L.push(q.ask==='S'?`${q.vs} · ${rStr(q.t)} = ${rStr(q.S)} (км) — відстань між ними`:`${rStr(q.S)} : ${q.vs} = ${rStr(q.t)} (год) — час руху`);
+  return L;
+}
+
+/* ===================== стан ===================== */
+let S=null;
+try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function freshP(){return {cond:{v1:'',v2:'',t:'',S:'',r1:'',fr:'',r2:''},condOk:false,condTries:0,
+  rows:[{e:'',r:'',u:'',x:''}],ans:'',solTries:0,solved:false,fb:null}}
+function newState(v,name){return {v,name,stage:'x',lock:0,
+  x:{seen:false,lvl:0,i:0,tries:0,wrong:[],solved:false,fb:null,score:[]},
+  y:{seen:false,i:0,placed:[],tries:0,solved:false,fb:null,marks:null,score:[]},
+  p:Object.assign({seen:false,i:0,score:[]},freshP())}}
+const VAR=()=>VARS[S.v-1];
+const locked=()=>Date.now()<S.lock;
+function setLock(sec){S.lock=Date.now()+sec*1000;S.lockTotal=sec*1000}
+const OK_DELAY=3;   // секунди паузи після правильної відповіді, перш ніж можна йти далі
+const okWait=()=>Date.now()<(S.okUntil||0);
+function setOk(){S.okUntil=Date.now()+OK_DELAY*1000;S.okTotal=OK_DELAY*1000}
+function okHTML(){return okWait()?'<div class="pbar ok" data-okmsg><i data-okbar></i></div>':''}
+const MAX={x:XGEN.length,y:6,p:8};
+
+/* ===================== відображення ===================== */
+const app=document.getElementById('app'),hdr=document.getElementById('hdr');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function header(){
+  if(!S||S.stage==='done'){hdr.hidden=true;return}
+  hdr.hidden=false;
+  const ag={x:['Агент X','ag-x'],y:['Агент Y','ag-y'],p:['Агент π','ag-p']}[S.stage];
+  const tot=XGEN.length+3+4;
+  const done=S.x.i+(S.stage!=='x'?0:0)+S.y.i+S.p.i*2+(S.stage==='p'&&S.p.condOk?1:0);
+  hdr.innerHTML=`<div class="hrow"><b>Варіант ${S.v}</b><span>${esc(S.name)}</span><span class="agent ${ag[1]}">${ag[0]}</span>
+    <div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div></div>`;
+}
+function lockHTML(){return `<div data-lockmsg><div class="pbar"><i data-lockbar></i></div><div class="lockhint">Прочитай пояснення. Коли смужка заповниться — можна спробувати ще раз.</div></div>`}
+function render(){
+  header();
+  if(!S)return renderStart();
+  ({x:renderX,y:renderY,p:renderP,done:renderDone})[S.stage]();
+  tick();
+  const sk=S?S.stage+(S[S.stage]&&S[S.stage].i)+(S[S.stage]&&S[S.stage].seen)+(S.x?S.x.lvl:''):'start';
+  if(sk!==lastKey){window.scrollTo({top:0});lastKey=sk}
+}
+let lastKey='';
+function showFb(){const f=app.querySelector('.fb.bad');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
+function intro(cls,title,sub,rules,btn,cb,wait=4){
+  app.innerHTML=`<div class="card center"><div style="font-size:64px">🤖</div><h1>${title}</h1><p class="mut">${sub}</p>
+   <div class="rule ${cls}" style="text-align:left">${rules}</div>
+   <button class="btn ${cls}" id="go" disabled>${btn}</button><p class="hint" id="gohint">Уважно прочитай… кнопка з’явиться за ${wait} с</p></div>`;
+  const b=document.getElementById('go');
+  setTimeout(()=>{b.disabled=false;const h=document.getElementById('gohint');if(h)h.textContent=''},wait*1000);
+  b.onclick=()=>{cb();save();render()};
+}
+
+/* ---------- старт ---------- */
+function renderStart(){
+  hdr.hidden=true;
+  app.innerHTML=`<div class="card"><h1>Раціональні числа · Самостійна робота</h1>
+   <p class="mut">Математика, 6 клас · Картка 12 · Агенти X, Y, π</p>
+   <h3>Напиши своє ім’я та прізвище</h3><input class="in wide" id="nm" maxlength="40" placeholder="Наприклад: Олена Коваль" autocomplete="off">
+   <p class="hint">Варіант тобі випаде випадково — у кожного в класі свій.</p>
+   <button class="btn" id="st" disabled>🎲 Отримати варіант</button><p id="vst" class="mut" style="min-height:1.5em"></p></div>
+   <p class="center"><button class="btn gray sm" id="tk">🔑 Для вчителя: ключ і роздача варіантів</button></p>`;
+  document.getElementById('tk').onclick=()=>askCode('Для вчителя',renderKey);
+  const nm=document.getElementById('nm'),st=document.getElementById('st'),vst=document.getElementById('vst');
+  const upd=()=>{st.disabled=nm.value.trim().length<2};
+  try{nm.value=(localStorage.getItem('student_name')||'').trim()}catch(e){}  // ім’я з головної сторінки сайту
+  nm.oninput=upd;upd();
+  st.onclick=async()=>{
+    const name=nm.value.trim();st.disabled=true;nm.disabled=true;vst.textContent='⏳ Отримуємо твій варіант…';
+    const res=await assignVariant(name);
+    S=newState(res.v,name);save();
+    app.innerHTML=`<div class="card center"><div style="font-size:64px">🎲</div><h2>${esc(name)}, твій варіант</h2>
+      <div class="done-grade">${res.v}</div>
+      ${res.offline?'<p class="hint">Немає зв’язку з класом — варіант обрано на цьому пристрої.</p>':''}
+      <p><button class="btn" id="go2">Почати ▶</button></p></div>`;
+    document.getElementById('go2').onclick=render;
+  };
+}
+
+/* ---------- роздача варіантів (спільно для класу через MQTT, як на сайті уроків) ---------- */
+const NET_TOP='math6_k12_variants_v1', CLAIM_TTL=40*60*1000;
+const NET_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const NET_LIBS=['https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt/dist/mqtt.min.js'];
+const DEV=(()=>{let d='';try{d=localStorage.getItem('m6k12_dev')||''}catch(e){}
+  if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('m6k12_dev',d)}catch(e){}}return d})();
+const NET={p:null,clis:[],claims:new Map(),round:{r:'0',ts:0},on:new Set(),ok:false};
+let MY=null;try{MY=JSON.parse(localStorage.getItem('m6k12_claim'))}catch(e){}   // заявка цього планшета
+const myValid=()=>MY&&Date.now()-MY.ts<CLAIM_TTL;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function netLib(){return new Promise((res,rej)=>{if(window.mqtt)return res();let i=0;
+  const next=()=>{if(i>=NET_LIBS.length)return rej(new Error('lib'));const s=document.createElement('script');s.src=NET_LIBS[i++];s.onload=()=>res();s.onerror=next;document.head.appendChild(s)};next()})}
+// публікація одразу на всі брокери (як на сайті уроків: вони ненадійні поодинці)
+function netPub(t,obj,retain){const s=obj==null?'':JSON.stringify(obj);NET.clis.forEach(c=>{if(c.connected)try{c.publish(t,s,{qos:1,retain})}catch(e){}})}
+function adoptRound(r,ts){if(r&&ts>NET.round.ts)NET.round={r,ts}}
+let lastAnn=0;
+// повторити свою заявку і відомий номер роздачі (retained на публічних брокерах доходять не завжди)
+function netAnnounce(){lastAnn=Date.now();if(myValid())netPub(NET_TOP+'/claim/'+DEV,MY,true);if(NET.round.ts)netPub(NET_TOP+'/round',NET.round,true)}
+function onMsg(t,m){const raw=m?m.toString():'';let d=null;try{d=raw?JSON.parse(raw):null}catch(e){return}
+  if(t===NET_TOP+'/round'){if(d)adoptRound(d.r,d.ts)}
+  else if(t===NET_TOP+'/hello'){if(d&&d.dev!==DEV&&Date.now()-lastAnn>1500){lastAnn=Date.now();setTimeout(netAnnounce,200+Math.random()*800)}return}
+  else{const dev=t.split('/').pop();if(dev===DEV)return;if(d){NET.claims.set(dev,d);adoptRound(d.r,d.rts)}else NET.claims.delete(dev)}
+  NET.on.forEach(f=>f())}
+function netConnect(){
+  if(NET.p)return NET.p;
+  NET.p=new Promise(async(res,rej)=>{
+    try{await netLib()}catch(e){NET.p=null;return rej(e)}
+    let done=false;
+    NET_BROKERS.forEach(url=>{let c;
+      try{c=mqtt.connect(url,{clientId:'m6k12_'+DEV+'_'+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:6000,reconnectPeriod:5000})}catch(e){return}
+      NET.clis.push(c);
+      c.on('connect',()=>{c.subscribe([NET_TOP+'/round',NET_TOP+'/claim/+',NET_TOP+'/hello']);NET.ok=true;
+        setTimeout(()=>{try{c.publish(NET_TOP+'/hello',JSON.stringify({dev:DEV}))}catch(e){}netAnnounce()},400);
+        NET.on.forEach(f=>f());if(!done){done=true;res()}});
+      c.on('close',()=>{NET.ok=NET.clis.some(x=>x.connected);NET.on.forEach(f=>f())});
+      c.on('message',onMsg);c.on('error',()=>{});
+    });
+  });
+  return NET.p;
+}
+setInterval(()=>{if(NET.ok)netAnnounce()},15000);
+// чинні заявки інших планшетів: поточна роздача і не старші за 40 хв
+function netClaims(){const now=Date.now();return [...NET.claims.entries()].filter(([d,c])=>c&&c.r===NET.round.r&&now-c.ts<CLAIM_TTL&&c.ts>=(NET.round.ts||0))}
+async function assignVariant(name){
+  const local=()=>({v:1+Math.floor(Math.random()*VARS.length),offline:true});
+  try{await Promise.race([netConnect(),sleep(8000).then(()=>{throw new Error('timeout')})])}catch(e){return local()}
+  await sleep(3000);   // відповіді інших планшетів: хто які варіанти вже має
+  const publish=v=>{MY={v,name,ts:Date.now(),r:NET.round.r,rts:NET.round.ts};try{localStorage.setItem('m6k12_claim',JSON.stringify(MY))}catch(e){}
+    netPub(NET_TOP+'/claim/'+DEV,MY,true);return MY};
+  const excl=new Set();let v=1;
+  for(let k=0;k<5;k++){
+    const cnt=Array(VARS.length+1).fill(0);netClaims().forEach(([,c])=>cnt[c.v]++);
+    let pool=VARS.map(x=>x.v).filter(x=>!excl.has(x));if(!pool.length)pool=VARS.map(x=>x.v);
+    const min=Math.min(...pool.map(x=>cnt[x]));pool=pool.filter(x=>cnt[x]===min);   // спершу ще не взяті
+    v=pool[Math.floor(Math.random()*pool.length)];
+    const my=publish(v);
+    await sleep(1500+Math.random()*1000);
+    const clash=netClaims().find(([d,c])=>c.v===v&&(c.ts<my.ts||(c.ts===my.ts&&d<DEV)));
+    if(!clash||min>0)return {v};
+    excl.add(v);
+  }
+  return {v};
+}
+
+/* ---------- Агент X ---------- */
+function renderX(){
+  const X=S.x,list=VAR().x;
+  if(!X.seen)return intro('','Агент X: порівняння чисел','Завдання 1 з 3',
+    `Перед тобою ${list.length} пар чисел — від простих до складних.<br>• Обери правильний знак <b>&gt;</b>, <b>&lt;</b> або <b>=</b> (або потрібне число).<br>• Якщо помилишся — з’явиться пояснення, а кнопки заблокуються на ${LOCK_SEC.x} с. Прочитай пояснення і спробуй ще раз.<br>• Бал дається лише за відповідь з першої спроби.`,
+    'Почати ▶',()=>{X.seen=true});
+  const it=list[X.i];
+  if(it.lvl>X.lvl){const L=LEVELS[it.lvl];
+    return intro('',`Рівень ${it.lvl} з 5`,L.t,`${L.rule}<div class="ex">${L.ex}</div>`,'Зрозуміло, далі ▶',()=>{X.lvl=it.lvl},4)}
+  const q=it.type==='sign'?'Порівняй числа. Обери знак:':it.type==='big'?'Яке з чисел <b>більше</b>?':'Яке з чисел <b>менше</b>?';
+  const s=sym(it.a,it.b);
+  let opts;
+  if(it.type==='sign')opts=['>','<','='].map(o=>({id:o,h:o==='>'?'&gt;':o==='<'?'&lt;':'=',ok:o===s,cls:''}));
+  else{const bigIs=cmpN(it.a,it.b)>0?'a':'b',want=it.type==='big'?bigIs:(bigIs==='a'?'b':'a');
+    opts=['a','b'].map(o=>({id:o,h:html(it[o]),ok:o===want,cls:'num'}))}
+  const box=it.type==='sign'?`<span class="qbox ${X.solved?'ok':''}">${X.solved?(s==='>'?'&gt;':s==='<'?'&lt;':'='):'?'}</span>`:`<span class="mut" style="font-size:30px">і</span>`;
+  app.innerHTML=`<div class="card"><div class="level">Рівень ${it.lvl} · ${LEVELS[it.lvl].t}</div>
+    <h2>Завдання ${X.i+1} з ${list.length}</h2><p>${q}</p>
+    <div class="cmp"><span>${html(it.a)}</span>${box}<span>${html(it.b)}</span></div>
+    <div class="opts">${opts.map(o=>`<button class="opt ${o.cls} ${X.wrong.includes(o.id)?'wrong':''} ${X.solved&&o.ok?'right':''}" data-o="${o.id}" ${X.wrong.includes(o.id)||X.solved?'disabled data-off="1"':'data-lk'}>${o.h}</button>`).join('')}</div>
+    ${X.fb?`<div class="fb ${X.fb.k}">${X.fb.h}${X.fb.k==='bad'&&locked()?lockHTML():''}${X.fb.k==='good'?okHTML():''}</div>`:''}
+    ${X.solved?`<p class="center" style="margin-top:20px"><button class="btn" id="nx" data-ok>Далі ▶</button></p>`:''}</div>`;
+  app.querySelectorAll('.opt[data-lk]').forEach(b=>b.onclick=()=>{
+    if(locked())return;const o=opts.find(z=>z.id===b.dataset.o);
+    if(o.ok){X.solved=true;setOk();X.score[X.i]=X.tries===0?1:0;X.fb={k:'good',h:`✅ <b>${X.tries===0?'Правильно!':'Тепер правильно.'}</b> ${explain(it.a,it.b)}`}}
+    else{X.tries++;X.wrong.push(o.id);setLock(LOCK_SEC.x);
+      const chosen=it.type==='sign'?`${html(it.a)} ${o.h} ${html(it.b)}`:html(it[o.id]);
+      X.fb={k:'bad',h:`❌ <b>Неправильно: ${chosen}.</b> Чому? ${explain(it.a,it.b)}`}}
+    save();render();
+  });
+  const nx=document.getElementById('nx');
+  if(nx)nx.onclick=()=>{if(okWait())return;X.i++;X.tries=0;X.wrong=[];X.solved=false;X.fb=null;if(X.i>=list.length)S.stage='y';save();render()};
+}
+
+/* ---------- Агент Y ---------- */
+function renderY(){
+  const Y=S.y,list=VAR().y;
+  if(!Y.seen)return intro('y','Агент Y: числа по порядку','Завдання 2 з 3',
+    `Розташуй числа в потрібному порядку.<br>• <b>Торкнись</b> числа — воно стане на наступне вільне місце в рядку відповіді.<br>• Торкнись числа в рядку відповіді — воно повернеться назад.<br>• Коли всі числа на місцях — натисни «Перевірити».<br>• <b>Зростання</b>: від найменшого до найбільшого (&lt;). <b>Спадання</b>: від найбільшого до найменшого (&gt;).<br>• За помилку — пояснення і пауза ${LOCK_SEC.y} с.`,
+    'Почати ▶',()=>{Y.seen=true},5);
+  const it=list[Y.i],n=it.nums.length,asc=it.dir==='asc',sep=asc?'&lt;':'&gt;';
+  let ans='';for(let j=0;j<n;j++){const idx=Y.placed[j];const m=Y.marks?(Y.marks[j]?'good':'badp'):'';
+    ans+=(j?`<span class="sep">${sep}</span>`:'')+`<span class="slot ${idx!=null?'full':''} ${idx!=null?m:''}" data-s="${j}">${idx!=null?html(it.nums[idx]):''}</span>`}
+  app.innerHTML=`<div class="card"><h2>Завдання ${Y.i+1} з ${list.length}</h2>
+    <p style="font-size:23px">Розташуй числа в порядку <b>${asc?'зростання':'спадання'}</b> <span class="mut">(${asc?'від найменшого до найбільшого':'від найбільшого до найменшого'})</span>.</p>
+    <div class="pool">${it.nums.map((z,i)=>`<button class="tile ${Y.placed.includes(i)?'used':''}" data-t="${i}" ${Y.solved?'disabled':''}>${html(z)}</button>`).join('')}</div>
+    <div class="ans">${ans}</div>
+    ${Y.solved?'':`<p class="center"><button class="btn y" id="ck" data-lk ${Y.placed.length<n?'data-off="1" disabled':''}>Перевірити ✓</button></p>`}
+    ${Y.fb?`<div class="fb ${Y.fb.k}">${Y.fb.h}${Y.fb.k==='bad'&&locked()?lockHTML():''}${Y.fb.k==='good'?okHTML():''}</div>`:''}
+    ${Y.solved?`<p class="center" style="margin-top:20px"><button class="btn y" id="nx" data-ok>Далі ▶</button></p>`:''}</div>`;
+  if(!Y.solved){
+    app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;if(Y.placed.includes(i))return;Y.placed.push(i);Y.marks=null;save();render()});
+    app.querySelectorAll('.slot.full').forEach(b=>b.onclick=()=>{Y.placed.splice(+b.dataset.s,1);Y.marks=null;save();render()});
+  }
+  const ck=document.getElementById('ck');
+  if(ck)ck.onclick=()=>{
+    if(locked()||Y.placed.length<n)return;
+    const exp=[...Array(n).keys()].sort((a,b)=>asc?cmpN(it.nums[a],it.nums[b]):cmpN(it.nums[b],it.nums[a]));
+    Y.marks=Y.placed.map((v,j)=>v===exp[j]);
+    if(Y.marks.every(Boolean)){Y.solved=true;setOk();Y.score[Y.i]=Y.tries===0?2:1;Y.marks=null;
+      Y.fb={k:'good',h:`✅ <b>${Y.tries===0?'Правильно з першої спроби!':'Тепер правильно!'}</b>`}}
+    else{Y.tries++;setLock(LOCK_SEC.y);
+      let j=0;while(j<n-1){const c=cmpN(it.nums[Y.placed[j]],it.nums[Y.placed[j+1]]);if(asc?c>0:c<0)break;j++}
+      const A=it.nums[Y.placed[j]],B=it.nums[Y.placed[j+1]],wrongN=Y.marks.filter(z=>!z).length;
+      Y.fb={k:'bad',h:`❌ <b>Є помилки: ${wrongN} ${wrongN<5?'числа стоять':'чисел стоять'} не на своїх місцях</b> (позначені червоним).<br>
+        Подивись на пару ${H(A)} і ${H(B)}: ${explain(A,B)}<br>У порядку <b>${asc?'зростання':'спадання'}</b> спочатку має йти <b>${asc?'менше':'більше'}</b> число. Торкнись чисел у рядку відповіді, щоб їх прибрати, і постав правильно.`}}
+    save();render();
+  };
+  const nx=document.getElementById('nx');
+  if(nx)nx.onclick=()=>{if(okWait())return;Y.i++;Y.placed=[];Y.tries=0;Y.solved=false;Y.fb=null;Y.marks=null;if(Y.i>=list.length)S.stage='p';save();render()};
+}
+
+/* ---------- Агент π ---------- */
+const UNITS=['км/год','км','год'];
+function renderP(){
+  const P=S.p,list=VAR().p;
+  if(!P.seen)return intro('p','Агент π: задачі на рух','Завдання 3 з 3',
+    `Розв’яжи 2 задачі за шаблоном:<br>1️⃣ <b>Коротка умова</b> — заповни схему. Що невідомо, познач знаком <b>?</b><br>2️⃣ <b>Розв’язання по діях</b>: <i>вираз = результат (одиниці) — що знайшли</i>.<br>3️⃣ <b>Відповідь</b> — запиши словами, повним реченням.<br>Цифри, знаки «·», «:», «?» набирай на клавіатурі внизу екрана.`,
+    'Почати ▶',()=>{P.seen=true},6);
+  const q=list[P.i],c=ctxOf(q),C=P.cond,dis=P.condOk?'disabled':'';
+  const inp=(f,cls='n')=>`<input class="in ${cls}" data-c="${f}" data-kp inputmode="none" autocomplete="off" value="${esc(C[f])}" ${dis}>`;
+  const sel=f=>`<select class="in" data-c="${f}" ${dis}><option value=""></option>${['I','II'].map(o=>`<option ${C[f]===o?'selected':''}>${o}</option>`).join('')}</select>`;
+  let h=`<div class="card"><h2>Задача ${P.i+1} з ${list.length} ${c.ic}</h2><div class="task">${piText(q)}</div></div>
+   <div class="card"><h3 style="margin-top:0">1. Коротка умова</h3>
+    <div class="diag">
+      <div class="side"><div class="lab">I ${c.one}</div>v = ${inp('v1')} км/год<div class="arrow l"></div></div>
+      <div class="mid"><div class="dot"></div><div class="hint">${c.place}</div></div>
+      <div class="side"><div class="lab">II ${c.one}</div>v = ${inp('v2')} км/год<div class="arrow r"></div></div>
+    </div>
+    <div class="brace"></div>
+    <div class="sline" style="justify-content:center">S = ${inp('S')} км</div>
+    <div class="sline">Швидкість ${sel('r1')} — це ${inp('fr','f')} швидкості ${sel('r2')}</div>
+    <div class="sline">Час руху: t = ${inp('t')} год</div>
+    <p class="hint">Числа бери з умови задачі. Те, що треба знайти або чого не знаємо, — позначай «?». Дріб пиши через «/», наприклад 2/3.</p>
+    ${P.condOk?'<div class="fb good">✅ Коротку умову записано правильно!</div>':`<p class="center"><button class="btn p" id="ckc" data-lk>Перевірити умову ✓</button></p>`}
+    ${!P.condOk&&P.fb&&P.fb.w==='c'?`<div class="fb bad">${P.fb.h}${locked()?lockHTML():''}</div>`:''}
+   </div>`;
+  if(P.condOk){
+    const sd=P.solved?'disabled':'';
+    h+=`<div class="card"><h3 style="margin-top:0">2. Розв’язання по діях</h3>
+     <p class="hint">Шаблон: <b>вираз = результат</b> (<b>одиниці</b>) — <b>що знайшли</b>. Наприклад: 40 : 2 · 3 = 60 (км/год) — швидкість другого автомобіля.</p>
+     ${P.rows.map((r,j)=>`<div class="row"><span class="no">${j+1})</span>
+        <input class="in e" data-r="${j}" data-f="e" data-kp inputmode="none" placeholder="вираз" value="${esc(r.e)}" ${sd}> =
+        <input class="in r" data-r="${j}" data-f="r" data-kp inputmode="none" placeholder="результат" value="${esc(r.r)}" ${sd}>
+        (<select class="in" data-r="${j}" data-f="u" ${sd}><option value="">од.</option>${UNITS.map(u=>`<option ${r.u===u?'selected':''}>${u}</option>`).join('')}</select>) —
+        <input class="in x" data-r="${j}" data-f="x" placeholder="що знайшли" value="${esc(r.x)}" ${sd}>
+        ${P.rows.length>1&&!P.solved?`<button class="del" data-del="${j}" title="Прибрати дію">✕</button>`:''}</div>`).join('')}
+     ${P.solved||P.rows.length>=5?'':'<button class="btn gray sm" id="add">+ Додати дію</button>'}
+     <h3>3. Відповідь</h3>
+     <p class="hint">Напиши повним реченням, а не лише число. Зразок: «${q.ask==='S'?`Через … год відстань ${c.between} буде … км.`:`Відстань … км ${c.between} буде через … год.`}»</p>
+     <input class="in wide" id="ans" placeholder="Відповідь повним реченням" value="${esc(P.ans)}" ${sd}>
+     ${P.solved?'':`<p class="center" style="margin-top:16px"><button class="btn p" id="cks" data-lk>Перевірити розв’язання ✓</button></p>`}
+     ${P.fb&&P.fb.w==='s'?`<div class="fb ${P.fb.k}">${P.fb.h}${P.fb.k==='bad'&&locked()?lockHTML():''}${P.fb.k==='good'?okHTML():''}</div>`:''}
+     ${P.solved?`<p class="center" style="margin-top:20px"><button class="btn p" id="nx" data-ok>${P.i+1<list.length?'Наступна задача ▶':'Завершити роботу 🏁'}</button></p>`:''}
+    </div>`;
+  }
+  app.innerHTML=h;
+  app.querySelectorAll('[data-c]').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{C[e.dataset.c]=e.value;save()}));
+  app.querySelectorAll('[data-r]').forEach(e=>e.addEventListener(e.tagName==='SELECT'?'change':'input',()=>{P.rows[+e.dataset.r][e.dataset.f]=e.value;save()}));
+  const an=document.getElementById('ans');if(an)an.oninput=()=>{P.ans=an.value;save()};
+  const ad=document.getElementById('add');if(ad)ad.onclick=()=>{P.rows.push({e:'',r:'',u:'',x:''});save();render();
+    const ins=app.querySelectorAll('.row .e');ins[ins.length-1].focus()};
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{P.rows.splice(+b.dataset.del,1);save();render()});
+  const ckc=document.getElementById('ckc');if(ckc)ckc.onclick=()=>checkCond(q,c);
+  const cks=document.getElementById('cks');if(cks)cks.onclick=()=>checkSol(q,c);
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{if(okWait())return;P.i++;Object.assign(P,freshP());if(P.i>=list.length)S.stage='done';save();render()};
+}
+function checkCond(q,c){
+  if(locked())return;const P=S.p,C=P.cond,err=[];
+  const isQ=s=>s.trim()==='?',num=s=>tryExpr(s);
+  const needNum=(f,val,what)=>{const v=num(C[f]);if(!v||!rEq(v,val))err.push(isQ(C[f])?`${what} відомо з умови — це не «?».`:`${what}: перевір число в умові задачі.`)};
+  const needQ=(f,what)=>{if(!isQ(C[f]))err.push(`${what} в умові не дано — це те, чого ми не знаємо. Постав «?».`)};
+  needNum('v1',R(q.v1),'Швидкість I');
+  needQ('v2','Швидкість II');
+  if(q.ask==='S'){needQ('S','Відстань S');needNum('t',q.t,'Час руху')}else{needNum('S',q.S,'Відстань S');needQ('t','Час руху')}
+  const fr=num(C.fr);if(!fr||!rEq(fr,R(q.a,q.b)))err.push(`Дріб: перечитай умову — там дріб ${frH(q.a,q.b)}.`);
+  const r1=q.type==='A'?'I':'II',r2=q.type==='A'?'II':'I';
+  if(C.r1!==r1||C.r2!==r2)err.push(`Чия швидкість — частина чиєї? У задачі: ${q.type==='A'?'швидкість <b>першого</b> становить дріб від швидкості <b>другого</b>':'швидкість <b>другого</b> становить дріб від швидкості <b>першого</b>'} → «Швидкість ${r1} — це … швидкості ${r2}».`);
+  if(!err.length){P.condOk=true;P.score[P.i*2]=P.condTries===0?1:0;P.fb=null}
+  else{P.condTries++;setLock(LOCK_SEC.p);P.fb={w:'c',k:'bad',h:`❌ <b>У короткій умові є помилки:</b><ul>${err.map(e=>`<li>${e}</li>`).join('')}</ul>`}}
+  save();render();showFb();
+}
+function checkSol(q,c){
+  if(locked())return;const P=S.p,err=[];
+  const fin=q.ask==='S'?{v:q.S,u:'км'}:{v:q.t,u:'год'};
+  const known=[{v:R(q.v2),u:'км/год',n:'швидкість другого'},{v:R(q.vs),u:'км/год',n:'швидкість віддалення'},{v:rMul(R(q.v1),q.t),u:'км'},{v:rMul(R(q.v2),q.t),u:'км'},{v:R(q.part),u:'км/год'},fin];
+  const rows=P.rows.filter(r=>r.e.trim()||r.r.trim()||r.x.trim());
+  if(!rows.length)err.push('Запиши розв’язання по діях.');
+  const res=[];
+  P.rows.forEach((r,j)=>{
+    if(!(r.e.trim()||r.r.trim()||r.x.trim()))return;
+    const n=j+1,e=tryExpr(r.e),v=tryExpr(r.r);
+    if(!e){err.push(`Дія ${n}: не можу прочитати вираз «${esc(r.e)}». Пиши числа і знаки + − · : ( ).`);return}
+    if(!v){err.push(`Дія ${n}: запиши результат числом.`);return}
+    if(!rEq(e,v)){err.push(`Дія ${n}: обчислення неправильне — ${esc(r.e)} ≠ ${esc(r.r)}. Перерахуй.`);return}
+    res.push(v);
+    const k=known.find(z=>rEq(z.v,v));
+    if(!r.u)err.push(`Дія ${n}: вкажи в дужках одиниці вимірювання (км/год, км або год).`);
+    else if(k&&k.u!==r.u)err.push(`Дія ${n}: ти знайшов(-ла) ${k.u==='км/год'?'швидкість':k.u==='км'?'відстань':'час'}, тож одиниці — <b>${k.u}</b>.`);
+    if(!/[а-яіїєґa-z]{3,}/i.test(r.x))err.push(`Дія ${n}: після тире поясни словами, що ти знайшов(-ла).`);
+  });
+  if(rows.length&&!err.some(e=>/обчислення|прочитати|числом/.test(e))){
+    if(!res.some(v=>rEq(v,R(q.v2))))err.push(q.type==='A'
+      ?`Спочатку знайди швидкість другого. ${q.v1} км/год — це ${frH(q.a,q.b)} його швидкості. Щоб знайти число за його дробом, ділимо на чисельник і множимо на знаменник: ${q.v1} : ${q.a} · ${q.b}.`
+      :`Спочатку знайди швидкість другого — це ${frH(q.a,q.b)} від ${q.v1} км/год. Щоб знайти дріб від числа, ділимо на знаменник і множимо на чисельник: ${q.v1} : ${q.b} · ${q.a}.`);
+    else if(!res.some(v=>rEq(v,fin.v)))err.push(q.ask==='S'
+      ?`Ще не знайдено відстань. Знайди швидкість віддалення (v₁ + v₂) і помнож її на час: S = v · t.`
+      :`Ще не знайдено час. Знайди швидкість віддалення (v₁ + v₂) і поділи на неї відстань: t = S : v.`);
+  }
+  const a=P.ans.trim(),nums=(a.match(/\d+(?:[.,]\d+)?/g)||[]).map(decR);
+  if(!nums.some(v=>rEq(v,fin.v)))err.push(`Відповідь: запиши реченням і з правильним числом — тим, що вийшло в останній дії.`);
+  else if(!(fin.u==='км'?/км|кілометр/i:/год/i).test(a))err.push(`Відповідь: не забудь одиниці вимірювання (${fin.u}).`);
+  else if(a.split(/\s+/).filter(w=>/[а-яіїєґ]{2,}/i.test(w)&&!/^відповідь/i.test(w)).length<4)err.push(`Відповідь: напиши повним реченням, наприклад: «${q.ask==='S'?`Через ${rStr(q.t)} год відстань ${c.between} буде … км`:`Відстань ${rStr(q.S)} км буде між ними через … год`}».`);
+  if(!err.length){P.solved=true;setOk();P.score[P.i*2+1]=P.solTries===0?3:P.solTries===1?2:1;
+    P.fb={w:'s',k:'good',h:`✅ <b>Задачу розв’язано${P.solTries===0?' з першої спроби':''}!</b>`}}
+  else{P.solTries++;setLock(LOCK_SEC.p);P.fb={w:'s',k:'bad',h:`❌ <b>Перевір розв’язання:</b><ul>${err.slice(0,4).map(e=>`<li>${e}</li>`).join('')}</ul>`}}
+  save();render();showFb();
+}
+
+/* ---------- підсумок ---------- */
+function totals(){const sum=a=>a.reduce((s,z)=>s+(z||0),0);const x=sum(S.x.score),y=sum(S.y.score),p=sum(S.p.score);
+  const got=x+y+p,max=MAX.x+MAX.y+MAX.p;return {x,y,p,got,max,grade:Math.max(1,Math.round(got*12/max))}}
+function renderDone(){
+  hdr.hidden=true;const t=totals();
+  app.innerHTML=`<div class="card center"><div style="font-size:64px">🏁</div><h1>Роботу завершено!</h1>
+    <p style="font-size:24px"><b>${esc(S.name)}</b> · Варіант ${S.v}</p>
+    <div class="done-grade">${t.grade}</div><p class="mut">балів із 12</p>
+    <table class="res"><tr><th>Частина</th><th>Бали</th></tr>
+     <tr><td>Агент X — порівняння</td><td>${t.x} з ${MAX.x}</td></tr>
+     <tr><td>Агент Y — впорядкування</td><td>${t.y} з ${MAX.y}</td></tr>
+     <tr><td>Агент π — задачі</td><td>${t.p} з ${MAX.p}</td></tr>
+     <tr><th>Разом</th><th>${t.got} з ${t.max}</th></tr></table>
+    <p class="mut" style="margin-top:18px">Покажи цей екран учителю.</p>
+    <button class="btn gray sm" id="rst">Скинути (для вчителя)</button></div>`;
+  document.getElementById('rst').onclick=teacherReset;
+}
+function askCode(title,ok){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML=`<div class="card" style="max-width:420px;width:100%"><h2>${title}</h2>
+    <input class="in wide" id="tcode" type="password" inputmode="numeric" autocomplete="off" placeholder="Код учителя">
+    <p class="hint" id="terr" style="color:#b91c1c;min-height:1.4em"></p>
+    <p style="display:flex;gap:10px;justify-content:flex-end;margin:0"><button class="btn gray sm" id="tno">Скасувати</button><button class="btn sm" id="tyes">OK</button></p></div>`;
+  document.body.appendChild(d);const inp=d.querySelector('#tcode');inp.focus();
+  const go=()=>{if(inp.value===TEACHER_CODE){d.remove();ok()}else{d.querySelector('#terr').textContent='Неправильний код';inp.select()}};
+  d.querySelector('#tyes').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};d.querySelector('#tno').onclick=()=>d.remove();
+}
+function teacherReset(){askCode('Скинути відповіді на цьому пристрої?',()=>{try{localStorage.removeItem(STORE);localStorage.removeItem('m6k12_claim')}catch(e){}if(MY&&NET.ok)netPub(NET_TOP+'/claim/'+DEV,null,true);MY=null;S=null;render()})}
+
+/* ---------- ключ для вчителя (?key) ---------- */
+function renderKey(){
+  document.title='Ключ відповідей · Картка 12';
+  app.classList.add('key');hdr.hidden=true;
+  app.innerHTML=`<div class="card"><h1>Ключ відповідей · Картка 12 · 15 варіантів</h1>
+    <div id="dist" class="card" style="background:#eef2ff;box-shadow:none"></div>
+    <p class="mut">X: ${MAX.x} б. (1 за кожну пару з першої спроби) · Y: ${MAX.y} б. (2 з першої спроби, 1 — з наступних) · π: ${MAX.p} б. (умова 1 + розв’язання 3/2/1). Оцінка = бали · 12 : ${MAX.x+MAX.y+MAX.p}.</p></div>`+
+   VARS.map(V=>`<div class="card"><h2>Варіант ${V.v}</h2>
+    <b>Агент X:</b> ${V.x.map((it,i)=>{const s=sym(it.a,it.b);const t=it.type==='sign'?`${html(it.a)} ${s==='>'?'&gt;':s==='<'?'&lt;':'='} ${html(it.b)}`:
+       `${it.type==='big'?'більше':'менше'}: ${html((it.type==='big')===(cmpN(it.a,it.b)>0)?it.a:it.b)}`;return `${i+1}) ${t}`}).join('; &nbsp;')}<br>
+    <b>Агент Y:</b><ol>${V.y.map(it=>{const asc=it.dir==='asc';const s=[...it.nums].sort((a,b)=>asc?cmpN(a,b):cmpN(b,a));
+       return `<li>${asc?'зростання':'спадання'}: ${s.map(html).join(asc?' &lt; ':' &gt; ')}</li>`}).join('')}</ol>
+    <b>Агент π:</b><ol type="a">${V.p.map(q=>`<li>${piText(q)}<br><i>${piModel(q).map((l,i)=>`${i+1}) ${l}`).join('<br>')}</i></li>`).join('')}</ol></div>`).join('');
+  setupDist();
+}
+function setupDist(){
+  const box=document.getElementById('dist');let busy=false;
+  const draw=()=>{if(!box.isConnected)return NET.on.delete(draw);
+    const list=netClaims().concat(myValid()&&MY.r===NET.round.r&&MY.ts>=NET.round.ts?[[DEV,MY]]:[]).sort((a,b)=>a[1].v-b[1].v||a[1].ts-b[1].ts);
+    const taken=new Set(list.map(([,c])=>c.v)),free=VARS.map(x=>x.v).filter(v=>!taken.has(v));
+    box.innerHTML=`<h2>🎲 Роздача варіантів</h2>
+      <p class="mut">${NET.ok?'🟢 Зв’язок є':'⏳ Підключення…'} · Учні отримують випадковий варіант із ще не взятих. Перед новим класом натисніть «Нова роздача» — тоді всі 15 варіантів знову вільні.</p>
+      ${list.length?`<table class="res"><tr><th>Варіант</th><th>Учень</th><th>Час</th></tr>${list.map(([,c])=>`<tr><td><b>${c.v}</b></td><td>${esc(c.name)}</td><td>${new Date(c.ts).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</table>`:'<p>Ще ніхто не отримав варіант.</p>'}
+      <p>Вільні: ${free.length?free.join(', '):'усі роздано (далі варіанти повторюються)'}</p>
+      <button class="btn sm" id="newround" ${NET.ok&&!busy?'':'disabled'}>🔄 Нова роздача (для нового класу)</button>`;
+    const b=document.getElementById('newround');
+    if(b)b.onclick=()=>{busy=true;NET.round={r:Math.random().toString(36).slice(2,10),ts:Date.now()};
+      netPub(NET_TOP+'/round',NET.round,true);busy=false;draw()};
+  };
+  NET.on.add(draw);draw();
+  netConnect().catch(()=>{box.innerHTML='<h2>🎲 Роздача варіантів</h2><p>Немає зв’язку з сервером — учні отримуватимуть варіант випадково на своєму пристрої.</p>'});
+}
+
+/* ===================== таймер блокування ===================== */
+let wasLocked=false;
+function tick(){
+  const L=locked();
+  document.querySelectorAll('[data-lk]').forEach(b=>{b.disabled=L||b.dataset.off==='1'});
+  const pct=(until,total)=>Math.min(100,Math.max(0,100*(1-(until-Date.now())/(total||1))));
+  document.querySelectorAll('[data-lockbar]').forEach(e=>e.style.width=pct(S.lock,S.lockTotal)+'%');
+  const OKW=okWait();
+  document.querySelectorAll('[data-okbar]').forEach(e=>e.style.width=pct(S.okUntil,S.okTotal)+'%');
+  document.querySelectorAll('[data-ok]').forEach(b=>{b.disabled=OKW});
+  if(!OKW)document.querySelectorAll('[data-okmsg]').forEach(e=>e.remove());
+  document.querySelectorAll('[data-lockmsg]').forEach(e=>{if(!L)e.outerHTML='<div class="lockmsg" style="color:#15803d">Тепер можна спробувати ще раз 👍</div>'});
+  wasLocked=L;
+}
+setInterval(()=>{if(S)tick()},250);
+
+/* ===================== екранна клавіатура ===================== */
+const kp=document.getElementById('kp');let kpTarget=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('[data-kp]')){kpTarget=e.target;kp.hidden=false}});
+document.addEventListener('focusout',e=>{setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('[data-kp]')){kp.hidden=true;kpTarget=null}},50)});
+kp.addEventListener('pointerdown',e=>e.preventDefault());
+kp.addEventListener('mousedown',e=>e.preventDefault());
+kp.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!kpTarget)return;const k=b.dataset.k,el=kpTarget;
+  let s=el.selectionStart??el.value.length,en=el.selectionEnd??s;
+  if(k==='OK'){el.blur();kp.hidden=true;return}
+  if(k==='L'){el.setSelectionRange(Math.max(0,s-1),Math.max(0,s-1));return}
+  if(k==='R'){el.setSelectionRange(s+1,s+1);return}
+  if(k==='BS'){if(s===en&&s>0){s--;if(/^ [·:+−] $/.test(el.value.slice(s-2,s+1)))s-=2}el.setRangeText('',s,en,'end')}
+  else{const ch=k==='·'||k===':'||k==='+'||k==='−'?' '+k+' ':k;el.setRangeText(ch,s,en,'end')}
+  el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();
+});
+
+/* ===================== запуск ===================== */
+if(/[?&]key\b/.test(location.search)||location.hash==='#key')renderKey();
+else render();
+</script>
+</body>
+</html>

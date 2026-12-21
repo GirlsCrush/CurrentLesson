@@ -1,5 +1,5 @@
 {
-  "version": "2dd1adbab4",
+  "version": "6e40f70e7f",
   "classes": [
     {
       "id": "2-klas",
@@ -712,6 +712,19 @@
           "path": "5c-klas/urok-17-2/",
           "slides": 12,
           "label": "Unit 1.7 • Part 2"
+        }
+      ]
+    },
+    {
+      "id": "6-klas",
+      "name": "6 клас • Математика",
+      "lessons": [
+        {
+          "num": 12,
+          "title": "Раціональні числа. Самостійна робота",
+          "path": "6-klas/urok-12/",
+          "slides": 0,
+          "label": "Картка 12"
         }
       ]
     }
