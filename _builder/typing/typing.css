@@ -92,9 +92,9 @@
     .key.miss { background: #fecaca !important; }
     .kb.plain .key:not(.fn) { background: #f8fafc !important; }
     .kb-spacer { flex-basis: 0; }
-    .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-    .hands .hand { opacity: .5; transform-origin: 0 0; transition: transform .22s ease-out; }
-    .hands .o { fill: #1e293b; stroke: #1e293b; stroke-width: 4px; stroke-linejoin: round; }
+    .hands { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hands .hand { opacity: .82; transform-origin: 0 0; transition: transform .22s ease-out; }
+    .hands .o { fill: #374151; stroke: #374151; stroke-width: 4.5px; stroke-linejoin: round; }
     .hands .s { fill: #ffffff; transition: fill .15s; }
     .hands .s.on { fill: #fb923c; }
     .hands .o.on { fill: #c2410c; stroke: #c2410c; }

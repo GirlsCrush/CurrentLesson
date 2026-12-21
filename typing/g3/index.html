@@ -102,9 +102,9 @@
     .key.miss { background: #fecaca !important; }
     .kb.plain .key:not(.fn) { background: #f8fafc !important; }
     .kb-spacer { flex-basis: 0; }
-    .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-    .hands .hand { opacity: .5; transform-origin: 0 0; transition: transform .22s ease-out; }
-    .hands .o { fill: #1e293b; stroke: #1e293b; stroke-width: 4px; stroke-linejoin: round; }
+    .hands { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hands .hand { opacity: .82; transform-origin: 0 0; transition: transform .22s ease-out; }
+    .hands .o { fill: #374151; stroke: #374151; stroke-width: 4.5px; stroke-linejoin: round; }
     .hands .s { fill: #ffffff; transition: fill .15s; }
     .hands .s.on { fill: #fb923c; }
     .hands .o.on { fill: #c2410c; stroke: #c2410c; }
@@ -1103,11 +1103,14 @@
         // права — її дзеркальне відображення.
         const TIP = 0.34;   // де «подушечка» пальця (центр клавіші) від верху середнього пальця
         const HAND = (() => {
-          const F = [['5', 0, 0.2, 0.6], ['4', 1, 0.05, 0.7], ['3', 2, 0, 0.72], ['2', 3, 0.08, 0.72]];   // палець, x, верх, ширина
-          const fingers = F.map(([k, x, y, w]) => ({ k, rect: `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${2.0 - y}" rx="${w / 2}"/>` }));
-          const tw = 0.68, tl = 1.12;
-          const thumb = `<rect x="${3.25 - tw / 2}" y="${2.45 - tl}" width="${tw}" height="${tl + 0.3}" rx="${tw / 2}" transform="rotate(56 3.25 2.45)"/>`;
-          const palm = '<path d="M -0.34 1.55 L 3.4 1.55 C 3.62 2.0 3.62 2.45 3.3 2.75 C 2.95 3.02 2.4 3.06 1.6 3.06 C 0.7 3.06 0.05 3.0 -0.2 2.7 C -0.4 2.45 -0.4 1.9 -0.34 1.55 Z"/>';
+          // довгі тонкі пальці, трохи розставлені віялом (поворот навколо кінчика — кінчик лишається над клавішею)
+          const F = [['5', 0, 0.2, 0.56, -13], ['4', 1, 0.04, 0.62, -5], ['3', 2, 0, 0.64, 1], ['2', 3, 0.1, 0.64, 8]];   // палець, x, верх, ширина, нахил
+          const fingers = F.map(([k, x, y, w, a]) => ({ k,
+            rect: `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${2.05 - y}" rx="${w / 2}" transform="rotate(${a} ${x} ${y + w / 2})"/>` }));
+          const tw = 0.6, tl = 1.15;
+          const thumb = `<rect x="${3.3 - tw / 2}" y="1.6" width="${tw}" height="${tl}" rx="${tw / 2}" transform="rotate(-32 3.3 1.6)"/>`;
+          // долоня йде вниз за край клавіатури (обрізається, як зап’ястя на картинці RapidTyping)
+          const palm = '<path d="M 0.05 1.55 L 3.45 1.55 C 3.6 2.1 3.45 2.7 3.2 3.6 L 0.7 3.6 C 0.5 2.8 0.0 2.2 0.05 1.55 Z"/>';
           return { fingers, thumb, palm };
         })();
         const hands = {};
