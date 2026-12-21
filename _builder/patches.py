@@ -187,7 +187,8 @@ def patch_run(js):
               "btnNext.disabled = (!LessonRun.nextVisible(currentSlide, 1) && !left) || lockedForStudent;")
     js = _sub(js, """      if ((delta > 0 && currentSlide === totalSlides) || (delta < 0 && currentSlide === 1)) return;
       SoundFX.click();
-      renderSlide(currentSlide + delta, false, delta < 0 ? 999 : 0);""", """      const target = LessonRun.nextVisible(currentSlide, delta);
+      renderSlide(currentSlide + delta, false, delta < 0 ? 999 : 0);""", """      if (delta > 0 && typeof TypingLink !== 'undefined' && TypingLink.gate(currentSlide)) return;
+      const target = LessonRun.nextVisible(currentSlide, delta);
       if (!target) return;
       SoundFX.click();
       renderSlide(target, false, delta < 0 ? 999 : 0);""")

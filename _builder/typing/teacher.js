@@ -26,6 +26,8 @@
           // нове проведення уроку — новий стан тренажера
           ctl = { ts: Date.now(), run: LESSON_RUN, status: 'run', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: false, team: null };
         }
+        // «Зробити поточним» у каталозі (setup=1) — нове проведення: учні починають з розминки
+        if (!EMBED && TP.get('setup') === '1') ctl = { ts: Date.now(), run: 'r' + Date.now().toString(36), status: 'wait', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: ctl.sound, team: null };
         if (EMBED && ctl.status === 'wait' && ctl.run) ctl.status = 'run';
       }
       function save() { try { localStorage.setItem(KEY, JSON.stringify(ctl)); } catch (e) {} }
@@ -181,6 +183,7 @@
         paint();
       }
       function onFin(m) {
+        if (!m) return;
         const r = races.find(x => x.id === m.id);
         if (!r || r.fins[m.dev]) return;
         r.fins[m.dev] = m;
@@ -217,6 +220,11 @@
             if (!m || !m.dev) return;
             m.seen = Date.now();
             m.name = String(m.name || '').slice(0, 40);
+            // дані з публічного брокера: числа — лише числа, рядки — лише відомі значення
+            ['lv', 'cpm', 'acc', 'base', 'best', 'stars', 'idle', 'team', 'pace'].forEach(k => { m[k] = Math.max(0, Math.round(+m[k] || 0)); });
+            if (!DOING[m.doing]) m.doing = 'wait';
+            m.race = m.race === 'want' ? 'want' : '';
+            m.ex = String(m.ex || '').slice(0, 60); m.raceId = String(m.raceId || ''); m.teamId = String(m.teamId || ''); m.run = String(m.run || '');
             const prev = st.get(m.dev);
             // учень щойно отримав пару — не повертаємо його в чергу
             if (prev && prev.race === '' && m.race === 'want' && races.some(r => !r.closed && r.members.some(x => x.dev === m.dev) && Date.now() - r.at < 8000)) m.race = '';

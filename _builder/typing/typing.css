@@ -139,10 +139,10 @@
     .fall .it.pop { animation: pop .3s forwards; }
     @keyframes pop { to { transform: translateX(-50%) scale(1.6); opacity: 0; } }
     .track { width: min(1100px, 100%); display: flex; flex-direction: column; gap: 8px; background: #475569; border-radius: 22px; padding: 12px; }
-    .lane { position: relative; height: 54px; background: repeating-linear-gradient(90deg, #64748b 0 40px, #5b6b80 40px 80px); border-radius: 14px; }
-    .lane::after { content: '🏁'; position: absolute; right: 6px; top: 8px; font-size: 1.9rem; }
-    .car { position: absolute; top: 4px; font-size: 2.3rem; transition: left .25s linear; transform: scaleX(-1); }
-    .lane .nm { position: absolute; left: 8px; top: 15px; color: #fff; font-weight: 900; font-size: .9rem; opacity: .8; }
+    .lane { position: relative; height: 66px; background: repeating-linear-gradient(90deg, #64748b 0 40px, #5b6b80 40px 80px); border-radius: 14px; }
+    .lane::after { content: '🏁'; position: absolute; right: 6px; top: 14px; font-size: 1.9rem; }
+    .car { position: absolute; top: 20px; font-size: 2.1rem; line-height: 1; transition: left .25s linear; transform: scaleX(-1); }
+    .lane .nm { position: absolute; left: 10px; top: 2px; color: #fff; font-weight: 900; font-size: .85rem; opacity: .9; }
     .lane.me { outline: 3px solid #facc15; }
     .count { font-size: 7rem; font-weight: 900; color: var(--primary-dark); animation: pop2 1s; }
     @keyframes pop2 { from { transform: scale(1.8); opacity: .2; } }

@@ -250,7 +250,8 @@
 
       /* ---------- Стан для синхронізації ---------- */
       function statePart() {
-        return { run, phase, hidden: hidden.slice(), ungraded: ungraded.slice(), resets: Object.assign({}, resets), guard, unblock };
+        return Object.assign({ run, phase, hidden: hidden.slice(), ungraded: ungraded.slice(), resets: Object.assign({}, resets), guard, unblock },
+          typeof TypingLink !== 'undefined' ? TypingLink.statePart() : {});
       }
       function saveT() {
         if (!isTeacher || PREVIEW) return;
@@ -260,6 +261,7 @@
 
       function onState(d) {
         if (isTeacher || !d) return;
+        if (typeof TypingLink !== 'undefined') TypingLink.onState(d);
         let all = false;
         const changed = new Set();
         if ('run' in d && d.run !== run) { run = d.run || null; all = true; }
@@ -490,6 +492,7 @@
 
       function setPhase(p) {
         phase = p;
+        if (typeof TypingLink !== 'undefined') TypingLink.onPhase(p);
         if (isTeacher) return;
         if (p === 'setup') {
           const o = overlay('lrWait');
@@ -643,6 +646,7 @@
               ${isStart ? '' : '<button class="btn btn-sm btn-secondary" type="button" id="lrClose">✕</button>'}</div>
             ${ClassMark.fieldHtml(runCls)}
             ${videosHtml()}
+            ${typeof TypingLink !== 'undefined' ? TypingLink.setupHtml(totalSlides, slideTitle) : ''}
             <div class="lr-grid">${cards}</div>
             <div class="lr-foot">
               <div class="lr-sum">Слайдів: <b>${v} з ${totalSlides}</b> • Завдань на оцінку: <b>${nt}</b> • Усього балів: <b>${pts}</b></div>
@@ -670,6 +674,7 @@
           o.querySelector('#lrGuardToggle').onclick = () => { guard = !guard; SoundFX.click(); draw(); };
           o.querySelector('#lrAll').onclick = () => { hidden = []; SoundFX.click(); draw(); };
           ClassMark.bind(o, (v) => { runCls = v; });
+          if (typeof TypingLink !== 'undefined') TypingLink.bindSetup(o);
           o.querySelector('#lrGo').onclick = () => (isStart ? start() : apply());
           const c = o.querySelector('#lrClose');
           if (c) c.onclick = () => apply();
@@ -772,6 +777,7 @@
         if (ask !== false && !confirm('Завершити урок? Показ слайдів зупиниться, і кожен учень побачить свою оцінку.')) return;
         closeOverlay('lrSetup');
         phase = 'done';
+        if (typeof TypingLink !== 'undefined') TypingLink.onPhase('done');
         saveT();
         publishState();
         showTeacherDone();
@@ -781,6 +787,7 @@
       /* ---------- Старт ---------- */
       function init() {
         if (!isTeacher) return;
+        if (typeof TypingLink !== 'undefined' && !PREVIEW) TypingLink.init();
         const bs = document.getElementById('btnSlidesSetup');
         const bf = document.getElementById('btnFinishLesson');
         if (bs) bs.onclick = () => { SoundFX.click(); openSetup(phase === 'setup'); };

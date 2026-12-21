@@ -88,6 +88,16 @@
         const hint = document.createElement('div');
         hint.className = 'tt-hint';
         host.appendChild(box); host.appendChild(hint);
+        // Розмір шрифту: найдовший рядок має вміститися (моноширинний шрифт ≈ 0,62 em на знак)
+        const maxLen = Math.max(8, ...lines.map(l => [...l].length + 1));
+        const fit = () => {
+          const w = box.clientWidth - 44;
+          if (w <= 0) return;
+          const cap = { 2: 44, 3: 40, 4: 36, 5: 32 }[G] || 36;
+          box.style.setProperty('--txt-size', Math.max(18, Math.min(cap, Math.floor(w / (maxLen * 0.64)))) + 'px');
+        };
+        const ro = new ResizeObserver(fit); ro.observe(box); cleanup.push(() => ro.disconnect());
+        fit();
         let kb = null;
         if (o.kb !== false) {
           // Екранна клавіатура (планшет): Shift робить наступну літеру великою
@@ -469,7 +479,7 @@
         $('#toMap').onclick = () => showMap();
         const fa = $('#fa');
         let items = [], caught = 0, mul = 1, raf = 0, lastT = 0, spawnT = 0, left = 75000, running = false, target = null, typedN = 0;
-        const base = { 2: 0.045, 3: 0.055, 4: 0.06, 5: 0.07 }[G];
+        const base = { 2: 0.07, 3: 0.085, 4: 0.095, 5: 0.11 }[G];
         function spawn() {
           const isW = useWords && Math.random() < useWords && shortW.length;
           const txt = isW ? shortW[(Math.random() * shortW.length) | 0] : letters[(Math.random() * letters.length) | 0];
@@ -658,7 +668,9 @@
       }
       // Учитель склав пари: m = {id, members:[{dev,name,pace}], lines}
       function onRace(m) {
-        if (!m || !m.members || !m.members.some(x => x.dev === devId)) return;
+        if (!m || !Array.isArray(m.members) || !m.members.some(x => x && x.dev === devId)) return;
+        if (!m.solo && !(Array.isArray(m.lines) && m.lines.length && m.lines.every(l => typeof l === 'string' && l.length < 200))) return;
+        m.members = m.members.slice(0, 3).map(x => ({ dev: String(x.dev), name: String(x.name || '').slice(0, 40), pace: +x.pace || 0 }));
         if (race && race.id === m.id) return;
         if (m.solo) { raceWant = false; toast('Пари не знайшлося — змагаймося з комп’ютером! 🤖'); startCpuRace(); return; }
         raceWant = false;
@@ -719,6 +731,9 @@
       function onFin(m) {
         if (!race || !m || m.id !== race.id || race.closed) return;
         if (!race.members.some(x => x.dev === m.dev)) return;
+        ['ms', 'errors', 'cpm', 'acc'].forEach(k => { m[k] = Math.max(0, Math.round(+m[k] || 0)); });
+        if (!Array.isArray(m.rec)) m.rec = [];
+        m.rec = m.rec.map(Number).filter(x => isFinite(x));
         if (!race.fins[m.dev]) {
           race.fins[m.dev] = m;
           if (!race.firstFin) race.firstFin = Date.now();
@@ -917,6 +932,8 @@
       /* ---------- Повідомлення від учителя ---------- */
       function onCtl(m) {
         if (!m || typeof m.ts !== 'number') return;
+        if (m.team) { m.team.goal = Math.max(1, Math.round(+m.team.goal || 1)); m.team.total = Math.max(0, Math.round(+m.team.total || 0)); m.team.id = String(m.team.id || ''); }
+        if (!['wait', 'run', 'pause', 'stop'].includes(m.status)) return;
         if (ctl && m.ts < ctl.ts) return;
         const prev = ctl;
         ctl = m;

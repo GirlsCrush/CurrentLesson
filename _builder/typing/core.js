@@ -262,7 +262,7 @@
         } else if (kind === 'text') {
           const t = textsFor(info);
           if (!t.length) return makeLines(g, n, 'sent', seed);
-          return wrap(pick(r, t), len[1] + 10);
+          return wrap(pick(r, t), Math.min(len[1] + 4, 48));
         } else if (kind === 'warm') {
           // розминка: по одному рядку з кожного рівня, від легкого до складного
           for (let lv = 1; lv <= G.levels.length; lv++) {

@@ -44,7 +44,7 @@ def build(path):
         '/*__CSS__*/': read('engine.css') + '\n' + read('widgets.css') + '\n' + (read('touch.css') if rclick else '') + '\n' + (read('sims.css') if sims else '') + '\n' + read('steps.css') + '\n' + read('lessonrun.css')
                        + '\n' + read('student.css'),
         '<!--__SLIDES__-->': slides,
-        '/*__JS__*/': 'window.LESSON_VIDEOS = ' + json.dumps(meta.get('videos', []), ensure_ascii=False).replace('</', '<\\/') + ';\n' + read('steps.js') + '\n' + engine_js + '\n' + read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('classmark.js') + '\n' + read('away.js') + '\n' + read('lessonrun.js') + '\n'
+        '/*__JS__*/': 'window.LESSON_VIDEOS = ' + json.dumps(meta.get('videos', []), ensure_ascii=False).replace('</', '<\\/') + ';\n' + read('steps.js') + '\n' + engine_js + '\n' + read('inputlang.js') + '\n' + read('student.js') + '\n' + read('notes.js') + '\n' + read('classmark.js') + '\n' + read('away.js') + '\n' + read('lessonrun.js') + '\n' + read('typinglink.js') + '\n'
                       + read('quest.js') + '\n' + read('widgets.js') + '\n' + (read('sims.js') if sims else '') + '\n' + (read('touch.js') if rclick else '') + '\n' + script
                       + '\n    LessonRun.init();\n    renderSlide(1, true);\n'
                       + "    if (!isTeacher) document.getElementById('kbSlot').appendChild(KbLang.badge());\n",

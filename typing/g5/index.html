@@ -149,10 +149,10 @@
     .fall .it.pop { animation: pop .3s forwards; }
     @keyframes pop { to { transform: translateX(-50%) scale(1.6); opacity: 0; } }
     .track { width: min(1100px, 100%); display: flex; flex-direction: column; gap: 8px; background: #475569; border-radius: 22px; padding: 12px; }
-    .lane { position: relative; height: 54px; background: repeating-linear-gradient(90deg, #64748b 0 40px, #5b6b80 40px 80px); border-radius: 14px; }
-    .lane::after { content: '🏁'; position: absolute; right: 6px; top: 8px; font-size: 1.9rem; }
-    .car { position: absolute; top: 4px; font-size: 2.3rem; transition: left .25s linear; transform: scaleX(-1); }
-    .lane .nm { position: absolute; left: 8px; top: 15px; color: #fff; font-weight: 900; font-size: .9rem; opacity: .8; }
+    .lane { position: relative; height: 66px; background: repeating-linear-gradient(90deg, #64748b 0 40px, #5b6b80 40px 80px); border-radius: 14px; }
+    .lane::after { content: '🏁'; position: absolute; right: 6px; top: 14px; font-size: 1.9rem; }
+    .car { position: absolute; top: 20px; font-size: 2.1rem; line-height: 1; transition: left .25s linear; transform: scaleX(-1); }
+    .lane .nm { position: absolute; left: 10px; top: 2px; color: #fff; font-weight: 900; font-size: .85rem; opacity: .9; }
     .lane.me { outline: 3px solid #facc15; }
     .count { font-size: 7rem; font-weight: 900; color: var(--primary-dark); animation: pop2 1s; }
     @keyframes pop2 { from { transform: scale(1.8); opacity: .2; } }
@@ -863,7 +863,7 @@
         } else if (kind === 'text') {
           const t = textsFor(info);
           if (!t.length) return makeLines(g, n, 'sent', seed);
-          return wrap(pick(r, t), len[1] + 10);
+          return wrap(pick(r, t), Math.min(len[1] + 4, 48));
         } else if (kind === 'warm') {
           // розминка: по одному рядку з кожного рівня, від легкого до складного
           for (let lv = 1; lv <= G.levels.length; lv++) {
@@ -1378,6 +1378,16 @@
         const hint = document.createElement('div');
         hint.className = 'tt-hint';
         host.appendChild(box); host.appendChild(hint);
+        // Розмір шрифту: найдовший рядок має вміститися (моноширинний шрифт ≈ 0,62 em на знак)
+        const maxLen = Math.max(8, ...lines.map(l => [...l].length + 1));
+        const fit = () => {
+          const w = box.clientWidth - 44;
+          if (w <= 0) return;
+          const cap = { 2: 44, 3: 40, 4: 36, 5: 32 }[G] || 36;
+          box.style.setProperty('--txt-size', Math.max(18, Math.min(cap, Math.floor(w / (maxLen * 0.64)))) + 'px');
+        };
+        const ro = new ResizeObserver(fit); ro.observe(box); cleanup.push(() => ro.disconnect());
+        fit();
         let kb = null;
         if (o.kb !== false) {
           // Екранна клавіатура (планшет): Shift робить наступну літеру великою
@@ -1759,7 +1769,7 @@
         $('#toMap').onclick = () => showMap();
         const fa = $('#fa');
         let items = [], caught = 0, mul = 1, raf = 0, lastT = 0, spawnT = 0, left = 75000, running = false, target = null, typedN = 0;
-        const base = { 2: 0.045, 3: 0.055, 4: 0.06, 5: 0.07 }[G];
+        const base = { 2: 0.07, 3: 0.085, 4: 0.095, 5: 0.11 }[G];
         function spawn() {
           const isW = useWords && Math.random() < useWords && shortW.length;
           const txt = isW ? shortW[(Math.random() * shortW.length) | 0] : letters[(Math.random() * letters.length) | 0];
@@ -1948,7 +1958,9 @@
       }
       // Учитель склав пари: m = {id, members:[{dev,name,pace}], lines}
       function onRace(m) {
-        if (!m || !m.members || !m.members.some(x => x.dev === devId)) return;
+        if (!m || !Array.isArray(m.members) || !m.members.some(x => x && x.dev === devId)) return;
+        if (!m.solo && !(Array.isArray(m.lines) && m.lines.length && m.lines.every(l => typeof l === 'string' && l.length < 200))) return;
+        m.members = m.members.slice(0, 3).map(x => ({ dev: String(x.dev), name: String(x.name || '').slice(0, 40), pace: +x.pace || 0 }));
         if (race && race.id === m.id) return;
         if (m.solo) { raceWant = false; toast('Пари не знайшлося — змагаймося з комп’ютером! 🤖'); startCpuRace(); return; }
         raceWant = false;
@@ -2009,6 +2021,9 @@
       function onFin(m) {
         if (!race || !m || m.id !== race.id || race.closed) return;
         if (!race.members.some(x => x.dev === m.dev)) return;
+        ['ms', 'errors', 'cpm', 'acc'].forEach(k => { m[k] = Math.max(0, Math.round(+m[k] || 0)); });
+        if (!Array.isArray(m.rec)) m.rec = [];
+        m.rec = m.rec.map(Number).filter(x => isFinite(x));
         if (!race.fins[m.dev]) {
           race.fins[m.dev] = m;
           if (!race.firstFin) race.firstFin = Date.now();
@@ -2207,6 +2222,8 @@
       /* ---------- Повідомлення від учителя ---------- */
       function onCtl(m) {
         if (!m || typeof m.ts !== 'number') return;
+        if (m.team) { m.team.goal = Math.max(1, Math.round(+m.team.goal || 1)); m.team.total = Math.max(0, Math.round(+m.team.total || 0)); m.team.id = String(m.team.id || ''); }
+        if (!['wait', 'run', 'pause', 'stop'].includes(m.status)) return;
         if (ctl && m.ts < ctl.ts) return;
         const prev = ctl;
         ctl = m;
@@ -2286,6 +2303,8 @@
           // нове проведення уроку — новий стан тренажера
           ctl = { ts: Date.now(), run: LESSON_RUN, status: 'run', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: false, team: null };
         }
+        // «Зробити поточним» у каталозі (setup=1) — нове проведення: учні починають з розминки
+        if (!EMBED && TP.get('setup') === '1') ctl = { ts: Date.now(), run: 'r' + Date.now().toString(36), status: 'wait', g: G, task: { k: 'free', ts: 0 }, per: {}, sound: ctl.sound, team: null };
         if (EMBED && ctl.status === 'wait' && ctl.run) ctl.status = 'run';
       }
       function save() { try { localStorage.setItem(KEY, JSON.stringify(ctl)); } catch (e) {} }
@@ -2441,6 +2460,7 @@
         paint();
       }
       function onFin(m) {
+        if (!m) return;
         const r = races.find(x => x.id === m.id);
         if (!r || r.fins[m.dev]) return;
         r.fins[m.dev] = m;
@@ -2477,6 +2497,11 @@
             if (!m || !m.dev) return;
             m.seen = Date.now();
             m.name = String(m.name || '').slice(0, 40);
+            // дані з публічного брокера: числа — лише числа, рядки — лише відомі значення
+            ['lv', 'cpm', 'acc', 'base', 'best', 'stars', 'idle', 'team', 'pace'].forEach(k => { m[k] = Math.max(0, Math.round(+m[k] || 0)); });
+            if (!DOING[m.doing]) m.doing = 'wait';
+            m.race = m.race === 'want' ? 'want' : '';
+            m.ex = String(m.ex || '').slice(0, 60); m.raceId = String(m.raceId || ''); m.teamId = String(m.teamId || ''); m.run = String(m.run || '');
             const prev = st.get(m.dev);
             // учень щойно отримав пару — не повертаємо його в чергу
             if (prev && prev.race === '' && m.race === 'want' && races.some(r => !r.closed && r.members.some(x => x.dev === m.dev) && Date.now() - r.at < 8000)) m.race = '';
