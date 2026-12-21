@@ -32,6 +32,7 @@
     .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-dark); }
     .btn:focus-visible { outline: 4px solid #facc15; outline-offset: 2px; }
     .btn-sm { min-height: 40px; font-size: .9rem; padding: 7px 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--primary-dark); }
+    .btn-mid { min-height: 52px; font-size: .98rem; padding: 8px 14px; border-radius: 14px; }
     .btn-big { min-height: 78px; font-size: 1.45rem; padding: 16px 30px; border-radius: 22px; }
     .btn-ok { background: var(--success); box-shadow: 0 5px 0 #047857; }
     .btn-soft { background: #fff; color: var(--primary-dark); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
@@ -51,7 +52,7 @@
     /* ===== Текст вправи ===== */
     .tt-text { width: min(1100px, 100%); background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 12px 20px;
       display: flex; flex-direction: column; gap: 4px; font-family: 'Consolas', 'Cascadia Mono', 'Courier New', monospace; }
-    .tt-line { font-size: calc(var(--txt-size) * .62); font-weight: 700; color: #94a3b8; white-space: pre; line-height: 1.35; min-height: 1.3em; overflow: hidden; }
+    .tt-line { font-size: calc(var(--txt-size) * .62); font-weight: 700; color: #64748b; white-space: pre; line-height: 1.35; min-height: 1.3em; overflow: hidden; }
     .tt-line.cur { font-size: var(--txt-size); color: var(--text); }
     .tt-line.past { color: #10b981; }
     .tt-line span { display: inline-block; min-width: .6em; text-align: center; border-radius: 6px; }
@@ -82,10 +83,11 @@
     .kb-spacer { flex-basis: 0; }
     .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
     .hands path { fill: none; stroke-linecap: round; transition: d .16s ease-out, opacity .2s; }
-    .hands .fg { stroke: rgba(255, 237, 213, .55); }
-    .hands .fg-edge { stroke: rgba(154, 52, 18, .45); }
-    .hands .fg.on { stroke: rgba(253, 186, 116, .85); }
-    .hands .palm { fill: rgba(255, 237, 213, .5); stroke: rgba(154, 52, 18, .45); stroke-width: 2; }
+    .hands .fg { stroke: rgba(255, 237, 213, .22); }
+    .hands .fg-edge { stroke: rgba(154, 52, 18, .16); }
+    .hands .fg.on { stroke: rgba(253, 186, 116, .7); }
+    .hands .fg-edge.on { stroke: rgba(154, 52, 18, .5); }
+    .hands .palm { fill: rgba(255, 237, 213, .35); stroke: rgba(154, 52, 18, .25); stroke-width: 2; }
     .hands .tip { fill: none; stroke: #ea580c; stroke-width: 3; opacity: 0; transition: cx .16s, cy .16s, opacity .2s; }
     .hands .tip.on { opacity: 1; }
 

@@ -129,6 +129,18 @@ with sync_playwright() as p:
         ok('програв' not in html and 'Програв' not in html, 'немає слова «програв»')
     ok(wait_for(t, "document.body.textContent.includes('🏆')", 15), 'учитель бачить переможця в таблиці')
     shot(t, 'multi-5-teacher')
+    # учень зникає посеред заїзду — решта бачить підсумок (ПГ-12)
+    if N >= 2:
+        for s in st[:2]:
+            s.click('#again', force=True)
+        ok(wait_for(t, "(document.getElementById('rWant').textContent.match(/Готові змагатися: (\\d+)/) || [])[1] >= '2'", 20), 'двоє знову хочуть змагатися')
+        t.click('#bPairs', force=True)
+        ok(wait_for(st[0], "document.querySelectorAll('.lane').length >= 2", 25), 'другий заїзд почався')
+        st[1].context.close()
+        st[0].wait_for_timeout(3200)
+        type_all(st[0])
+        ok(wait_for(st[0], "document.body.textContent.includes('Переможець') || document.body.textContent.includes('Нічия') || document.body.textContent.includes('Заїзд завершено')", 60), 'суперник зник — заїзд завершився, учень бачить підсумок')
+        st = [st[0]] + st[2:]
     # зупинка
     t.on('dialog', lambda d: d.accept())
     t.click('#bStop', force=True)

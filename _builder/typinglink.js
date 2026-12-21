@@ -52,6 +52,7 @@
         if (v) show(LessonRun.run); else hide();
         paintBtn();
         publishState();
+        if (typeof updateNavLockUI === 'function') updateNavLockUI();
       }
       function paintBtn() {
         const b = document.getElementById('btnTyping');
@@ -71,12 +72,16 @@
         window.addEventListener('message', (e) => { if (e.data && e.data.typ === 'close' && open) set(false); });
       }
       // Учитель гортає «Далі»: з вибраного слайда (або з останнього) спершу відкривається тренажер
-      function gate(cur) {
+      // Чи має «Далі» з цього слайда спершу відкрити тренажер
+      function pending(cur) {
         if (!G || !isTeacher || open || LessonRun.phase !== 'live' || !at || LessonRun.noPublish) return false;
         const last = !LessonRun.nextVisible(cur, 1);
         if (!(at === cur || (at === -1 && last))) return false;
+        return !loadFired()[at];
+      }
+      function gate(cur) {
+        if (!pending(cur)) return false;
         fired = loadFired();
-        if (fired[at]) return false;
         fired[at] = 1;
         try { localStorage.setItem(firedKey(), JSON.stringify(fired)); } catch (e) {}
         set(true);
@@ -105,5 +110,5 @@
         const s = o.querySelector('#lrTypAt');
         if (s) s.onchange = () => { at = +s.value; try { localStorage.setItem(KEY_AT, String(at)); } catch (e) {} };
       }
-      return { init, gate, statePart, onState, onPhase, setupHtml, bindSetup, get group() { return G; }, get open() { return open; } };
+      return { init, gate, pending, statePart, onState, onPhase, setupHtml, bindSetup, get group() { return G; }, get open() { return open; } };
     })();

@@ -130,6 +130,7 @@
         const n = R.filter(online).length;
         document.getElementById('tCount').textContent = `Учні онлайн: ${n}`;
         const box = document.getElementById('tTable');
+        if (box.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
         document.getElementById('bHide').textContent = hideTable ? '👁 Показати таблицю' : '🙈 Сховати таблицю';
         if (hideTable) { box.innerHTML = '<p>Таблицю сховано (наприклад, коли екран на проєкторі).</p>'; return; }
         if (!R.length) { box.innerHTML = `<p>${ctl.run ? 'Учні з’являться тут, щойно відкриють тренажер.' : 'Натисніть «▶ Почати», щоб учні могли працювати.'}</p>`; return; }
@@ -200,8 +201,8 @@
           if (r.closed || r.solo) return;
           const acked = r.members.every(m => { const s = st.get(m.dev); return s && s.raceId === r.id; });
           if (!acked && Date.now() - r.at < 30000) sendRace(r);
-          const first = Object.keys(r.fins).length;
-          if (Date.now() - r.at > 240000 || (first && Date.now() - r.at > 90000 + 30000 && Object.keys(r.fins).length < r.members.length && r.members.every(m => !online(st.get(m.dev)) || r.fins[m.dev]))) endRace(r.id);
+          const gone = r.members.some(m => { const s = st.get(m.dev); return !r.fins[m.dev] && (!s || Date.now() - s.seen > 20000); });
+          if (Date.now() - r.at > 240000 || (gone && Date.now() - r.at > 20000)) endRace(r.id);
         });
       }
 

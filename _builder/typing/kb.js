@@ -82,7 +82,7 @@
           const pr = { x: (center('KeyJ').x + center('KeyL').x) / 2 - u * 0.4, y: bottom + u * 0.25 };
           [[palmL, pl], [palmR, pr]].forEach(([e, p]) => { e.setAttribute('cx', p.x); e.setAttribute('cy', p.y); e.setAttribute('rx', u * 2.3); e.setAttribute('ry', u * 1.1); });
           FINGERS.forEach(f => {
-            const wdt = f === 'T' ? u * 0.62 : f.endsWith('5') ? u * 0.5 : u * 0.58;
+            const wdt = f === 'T' ? u * 0.5 : f.endsWith('5') ? u * 0.4 : u * 0.46;
             paths[f].style.strokeWidth = wdt; edges[f].style.strokeWidth = wdt + 3;
           });
           draw();
@@ -103,7 +103,7 @@
             const d = `path("M ${b.x.toFixed(1)} ${b.y.toFixed(1)} L ${t.x.toFixed(1)} ${t.y.toFixed(1)}")`;
             paths[f].style.d = d; edges[f].style.d = d;
             const on = need && (need.finger === f || (need.shiftCode && TT.FINGER[need.shiftCode] === f));
-            paths[f].classList.toggle('on', !!on);
+            paths[f].classList.toggle('on', !!on); edges[f].classList.toggle('on', !!on);
             const c = center(code);
             tips[f].setAttribute('cx', c.x); tips[f].setAttribute('cy', c.y); tips[f].setAttribute('r', c.h * 0.62);
             tips[f].classList.toggle('on', !!on);

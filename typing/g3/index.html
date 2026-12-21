@@ -42,6 +42,7 @@
     .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-dark); }
     .btn:focus-visible { outline: 4px solid #facc15; outline-offset: 2px; }
     .btn-sm { min-height: 40px; font-size: .9rem; padding: 7px 12px; border-radius: 12px; box-shadow: 0 3px 0 var(--primary-dark); }
+    .btn-mid { min-height: 52px; font-size: .98rem; padding: 8px 14px; border-radius: 14px; }
     .btn-big { min-height: 78px; font-size: 1.45rem; padding: 16px 30px; border-radius: 22px; }
     .btn-ok { background: var(--success); box-shadow: 0 5px 0 #047857; }
     .btn-soft { background: #fff; color: var(--primary-dark); box-shadow: 0 4px 0 var(--line); border: 2px solid var(--line); }
@@ -61,7 +62,7 @@
     /* ===== Текст вправи ===== */
     .tt-text { width: min(1100px, 100%); background: #fff; border: 3px solid var(--line); border-radius: 22px; padding: 12px 20px;
       display: flex; flex-direction: column; gap: 4px; font-family: 'Consolas', 'Cascadia Mono', 'Courier New', monospace; }
-    .tt-line { font-size: calc(var(--txt-size) * .62); font-weight: 700; color: #94a3b8; white-space: pre; line-height: 1.35; min-height: 1.3em; overflow: hidden; }
+    .tt-line { font-size: calc(var(--txt-size) * .62); font-weight: 700; color: #64748b; white-space: pre; line-height: 1.35; min-height: 1.3em; overflow: hidden; }
     .tt-line.cur { font-size: var(--txt-size); color: var(--text); }
     .tt-line.past { color: #10b981; }
     .tt-line span { display: inline-block; min-width: .6em; text-align: center; border-radius: 6px; }
@@ -92,10 +93,11 @@
     .kb-spacer { flex-basis: 0; }
     .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
     .hands path { fill: none; stroke-linecap: round; transition: d .16s ease-out, opacity .2s; }
-    .hands .fg { stroke: rgba(255, 237, 213, .55); }
-    .hands .fg-edge { stroke: rgba(154, 52, 18, .45); }
-    .hands .fg.on { stroke: rgba(253, 186, 116, .85); }
-    .hands .palm { fill: rgba(255, 237, 213, .5); stroke: rgba(154, 52, 18, .45); stroke-width: 2; }
+    .hands .fg { stroke: rgba(255, 237, 213, .22); }
+    .hands .fg-edge { stroke: rgba(154, 52, 18, .16); }
+    .hands .fg.on { stroke: rgba(253, 186, 116, .7); }
+    .hands .fg-edge.on { stroke: rgba(154, 52, 18, .5); }
+    .hands .palm { fill: rgba(255, 237, 213, .35); stroke: rgba(154, 52, 18, .25); stroke-width: 2; }
     .hands .tip { fill: none; stroke: #ea580c; stroke-width: 3; opacity: 0; transition: cx .16s, cy .16s, opacity .2s; }
     .hands .tip.on { opacity: 1; }
 
@@ -930,7 +932,7 @@
         const min = GROUPS[g].min;
         let lv = 1;
         for (const x of results) {
-          if (x.acc >= 85 && x.cpm >= min) lv = Math.max(lv, Math.min(x.level + 1, GROUPS[g].levels.length));
+          if (x.acc >= 85 && x.cpm >= min) lv = Math.max(lv, Math.min(x.level, GROUPS[g].levels.length));
           else break;
         }
         return lv;
@@ -1121,7 +1123,7 @@
           const pr = { x: (center('KeyJ').x + center('KeyL').x) / 2 - u * 0.4, y: bottom + u * 0.25 };
           [[palmL, pl], [palmR, pr]].forEach(([e, p]) => { e.setAttribute('cx', p.x); e.setAttribute('cy', p.y); e.setAttribute('rx', u * 2.3); e.setAttribute('ry', u * 1.1); });
           FINGERS.forEach(f => {
-            const wdt = f === 'T' ? u * 0.62 : f.endsWith('5') ? u * 0.5 : u * 0.58;
+            const wdt = f === 'T' ? u * 0.5 : f.endsWith('5') ? u * 0.4 : u * 0.46;
             paths[f].style.strokeWidth = wdt; edges[f].style.strokeWidth = wdt + 3;
           });
           draw();
@@ -1142,7 +1144,7 @@
             const d = `path("M ${b.x.toFixed(1)} ${b.y.toFixed(1)} L ${t.x.toFixed(1)} ${t.y.toFixed(1)}")`;
             paths[f].style.d = d; edges[f].style.d = d;
             const on = need && (need.finger === f || (need.shiftCode && TT.FINGER[need.shiftCode] === f));
-            paths[f].classList.toggle('on', !!on);
+            paths[f].classList.toggle('on', !!on); edges[f].classList.toggle('on', !!on);
             const c = center(code);
             tips[f].setAttribute('cx', c.x); tips[f].setAttribute('cy', c.y); tips[f].setAttribute('r', c.h * 0.62);
             tips[f].classList.toggle('on', !!on);
@@ -1337,7 +1339,7 @@
         const name = StudentID.get();
         return `<header class="tt-top"><div class="tt-title">${title}</div>${extra || ''}
           ${sess ? `<span class="tt-chip" title="Зірочки за урок">⭐ ${totalStars()}</span>` : ''}
-          ${TTSound.teacher ? `<button class="btn btn-sm btn-soft" id="sndBtn">${TTSound.local ? '🔊' : '🔇'}</button>` : ''}
+          ${TTSound.teacher ? `<button class="btn btn-mid btn-soft" id="sndBtn">${TTSound.local ? '🔊' : '🔇'}</button>` : ''}
           ${name ? `<span class="tt-chip">👤 ${ttEsc(name)}</span>` : ''}</header>`;
       }
       function bindTop() {
@@ -1467,7 +1469,7 @@
 
       function kbToggles(box) {
         if (G < 4 || !box || !box.kb) return '';
-        return `<div class="tt-toggles"><button class="btn btn-sm btn-soft" id="tgKb">⌨️ Клавіатура</button><button class="btn btn-sm btn-soft" id="tgHands">✋ Руки</button></div>`;
+        return `<div class="tt-toggles"><button class="btn btn-mid btn-soft" id="tgKb">⌨️ Клавіатура</button><button class="btn btn-mid btn-soft" id="tgHands">✋ Руки</button></div>`;
       }
       function bindToggles(box) {
         const sv = () => localStorage.setItem('typ_kbpref', JSON.stringify(box.kb.shown));
@@ -1624,9 +1626,9 @@
               ${locked ? '' : `<button class="btn btn-big btn-warn" id="race">🏁 Позмагатися</button>`}
             </div>
             ${locked ? '<p>Учитель дав завдання: виконай вправи цього рівня.</p>' : `<div class="row">
-              <button class="btn btn-sm btn-soft" id="fall">🎈 Гра «Падаючі літери»</button>
-              <button class="btn btn-sm btn-soft" id="hard" ${hk.length ? '' : 'disabled title="З’явиться, коли будуть помилки"'}>🧩 Мої важкі клавіші${hk.length ? ': ' + hk.slice(0, 3).join(' ').toUpperCase() : ''}</button>
-              <button class="btn btn-sm btn-soft" id="ach">🏅 Мої досягнення</button></div>`}
+              <button class="btn btn-mid btn-soft" id="fall">🎈 Гра «Падаючі літери»</button>
+              <button class="btn btn-mid btn-soft" id="hard" ${hk.length ? '' : 'disabled title="З’явиться, коли будуть помилки"'}>🧩 Мої важкі клавіші${hk.length ? ': ' + hk.slice(0, 3).join(' ').toUpperCase() : ''}</button>
+              <button class="btn btn-mid btn-soft" id="ach">🏅 Мої досягнення</button></div>`}
           </div></div></div></main>`;
         bindTop();
         app.querySelectorAll('.node.open').forEach(n => n.onclick = () => { if (!locked) showMap(+n.dataset.lv); });
@@ -1651,7 +1653,7 @@
         const hk = TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm'));
         const lines = TT.makeLines(G, lv, e.kind, (Date.now() % 1000000) + i, hk);
         app.innerHTML = `${top(`Рівень ${lv} • ${ttEsc(e.title)}`, `<span class="tt-chip" id="lv1">⚡ 0 зн/хв</span><span class="tt-chip" id="lv2">🎯 100%</span>
-          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}<main class="tt-main" id="m"></main>`;
+          <button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>`)}<main class="tt-main" id="m"></main>`;
         bindTop();
         const box = TypingBox($('#m'), lines, {
           onDone: (sum, st) => setTimeout(() => finishEx(lv, i, e, sum, st), 350)
@@ -1726,11 +1728,13 @@
         app.innerHTML = `${top('🎉 Вправу виконано')}<main class="tt-main"><div class="card">
           <div class="big-stars stars">${starStr(stars)}</div>
           <p class="praise">${praiseFor(sum, base)}</p>
-          <div class="sum-grid">
+          ${G === 2 ? `<div class="sum-grid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="sum-box"><b>${sum.errors === 0 ? '🎯' : sum.acc >= 90 ? '👍' : '💪'}</b><span>${sum.errors === 0 ? 'жодної помилки' : 'помилок: ' + sum.errors}</span></div>
+            <div class="sum-box"><b>⏱ ${fmtTime(sum.ms)}</b><span>час</span></div></div>` : `<div class="sum-grid">
             <div class="sum-box"><b>${sum.cpm}</b><span>зн/хв</span></div>
             <div class="sum-box"><b>${sum.acc}%</b><span>точність</span></div>
             <div class="sum-box"><b>${fmtTime(sum.ms)}</b><span>час</span></div>
-            <div class="sum-box"><b>${sum.top.length ? sum.top.map(c => c === "'" ? 'ʼ' : c.toUpperCase()).join(' ') : '—'}</b><span>${sum.top.length ? 'потренуй ці клавіші' : 'важких клавіш немає'}</span></div></div>
+            <div class="sum-box"><b>${sum.top.length ? sum.top.map(c => c === "'" ? 'ʼ' : c.toUpperCase()).join(' ') : '—'}</b><span>${sum.top.length ? 'потренуй ці клавіші' : 'важких клавіш немає'}</span></div></div>`}
           ${levelUp ? `<div class="badge-new">🗝️ Відкрито рівень ${lv + 1}!</div>` : ''}
           ${nb.length ? `<div class="badges">${nb.map(b => `<span class="badge-new">${b.e} Новий значок: ${b.t}</span>`).join('')}</div>` : ''}
           ${extra ? '<p>Порада: спробуй вправу «🧩 Мої важкі клавіші» — вона допоможе з помилками.</p>' : ''}
@@ -1761,7 +1765,7 @@
         const shortW = words.filter(w => w.length <= (G === 3 ? 4 : 7));
         const prevBest = Math.max(0, ...sess.attempts.filter(a => a.kind === 'fall').map(a => a.chars));
         app.innerHTML = `${top('🎈 Падаючі літери', `<span class="tt-chip" id="fc">Спіймано: 0</span><span class="tt-chip" id="ft">75 с</span>
-          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}
+          <button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>`)}
           <main class="tt-main"><div class="fall" id="fa"><div class="card" id="intro" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:620px">
           <div class="big-emoji">🎈</div><h2>Злови літери!</h2><p>Друкуй ${useWords ? 'слова й літери' : 'літери'}, поки вони не впали. Те, що впаде, повернеться згори — повільніше.</p>
           <button class="btn btn-big btn-ok pulse" id="go">▶ Почати</button></div></div></main>`;
@@ -1890,7 +1894,7 @@
         const pace = TT.ghostPace(best, sess.cpu.f);
         let tt = 0; const ghost = [];
         for (let i = 0; i < n; i++) { tt += pace * (0.8 + Math.random() * 0.4); ghost.push(tt); }
-        app.innerHTML = `${top('🏁 Перегони з комп’ютером', '<button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>')}<main class="tt-main" id="m">
+        app.innerHTML = `${top('🏁 Перегони з комп’ютером', '<button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>')}<main class="tt-main" id="m">
           <div class="track">${lane(StudentID.get() || 'Я', '🚗', true)}${lane('Комп’ютер', '🤖', false)}</div><div id="cd"></div></main>`;
         bindTop();
         $('#toMap').onclick = () => showMap();
@@ -1942,7 +1946,7 @@
       // Змагання з однокласниками: очікування пари
       function waitRace() {
         clearScreen(); doing = 'wait-race'; raceWant = true; exTitle = '';
-        app.innerHTML = `${top('👫 Змагання з однокласниками', '<button class="btn btn-sm btn-soft" id="cancel">↩ Передумав(-ла)</button>')}
+        app.innerHTML = `${top('👫 Змагання з однокласниками', '<button class="btn btn-mid btn-soft" id="cancel">↩ Передумав(-ла)</button>')}
           <main class="tt-main" id="m"><div class="card" style="padding:14px"><h2 style="font-size:1.5rem">⏳ Чекаємо, поки вчитель складе пари</h2>
           <p>Поки чекаєш — розімни пальці на цих рядках (вони не рахуються).</p></div></main>`;
         bindTop();
@@ -2407,6 +2411,7 @@
         const n = R.filter(online).length;
         document.getElementById('tCount').textContent = `Учні онлайн: ${n}`;
         const box = document.getElementById('tTable');
+        if (box.contains(document.activeElement) && document.activeElement.tagName === 'SELECT') return;
         document.getElementById('bHide').textContent = hideTable ? '👁 Показати таблицю' : '🙈 Сховати таблицю';
         if (hideTable) { box.innerHTML = '<p>Таблицю сховано (наприклад, коли екран на проєкторі).</p>'; return; }
         if (!R.length) { box.innerHTML = `<p>${ctl.run ? 'Учні з’являться тут, щойно відкриють тренажер.' : 'Натисніть «▶ Почати», щоб учні могли працювати.'}</p>`; return; }
@@ -2477,8 +2482,8 @@
           if (r.closed || r.solo) return;
           const acked = r.members.every(m => { const s = st.get(m.dev); return s && s.raceId === r.id; });
           if (!acked && Date.now() - r.at < 30000) sendRace(r);
-          const first = Object.keys(r.fins).length;
-          if (Date.now() - r.at > 240000 || (first && Date.now() - r.at > 90000 + 30000 && Object.keys(r.fins).length < r.members.length && r.members.every(m => !online(st.get(m.dev)) || r.fins[m.dev]))) endRace(r.id);
+          const gone = r.members.some(m => { const s = st.get(m.dev); return !r.fins[m.dev] && (!s || Date.now() - s.seen > 20000); });
+          if (Date.now() - r.at > 240000 || (gone && Date.now() - r.at > 20000)) endRace(r.id);
         });
       }
 

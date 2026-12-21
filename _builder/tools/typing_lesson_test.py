@@ -61,6 +61,19 @@ with sync_playwright() as p:
     s.wait_for_timeout(1500)
     ok(sf.locator('text=Розімнемо пальці').count() == 1, 'учень бачить розминку')
     shot(s, 'lesson-student-typing')
+    # учень друкує в тренажері — це не вихід з уроку (контроль виходу, ПР-8)
+    s.locator('#typFrame iframe').click(position={'x': 600, 'y': 500})
+    s.keyboard.press('Space')
+    s.wait_for_timeout(300)
+    for _ in range(12):
+        need = s.frame_locator('#typFrame iframe').locator('.tt-line span.now').first.text_content(timeout=2000)
+        need = ' ' if need == '␣' else need
+        k = s.evaluate('(c) => document.querySelector("#typFrame iframe").contentWindow.TT.keyFor(c)', need)
+        s.keyboard.press(('Shift+' if k['shift'] else '') + k['code'])
+    s.wait_for_timeout(1200)
+    away = s.evaluate("Object.keys(localStorage).filter(k => k.startsWith('lr_away_')).map(k => localStorage.getItem(k)).join(',')")
+    ok(s.locator('#lrGuard.open').count() == 0 and not any(x not in ('', '0', '{}', '[]') and '\"n\":0' not in x and x != '{"n":0,"t":0}' for x in away.split(',') if x), 'друк у тренажері не рахується виходом з уроку: ' + away)
+    ok(sf.locator('.tt-line span.ok').count() >= 5, 'учень друкує в тренажері всередині уроку')
     t.wait_for_timeout(4500)
     ok(tf.locator('text=Тест Учень').count() >= 1, 'учитель бачить учня в таблиці')
     shot(t, 'lesson-teacher-typing')
@@ -91,6 +104,27 @@ with sync_playwright() as p:
     ok(s.locator('#typFrame').count() == 0, 'закрито кнопкою вчителя')
     # у таблиці оцінок тренажера немає
     ok('typ' not in str(t.evaluate('LessonRun.summary ? JSON.stringify(LessonRun.summary()) : ""')), 'тренажера немає в оцінках')
+    # «у кінці уроку»: на останньому слайді «Далі» активна й відкриває тренажер
+    ctx2 = b.new_context(viewport={'width': 1366, 'height': 768})
+    t2 = ctx2.new_page()
+    t2.on('pageerror', lambda e: errs.append('T2: ' + str(e)))
+    t2.goto(BASE + '4-klas/urok-05/?role=teacher&setup=1')
+    t2.wait_for_timeout(800)
+    t2.select_option('#lrTypAt', '-1')
+    t2.click('#lrGo', force=True)
+    t2.wait_for_timeout(300)
+    for _ in range(80):
+        if not t2.evaluate('LessonRun.nextVisible(currentSlide, 1)') and t2.evaluate('LessonSteps.max(slides[currentSlide-1]) <= currentStep'):
+            break
+        t2.evaluate('changeSlide(1)')
+        t2.wait_for_timeout(60)
+    ok(not t2.evaluate("document.getElementById('btnNext').disabled"), 'на останньому слайді «Далі» активна (тренажер у кінці)')
+    t2.click('#btnNext', force=True)
+    t2.wait_for_timeout(800)
+    ok(t2.locator('#typFrame').count() == 1, '«Далі» на останньому слайді відкриває тренажер')
+    t2.frame_locator('#typFrame iframe').locator('#bBack').click(force=True)
+    t2.wait_for_timeout(500)
+    ok(t2.evaluate("document.getElementById('btnNext').disabled"), 'після тренажера «Далі» на останньому слайді знову неактивна')
     ok(not errs, 'помилки JS: ' + '; '.join(errs[:3]))
     b.close()
 print('Помилок:', len(fails))

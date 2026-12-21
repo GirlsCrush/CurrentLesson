@@ -47,7 +47,7 @@
         const name = StudentID.get();
         return `<header class="tt-top"><div class="tt-title">${title}</div>${extra || ''}
           ${sess ? `<span class="tt-chip" title="Зірочки за урок">⭐ ${totalStars()}</span>` : ''}
-          ${TTSound.teacher ? `<button class="btn btn-sm btn-soft" id="sndBtn">${TTSound.local ? '🔊' : '🔇'}</button>` : ''}
+          ${TTSound.teacher ? `<button class="btn btn-mid btn-soft" id="sndBtn">${TTSound.local ? '🔊' : '🔇'}</button>` : ''}
           ${name ? `<span class="tt-chip">👤 ${ttEsc(name)}</span>` : ''}</header>`;
       }
       function bindTop() {
@@ -177,7 +177,7 @@
 
       function kbToggles(box) {
         if (G < 4 || !box || !box.kb) return '';
-        return `<div class="tt-toggles"><button class="btn btn-sm btn-soft" id="tgKb">⌨️ Клавіатура</button><button class="btn btn-sm btn-soft" id="tgHands">✋ Руки</button></div>`;
+        return `<div class="tt-toggles"><button class="btn btn-mid btn-soft" id="tgKb">⌨️ Клавіатура</button><button class="btn btn-mid btn-soft" id="tgHands">✋ Руки</button></div>`;
       }
       function bindToggles(box) {
         const sv = () => localStorage.setItem('typ_kbpref', JSON.stringify(box.kb.shown));
@@ -334,9 +334,9 @@
               ${locked ? '' : `<button class="btn btn-big btn-warn" id="race">🏁 Позмагатися</button>`}
             </div>
             ${locked ? '<p>Учитель дав завдання: виконай вправи цього рівня.</p>' : `<div class="row">
-              <button class="btn btn-sm btn-soft" id="fall">🎈 Гра «Падаючі літери»</button>
-              <button class="btn btn-sm btn-soft" id="hard" ${hk.length ? '' : 'disabled title="З’явиться, коли будуть помилки"'}>🧩 Мої важкі клавіші${hk.length ? ': ' + hk.slice(0, 3).join(' ').toUpperCase() : ''}</button>
-              <button class="btn btn-sm btn-soft" id="ach">🏅 Мої досягнення</button></div>`}
+              <button class="btn btn-mid btn-soft" id="fall">🎈 Гра «Падаючі літери»</button>
+              <button class="btn btn-mid btn-soft" id="hard" ${hk.length ? '' : 'disabled title="З’явиться, коли будуть помилки"'}>🧩 Мої важкі клавіші${hk.length ? ': ' + hk.slice(0, 3).join(' ').toUpperCase() : ''}</button>
+              <button class="btn btn-mid btn-soft" id="ach">🏅 Мої досягнення</button></div>`}
           </div></div></div></main>`;
         bindTop();
         app.querySelectorAll('.node.open').forEach(n => n.onclick = () => { if (!locked) showMap(+n.dataset.lv); });
@@ -361,7 +361,7 @@
         const hk = TT.hardKeys(sess.attempts.filter(a => a.kind !== 'warm'));
         const lines = TT.makeLines(G, lv, e.kind, (Date.now() % 1000000) + i, hk);
         app.innerHTML = `${top(`Рівень ${lv} • ${ttEsc(e.title)}`, `<span class="tt-chip" id="lv1">⚡ 0 зн/хв</span><span class="tt-chip" id="lv2">🎯 100%</span>
-          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}<main class="tt-main" id="m"></main>`;
+          <button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>`)}<main class="tt-main" id="m"></main>`;
         bindTop();
         const box = TypingBox($('#m'), lines, {
           onDone: (sum, st) => setTimeout(() => finishEx(lv, i, e, sum, st), 350)
@@ -436,11 +436,13 @@
         app.innerHTML = `${top('🎉 Вправу виконано')}<main class="tt-main"><div class="card">
           <div class="big-stars stars">${starStr(stars)}</div>
           <p class="praise">${praiseFor(sum, base)}</p>
-          <div class="sum-grid">
+          ${G === 2 ? `<div class="sum-grid" style="grid-template-columns:repeat(2,1fr)">
+            <div class="sum-box"><b>${sum.errors === 0 ? '🎯' : sum.acc >= 90 ? '👍' : '💪'}</b><span>${sum.errors === 0 ? 'жодної помилки' : 'помилок: ' + sum.errors}</span></div>
+            <div class="sum-box"><b>⏱ ${fmtTime(sum.ms)}</b><span>час</span></div></div>` : `<div class="sum-grid">
             <div class="sum-box"><b>${sum.cpm}</b><span>зн/хв</span></div>
             <div class="sum-box"><b>${sum.acc}%</b><span>точність</span></div>
             <div class="sum-box"><b>${fmtTime(sum.ms)}</b><span>час</span></div>
-            <div class="sum-box"><b>${sum.top.length ? sum.top.map(c => c === "'" ? 'ʼ' : c.toUpperCase()).join(' ') : '—'}</b><span>${sum.top.length ? 'потренуй ці клавіші' : 'важких клавіш немає'}</span></div></div>
+            <div class="sum-box"><b>${sum.top.length ? sum.top.map(c => c === "'" ? 'ʼ' : c.toUpperCase()).join(' ') : '—'}</b><span>${sum.top.length ? 'потренуй ці клавіші' : 'важких клавіш немає'}</span></div></div>`}
           ${levelUp ? `<div class="badge-new">🗝️ Відкрито рівень ${lv + 1}!</div>` : ''}
           ${nb.length ? `<div class="badges">${nb.map(b => `<span class="badge-new">${b.e} Новий значок: ${b.t}</span>`).join('')}</div>` : ''}
           ${extra ? '<p>Порада: спробуй вправу «🧩 Мої важкі клавіші» — вона допоможе з помилками.</p>' : ''}
@@ -471,7 +473,7 @@
         const shortW = words.filter(w => w.length <= (G === 3 ? 4 : 7));
         const prevBest = Math.max(0, ...sess.attempts.filter(a => a.kind === 'fall').map(a => a.chars));
         app.innerHTML = `${top('🎈 Падаючі літери', `<span class="tt-chip" id="fc">Спіймано: 0</span><span class="tt-chip" id="ft">75 с</span>
-          <button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>`)}
+          <button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>`)}
           <main class="tt-main"><div class="fall" id="fa"><div class="card" id="intro" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:620px">
           <div class="big-emoji">🎈</div><h2>Злови літери!</h2><p>Друкуй ${useWords ? 'слова й літери' : 'літери'}, поки вони не впали. Те, що впаде, повернеться згори — повільніше.</p>
           <button class="btn btn-big btn-ok pulse" id="go">▶ Почати</button></div></div></main>`;
@@ -600,7 +602,7 @@
         const pace = TT.ghostPace(best, sess.cpu.f);
         let tt = 0; const ghost = [];
         for (let i = 0; i < n; i++) { tt += pace * (0.8 + Math.random() * 0.4); ghost.push(tt); }
-        app.innerHTML = `${top('🏁 Перегони з комп’ютером', '<button class="btn btn-sm btn-soft" id="toMap">🗺 Карта</button>')}<main class="tt-main" id="m">
+        app.innerHTML = `${top('🏁 Перегони з комп’ютером', '<button class="btn btn-mid btn-soft" id="toMap">🗺 Карта</button>')}<main class="tt-main" id="m">
           <div class="track">${lane(StudentID.get() || 'Я', '🚗', true)}${lane('Комп’ютер', '🤖', false)}</div><div id="cd"></div></main>`;
         bindTop();
         $('#toMap').onclick = () => showMap();
@@ -652,7 +654,7 @@
       // Змагання з однокласниками: очікування пари
       function waitRace() {
         clearScreen(); doing = 'wait-race'; raceWant = true; exTitle = '';
-        app.innerHTML = `${top('👫 Змагання з однокласниками', '<button class="btn btn-sm btn-soft" id="cancel">↩ Передумав(-ла)</button>')}
+        app.innerHTML = `${top('👫 Змагання з однокласниками', '<button class="btn btn-mid btn-soft" id="cancel">↩ Передумав(-ла)</button>')}
           <main class="tt-main" id="m"><div class="card" style="padding:14px"><h2 style="font-size:1.5rem">⏳ Чекаємо, поки вчитель складе пари</h2>
           <p>Поки чекаєш — розімни пальці на цих рядках (вони не рахуються).</p></div></main>`;
         bindTop();

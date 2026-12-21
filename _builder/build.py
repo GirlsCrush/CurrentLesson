@@ -158,7 +158,7 @@ def build_manifest():
         tf = os.path.join(REPO, 'typing', f'g{tg}', 'index.html') if tg else ''
         if tg and os.path.isfile(tf):
             digest.update(open(tf, encoding='utf8').read().encode('utf8'))
-            lessons.insert(0, {'num': 0, 'title': 'Тренажер друку: вправи, ігри, змагання', 'path': f'typing/g{tg}/',
+            lessons.insert(0, {'num': 0, 'title': 'Вправи, ігри, змагання', 'path': f'typing/g{tg}/',
                                'slides': 0, 'label': '⌨️ Тренажер друку', 'typing': True})
         classes.append({'id': cdir, 'name': CLASS_NAMES.get(cdir, f'{m.group(1)} клас'), 'lessons': lessons})
     with open(os.path.join(REPO, 'lessons.json'), 'w', encoding='utf8', newline='\n') as f:

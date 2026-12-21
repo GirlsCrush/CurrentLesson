@@ -184,7 +184,7 @@ def patch_run(js):
     js = _sub(js, "btnPrev.disabled = (currentSlide === 1 && currentStep === 0) || lockedForStudent;",
               "btnPrev.disabled = (!LessonRun.nextVisible(currentSlide, -1) && currentStep === 0) || lockedForStudent;")
     js = _sub(js, "btnNext.disabled = (currentSlide === totalSlides && !left) || lockedForStudent;",
-              "btnNext.disabled = (!LessonRun.nextVisible(currentSlide, 1) && !left) || lockedForStudent;")
+              "btnNext.disabled = (!LessonRun.nextVisible(currentSlide, 1) && !left && !(typeof TypingLink !== 'undefined' && TypingLink.pending(currentSlide))) || lockedForStudent;")
     js = _sub(js, """      if ((delta > 0 && currentSlide === totalSlides) || (delta < 0 && currentSlide === 1)) return;
       SoundFX.click();
       renderSlide(currentSlide + delta, false, delta < 0 ? 999 : 0);""", """      if (delta > 0 && typeof TypingLink !== 'undefined' && TypingLink.gate(currentSlide)) return;

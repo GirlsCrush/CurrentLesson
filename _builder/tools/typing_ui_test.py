@@ -129,8 +129,39 @@ def run_group(p, g):
     b.close()
 
 
+def run_embed(p, g):
+    print(f'— Група {g}, стиль уроку (embed)')
+    b = p.chromium.launch()
+    pg = b.new_context(viewport={'width': 1366, 'height': 768}).new_page()
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.goto(BASE + f'typing/g{g}/?solo=1&embed=1')
+    pg.evaluate("localStorage.setItem('student_name', 'Тест Учень')")
+    pg.reload(); pg.wait_for_timeout(300)
+    ok(pg.evaluate("document.body.classList.contains('theme-lesson')"), 'тема уроку')
+    pg.keyboard.press('Space'); pg.wait_for_timeout(200)
+    type_text(pg, delay=0.12)
+    pg.wait_for_timeout(400)
+    pg.keyboard.press('Enter'); pg.wait_for_timeout(300)
+    ok(pg.locator('.strip .node').count() == 10, 'смуга рівнів (стиль уроку)')
+    ok(not overflow(pg), 'смуга рівнів без прокручування')
+    shot(pg, f'g{g}-e1-strip')
+    pg.click('#train', force=True); pg.wait_for_timeout(200)
+    ok(not overflow(pg), 'вправа (стиль уроку) без прокручування')
+    shot(pg, f'g{g}-e2-ex')
+    type_text(pg, errors=2)
+    pg.wait_for_timeout(500)
+    ok(pg.locator('.big-stars').count() == 1 and not overflow(pg), 'підсумок (стиль уроку)')
+    shot(pg, f'g{g}-e3-sum')
+    small = pg.evaluate("[...document.querySelectorAll('button')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 50).map(b => b.textContent.trim())")
+    ok(not small, 'кнопки учня не менші за 52 px: ' + ', '.join(small))
+    ok(not errs, 'помилки: ' + '; '.join(errs[:3]))
+    b.close()
+
+
 with sync_playwright() as p:
     for g in GROUPS:
         run_group(p, g)
+        run_embed(p, g)
 print('Помилок:', len(fails))
 sys.exit(1 if fails else 0)

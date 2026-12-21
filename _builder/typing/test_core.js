@@ -56,7 +56,7 @@
   ok(TT.cpm(st) === 60, 'швидкість 3 знаки за 3 с = 60 зн/хв: ' + TT.cpm(st));
   // 6. Розминка й рівень
   ok(TT.placement(3, [{ level: 1, cpm: 10, acc: 100 }]) === 1, 'повільно → рівень 1');
-  ok(TT.placement(3, [{ level: 1, cpm: 60, acc: 95 }, { level: 2, cpm: 50, acc: 90 }, { level: 3, cpm: 10, acc: 90 }]) === 3, 'швидко → рівень 3');
+  ok(TT.placement(3, [{ level: 1, cpm: 60, acc: 95 }, { level: 2, cpm: 50, acc: 90 }, { level: 3, cpm: 10, acc: 90 }]) === 2, 'швидко → рівень 2 (найвищий пройдений рядок)');
   ok(TT.placement(3, [{ level: 1, cpm: 60, acc: 50 }, { level: 2, cpm: 60, acc: 99 }]) === 1, 'неточно → рівень 1');
   // 7. Зірочки
   ok(TT.stars({ cpm: 30, acc: 80 }, { cpm: 30, acc: 90 }) === 1, '1 зірка');

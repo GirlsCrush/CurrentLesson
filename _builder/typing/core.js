@@ -329,7 +329,7 @@
         const min = GROUPS[g].min;
         let lv = 1;
         for (const x of results) {
-          if (x.acc >= 85 && x.cpm >= min) lv = Math.max(lv, Math.min(x.level + 1, GROUPS[g].levels.length));
+          if (x.acc >= 85 && x.cpm >= min) lv = Math.max(lv, Math.min(x.level, GROUPS[g].levels.length));
           else break;
         }
         return lv;
