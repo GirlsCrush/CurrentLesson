@@ -82,14 +82,12 @@
     .kb.plain .key:not(.fn) { background: #f8fafc !important; }
     .kb-spacer { flex-basis: 0; }
     .hands { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-    .hands path { fill: none; stroke-linecap: round; transition: d .16s ease-out, opacity .2s; }
-    .hands .fg { stroke: rgba(255, 237, 213, .22); }
-    .hands .fg-edge { stroke: rgba(154, 52, 18, .16); }
-    .hands .fg.on { stroke: rgba(253, 186, 116, .7); }
-    .hands .fg-edge.on { stroke: rgba(154, 52, 18, .5); }
-    .hands .palm { fill: rgba(255, 237, 213, .35); stroke: rgba(154, 52, 18, .25); stroke-width: 2; }
-    .hands .tip { fill: none; stroke: #ea580c; stroke-width: 3; opacity: 0; transition: cx .16s, cy .16s, opacity .2s; }
-    .hands .tip.on { opacity: 1; }
+    .hands .o { fill: #c08a63; stroke: #c08a63; stroke-width: 5px; stroke-linejoin: round; }
+    .hands .s { fill: #fde8d6; }
+    .hands [data-f] { transition: transform .18s ease-out, fill .18s, stroke .18s; }
+    .hands .on { transform: translateY(-0.17px); }
+    .hands .o.on { fill: #ea580c; stroke: #ea580c; stroke-width: 6px; }
+    .hands .nl.on { fill: #fff !important; }
 
     .tt-toggles { display: flex; gap: 8px; }
     .tt-stats { display: flex; gap: 8px; }
