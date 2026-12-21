@@ -27,7 +27,6 @@
             if (f && code !== 'Space' && !(code in TT.LABELS)) k.style.background = `var(--f-${f})`;
             if (code === 'Space') k.style.background = 'var(--f-T)';
             if (code === 'KeyF' || code === 'KeyJ') k.classList.add('bump');
-            k.addEventListener('mousedown', (e) => { e.preventDefault(); if (opts.onTap) opts.onTap(code); });
             r.appendChild(k);
           });
           kb.appendChild(r);
@@ -49,55 +48,64 @@
           return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height, top: r.top - b.top };
         }
         const n = (v) => v.toFixed(1);
-        // Руки — мальований силует під клавіатурою (як у RapidTyping): пальці не рухаються і не закривають літер.
-        // Кольоровий ніготь = колір зони пальця; потрібний палець зафарбовується кольором зони й трохи піднімається.
+        // Руки як у RapidTyping: напівпрозорі, лежать на клавіатурі, кінчики пальців — на ФІВА / ОЛДЖ, великі — на пробілі.
+        // Потрібний палець підсвічується, а вся його рука плавно зсувається, щоб цей палець став над потрібною клавішею.
         // Одна ліва рука в «клавішах» (1 = відстань між клавішами; x=0 — мізинець, y=0 — верх середнього пальця),
         // права — її дзеркальне відображення.
+        const TIP = 0.34;   // де «подушечка» пальця (центр клавіші) від верху середнього пальця
         const HAND = (() => {
-          const F = [['5', 0, 0.42, 0.6], ['4', 1, 0.12, 0.72], ['3', 2, 0, 0.76], ['2', 3, 0.16, 0.76]];   // палець, x, верх, ширина
-          const fingers = F.map(([k, x, y, w]) => ({ k, rect: `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${1.55 - y}" rx="${w / 2}"/>`,
-            nail: `<rect x="${x - w * 0.26}" y="${y + w * 0.14}" width="${w * 0.52}" height="${w * 0.46}" rx="${w * 0.2}"/>` }));
-          const tr = 'rotate(52 3.15 1.9)', tw = 0.74, tl = 1.5;
-          const thumb = { rect: `<rect x="${3.15 - tw / 2}" y="${1.9 - tl}" width="${tw}" height="${tl + 0.3}" rx="${tw / 2}" transform="${tr}"/>`,
-            nail: `<rect x="${3.15 - tw * 0.26}" y="${1.9 - tl + tw * 0.14}" width="${tw * 0.52}" height="${tw * 0.46}" rx="${tw * 0.2}" transform="${tr}"/>` };
-          const palm = '<path d="M -0.36 1.15 L 3.4 1.15 C 3.62 1.6 3.62 2.05 3.3 2.35 C 2.95 2.62 2.4 2.66 1.6 2.66 C 0.7 2.66 0.05 2.6 -0.22 2.3 C -0.42 2.05 -0.42 1.5 -0.36 1.15 Z"/>';
+          const F = [['5', 0, 0.2, 0.6], ['4', 1, 0.05, 0.7], ['3', 2, 0, 0.72], ['2', 3, 0.08, 0.72]];   // палець, x, верх, ширина
+          const fingers = F.map(([k, x, y, w]) => ({ k, rect: `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${2.0 - y}" rx="${w / 2}"/>` }));
+          const tw = 0.68, tl = 1.12;
+          const thumb = `<rect x="${3.25 - tw / 2}" y="${2.45 - tl}" width="${tw}" height="${tl + 0.3}" rx="${tw / 2}" transform="rotate(56 3.25 2.45)"/>`;
+          const palm = '<path d="M -0.34 1.55 L 3.4 1.55 C 3.62 2.0 3.62 2.45 3.3 2.75 C 2.95 3.02 2.4 3.06 1.6 3.06 C 0.7 3.06 0.05 3.0 -0.2 2.7 C -0.4 2.45 -0.4 1.9 -0.34 1.55 Z"/>';
           return { fingers, thumb, palm };
         })();
+        const hands = {};
         function layout() {
           if (!wrap.getClientRects().length) return;
           const b = wrap.getBoundingClientRect();
           svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
           svg.setAttribute('width', b.width); svg.setAttribute('height', b.height);
-          const sp = center('Space');
           const pitch = center('KeyS').x - center('KeyA').x;
-          const y0 = sp.top + 3;
+          const homeY = center('KeyF').y;
           const hand = (side) => {
-            const s = side === 'L' ? 1 : -1, x0 = center(side === 'L' ? 'KeyA' : 'Semicolon').x;
-            const g = (cls, inner) => `<g class="${cls}">${inner}</g>`;
             const fg = (k) => side + k;
             const shapes = (cls) => HAND.fingers.map(f => `<g class="${cls}" data-f="${fg(f.k)}">${f.rect}</g>`).join('') +
-              `<g class="${cls}" data-f="T">${HAND.thumb.rect}</g>`;
-            const outline = shapes('o') + `<g class="o">${HAND.palm}</g>`;
-            const fill = shapes('s') + `<g class="s palm">${HAND.palm}</g>`;
-            const nails = HAND.fingers.map(f => `<g class="nl" data-f="${fg(f.k)}" style="fill:var(--f-${fg(f.k)})">${f.nail}</g>`).join('') +
-              `<g class="nl" data-f="T" style="fill:#cbd5e1">${HAND.thumb.nail}</g>`;
-            return `<g transform="translate(${n(x0)} ${n(y0)}) scale(${n(s * pitch)} ${n(pitch)})">${g('h-out', outline)}${g('h-fill', fill)}${g('h-nail', nails)}</g>`;
+              `<g class="${cls}" data-f="T">${HAND.thumb}</g>`;
+            // обвідка всього → заливка пальців → заливка долоні (ховає шви); прозорість — на всю руку разом
+            return `<g class="hand" data-side="${side}"><g class="h-out">${shapes('o')}<g class="o">${HAND.palm}</g></g>` +
+              `<g class="h-fill">${shapes('s')}<g class="s palm">${HAND.palm}</g></g></g>`;
           };
           svg.innerHTML = hand('L') + hand('R');
           svg.querySelectorAll('.o rect, .o path').forEach(e => e.setAttribute('vector-effect', 'non-scaling-stroke'));
+          ['L', 'R'].forEach(side => {
+            hands[side] = { el: svg.querySelector(`.hand[data-side="${side}"]`), s: side === 'L' ? 1 : -1,
+              x: center(side === 'L' ? 'KeyA' : 'Semicolon').x, y: homeY - TIP * pitch };
+          });
           geo = { pitch };
-          draw();
+          draw(true);
         }
-        function draw() {
+        function draw(instant) {
           if (!geo) return;
           const need = curTarget;
-          const act = new Set();
-          if (need) { act.add(need.finger); if (need.shiftCode) act.add(TT.FINGER[need.shiftCode]); }
-          svg.querySelectorAll('[data-f]').forEach(g => {
-            const on = act.has(g.dataset.f);
-            g.classList.toggle('on', on);
-            if (g.classList.contains('s')) g.style.fill = on ? `var(--f-${g.dataset.f})` : '';
+          const act = new Set(), move = { L: [0, 0], R: [0, 0] };
+          const shiftTo = (f, code) => {
+            if (!f || f === 'T' || !HOMEK[f]) return;
+            const a = center(HOMEK[f]), c = center(code);
+            move[f[0]] = [c.x - a.x, c.y - a.y];
+          };
+          if (need) {
+            act.add(need.finger); shiftTo(need.finger, need.code);
+            if (need.shiftCode) { const sf = TT.FINGER[need.shiftCode]; act.add(sf); shiftTo(sf, need.shiftCode); }
+          }
+          ['L', 'R'].forEach(side => {
+            const h = hands[side]; if (!h || !h.el) return;
+            const [dx, dy] = move[side];
+            h.el.style.transition = instant ? 'none' : '';
+            h.el.style.transform = `translate(${n(h.x + dx)}px, ${n(h.y + dy)}px) scale(${n(h.s * geo.pitch)}, ${n(geo.pitch)})`;
           });
+          svg.querySelectorAll('[data-f]').forEach(g => g.classList.toggle('on', act.has(g.dataset.f)));
         }
         // Показати, яку клавішу натискати далі (ch — символ або null)
         function target(ch) {

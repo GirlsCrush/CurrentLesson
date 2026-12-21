@@ -75,6 +75,65 @@
       }, true);
       document.addEventListener('mousedown', () => { try { window.focus(); } catch (e) {} });
 
+      // Caps Lock: друку не заважає, але дитині показуємо, що він увімкнений і як його вимкнути
+      const capsWarn = document.createElement('div');
+      capsWarn.id = 'capsWarn';
+      capsWarn.innerHTML = '🔠 Увімкнено <b>Caps Lock</b> — натисни його один раз, щоб вимкнути.<small>Великі літери пишемо з Shift.</small>';
+      document.body.appendChild(capsWarn);
+      const capsCheck = (e) => {
+        if (!e.getModifierState) return;
+        let on = e.getModifierState('CapsLock');
+        document.body.classList.toggle('caps-on', !!on);
+      };
+      window.addEventListener('keydown', capsCheck, true);
+      window.addEventListener('keyup', capsCheck, true);
+      document.addEventListener('mousemove', capsCheck, { passive: true });
+
+      // Планшет / телефон: друкуємо на клавіатурі самого пристрою. Невидиме поле викликає її, а кожен введений
+      // символ перетворюється на «натискання» тієї клавіші, де він стоїть у ЙЦУКЕН (латиниця — за QWERTY).
+      const TOUCH = TP.get('touch') === '1' || (window.matchMedia && matchMedia('(pointer: coarse)').matches);
+      const touchIn = (() => {
+        if (!TOUCH) return null;
+        document.body.classList.add('touch-dev');
+        const inp = document.createElement('input');
+        inp.id = 'ttTouch'; inp.type = 'text'; inp.lang = 'uk'; inp.setAttribute('data-lang', 'any');
+        ['autocomplete', 'autocorrect', 'autocapitalize'].forEach(a => inp.setAttribute(a, 'off'));
+        inp.spellcheck = false;
+        inp.setAttribute('aria-label', 'Поле для друку');
+        const btn = document.createElement('button');
+        btn.className = 'btn btn-big btn-ok'; btn.id = 'ttTouchBtn'; btn.type = 'button';
+        btn.textContent = '⌨️ Показати клавіатуру';
+        document.body.appendChild(inp); document.body.appendChild(btn);
+        let prev = '', composing = false;
+        const LAT = 'qwertyuiop[]asdfghjkl;\'zxcvbnm,./`';
+        const LATC = ['KeyQ', 'KeyW', 'KeyE', 'KeyR', 'KeyT', 'KeyY', 'KeyU', 'KeyI', 'KeyO', 'KeyP', 'BracketLeft', 'BracketRight', 'KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote', 'KeyZ', 'KeyX', 'KeyC', 'KeyV', 'KeyB', 'KeyN', 'KeyM', 'Comma', 'Period', 'Slash', 'Backquote'];
+        const fake = (code, shift) => ({ code, shiftKey: !!shift, repeat: false, key: '', getModifierState: () => false, preventDefault() {}, stopPropagation() {} });
+        const feed = (ch) => {
+          if (!keyHandler) return;
+          if (ch === '\n') return keyHandler(fake('Enter'));
+          let k = TT.keyFor(TT.normCh ? TT.normCh(ch) : ch);
+          if (!k && /[a-z]/i.test(ch)) { const i = LAT.indexOf(ch.toLowerCase()); if (i >= 0) k = { code: LATC[i], shift: ch !== ch.toLowerCase() }; }
+          if (k) keyHandler(fake(k.code, k.shift));
+        };
+        const sync = () => {
+          const v = inp.value;
+          if (v.startsWith(prev)) [...v.slice(prev.length)].forEach(feed);
+          prev = v;
+          if (!composing && v.length > 40) { inp.value = ''; prev = ''; }
+        };
+        inp.addEventListener('compositionstart', () => { composing = true; });
+        inp.addEventListener('compositionend', () => { composing = false; sync(); });
+        inp.addEventListener('input', sync);
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); feed('\n'); } });
+        const show = () => { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } };
+        const paint = () => { btn.style.display = keyHandler && document.activeElement !== inp ? '' : 'none'; };
+        btn.addEventListener('click', show);
+        document.addEventListener('touchend', (e) => { if (keyHandler && !e.target.closest('button, a, select, input:not(#ttTouch), .node')) show(); }, true);
+        inp.addEventListener('focus', paint); inp.addEventListener('blur', paint);
+        setInterval(paint, 500);
+        return { show, inp };
+      })();
+
       /* ---------- Поле друку (спільне для вправ, розминки, ігор) ---------- */
       // lines — рядки; o: {kb, onDone(sum, st), onLine(i, res), timeLimit, onTick(st), endless}
       function TypingBox(host, lines, o) {
@@ -101,7 +160,7 @@
         let kb = null;
         if (o.kb !== false) {
           // Екранна клавіатура (планшет): Shift робить наступну літеру великою
-          kb = TTKb.create(host, { onTap: (code) => { if (code.startsWith('Shift')) shiftTap = true; else typed(TT.charFor(code, shiftTap, false), code); } });
+          kb = TTKb.create(host); window.__ttkb = kb;
           const pref = G >= 4 ? JSON.parse(localStorage.getItem('typ_kbpref') || '{"kb":true,"hands":true}') : { kb: true, hands: true };
           kb.show('kb', pref.kb); kb.show('hands', pref.hands);
         }
@@ -157,8 +216,7 @@
           st, kb,
           key(e) {
             if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'CapsLock') return;
-            const caps = e.getModifierState && e.getModifierState('CapsLock');
-            const ch = TT.charFor(e.code, e.shiftKey, caps);
+            const ch = TT.charFor(e.code, e.shiftKey, false);   // Caps Lock не впливає (вимога вчительки)
             if (ch) typed(ch, e.code);
           },
           pause(p) {
