@@ -41,7 +41,9 @@ h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 10px}h3{font-size:
 .opts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .opt{min-width:120px;height:96px;font-size:46px;font-weight:800;border-radius:20px;border:3px solid #93c5fd;background:#eff6ff;color:#1d4ed8;cursor:pointer;padding:0 22px;touch-action:manipulation}
 .opt.num{font-size:38px}
-.opt.wrong{background:#fee2e2;border-color:#fca5a5;color:#b91c1c;text-decoration:line-through}
+.opt.wrong{border-color:#dc2626;color:#b91c1c;opacity:1;
+  background:linear-gradient(to top right,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),
+  linear-gradient(to top left,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),#fee2e2}
 .opt.right{background:#dcfce7;border-color:var(--ok);color:#15803d}
 .opt:disabled{cursor:not-allowed}
 .fb{border-radius:14px;padding:14px 18px;margin-top:18px;font-size:19px}
