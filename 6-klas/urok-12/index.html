@@ -49,7 +49,13 @@ h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 10px}h3{font-size:
 .fb.good{background:#f0fdf4;border-left:7px solid var(--ok)}
 .fb ul{margin:6px 0 0;padding-left:22px}.fb li{margin:4px 0}
 .lockmsg{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700;color:#b91c1c}
-.lockmsg .ring{width:44px;height:44px;border-radius:50%;background:#fee2e2;display:inline-flex;align-items:center;justify-content:center;font-size:20px}
+.pbar{height:16px;border-radius:99px;background:#fee2e2;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;transition:width .25s linear;
+  background:repeating-linear-gradient(45deg,#ef4444 0 14px,#f87171 14px 28px);background-size:40px 40px;animation:pstripe 1s linear infinite}
+.pbar.ok{background:#dcfce7}.pbar.ok i{background:repeating-linear-gradient(45deg,#16a34a 0 14px,#4ade80 14px 28px);background-size:40px 40px}
+@keyframes pstripe{to{background-position:40px 0}}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none}}
+.lockhint{font-size:16px;color:#b91c1c;margin-top:6px}
 .nm{white-space:nowrap}
 .level{font-size:16px;font-weight:700;color:var(--x);text-transform:uppercase;letter-spacing:.05em}
 .rule{font-size:23px;background:#eff6ff;border-radius:14px;padding:16px 18px;margin:12px 0}
@@ -322,7 +328,11 @@ function newState(v,name){return {v,name,stage:'x',lock:0,
   p:Object.assign({seen:false,i:0,score:[]},freshP())}}
 const VAR=()=>VARS[S.v-1];
 const locked=()=>Date.now()<S.lock;
-function setLock(sec){S.lock=Date.now()+sec*1000}
+function setLock(sec){S.lock=Date.now()+sec*1000;S.lockTotal=sec*1000}
+const OK_DELAY=3;   // секунди паузи після правильної відповіді, перш ніж можна йти далі
+const okWait=()=>Date.now()<(S.okUntil||0);
+function setOk(){S.okUntil=Date.now()+OK_DELAY*1000;S.okTotal=OK_DELAY*1000}
+function okHTML(){return okWait()?'<div class="pbar ok" data-okmsg><i data-okbar></i></div>':''}
 const MAX={x:XGEN.length,y:6,p:8};
 
 /* ===================== відображення ===================== */
@@ -337,7 +347,7 @@ function header(){
   hdr.innerHTML=`<div class="hrow"><b>Варіант ${S.v}</b><span>${esc(S.name)}</span><span class="agent ${ag[1]}">${ag[0]}</span>
     <div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div></div>`;
 }
-function lockHTML(){return `<div class="lockmsg" data-lockmsg><span class="ring" data-left></span><span>Прочитай пояснення. Спробувати ще раз можна через <span data-left2></span> с</span></div>`}
+function lockHTML(){return `<div data-lockmsg><div class="pbar"><i data-lockbar></i></div><div class="lockhint">Прочитай пояснення. Коли смужка заповниться — можна спробувати ще раз.</div></div>`}
 function render(){
   header();
   if(!S)return renderStart();
@@ -467,18 +477,18 @@ function renderX(){
     <h2>Завдання ${X.i+1} з ${list.length}</h2><p>${q}</p>
     <div class="cmp"><span>${html(it.a)}</span>${box}<span>${html(it.b)}</span></div>
     <div class="opts">${opts.map(o=>`<button class="opt ${o.cls} ${X.wrong.includes(o.id)?'wrong':''} ${X.solved&&o.ok?'right':''}" data-o="${o.id}" ${X.wrong.includes(o.id)||X.solved?'disabled data-off="1"':'data-lk'}>${o.h}</button>`).join('')}</div>
-    ${X.fb?`<div class="fb ${X.fb.k}">${X.fb.h}${X.fb.k==='bad'&&locked()?lockHTML():''}</div>`:''}
-    ${X.solved?`<p class="center" style="margin-top:20px"><button class="btn" id="nx">Далі ▶</button></p>`:''}</div>`;
+    ${X.fb?`<div class="fb ${X.fb.k}">${X.fb.h}${X.fb.k==='bad'&&locked()?lockHTML():''}${X.fb.k==='good'?okHTML():''}</div>`:''}
+    ${X.solved?`<p class="center" style="margin-top:20px"><button class="btn" id="nx" data-ok>Далі ▶</button></p>`:''}</div>`;
   app.querySelectorAll('.opt[data-lk]').forEach(b=>b.onclick=()=>{
     if(locked())return;const o=opts.find(z=>z.id===b.dataset.o);
-    if(o.ok){X.solved=true;X.score[X.i]=X.tries===0?1:0;X.fb={k:'good',h:`✅ <b>${X.tries===0?'Правильно!':'Тепер правильно.'}</b> ${explain(it.a,it.b)}`}}
+    if(o.ok){X.solved=true;setOk();X.score[X.i]=X.tries===0?1:0;X.fb={k:'good',h:`✅ <b>${X.tries===0?'Правильно!':'Тепер правильно.'}</b> ${explain(it.a,it.b)}`}}
     else{X.tries++;X.wrong.push(o.id);setLock(LOCK_SEC.x);
       const chosen=it.type==='sign'?`${html(it.a)} ${o.h} ${html(it.b)}`:html(it[o.id]);
       X.fb={k:'bad',h:`❌ <b>Неправильно: ${chosen}.</b> Чому? ${explain(it.a,it.b)}`}}
     save();render();
   });
   const nx=document.getElementById('nx');
-  if(nx)nx.onclick=()=>{X.i++;X.tries=0;X.wrong=[];X.solved=false;X.fb=null;if(X.i>=list.length)S.stage='y';save();render()};
+  if(nx)nx.onclick=()=>{if(okWait())return;X.i++;X.tries=0;X.wrong=[];X.solved=false;X.fb=null;if(X.i>=list.length)S.stage='y';save();render()};
 }
 
 /* ---------- Агент Y ---------- */
@@ -495,8 +505,8 @@ function renderY(){
     <div class="pool">${it.nums.map((z,i)=>`<button class="tile ${Y.placed.includes(i)?'used':''}" data-t="${i}" ${Y.solved?'disabled':''}>${html(z)}</button>`).join('')}</div>
     <div class="ans">${ans}</div>
     ${Y.solved?'':`<p class="center"><button class="btn y" id="ck" data-lk ${Y.placed.length<n?'data-off="1" disabled':''}>Перевірити ✓</button></p>`}
-    ${Y.fb?`<div class="fb ${Y.fb.k}">${Y.fb.h}${Y.fb.k==='bad'&&locked()?lockHTML():''}</div>`:''}
-    ${Y.solved?`<p class="center" style="margin-top:20px"><button class="btn y" id="nx">Далі ▶</button></p>`:''}</div>`;
+    ${Y.fb?`<div class="fb ${Y.fb.k}">${Y.fb.h}${Y.fb.k==='bad'&&locked()?lockHTML():''}${Y.fb.k==='good'?okHTML():''}</div>`:''}
+    ${Y.solved?`<p class="center" style="margin-top:20px"><button class="btn y" id="nx" data-ok>Далі ▶</button></p>`:''}</div>`;
   if(!Y.solved){
     app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;if(Y.placed.includes(i))return;Y.placed.push(i);Y.marks=null;save();render()});
     app.querySelectorAll('.slot.full').forEach(b=>b.onclick=()=>{Y.placed.splice(+b.dataset.s,1);Y.marks=null;save();render()});
@@ -506,7 +516,7 @@ function renderY(){
     if(locked()||Y.placed.length<n)return;
     const exp=[...Array(n).keys()].sort((a,b)=>asc?cmpN(it.nums[a],it.nums[b]):cmpN(it.nums[b],it.nums[a]));
     Y.marks=Y.placed.map((v,j)=>v===exp[j]);
-    if(Y.marks.every(Boolean)){Y.solved=true;Y.score[Y.i]=Y.tries===0?2:1;Y.marks=null;
+    if(Y.marks.every(Boolean)){Y.solved=true;setOk();Y.score[Y.i]=Y.tries===0?2:1;Y.marks=null;
       Y.fb={k:'good',h:`✅ <b>${Y.tries===0?'Правильно з першої спроби!':'Тепер правильно!'}</b>`}}
     else{Y.tries++;setLock(LOCK_SEC.y);
       let j=0;while(j<n-1){const c=cmpN(it.nums[Y.placed[j]],it.nums[Y.placed[j+1]]);if(asc?c>0:c<0)break;j++}
@@ -516,7 +526,7 @@ function renderY(){
     save();render();
   };
   const nx=document.getElementById('nx');
-  if(nx)nx.onclick=()=>{Y.i++;Y.placed=[];Y.tries=0;Y.solved=false;Y.fb=null;Y.marks=null;if(Y.i>=list.length)S.stage='p';save();render()};
+  if(nx)nx.onclick=()=>{if(okWait())return;Y.i++;Y.placed=[];Y.tries=0;Y.solved=false;Y.fb=null;Y.marks=null;if(Y.i>=list.length)S.stage='p';save();render()};
 }
 
 /* ---------- Агент π ---------- */
@@ -559,8 +569,8 @@ function renderP(){
      <p class="hint">Напиши повним реченням, а не лише число. Зразок: «${q.ask==='S'?`Через … год відстань ${c.between} буде … км.`:`Відстань … км ${c.between} буде через … год.`}»</p>
      <input class="in wide" id="ans" placeholder="Відповідь повним реченням" value="${esc(P.ans)}" ${sd}>
      ${P.solved?'':`<p class="center" style="margin-top:16px"><button class="btn p" id="cks" data-lk>Перевірити розв’язання ✓</button></p>`}
-     ${P.fb&&P.fb.w==='s'?`<div class="fb ${P.fb.k}">${P.fb.h}${P.fb.k==='bad'&&locked()?lockHTML():''}</div>`:''}
-     ${P.solved?`<p class="center" style="margin-top:20px"><button class="btn p" id="nx">${P.i+1<list.length?'Наступна задача ▶':'Завершити роботу 🏁'}</button></p>`:''}
+     ${P.fb&&P.fb.w==='s'?`<div class="fb ${P.fb.k}">${P.fb.h}${P.fb.k==='bad'&&locked()?lockHTML():''}${P.fb.k==='good'?okHTML():''}</div>`:''}
+     ${P.solved?`<p class="center" style="margin-top:20px"><button class="btn p" id="nx" data-ok>${P.i+1<list.length?'Наступна задача ▶':'Завершити роботу 🏁'}</button></p>`:''}
     </div>`;
   }
   app.innerHTML=h;
@@ -572,7 +582,7 @@ function renderP(){
   app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{P.rows.splice(+b.dataset.del,1);save();render()});
   const ckc=document.getElementById('ckc');if(ckc)ckc.onclick=()=>checkCond(q,c);
   const cks=document.getElementById('cks');if(cks)cks.onclick=()=>checkSol(q,c);
-  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{P.i++;Object.assign(P,freshP());if(P.i>=list.length)S.stage='done';save();render()};
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{if(okWait())return;P.i++;Object.assign(P,freshP());if(P.i>=list.length)S.stage='done';save();render()};
 }
 function checkCond(q,c){
   if(locked())return;const P=S.p,C=P.cond,err=[];
@@ -620,7 +630,7 @@ function checkSol(q,c){
   if(!nums.some(v=>rEq(v,fin.v)))err.push(`Відповідь: запиши реченням і з правильним числом — тим, що вийшло в останній дії.`);
   else if(!(fin.u==='км'?/км|кілометр/i:/год/i).test(a))err.push(`Відповідь: не забудь одиниці вимірювання (${fin.u}).`);
   else if(a.split(/\s+/).filter(w=>/[а-яіїєґ]{2,}/i.test(w)&&!/^відповідь/i.test(w)).length<4)err.push(`Відповідь: напиши повним реченням, наприклад: «${q.ask==='S'?`Через ${rStr(q.t)} год відстань ${c.between} буде … км`:`Відстань ${rStr(q.S)} км буде між ними через … год`}».`);
-  if(!err.length){P.solved=true;P.score[P.i*2+1]=P.solTries===0?3:P.solTries===1?2:1;
+  if(!err.length){P.solved=true;setOk();P.score[P.i*2+1]=P.solTries===0?3:P.solTries===1?2:1;
     P.fb={w:'s',k:'good',h:`✅ <b>Задачу розв’язано${P.solTries===0?' з першої спроби':''}!</b>`}}
   else{P.solTries++;setLock(LOCK_SEC.p);P.fb={w:'s',k:'bad',h:`❌ <b>Перевір розв’язання:</b><ul>${err.slice(0,4).map(e=>`<li>${e}</li>`).join('')}</ul>`}}
   save();render();showFb();
@@ -692,10 +702,14 @@ function setupDist(){
 /* ===================== таймер блокування ===================== */
 let wasLocked=false;
 function tick(){
-  const L=locked(),left=Math.max(0,Math.ceil((S?S.lock-Date.now():0)/1000));
+  const L=locked();
   document.querySelectorAll('[data-lk]').forEach(b=>{b.disabled=L||b.dataset.off==='1'});
-  document.querySelectorAll('[data-left]').forEach(e=>e.textContent=left);
-  document.querySelectorAll('[data-left2]').forEach(e=>e.textContent=left);
+  const pct=(until,total)=>Math.min(100,Math.max(0,100*(1-(until-Date.now())/(total||1))));
+  document.querySelectorAll('[data-lockbar]').forEach(e=>e.style.width=pct(S.lock,S.lockTotal)+'%');
+  const OKW=okWait();
+  document.querySelectorAll('[data-okbar]').forEach(e=>e.style.width=pct(S.okUntil,S.okTotal)+'%');
+  document.querySelectorAll('[data-ok]').forEach(b=>{b.disabled=OKW});
+  if(!OKW)document.querySelectorAll('[data-okmsg]').forEach(e=>e.remove());
   document.querySelectorAll('[data-lockmsg]').forEach(e=>{if(!L)e.outerHTML='<div class="lockmsg" style="color:#15803d">Тепер можна спробувати ще раз 👍</div>'});
   wasLocked=L;
 }
