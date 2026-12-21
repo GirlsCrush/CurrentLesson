@@ -3,6 +3,20 @@
        ===================================================================== */
     var TTKb = (() => {
       // Клавіатура: кольорові зони пальців, підсвічена наступна клавіша, контури рук
+      // Підпис клавіші, як на двомовній клавіатурі в класі: англійський символ — вгорі ліворуч, український — внизу праворуч
+      const EN = { Backquote: '~', Digit1: '!', Digit2: '@', Digit3: '#', Digit4: '$', Digit5: '%', Digit6: '^', Digit7: '&', Digit8: '*',
+        Digit9: '(', Digit0: ')', Minus: '_', Equal: '+', BracketLeft: '[', BracketRight: ']', Backslash: '\\', Semicolon: ';', Quote: "'",
+        Comma: ',', Period: '.', Slash: '/', IntlBackslash: '\\' };
+      const esc = (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c] || c;
+      function label(code, m) {
+        const en = EN[code] || (/^Key[A-Z]$/.test(code) ? code.slice(3) : '');
+        if (typeof m === 'string') return `<span class="en">${esc(en)}</span><span class="ua">${m.toUpperCase()}</span>`;
+        if (/^Digit/.test(code) || code === 'Minus' || code === 'Equal') {
+          const ua2 = m[1] !== en ? `<span class="ua2">${esc(m[1])}</span>` : '';
+          return `<span class="en">${esc(en)}</span>${ua2}<span class="dg">${m[0]}</span>`;
+        }
+        return `<span class="en">${esc(en)}</span>${m[1] !== m[0] ? `<span class="ua2">${esc(m[1])}</span>` : ''}<span class="ua">${esc(m[0])}</span>`;
+      }
       function create(host, opts) {
         opts = opts || {};
         const wrap = document.createElement('div');
@@ -22,8 +36,8 @@
             const m = TT.UK[code];
             const f = TT.FINGER[code];
             if (code in TT.LABELS) { k.classList.add('fn'); k.textContent = TT.LABELS[code]; }
-            else if (typeof m === 'string') k.textContent = m.toUpperCase();
-            else if (m) { k.innerHTML = `${m[1] !== m[0] && m[1] !== "'" ? `<small>${m[1]}</small>` : ''}${m[0]}`; }
+            else if (code === 'Space') k.textContent = '';
+            else if (m) k.innerHTML = label(code, m);
             if (f && code !== 'Space' && !(code in TT.LABELS)) k.style.background = `var(--f-${f})`;
             if (code === 'Space') k.style.background = 'var(--f-T)';
             if (code === 'KeyF' || code === 'KeyJ') k.classList.add('bump');
@@ -48,21 +62,34 @@
           return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, w: r.width, h: r.height, top: r.top - b.top };
         }
         const n = (v) => v.toFixed(1);
-        // Руки як у RapidTyping: напівпрозорі, лежать на клавіатурі, кінчики пальців — на ФІВА / ОЛДЖ, великі — на пробілі.
-        // Потрібний палець підсвічується, а вся його рука плавно зсувається, щоб цей палець став над потрібною клавішею.
-        // Одна ліва рука в «клавішах» (1 = відстань між клавішами; x=0 — мізинець, y=0 — верх середнього пальця),
-        // права — її дзеркальне відображення.
-        const TIP = 0.34;   // де «подушечка» пальця (центр клавіші) від верху середнього пальця
+        // Руки як у RapidTyping: лише білий контур (прозорі), лежать на клавіатурі поверх клавіш, кінчики пальців — на ФІВА / ОЛДЖ,
+        // великі — на пробілі. Підсвічується лише потрібний палець, а вся його рука плавно зсувається, щоб палець став над клавішею.
+        // Ліва рука задана в «клавішах» (1 = відстань між клавішами; (0,0) — центр клавіші мізинця «Ф»), права — її дзеркало.
         const HAND = (() => {
-          // довгі тонкі пальці, трохи розставлені віялом (поворот навколо кінчика — кінчик лишається над клавішею)
-          const F = [['5', 0, 0.2, 0.56, -13], ['4', 1, 0.04, 0.62, -5], ['3', 2, 0, 0.64, 1], ['2', 3, 0.1, 0.64, 8]];   // палець, x, верх, ширина, нахил
-          const fingers = F.map(([k, x, y, w, a]) => ({ k,
-            rect: `<rect x="${x - w / 2}" y="${y}" width="${w}" height="${2.05 - y}" rx="${w / 2}" transform="rotate(${a} ${x} ${y + w / 2})"/>` }));
-          const tw = 0.6, tl = 1.15;
-          const thumb = `<rect x="${3.3 - tw / 2}" y="1.6" width="${tw}" height="${tl}" rx="${tw / 2}" transform="rotate(-32 3.3 1.6)"/>`;
-          // долоня йде вниз за край клавіатури (обрізається, як зап’ястя на картинці RapidTyping)
-          const palm = '<path d="M 0.05 1.55 L 3.45 1.55 C 3.6 2.1 3.45 2.7 3.2 3.6 L 0.7 3.6 C 0.5 2.8 0.0 2.2 0.05 1.55 Z"/>';
-          return { fingers, thumb, palm };
+          const p = (x, y) => `${x.toFixed(3)} ${y.toFixed(3)}`;
+          // палець: x кінчика, верх кінчика, ширина кінчика, нахил (°), де закінчується (проміжок між пальцями)
+          const F = [['5', 0.02, -0.3, 0.54, -11, 0.98], ['4', 1, -0.44, 0.58, -5, 0.98], ['3', 2, -0.5, 0.6, 1, 0.98], ['2', 3, -0.4, 0.6, 8, 1.0]];
+          const geo = F.map(([k, x, top, w, a, base]) => {
+            const r = a * Math.PI / 180, d = [-Math.sin(r), Math.cos(r)], nn = [Math.cos(r), Math.sin(r)];
+            const C = [x, top + w / 2], L = (base - C[1]) / d[1], wb = w * 1.22;
+            const at = (o, ww, len) => [C[0] + nn[0] * o * ww / 2 + d[0] * len, C[1] + nn[1] * o * ww / 2 + d[1] * len];
+            return { k, w, TL: at(-1, w, 0), TR: at(1, w, 0), BL: at(-1, wb, L), BR: at(1, wb, L) };
+          });
+          // великий палець: від основи вказівного вниз-праворуч, кінчик — на пробілі
+          const ix = geo[3].BR, TC = [4.02, 1.5], tw = 0.46, dl = [0.79, 0.61], nU = [0.61, -0.79];
+          const tU1 = [TC[0] + nU[0] * tw / 2, TC[1] + nU[1] * tw / 2], tD1 = [TC[0] - nU[0] * tw / 2, TC[1] - nU[1] * tw / 2];
+          const tD0 = [tD1[0] - dl[0] * 0.45, tD1[1] - dl[1] * 0.45];
+          // один суцільний контур: зап’ястя зліва → пальці → великий палець → зап’ястя справа (знизу не замкнений)
+          let d = `M ${p(0.3, 2.6)} C ${p(0.2, 1.9)} ${p(geo[0].BL[0] - 0.02, 1.5)} ${p(...geo[0].BL)}`;
+          geo.forEach((g, i) => {
+            if (i) { const q = geo[i - 1].BR; d += ` Q ${p((q[0] + g.BL[0]) / 2, Math.max(q[1], g.BL[1]) + 0.16)} ${p(...g.BL)}`; }
+            d += ` L ${p(...g.TL)} A ${g.w / 2} ${g.w / 2} 0 0 1 ${p(...g.TR)} L ${p(...g.BR)}`;
+          });
+          d += ` Q ${p(ix[0] + 0.12, ix[1] + 0.02)} ${p(ix[0] + 0.25, ix[1] + 0.1)} L ${p(...tU1)} A ${tw / 2} ${tw / 2} 0 0 1 ${p(...tD1)}` +
+            ` L ${p(...tD0)} C ${p(tD0[0] - 0.2, tD0[1] + 0.12)} ${p(3.3, 1.9)} ${p(3.25, 2.6)}`;
+          const fingers = geo.map(g => ({ k: g.k, d: `M ${p(...g.BL)} L ${p(...g.TL)} A ${g.w / 2} ${g.w / 2} 0 0 1 ${p(...g.TR)} L ${p(...g.BR)} Z` }));
+          const thumb = `M ${p(ix[0] + 0.25, ix[1] + 0.1)} L ${p(...tU1)} A ${tw / 2} ${tw / 2} 0 0 1 ${p(...tD1)} L ${p(...tD0)} L ${p(ix[0] - 0.05, ix[1] + 0.35)} Z`;
+          return { outline: d, fingers, thumb };
         })();
         const hands = {};
         function layout() {
@@ -73,18 +100,15 @@
           const pitch = center('KeyS').x - center('KeyA').x;
           const homeY = center('KeyF').y;
           const hand = (side) => {
-            const fg = (k) => side + k;
-            const shapes = (cls) => HAND.fingers.map(f => `<g class="${cls}" data-f="${fg(f.k)}">${f.rect}</g>`).join('') +
-              `<g class="${cls}" data-f="T">${HAND.thumb}</g>`;
-            // обвідка всього → заливка пальців → заливка долоні (ховає шви); прозорість — на всю руку разом
-            return `<g class="hand" data-side="${side}"><g class="h-out">${shapes('o')}<g class="o">${HAND.palm}</g></g>` +
-              `<g class="h-fill">${shapes('s')}<g class="s palm">${HAND.palm}</g></g></g>`;
+            const fills = HAND.fingers.map(f => `<path class="fz" data-f="${side + f.k}" d="${f.d}"/>`).join('') +
+              `<path class="fz" data-f="T" d="${HAND.thumb}"/>`;
+            return `<g class="hand" data-side="${side}">${fills}<path class="h-edge" d="${HAND.outline}"/><path class="h-line" d="${HAND.outline}"/></g>`;
           };
           svg.innerHTML = hand('L') + hand('R');
-          svg.querySelectorAll('.o rect, .o path').forEach(e => e.setAttribute('vector-effect', 'non-scaling-stroke'));
+          svg.querySelectorAll('.h-edge, .h-line').forEach(e => e.setAttribute('vector-effect', 'non-scaling-stroke'));
           ['L', 'R'].forEach(side => {
             hands[side] = { el: svg.querySelector(`.hand[data-side="${side}"]`), s: side === 'L' ? 1 : -1,
-              x: center(side === 'L' ? 'KeyA' : 'Semicolon').x, y: homeY - TIP * pitch };
+              x: center(side === 'L' ? 'KeyA' : 'Semicolon').x, y: homeY };
           });
           geo = { pitch };
           draw(true);

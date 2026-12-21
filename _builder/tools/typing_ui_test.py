@@ -71,7 +71,7 @@ def run_group(p, g):
     pg.keyboard.press('Space')
     pg.wait_for_timeout(200)
     ok(pg.locator('.kbw').count() == 1, 'клавіатура є')
-    ok(pg.locator('.hands .s[data-f]').count() == 10, 'руки (10 пальців)')
+    ok(pg.locator('.hands .fz[data-f]').count() == 10, 'руки (10 пальців)')
     shot(pg, f'g{g}-2-warm')
     ok(not overflow(pg), 'розминка без прокручування')
     type_text(pg, errors=1, delay=0.05)
