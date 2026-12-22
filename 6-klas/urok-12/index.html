@@ -320,8 +320,10 @@ function piModel(q){
 
 /* ===================== стан ===================== */
 let S=null;
-try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
-function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+// перегляд учителя (сайт відкриває урок з ?role=teacher): завжди з початку, нічого не зберігається і варіант не займається
+const PREVIEW=/[?&]role=teacher\b/.test(location.search);
+if(!PREVIEW)try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+function save(){if(PREVIEW)return;try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
 function freshP(){return {cond:{v1:'',v2:'',t:'',S:'',r1:'',fr:'',r2:''},condOk:false,condTries:0,
   rows:[{e:'',r:'',u:'',x:''}],ans:'',solTries:0,solved:false,fb:null}}
 function newState(v,name){return {v,name,stage:'x',lock:0,
@@ -347,7 +349,8 @@ function header(){
   const tot=XGEN.length+3+4;
   const done=S.x.i+(S.stage!=='x'?0:0)+S.y.i+S.p.i*2+(S.stage==='p'&&S.p.condOk?1:0);
   hdr.innerHTML=`<div class="hrow"><b>Варіант ${S.v}</b><span>${esc(S.name)}</span><span class="agent ${ag[1]}">${ag[0]}</span>
-    <div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div></div>`;
+    <div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div><button class="btn gray sm" id="hrst">↺ Спочатку${PREVIEW?'':' 🔑'}</button></div>`;
+  document.getElementById('hrst').onclick=teacherReset;
 }
 function lockHTML(){return `<div data-lockmsg><div class="pbar"><i data-lockbar></i></div><div class="lockhint">Прочитай пояснення. Коли смужка заповниться — можна спробувати ще раз.</div></div>`}
 function render(){
@@ -372,6 +375,7 @@ function intro(cls,title,sub,rules,btn,cb,wait=4){
 /* ---------- старт ---------- */
 function renderStart(){
   hdr.hidden=true;
+  if(PREVIEW)return renderPreviewStart();
   app.innerHTML=`<div class="card"><h1>Раціональні числа · Самостійна робота</h1>
    <p class="mut">Математика, 6 клас · Картка 12 · Агенти X, Y, π</p>
    <h3>Напиши своє ім’я та прізвище</h3><input class="in wide" id="nm" maxlength="40" placeholder="Наприклад: Олена Коваль" autocomplete="off">
@@ -395,6 +399,15 @@ function renderStart(){
   };
 }
 
+function renderPreviewStart(){
+  app.innerHTML=`<div class="card"><h1>👁 Перегляд для вчителя</h1>
+   <p class="mut">Картка 12 · Раціональні числа. Оберіть варіант, щоб пройти його як учень. Відповіді не зберігаються, варіант у класі не займається.</p>
+   <div class="vargrid">${VARS.map(v=>`<button data-v="${v.v}">${v.v}</button>`).join('')}</div>
+   <button class="btn gray sm" id="tk">🔑 Ключ і роздача варіантів</button></div>`;
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S=newState(+b.dataset.v,'Перегляд');render()});
+  document.getElementById('tk').onclick=renderKey;
+}
+
 /* ---------- роздача варіантів (спільно для класу через MQTT, як на сайті уроків) ---------- */
 const NET_TOP='math6_k12_variants_v1', CLAIM_TTL=40*60*1000;
 const NET_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
@@ -402,7 +415,7 @@ const NET_LIBS=['https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js','https://cdn.js
 const DEV=(()=>{let d='';try{d=localStorage.getItem('m6k12_dev')||''}catch(e){}
   if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('m6k12_dev',d)}catch(e){}}return d})();
 const NET={p:null,clis:[],claims:new Map(),round:{r:'0',ts:0},on:new Set(),ok:false};
-let MY=null;try{MY=JSON.parse(localStorage.getItem('m6k12_claim'))}catch(e){}   // заявка цього планшета
+let MY=null;if(!PREVIEW)try{MY=JSON.parse(localStorage.getItem('m6k12_claim'))}catch(e){}   // заявка цього планшета
 const myValid=()=>MY&&Date.now()-MY.ts<CLAIM_TTL;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function netLib(){return new Promise((res,rej)=>{if(window.mqtt)return res();let i=0;
@@ -652,7 +665,7 @@ function renderDone(){
      <tr><td>Агент π — задачі</td><td>${t.p} з ${MAX.p}</td></tr>
      <tr><th>Разом</th><th>${t.got} з ${t.max}</th></tr></table>
     <p class="mut" style="margin-top:18px">Покажи цей екран учителю.</p>
-    <button class="btn gray sm" id="rst">Скинути (для вчителя)</button></div>`;
+    <button class="btn gray sm" id="rst">${PREVIEW?'↺ Спочатку':'Скинути (для вчителя)'}</button></div>`;
   document.getElementById('rst').onclick=teacherReset;
 }
 function askCode(title,ok){
@@ -666,13 +679,15 @@ function askCode(title,ok){
   const go=()=>{if(inp.value===TEACHER_CODE){d.remove();ok()}else{d.querySelector('#terr').textContent='Неправильний код';inp.select()}};
   d.querySelector('#tyes').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};d.querySelector('#tno').onclick=()=>d.remove();
 }
-function teacherReset(){askCode('Скинути відповіді на цьому пристрої?',()=>{try{localStorage.removeItem(STORE);localStorage.removeItem('m6k12_claim')}catch(e){}if(MY&&NET.ok)netPub(NET_TOP+'/claim/'+DEV,null,true);MY=null;S=null;render()})}
+function teacherReset(){
+  if(PREVIEW){S=null;return render()}
+  askCode('Скинути відповіді на цьому пристрої?',()=>{try{localStorage.removeItem(STORE);localStorage.removeItem('m6k12_claim')}catch(e){}if(MY&&NET.ok)netPub(NET_TOP+'/claim/'+DEV,null,true);MY=null;S=null;render()})}
 
 /* ---------- ключ для вчителя (?key) ---------- */
 function renderKey(){
   document.title='Ключ відповідей · Картка 12';
   app.classList.add('key');hdr.hidden=true;
-  app.innerHTML=`<div class="card"><h1>Ключ відповідей · Картка 12 · 15 варіантів</h1>
+  app.innerHTML=`<p><button class="btn gray sm" id="kback">← Назад</button></p><div class="card"><h1>Ключ відповідей · Картка 12 · 15 варіантів</h1>
     <div id="dist" class="card" style="background:#eef2ff;box-shadow:none"></div>
     <p class="mut">X: ${MAX.x} б. (1 за кожну пару з першої спроби) · Y: ${MAX.y} б. (2 з першої спроби, 1 — з наступних) · π: ${MAX.p} б. (умова 1 + розв’язання 3/2/1). Оцінка = бали · 12 : ${MAX.x+MAX.y+MAX.p}.</p></div>`+
    VARS.map(V=>`<div class="card"><h2>Варіант ${V.v}</h2>
@@ -681,7 +696,8 @@ function renderKey(){
     <b>Агент Y:</b><ol>${V.y.map(it=>{const asc=it.dir==='asc';const s=[...it.nums].sort((a,b)=>asc?cmpN(a,b):cmpN(b,a));
        return `<li>${asc?'зростання':'спадання'}: ${s.map(html).join(asc?' &lt; ':' &gt; ')}</li>`}).join('')}</ol>
     <b>Агент π:</b><ol type="a">${V.p.map(q=>`<li>${piText(q)}<br><i>${piModel(q).map((l,i)=>`${i+1}) ${l}`).join('<br>')}</i></li>`).join('')}</ol></div>`).join('');
-  setupDist();
+  document.getElementById('kback').onclick=()=>{app.classList.remove('key');render()};
+  window.scrollTo({top:0});setupDist();
 }
 function setupDist(){
   const box=document.getElementById('dist');let busy=false;
