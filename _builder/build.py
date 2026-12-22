@@ -109,7 +109,7 @@ def build_shell():
 
 
 # Класи з особливою назвою (папка → назва в каталозі вчителя)
-CLASS_NAMES = {'5c-klas': '5-С (Cambridge)', '6-klas': '6 клас • Математика'}
+CLASS_NAMES = {'5c-klas': '5-С (Cambridge)', '5m-klas': '5-С • Maths (Cambridge)', '6-klas': '6 клас • Математика'}
 
 
 def lesson_label(t):

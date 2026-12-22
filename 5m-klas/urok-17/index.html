@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit 17 • The laws of arithmetic</title>
+<style>:root{color-scheme:light}</style>
+<style>:root{--x:#2563eb;--y:#7c3aed;--p:#ea580c;--ok:#16a34a;--bad:#dc2626;--bg:#f3f5fa;--ink:#1e293b;--mut:#64748b;--line:#cbd5e1}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e8f0;padding:10px 16px}
+.hrow{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:17px}
+.hrow b{font-size:18px}
+.agent{padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:16px}
+.ag-x{background:var(--x)}.ag-y{background:var(--y)}.ag-p{background:var(--p)}
+.bar{flex:1;min-width:160px;height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--x),var(--y),var(--p));transition:width .6s}
+main{max-width:940px;margin:0 auto;padding:18px 14px 300px}
+.card{background:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 4px 18px rgba(15,23,42,.07);margin-bottom:16px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:25px;margin:0 0 10px}h3{font-size:21px;margin:14px 0 8px}
+.mut{color:var(--mut)}
+.btn{min-height:58px;padding:0 28px;border:0;border-radius:16px;font-size:22px;font-weight:700;cursor:pointer;background:var(--x);color:#fff;touch-action:manipulation}
+.btn.y{background:var(--y)}.btn.p{background:var(--p)}.btn.ok{background:var(--ok)}.btn.gray{background:#e2e8f0;color:var(--ink)}
+.btn.sm{min-height:46px;font-size:18px;padding:0 18px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.center{text-align:center}
+.vargrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:14px 0}
+.vargrid button{height:72px;font-size:30px;font-weight:800;border-radius:16px;border:3px solid #c7d2fe;background:#eef2ff;color:#3730a3;cursor:pointer}
+.vargrid button.on{background:#4338ca;color:#fff;border-color:#4338ca}
+.in{font-size:22px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;min-height:52px;background:#fff;color:var(--ink);font-family:inherit;max-width:100%}
+.in:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px #c7d2fe}
+.in.wide{width:100%}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .1em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}
+.cmp{display:flex;align-items:center;justify-content:center;gap:26px;font-size:50px;font-weight:700;margin:18px 0 22px;flex-wrap:wrap}
+.qbox{min-width:92px;height:92px;border:4px dashed var(--line);border-radius:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--mut)}
+.qbox.ok{border:4px solid var(--ok);color:var(--ok)}
+.opts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.opt{min-width:120px;height:96px;font-size:46px;font-weight:800;border-radius:20px;border:3px solid #93c5fd;background:#eff6ff;color:#1d4ed8;cursor:pointer;padding:0 22px;touch-action:manipulation}
+.opt.num{font-size:38px}
+.opt.wrong{border-color:#dc2626;color:#b91c1c;opacity:1;
+  background:linear-gradient(to top right,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),
+  linear-gradient(to top left,transparent calc(50% - 3px),#dc2626 calc(50% - 3px),#dc2626 calc(50% + 3px),transparent calc(50% + 3px)),#fee2e2}
+.opt.right{background:#dcfce7;border-color:var(--ok);color:#15803d}
+.opt:disabled{cursor:not-allowed}
+.fb{border-radius:14px;padding:14px 18px;margin-top:18px;font-size:19px}
+.fb.bad{background:#fef2f2;border-left:7px solid var(--bad)}
+.fb.good{background:#f0fdf4;border-left:7px solid var(--ok)}
+.fb ul{margin:6px 0 0;padding-left:22px}.fb li{margin:4px 0}
+.lockmsg{display:flex;align-items:center;gap:12px;margin-top:10px;font-weight:700;color:#b91c1c}
+.pbar{height:16px;border-radius:99px;background:#fee2e2;overflow:hidden;margin-top:12px}
+.pbar i{display:block;height:100%;width:0;border-radius:99px;transition:width .25s linear;
+  background:repeating-linear-gradient(45deg,#ef4444 0 14px,#f87171 14px 28px);background-size:40px 40px;animation:pstripe 1s linear infinite}
+.pbar.ok{background:#dcfce7}.pbar.ok i{background:repeating-linear-gradient(45deg,#16a34a 0 14px,#4ade80 14px 28px);background-size:40px 40px}
+@keyframes pstripe{to{background-position:40px 0}}
+@media (prefers-reduced-motion:reduce){.pbar i{animation:none}}
+.lockhint{font-size:16px;color:#b91c1c;margin-top:6px}
+.nm{white-space:nowrap}
+.level{font-size:16px;font-weight:700;color:var(--x);text-transform:uppercase;letter-spacing:.05em}
+.rule{font-size:23px;background:#eff6ff;border-radius:14px;padding:16px 18px;margin:12px 0}
+.rule.y{background:#f5f3ff}.rule.p{background:#fff7ed}
+.ex{font-size:26px;font-weight:700;margin-top:6px}
+/* Агент Y */
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;min-height:86px;padding:12px;background:#f5f3ff;border-radius:16px;margin:12px 0}
+.slot{min-width:92px;height:70px;border:3px dashed #c4b5fd;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;background:#fff;cursor:pointer;padding:0 8px}
+.slot.full{border-style:solid;border-color:var(--y)}
+.slot.good{border-color:var(--ok);background:#dcfce7}
+.slot.badp{border-color:var(--bad);background:#fee2e2}
+.sep{font-size:28px;font-weight:800;color:var(--y)}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:12px 0}
+.tile{min-width:92px;height:70px;font-size:26px;font-weight:700;background:#fff;border:3px solid var(--y);color:#4c1d95;border-radius:14px;cursor:pointer;padding:0 10px;touch-action:manipulation}
+.tile.used{visibility:hidden}
+/* Агент π */
+.task{font-size:21px;background:#fff7ed;border-radius:14px;padding:14px 18px}
+.diag{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;margin:12px 0 4px}
+.side{text-align:center}
+.side .lab{font-weight:700;margin-bottom:4px}
+.arrow{height:4px;background:var(--p);position:relative;margin-top:8px}
+.arrow.l::before,.arrow.r::after{content:"";position:absolute;top:-8px;border:10px solid transparent}
+.arrow.l::before{left:-14px;border-right-color:var(--p)}
+.arrow.r::after{right:-14px;border-left-color:var(--p)}
+.mid{text-align:center;padding:0 6px}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--ink);margin:6px auto 0}
+.sline{display:flex;align-items:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.brace{border:3px solid var(--p);border-top:0;height:16px;border-radius:0 0 12px 12px;margin:6px 0 4px}
+.in.n{width:120px;text-align:center}
+.in.f{width:90px;text-align:center}
+select.in{padding:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border:2px solid #fed7aa;border-radius:14px;margin:10px 0;background:#fffbf5}
+.row .no{font-weight:800;color:var(--p);min-width:30px}
+.row .e{width:230px}.row .r{width:130px}.row .x{flex:1;min-width:220px}
+.row .del{border:0;background:#fee2e2;color:#b91c1c;border-radius:10px;width:44px;height:44px;font-size:20px;cursor:pointer}
+.hint{font-size:16px;color:var(--mut)}
+.done-grade{font-size:72px;font-weight:900;color:#4338ca;line-height:1}
+table.res{border-collapse:collapse;width:100%;font-size:19px;margin-top:10px}
+table.res td,table.res th{border-bottom:1px solid #e2e8f0;padding:8px;text-align:left}
+/* клавіатура */
+#kp{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#e2e8f0;padding:8px;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#kp .g{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#kp button{height:56px;font-size:26px;font-weight:700;border:0;border-radius:12px;background:#fff;color:var(--ink);touch-action:manipulation}
+#kp button.op{background:#ffedd5;color:#9a3412}
+#kp button.go{background:var(--ok);color:#fff;font-size:20px;grid-column:span 2}
+/* ключ */
+.key{font-size:15px}.key .card{padding:14px 18px;break-inside:avoid}
+.key h2{font-size:20px}.key ol{margin:4px 0;padding-left:24px}
+@media (max-width:640px){body{font-size:18px}.cmp{font-size:38px}.opt{min-width:96px;height:80px;font-size:38px}.vargrid{grid-template-columns:repeat(3,1fr)}.diag{grid-template-columns:1fr}.arrow{display:none}}
+@media print{header,#kp{display:none}main{padding:0}}
+
+/* --- Unit 17 --- */
+.ua{color:var(--mut);font-size:.88em}
+.bx{display:inline-flex;align-items:center;justify-content:center;min-width:1.35em;height:1.35em;border:3px dashed #93c5fd;border-radius:10px;color:#2563eb;vertical-align:middle;line-height:1}
+.cmp{gap:0;display:block;text-align:center;font-size:44px}
+.opts.long{flex-direction:column;align-items:stretch}.opts.long .opt{font-size:22px;height:auto;min-height:64px;text-align:left;padding:10px 20px}
+.opts:not(.long) .opt{font-size:36px}
+.slot{min-width:70px;color:#4c1d95;font-family:inherit}.slot:disabled{cursor:default}.slot.round,.tile.round{border-radius:50%;min-width:70px;width:70px}
+.slot.good{color:#15803d}.tile{min-width:70px}.sep{font-size:30px;color:var(--ink)}
+.pool.stick{position:sticky;top:70px;z-index:4;background:#fff;padding:8px 0}
+.stp{font-size:28px;font-weight:600;padding:10px 14px;border-radius:14px;margin:8px 0;line-height:1.9}
+.stp.cur{background:#fff7ed;border:2px solid #fed7aa}.stp.ok{color:#15803d}.fx{text-decoration:underline;text-underline-offset:5px}.tk{font-size:22px}
+.stp .in.n{width:112px;font-size:26px;margin:0 4px}
+.seg{display:inline-flex;gap:6px;vertical-align:middle;margin:0 6px}.seg button{width:52px;height:52px;font-size:30px;font-weight:800;border:3px solid #fdba74;background:#fff;color:#9a3412;border-radius:12px;cursor:pointer;touch-action:manipulation}
+.seg button.on{background:var(--p);border-color:var(--p);color:#fff}
+.mth{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.mth button{min-height:92px;font:inherit;font-size:20px;border:3px solid #fdba74;background:#fffbf5;border-radius:16px;padding:10px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.mth button.on{border-color:var(--p);background:#ffedd5}.mth button:disabled:not(.on){opacity:.5}
+.tree{text-align:center;font-size:24px;margin-top:14px}.tree svg{display:block;margin:0 auto}.tree div{display:flex;justify-content:center;gap:26px;font-size:20px;color:#9a3412}
+.hint,.level,.lockhint{font-size:18px}
+#kp .g{grid-template-columns:repeat(6,1fr)}#kp button.go{grid-column:auto;font-size:18px}
+.key ul{margin:4px 0;padding-left:22px}.key{font-size:16px}.key .bx{min-width:1.2em;height:1.2em;border-width:2px;border-radius:5px}
+@media (max-width:640px){.cmp{font-size:32px}.stp{font-size:23px;padding:8px}.stp .in.n{width:88px;font-size:22px}.mth{grid-template-columns:1fr}.slot,.slot.round,.tile,.tile.round{min-width:54px;width:auto;height:54px;font-size:23px}.slot.round,.tile.round{width:54px}.ans{gap:5px}.sep{font-size:23px}.ans .in.n{width:84px}}
+</style>
+</head>
+<body>
+<header id="hdr" hidden></header>
+<main id="app"></main>
+<div id="kp" hidden><div class="g"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button class="op" data-k="BS" aria-label="Delete">⌫</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="0">0</button><button class="go" data-k="OK">Next ▶</button></div></div>
+<script>
+'use strict';
+/* ===================== налаштування ===================== */
+const LOCK_SEC = {a: 10, b: 15, c: 15};   // скільки секунд чекати після помилки
+const TEACHER_CODE = '1212';                // код учителя
+const STORE = 'm5_u17_laws_v1';
+const LESSON='Unit 17 · The laws of arithmetic';
+
+/* ===================== точна арифметика ===================== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function R(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);return {n:n/g,d:d/g}}
+const OPS={'+':(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),'−':(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),'×':(a,b)=>R(a.n*b.n,a.d*b.d),'÷':(a,b)=>R(a.n*b.d,a.d*b.n)};
+const isInt=(r,k)=>r.d===1&&r.n===k;
+const rs=r=>r.d===1?(r.n<0?'−':'')+Math.abs(r.n):(r.n<0?'−':'')+Math.abs(r.n)+'/'+r.d;
+const HI=o=>o==='×'||o==='÷';
+// a o1 b o2 c з правильним порядком дій; повертає значення і пояснення
+function ev3(a,o1,b,o2,c){
+  const A=R(a),B=R(b),C=R(c);
+  if(HI(o2)&&!HI(o1)){const m=OPS[o2](B,C),v=OPS[o1](A,m);
+    return {v,t:`${o2==='×'?'Multiply':'Divide'} first: ${b} ${o2} ${c} = ${rs(m)}. Then ${a} ${o1} ${rs(m)} = ${rs(v)}.`}}
+  const m=OPS[o1](A,B),v=OPS[o2](m,C);
+  const why=HI(o1)&&!HI(o2)?`${o1==='×'?'Multiply':'Divide'} first`:'Work from left to right';
+  return {v,t:`${why}: ${a} ${o1} ${b} = ${rs(m)}. Then ${rs(m)} ${o2} ${c} = ${rs(v)}.`};
+}
+
+/* ===================== генерація 15 варіантів ===================== */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(517202617);
+const ri=(a,b)=>a+Math.floor(rnd()*(b-a+1)), pick=a=>a[Math.floor(rnd()*a.length)], coin=()=>rnd()<.5;
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const BOX='<span class="bx">?</span>';
+const NVAR=15;
+
+const LEVELS={
+ 1:{t:'The laws of arithmetic',ua:'Закони арифметики',rule:'<b>Commutative law</b> <span class="ua">(переставний закон)</span>: you can add or multiply two numbers in any order.<br><b>Associative law</b> <span class="ua">(сполучний закон)</span>: when you add or multiply three numbers, you can choose which two to do first.<br>These laws do <b>not</b> work for subtraction and division.',ex:'2 × 3 = 3 × 2 &nbsp; but &nbsp; 6 ÷ 2 is not 2 ÷ 6'},
+ 2:{t:'The order of operations',ua:'Порядок дій',rule:'Do <b>× and ÷ first</b>, then + and −.<br><span class="ua">Спочатку множення і ділення, потім додавання і віднімання.</span>',ex:'1 + 2 × 3 = 1 + 6 = 7'},
+ 3:{t:'Is it equal to the product?',ua:'Чи дорівнює добутку?',rule:'<b>Product</b> <span class="ua">(добуток)</span> is the answer when you multiply.<br>You can change one factor into two smaller factors: the product stays the same.<br><span class="ua">Множник можна розкласти на два менші множники, добуток не зміниться.</span>',ex:'10 × 3 = 2 × 5 × 3, because 2 × 5 = 10'},
+ 4:{t:'Missing numbers',ua:'Пропущені числа',rule:'Work <b>backwards</b> <span class="ua">(у зворотному порядку)</span>. Undo + or − first, then undo × or ÷.',ex:`2 × ${BOX} + 1 = 11 → 11 − 1 = 10 → 10 ÷ 2 = 5`},
+};
+// варіанти відповіді: правильна + до 3 типових помилок [значення, чому це помилка]
+function numOpts(c,cands){
+  const o=[{h:String(c),ok:true}],seen=new Set([c]);
+  const add=(v,w)=>{if(o.length<4&&Number.isInteger(v)&&v>=0&&!seen.has(v)){seen.add(v);o.push({h:String(v),ok:false,w:w||''})}};
+  cands.forEach(([v,w])=>add(v,w));
+  shuffle([c+1,c-1,c+2,c-2]).forEach(v=>add(v));
+  return shuffle(o);
+}
+const TF=t=>[{h:'True',ok:t},{h:'False',ok:!t}];
+
+function genTwo(t){   // 1a, 1b
+  if(t){let a,b;do{a=ri(3,12);b=ri(3,9)}while(a===b);
+    return {key:'t'+[a,b].sort().join(),ex:`${a} × ${b} = ${b} × ${a}`,opts:TF(true),
+      exp:`The commutative law: you can multiply two numbers in any order. ${a} × ${b} = ${a*b} and ${b} × ${a} = ${a*b}. So it is <b>true</b>.`}}
+  const b=ri(2,9),k=ri(2,9),a=b*k;
+  return {key:'f'+a+','+b,ex:`${a} ÷ ${b} = ${b} ÷ ${a}`,opts:TF(false),
+    exp:`You cannot change the order when you divide. ${a} ÷ ${b} = ${k}, but ${b} ÷ ${a} is less than 1. So it is <b>false</b>.`};
+}
+function genThree(t){  // 1c
+  let a,b,c;do{a=ri(2,9);b=ri(3,9);c=ri(2,9)}while(a===b||b===c||a===c||a*b*c===a*c+b);
+  const p=a*b*c;
+  return t?{key:[a,b,c].sort().join(),ex:`${a} × ${b} × ${c} = ${a} × ${c} × ${b}`,opts:TF(true),
+      exp:`You can multiply three numbers in any order. ${a} × ${b} × ${c} = ${p} and ${a} × ${c} × ${b} = ${a*c} × ${b} = ${p}. So it is <b>true</b>.`}
+    :{key:[a,b,c].sort().join(),ex:`${a} × ${b} × ${c} = ${a} × ${c} + ${b}`,opts:TF(false),
+      exp:`Look at the signs: on the right we <b>add</b> ${b}, we do not multiply. ${a} × ${b} × ${c} = ${p}, but ${a} × ${c} + ${b} = ${a*c} + ${b} = ${a*c+b}. So it is <b>false</b>.`};
+}
+function gen10(kind,P,F){
+  const pr=P*F;
+  if(kind==='add'){const x=ri(2,Math.min(9,P-2)),y=P-x;
+    return {ex:`${x} + ${y} × ${F}`,yes:false,opts:shuffle([{h:`No, because we do ${y} × ${F} first`,ok:true},{h:'No, because there are three numbers, not two',ok:false},
+        {h:`Yes, because ${x} + ${y} = ${P}`,ok:false},{h:'Yes, because we can use any three numbers',ok:false}]),
+      exp:`We multiply before we add: ${y} × ${F} = ${y*F}, then ${x} + ${y*F} = ${x+y*F}. But ${P} × ${F} = ${pr}. So the answer is <b>not equal</b>.`}}
+  const whole=kind==='P'?P:F,fs=[];for(let i=2;i<whole;i++)if(whole%i===0)fs.push(i);
+  const p=pick(fs),q=whole/p,ex=kind==='P'?`${p} × ${q} × ${F}`:`${P} × ${p} × ${q}`;
+  return {ex,yes:true,opts:shuffle([{h:`Yes, because ${p} × ${q} = ${whole}`,ok:true},{h:'Yes, because we can use any three numbers',ok:false},
+      {h:`No, because ${p} + ${q} is not ${whole}`,ok:false},{h:'No, because there are three numbers, not two',ok:false}]
+      .filter(o=>!(p+q===whole&&o.h.includes(' + ')))),
+    exp:`Use the associative law: ${p} × ${q} = ${whole}, so ${ex} = ${P} × ${F} = ${pr}. The answer is <b>equal</b>.`};
+}
+const MISS={   // завдання 13: [генератор]
+ a(){const a=ri(3,9),x=ri(3,9),b=ri(2,9),r=a*x+b;return {ex:`${a} × ${BOX} + ${b} = ${r}`,x,c:[[r-b,`You did ${r} − ${b}, but you did not divide by ${a}.`],[(r+b)/a,`You added ${b}. Undo + with −.`],[r-a-b]],exp:`Undo + ${b}: ${r} − ${b} = ${a*x}. Undo × ${a}: ${a*x} ÷ ${a} = ${x}. Check: ${a} × ${x} + ${b} = ${r}.`}},
+ b(){const a=ri(3,9),b=ri(3,9),x=ri(2,Math.min(15,a*b-3)),r=a*b-x;return {ex:`${a} × ${b} − ${BOX} = ${r}`,x,c:[[a*b+r,'You added. Find the difference.'],[a*b,`This is ${a} × ${b}. Now find how many we take away.`],[Math.abs(r-a-b)]],exp:`Multiply first: ${a} × ${b} = ${a*b}. Then ${a*b} − ${r} = ${x}. Check: ${a*b} − ${x} = ${r}.`}},
+ c(){const a=ri(2,9),b=ri(3,9),x=ri(3,9),r=a+b*x;return {ex:`${a} + ${b} × ${BOX} = ${r}`,x,c:[[r/(a+b),`You added ${a} + ${b} first. Multiplication comes before addition.`],[r-a,`You did ${r} − ${a}, but you did not divide by ${b}.`],[r-a-b]],exp:`Undo ${a} +: ${r} − ${a} = ${b*x}. Undo × ${b}: ${b*x} ÷ ${b} = ${x}. Check: ${a} + ${b} × ${x} = ${a} + ${b*x} = ${r}.`}},
+ d(){const x=ri(2,9),k=ri(3,9),b=ri(1,k-1),a=x*k,r=k-b;return {ex:`${a} ÷ ${BOX} − ${b} = ${r}`,x,c:[[k,`${r} + ${b} = ${k} is the answer to the division, not the missing number.`],[a/r,`You did not undo − ${b} first.`],[r+b+1]],exp:`Undo − ${b}: ${r} + ${b} = ${k}. So ${a} ÷ ${BOX} = ${k}, and ${a} ÷ ${k} = ${x}. Check: ${a} ÷ ${x} − ${b} = ${k} − ${b} = ${r}.`}},
+ e(){const a=ri(3,9),x=ri(3,9),b=ri(2,a*3-1),r=a*x-b;return {ex:`${a} × ${BOX} − ${b} = ${r}`,x,c:[[r+b,`You did ${r} + ${b}, but you did not divide by ${a}.`],[(r-b)/a,`You subtracted ${b}. Undo − with +.`],[Math.abs(r+b-a)]],exp:`Undo − ${b}: ${r} + ${b} = ${a*x}. Undo × ${a}: ${a*x} ÷ ${a} = ${x}. Check: ${a} × ${x} − ${b} = ${r}.`}},
+ f(){const x=ri(2,9),k=ri(2,9),b=x*k,a=k+ri(2,12),r=a-k;return {ex:`${a} − ${b} ÷ ${BOX} = ${r}`,x,c:[[k,`${a} − ${r} = ${k} is the answer to the division, not the missing number.`],[Math.abs(a-b)/r,'You subtracted first. Division comes before subtraction.'],[r]],exp:`${a} − ${r} = ${k}, so ${b} ÷ ${BOX} = ${k}, and ${b} ÷ ${k} = ${x}. Check: ${a} − ${b} ÷ ${x} = ${a} − ${k} = ${r}.`}},
+};
+const OPKIND={
+ '+÷':()=>{const c=ri(2,6),k=ri(2,8);return [ri(2,15),c*k,c]},
+ '×−':()=>[ri(3,9),ri(3,9),ri(2,9)],
+ '÷−':()=>{const b=ri(2,8),k=ri(3,9);return [b*k,b,ri(2,k-1)]},
+ '−÷':()=>{const c=ri(2,6),k=ri(2,8);return [k+ri(2,12),c*k,c]},
+ '+×':()=>[ri(2,15),ri(3,9),ri(2,9)],
+};
+function solve8(n,r){const out=[];for(const p of '+−×÷')for(const q of '+−×÷')if(isInt(ev3(n[0],p,n[1],q,n[2]).v,r))out.push(p+q);return out}
+const NAMES=['Olia','Max','Nina','Tim','Sara','Leo','Mia','Danylo','Kira','Tom','Anna','Mark','Zoe','Ivan','Lily'];
+
+function buildVariants(){
+  const used=new Set(),V=[];
+  // нове завдання, якого ще не було в жодному варіанті
+  const uniq=(tag,g)=>{for(let n=0;n<20000;n++){const x=g();if(!x)continue;const k=tag+':'+(x.key||x.ex);if(!used.has(k)){used.add(k);return x}}throw new Error('variants '+tag)};
+  const patC=shuffle([...Array(NVAR).keys()].map(i=>i%2===0)),patA=shuffle([...Array(NVAR).keys()].map(i=>i%2===0));
+  for(let v=1;v<=NVAR;v++){
+    const a=[],A=(n,lvl,q,x)=>a.push({n,lvl,q,ex:x.ex,opts:x.opts,exp:x.exp});
+    const Q1='Is this number sentence true or false?';
+    A('1a',1,Q1,uniq('1',()=>genTwo(patA[v-1])));
+    A('1b',1,Q1,uniq('1',()=>genTwo(!patA[v-1])));
+    A('1c',1,Q1,uniq('1c',()=>genThree(patC[v-1])));
+    A('2',1,'Find the missing number.',uniq('2',()=>{const p=ri(11,19),x=ri(3,9),c=ri(3,9),b=x*c;if(x===c||b<12)return null;
+      return {key:p+','+b,ex:`${p} × ${b} = ${p} × ${BOX} × ${c}`,opts:numOpts(x,[[b-c,`You subtracted: ${b} − ${c}. We need factors of ${b}.`],[c,`${c} is already there. We need the other factor.`],[b,`Then the right side is ${c} times too big.`]]),
+        exp:`${b} must be equal to ${BOX} × ${c}. ${b} ÷ ${c} = ${x}, because ${x} × ${c} = ${b}. So ${p} × ${b} = ${p} × ${x} × ${c}.`}}));
+    const Q4='Calculate.';
+    A('4a',2,Q4,uniq('4a',()=>{const p=ri(2,9),b=ri(3,9),c=ri(3,9),r=p+b*c;return {ex:`${p} + ${b} × ${c}`,
+      opts:numOpts(r,[[(p+b)*c,`You added ${p} + ${b} first.`],[p*b+c,'You mixed up + and ×.'],[p+b+c,'You added all the numbers.']]),exp:`Multiply first: ${b} × ${c} = ${b*c}. Then add: ${p} + ${b*c} = ${r}.`}}));
+    A('4b',2,Q4,uniq('4b',()=>{const b=ri(2,6),c=ri(3,9),p=b*c+ri(0,12),r=p-b*c;if(p<=b+c)return null;return {ex:`${p} − ${b} × ${c}`,
+      opts:numOpts(r,[[(p-b)*c,`You subtracted ${p} − ${b} first.`],[p-b-c,'You subtracted all the numbers.'],[b*c,`This is only ${b} × ${c}. Now subtract it from ${p}.`]]),exp:`Multiply first: ${b} × ${c} = ${b*c}. Then subtract: ${p} − ${b*c} = ${r}.`}}));
+    A('4c',2,Q4,uniq('4c',()=>{const c=ri(2,6),k=ri(2,6),b=c*k,p=c*ri(2,7),r=p+k;return {ex:`${p} + ${b} ÷ ${c}`,
+      opts:numOpts(r,[[(p+b)/c,`You added ${p} + ${b} first.`],[p+b-c,'You subtracted. Look at the sign ÷.'],[k,`This is only ${b} ÷ ${c}. Now add ${p}.`]]),exp:`Divide first: ${b} ÷ ${c} = ${k}. Then add: ${p} + ${k} = ${r}.`}}));
+    const ten=uniq('10',()=>{const P=pick([12,14,15,16,18,20,21,24]),F=pick([4,6,8,9]);return {key:P+','+F,P,F}});
+    shuffle(['P','F','add']).forEach((k,i)=>A('10'+'abc'[i],3,`Is the answer equal to the product of <b>${ten.P}</b> and <b>${ten.F}</b>?`,gen10(k,ten.P,ten.F)));
+    'abcdef'.split('').forEach(k=>{const x=uniq('13',()=>MISS[k]());A('13'+k,4,'Find the missing number.',{ex:x.ex,exp:x.exp,opts:numOpts(x.x,x.c)})});
+
+    const b=[];
+    b.push(uniq('3',()=>{const d=[ri(2,9),ri(2,9),ri(2,9),ri(2,9)],p=d[0]*d[1],q=d[2]*d[3];if(p<12||q<12||p>49||q>49||p===q)return null;
+      return {key:[p,q].sort().join(),n:'3',k:'digits',p,q,d}}));
+    b.push(uniq('7',()=>{const s=[ri(2,9),ri(2,9),ri(2,9)].sort();if(new Set(s).size<3)return null;const [x,y,z]=s;
+      if(new Set([x+y+z,x*y*z,x+y*z,y+x*z,z+x*y]).size<5)return null;return {key:s.join(),n:'7',k:'make',nums:shuffle(s)}}));
+    shuffle(['+÷','×−','÷−',pick(['−÷','+×'])]).forEach((kd,i)=>b.push({...uniq('8',()=>{const n=OPKIND[kd](),r=ev3(n[0],kd[0],n[1],kd[1],n[2]).v;
+      if(r.d!==1||r.n<1)return null;const s=solve8(n,r.n);if(s.length!==1)return null;return {key:n.join()+'='+r.n,k:'ops',nums:n,r:r.n,sol:s[0]}}),n:'8'+'abcd'[i]}));
+
+    const c=[];
+    c.push(uniq('5a',()=>{const [p,q]=pick([[5,2],[2,5],[5,4],[4,5],[25,4],[50,2],[20,5]]),x=ri(3,9);if(x===p||x===q)return null;return {key:[x,p,q].join(),n:'5a',k:'5a',x,p,q}}));
+    c.push(uniq('5b',()=>{const T=10*ri(2,6),u=ri(1,6),m=ri(4,9);return {key:(T+u)+','+m,n:'5b',k:'5b',T,u,m}}));
+    c.push(uniq('6',()=>{const x=ri(21,49),t=10*ri(2,4);if(x%10===0)return null;return {key:x+','+t,n:'6',k:'6',x,t,name:NAMES[v-1]}}));
+    c.push(uniq('9',()=>{const N=10*ri(1,6)+5,M=pick([4,6,8]);return {key:N+','+M,n:'9',k:'9',N,M,f:M===4?[2,2]:M===6?[2,3]:[4,2]}}));
+    [9,8,9].forEach((e,i)=>c.push({...uniq('11',()=>{const N=10*ri(1,6)+e,m=ri(3,9);if(N<20||c.some(z=>z.k==='11'&&z.N===N))return null;return {key:N+','+m,k:'11',N,m}}),n:'11'+'abc'[i]}));
+    [[[5,4],[5,6],[5,8]],[[50,4],[50,2],[50,6]],[[25,4],[25,8]]].forEach((ps,i)=>c.push({...uniq('12',()=>{const [p,q]=pick(ps),x=ri(11,19);return {key:[p,x,q].join(),k:'12',p,x,q}}),n:'12'+'abc'[i]}));
+    V.push({v,a,b,c});
+  }
+  return V;
+}
+const VARS=buildVariants();
+
+/* ===================== Частина C: кроки ===================== */
+// {0} — поле, {s} — вибір знака + або −. chk(v, s, prev) → '' або текст помилки
+function methods(it){const {N,M,f}=it,k=N/5,T=N-5,d=10-M;return [
+  {nm:'Method A',law:'distributive law',h:`${N} × ${M} = ${T} × ${M} + 5 × ${M}`,st:[{h:'= {0} + {1}',w:[T*M,5*M],why:[`${T} × ${M} = ?`,`5 × ${M} = ?`]},{h:'= {0}',w:[N*M],why:[`Add: ${T*M} + ${5*M}.`]}]},
+  {nm:'Method B',law:'associative law',h:`${N} × ${M} = 5 × ${k} × ${M}`,st:[{h:'= 5 × {0}',w:[k*M],why:[`Multiply ${k} × ${M}.`]},{h:'= {0}',w:[N*M],why:[`Multiply 5 × ${k*M}.`]}]},
+  {nm:'Method C',law:'distributive law',h:`${N} × ${M} = ${N} × 10 − ${N} × ${d}`,st:[{h:'= {0} − {1}',w:[N*10,N*d],why:[`${N} × 10 = ?`,`${N} × ${d} = ?`]},{h:'= {0}',w:[N*M],why:[`Subtract: ${N*10} − ${N*d}.`]}]},
+  {nm:'Method D',law:'associative law',h:`${N} × ${M} = ${N} × ${f[0]} × ${f[1]}`,st:[{h:`= {0} × ${f[1]}`,w:[N*f[0]],why:[`Multiply ${N} × ${f[0]}.`]},{h:'= {0}',w:[N*M],why:[`Multiply ${N*f[0]} × ${f[1]}.`]}]}]}
+// прості кроки: очікувані числа і підказка до кожного поля
+const fixed=(h,w,why)=>({h,n:w.length,chk:v=>{const e=[];w.forEach((x,i)=>{if(v[i]!==x)e.push(`<b>${v[i]}</b> is not correct. ${why[i]}`)});return e.join('<br>')},w});
+function stepsOf(it,done){   // done — значення вже виконаних кроків
+  const k=it.k;
+  if(k==='5a'){const {x,p,q}=it,t=p*q;return [
+    fixed(`${x} × ${p} × ${q} = ${p} × {0} × ${x}`,[q],[`The same three numbers must be on both sides: ${x}, ${p} and ${q}. Which one is missing on the right?`]),
+    fixed(`= {0} × ${x}`,[t],[`Multiply the first two numbers: ${p} × ${q}.`]),fixed('= {0}',[t*x],[`Multiply ${t} × ${x}.`])]}
+  if(k==='5b'){const {T,u,m}=it,N=T+u;return [
+    fixed(`{0} × ${m} = ${T*m}`,[T],[`Decompose ${N} into tens and ones. The tens part × ${m} must be ${T*m}.`]),
+    fixed(`{0} × ${m} = {1}`,[u,u*m],[`${N} = ${T} + ?`,`Multiply the ones part of ${N} by ${m}.`]),
+    fixed(`${N} × ${m} = ${T*m} + ${u*m} = {0}`,[N*m],['Add the two products.'])]}
+  if(k==='6'){const {x,t}=it;return [
+    {h:`${x} × ${t-1} = ${x} × ${t} {s} ${x} × {0}`,n:1,s:1,w:[1],ws:'−',chk:(v,s)=>s!=='−'?`${t-1} is <b>less</b> than ${t}, so ${x} × ${t-1} is less than ${x*t}. Which sign makes it smaller?`:v[0]!==1?`${t-1} = ${t} − ?. We take away that many groups of ${x}.`:''},
+    fixed(`= ${x*t} − {0}`,[x],[`We take away 1 group of ${x}: ${x} × 1.`]),fixed('= {0}',[x*(t-1)],[`Subtract: ${x*t} − ${x}.`])]}
+  if(k==='11'){const {N,m}=it,up=Math.ceil(N/10)*10,d=done[0];
+    const L=[{h:`${N} × ${m} = {0} × ${m} {s} {1} × ${m}`,n:2,s:1,w:[up,up-N],ws:'−',chk:(v,s)=>{
+      if(v[0]<1||v[1]<1)return 'Use numbers greater than 0.';
+      const r=s==='+'?v[0]+v[1]:v[0]-v[1];return r===N?'':`${v[0]} ${s} ${v[1]} = ${rs(R(r))}, but we need ${N}. Think of a number near ${N} that is easy to multiply: ${N} = ${up} − ?`}}];
+    if(d){const [p,q]=d.v,s=d.s,P=p*m,Q=q*m;L.push(fixed(`= {0} ${s} {1}`,[P,Q],[`Multiply ${p} × ${m}.`,`Multiply ${q} × ${m}.`]),fixed('= {0}',[N*m],[`${s==='+'?'Add':'Subtract'}: ${P} ${s} ${Q}.`]))}
+    else L.push({h:'…'},{h:'…'});return L}
+  if(k==='12'){const {p,x,q}=it,all=[p,x,q],d=done[0];
+    const L=[{h:'First: {0} × {1} = {2}',n:3,w:[p,q,p*q],chk:v=>{const r=[...all];
+      for(const z of [v[0],v[1]]){const i=r.indexOf(z);if(i<0)return `Choose two different numbers from ${p} × ${x} × ${q}. You wrote ${v[0]} and ${v[1]}.`;r.splice(i,1)}
+      return v[2]===v[0]*v[1]?'':`${v[0]} × ${v[1]} is not ${v[2]}. Multiply again.`}}];
+    if(d){const r=[...all];r.splice(r.indexOf(d.v[0]),1);r.splice(r.indexOf(d.v[1]),1);const o=r[0],t=d.v[2];
+      L.push({h:'Then: {0} × {1} = {2}',n:3,w:[t,o,t*o],chk:v=>!((v[0]===t&&v[1]===o)||(v[0]===o&&v[1]===t))?`Now multiply your answer ${t} by the number that is left: ${o}.`:v[2]===t*o?'':`${v[0]} × ${v[1]} is not ${v[2]}. Multiply again.`})}
+    else L.push({h:'…'});return L}
+}
+function cInfo(it){
+  if(it.k==='5a')return {t:'Complete the calculation.',s:'Change the order to make it easier.'};
+  if(it.k==='5b')return {t:`Complete the calculation: ${it.T+it.u} × ${it.m}`,s:`<b>Decompose</b> <span class="ua">(розклади)</span> ${it.T+it.u} into tens and ones. This is the <b>distributive law</b> <span class="ua">(розподільний закон)</span>.`,tree:1};
+  if(it.k==='6')return {t:`${it.name} knows that ${it.x} × ${it.t} = ${it.x*it.t}.`,s:`Show how to use this fact to calculate <b>${it.x} × ${it.t-1}</b>.`};
+  if(it.k==='9')return {t:`Four ways to calculate ${it.N} × ${it.M}`,s:'Which method do you prefer? <span class="ua">(Який спосіб тобі більше подобається?)</span> Choose it, finish it and explain why.'};
+  if(it.k==='11')return {t:`Calculate ${it.N} × ${it.m}`,s:`Use the <b>distributive law</b> <span class="ua">(розподільний закон)</span>. Change ${it.N} into two easy numbers.<br>Example: 18 × 3 = 20 × 3 − 2 × 3 = 60 − 6 = 54. You can also use +.`};
+  return {t:`Calculate ${it.p} × ${it.x} × ${it.q}`,s:'Use the <b>associative law</b> <span class="ua">(сполучний закон)</span>. Choose which two numbers to multiply first, so that the calculation is easy.<br>Example: 5 × 13 × 2 → First: 5 × 2 = 10. Then: 10 × 13 = 130.'};
+}
+const ansC=it=>({'5a':()=>it.x*it.p*it.q,'5b':()=>(it.T+it.u)*it.m,'6':()=>it.x*(it.t-1),'9':()=>it.N*it.M,'11':()=>it.N*it.m,'12':()=>it.p*it.x*it.q})[it.k]();
+function modelC(it){   // зразок розв’язання для ключа
+  const fill=(st)=>{let i=0;return st.h.replace(/\{(\d|s)\}/g,(m,z)=>z==='s'?st.ws:`<u>${st.w[+z]}</u>`)};
+  if(it.k==='9')return methods(it).map(m=>`${m.nm}: ${m.h} ${m.st.map(fill).join(' ')}`).join('<br>');
+  const done=[];const n=stepsOf(it,[]).length,out=[];
+  for(let i=0;i<n;i++){const st=stepsOf(it,done)[i];out.push(fill(st));done.push({v:st.w,s:st.ws})}
+  return out.join(it.k==='11'||it.k==='6'||it.k==='5a'?' ':'; ');
+}
+
+/* ===================== стан ===================== */
+let S=null;
+// перегляд учителя (?role=teacher): завжди з початку, нічого не зберігається і варіант не займається
+const PREVIEW=/[?&]role=teacher\b/.test(location.search);
+if(!PREVIEW)try{S=JSON.parse(localStorage.getItem(STORE))}catch(e){}
+function save(){if(PREVIEW)return;try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+const freshB=()=>({p:[],rows:[0,1,2].map(()=>({n:[],o:[],r:''})),tries:0,solved:false,fb:null});
+const freshC=()=>({done:[],cur:{},sg:'',tries:0,solved:false,fb:null,m:null,why:''});
+function newState(v,name){return {v,name,stage:'a',lock:0,why9:'',
+  a:{seen:false,lvl:0,i:0,tries:0,wrong:[],solved:false,fb:null,score:[]},
+  b:Object.assign({seen:false,i:0,score:[]},freshB()),c:Object.assign({seen:false,i:0,score:[]},freshC())}}
+const VAR=()=>VARS[S.v-1];
+const locked=()=>Date.now()<S.lock;
+function setLock(sec){S.lock=Date.now()+sec*1000;S.lockTotal=sec*1000}
+const OK_DELAY=3;
+const okWait=()=>Date.now()<(S.okUntil||0);
+function setOk(){S.okUntil=Date.now()+OK_DELAY*1000;S.okTotal=OK_DELAY*1000}
+function okHTML(){return okWait()?'<div class="pbar ok" data-okmsg><i data-okbar></i></div>':''}
+const MAX={a:16,b:7,c:10};
+const fbHTML=f=>f?`<div class="fb ${f.k}" role="status">${f.h}${f.k==='bad'&&!f.soft&&locked()?lockHTML():''}${f.k==='good'?okHTML():''}</div>`:'';
+
+/* ===================== відображення ===================== */
+const app=document.getElementById('app'),hdr=document.getElementById('hdr');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function header(){
+  if(!S||S.stage==='done'){hdr.hidden=true;return}
+  hdr.hidden=false;
+  const ag={a:['Part A','ag-x'],b:['Part B','ag-y'],c:['Part C','ag-p']}[S.stage];
+  const L=VAR(),tot=L.a.length+L.b.length+L.c.length,done=S.a.i+S.b.i+S.c.i;
+  hdr.innerHTML=`<div class="hrow"><b>Variant ${S.v}</b><span>${esc(S.name)}</span><span class="agent ${ag[1]}">${ag[0]}</span>
+    <div class="bar"><i style="width:${Math.round(100*done/tot)}%"></i></div><button class="btn gray sm" id="hrst">↺ ${PREVIEW?'Спочатку':'Reset 🔑'}</button></div>`;
+  document.getElementById('hrst').onclick=teacherReset;
+}
+function lockHTML(){return `<div data-lockmsg><div class="pbar"><i data-lockbar></i></div><div class="lockhint">Read the explanation. When the bar is full, you can try again.</div></div>`}
+let lastKey='';
+function render(){
+  header();
+  if(!S)return renderStart();
+  ({a:renderA,b:renderB,c:renderC,done:renderDone})[S.stage]();
+  tick();
+  const P=S[S.stage],sk=P?S.stage+P.i+P.seen+S.a.lvl:'done';
+  if(sk!==lastKey){window.scrollTo({top:0});lastKey=sk}
+  setTimeout(kpSync,0);   // поле могло зникнути разом із клавіатурою
+}
+function showFb(){const f=app.querySelector('.fb');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
+function intro(cls,ic,title,sub,rules,btn,cb,wait=4){
+  app.innerHTML=`<div class="card center"><div style="font-size:56px">${ic}</div><h1>${title}</h1><p class="mut">${sub}</p>
+   <div class="rule ${cls}" style="text-align:left">${rules}</div>
+   <button class="btn ${cls}" id="go" disabled>${btn}</button><p class="hint" id="gohint">Read carefully…</p></div>`;
+  const b=document.getElementById('go');
+  setTimeout(()=>{b.disabled=false;const h=document.getElementById('gohint');if(h)h.textContent=''},wait*1000);
+  b.onclick=()=>{cb();save();render()};
+}
+const nextBtn=(cls,t='Next ▶')=>`<p class="center" style="margin-top:20px"><button class="btn ${cls}" id="nx" data-ok>${t}</button></p>`;
+
+/* ---------- старт ---------- */
+// у мережу йде лише ім’я та перша літера прізвища
+function shortName(s){const p=s.trim().split(/\s+/);return (p[0]+(p[1]?' '+p[1][0].toUpperCase()+'.':'')).slice(0,24)}
+function renderStart(){
+  hdr.hidden=true;
+  if(PREVIEW)return renderPreviewStart();
+  app.innerHTML=`<div class="card"><h1>The laws of arithmetic</h1>
+   <p class="mut">Mathematics, Stage 5 · Unit 17 · <span class="ua">Закони арифметики</span></p>
+   <h3>Write your first name and the first letter of your surname</h3><p class="ua">Ім’я та перша літера прізвища</p>
+   <input class="in wide" id="nm" maxlength="40" placeholder="Olena K." autocomplete="off">
+   <p class="hint">You will get your own variant. <span class="ua">У кожного свій варіант.</span></p>
+   <button class="btn" id="st" disabled>🎲 Get my variant</button><p id="vst" class="mut" style="min-height:1.5em"></p></div>
+   <p class="center"><button class="btn gray sm" id="tk">🔑 Для вчителя: ключ і роздача варіантів</button></p>`;
+  document.getElementById('tk').onclick=()=>askCode('Для вчителя',renderKey);
+  const nm=document.getElementById('nm'),st=document.getElementById('st'),vst=document.getElementById('vst');
+  const upd=()=>{st.disabled=nm.value.trim().length<2};
+  try{nm.value=(localStorage.getItem('student_name')||'').trim()}catch(e){}  // ім’я з головної сторінки сайту
+  nm.oninput=upd;upd();
+  st.onclick=async()=>{
+    const name=nm.value.trim();st.disabled=true;nm.disabled=true;vst.textContent='⏳ Getting your variant…';
+    const res=await assignVariant(shortName(name));
+    S=newState(res.v,name);save();
+    app.innerHTML=`<div class="card center"><div style="font-size:64px">🎲</div><h2>${esc(name)}, your variant is</h2>
+      <div class="done-grade">${res.v}</div>
+      ${res.offline?'<p class="hint">No connection: the variant was chosen on this device.</p>':''}
+      <p><button class="btn" id="go2">Start ▶</button></p></div>`;
+    document.getElementById('go2').onclick=render;
+  };
+}
+function renderPreviewStart(){
+  app.innerHTML=`<div class="card"><h1>👁 Перегляд для вчителя</h1>
+   <p class="mut">${LESSON}. Оберіть варіант, щоб пройти його як учень. Відповіді не зберігаються, варіант у класі не займається.</p>
+   <div class="vargrid">${VARS.map(v=>`<button data-v="${v.v}">${v.v}</button>`).join('')}</div>
+   <button class="btn gray sm" id="tk">🔑 Ключ і роздача варіантів</button></div>`;
+  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S=newState(+b.dataset.v,'Перегляд');render()});
+  document.getElementById('tk').onclick=renderKey;
+}
+
+/* ---------- роздача варіантів (спільно для класу через MQTT, як на сайті уроків) ---------- */
+const NET_TOP='math5_u17_variants_v1', CLAIM_TTL=60*60*1000;
+const NET_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const NET_LIBS=['https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js','https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js','https://unpkg.com/mqtt/dist/mqtt.min.js'];
+const DEV=(()=>{let d='';try{d=localStorage.getItem('m5u17_dev')||''}catch(e){}
+  if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2,8);try{localStorage.setItem('m5u17_dev',d)}catch(e){}}return d})();
+const NET={p:null,clis:[],claims:new Map(),round:{r:'0',ts:0},on:new Set(),ok:false};
+let MY=null;if(!PREVIEW)try{MY=JSON.parse(localStorage.getItem('m5u17_claim'))}catch(e){}   // заявка цього планшета
+const myValid=()=>MY&&Date.now()-MY.ts<CLAIM_TTL;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function netLib(){return new Promise((res,rej)=>{if(window.mqtt)return res();let i=0;
+  const next=()=>{if(i>=NET_LIBS.length)return rej(new Error('lib'));const s=document.createElement('script');s.src=NET_LIBS[i++];s.onload=()=>res();s.onerror=next;document.head.appendChild(s)};next()})}
+// публікація одразу на всі брокери (як на сайті уроків: вони ненадійні поодинці)
+function netPub(t,obj,retain){const s=obj==null?'':JSON.stringify(obj);NET.clis.forEach(c=>{if(c.connected)try{c.publish(t,s,{qos:1,retain})}catch(e){}})}
+function adoptRound(r,ts){if(r&&ts>NET.round.ts)NET.round={r,ts}}
+let lastAnn=0;
+// повторити свою заявку і відомий номер роздачі (retained на публічних брокерах доходять не завжди)
+// вік заявки рахує сам її планшет, тож годинники різних пристроїв ніде не порівнюються
+// порядковий номер заявки цього планшета: не збивається, навіть якщо годинник перевели назад
+let lastN=0;
+function nextN(){try{lastN=Math.max(lastN,+localStorage.getItem('m5u17_n')||0)}catch(e){}lastN++;try{localStorage.setItem('m5u17_n',lastN)}catch(e){}return lastN}
+const pubClaim=()=>netPub(NET_TOP+'/claim/'+DEV,{...MY,age:Date.now()-MY.ts},true);
+function netAnnounce(){lastAnn=Date.now();if(myValid())pubClaim();if(NET.round.ts)netPub(NET_TOP+'/round',NET.round,true)}
+function onMsg(t,m,pk){const raw=m?m.toString():'';let d=null;try{d=raw?JSON.parse(raw):null}catch(e){return}
+  if(t===NET_TOP+'/round'){if(d)adoptRound(d.r,d.ts)}
+  else if(t===NET_TOP+'/hello'){if(d&&d.dev!==DEV&&Date.now()-lastAnn>1500){lastAnn=Date.now();setTimeout(netAnnounce,200+Math.random()*800)}return}
+  else{const dev=t.split('/').pop();if(dev===DEV)return;if(d){
+      // retained могло пролежати на брокері довго: його вік невідомий, тому лише воно оцінюється за часом подання
+      const old=NET.claims.get(dev),kept=!!(pk&&pk.retain);
+      if(old&&(d.rts<old.rts||(d.rts===old.rts&&d.n<old.n)||(kept&&old.live)))return;   // запізніле старе повідомлення
+      d.live=!kept;d.at=kept?d.ts:Date.now()-(d.age||0);NET.claims.set(dev,d);adoptRound(d.r,d.rts)}else NET.claims.delete(dev)}
+  NET.on.forEach(f=>f())}
+function netConnect(){
+  if(NET.p)return NET.p;
+  NET.p=new Promise(async(res,rej)=>{
+    try{await netLib()}catch(e){NET.p=null;return rej(e)}
+    let done=false;
+    NET_BROKERS.forEach(url=>{let c;
+      try{c=mqtt.connect(url,{clientId:'m5u17_'+DEV+'_'+Math.random().toString(36).slice(2,6),clean:true,connectTimeout:6000,reconnectPeriod:5000})}catch(e){return}
+      NET.clis.push(c);
+      c.on('connect',()=>{c.subscribe([NET_TOP+'/round',NET_TOP+'/claim/+',NET_TOP+'/hello']);NET.ok=true;
+        setTimeout(()=>{try{c.publish(NET_TOP+'/hello',JSON.stringify({dev:DEV}))}catch(e){}netAnnounce()},400);
+        NET.on.forEach(f=>f());if(!done){done=true;res()}});
+      c.on('close',()=>{NET.ok=NET.clis.some(x=>x.connected);NET.on.forEach(f=>f())});
+      c.on('message',onMsg);c.on('error',()=>{});
+    });
+  });
+  return NET.p;
+}
+setInterval(()=>{if(NET.ok)netAnnounce()},15000);
+// чинні заявки інших планшетів: поточна роздача і не старші за 60 хв
+function netClaims(){const now=Date.now();return [...NET.claims.entries()].filter(([d,c])=>c&&c.r===NET.round.r&&now-c.at<CLAIM_TTL)}
+async function assignVariant(name){
+  const local=()=>({v:1+Math.floor(Math.random()*VARS.length),offline:true});
+  try{await Promise.race([netConnect(),sleep(8000).then(()=>{throw new Error('timeout')})])}catch(e){return local()}
+  await sleep(3000);   // відповіді інших планшетів: хто які варіанти вже має
+  const publish=(v,ok)=>{MY={n:nextN(),v,name,ts:Date.now(),r:NET.round.r,rts:NET.round.ts,ok};try{localStorage.setItem('m5u17_claim',JSON.stringify(MY))}catch(e){}
+    pubClaim()};
+  const excl=new Set();let v=1;
+  for(let k=0;k<5;k++){
+    const cnt=Array(VARS.length+1).fill(0);netClaims().forEach(([,c])=>cnt[c.v]++);
+    let pool=VARS.map(x=>x.v).filter(x=>!excl.has(x));if(!pool.length)pool=VARS.map(x=>x.v);
+    const min=Math.min(...pool.map(x=>cnt[x]));pool=pool.filter(x=>cnt[x]===min);   // спершу ще не взяті
+    v=pool[Math.floor(Math.random()*pool.length)];
+    publish(v,false);   // попередня заявка
+    await sleep(1500+Math.random()*1000);
+    // підтверджена заявка важливіша; з двох попередніх лишається та, де менший номер пристрою
+    const clash=netClaims().find(([d,c])=>c.v===v&&(c.ok||d<DEV));
+    if(!clash||min>0){publish(v,true);return {v}}
+    excl.add(v);
+  }
+  publish(v,true);return {v};
+}
+
+
+
+/* ---------- Part A ---------- */
+function renderA(){
+  const X=S.a,list=VAR().a;
+  if(!X.seen)return intro('','🔎','Part A: Choose','Part 1 of 3',
+    `${list.length} short questions, from easy to hard.<br>• Tap the correct answer.<br>• If you make a mistake, read why. Then try again.<br>• You get a point only for the <b>first try</b>.<br><span class="ua">Бал дається лише за першу спробу. Після помилки прочитай пояснення і спробуй ще раз.</span>`,'Start ▶',()=>{X.seen=true});
+  const it=list[X.i];
+  if(it.lvl>X.lvl){const L=LEVELS[it.lvl];
+    return intro('','💡',`Level ${it.lvl} of 4`,`${L.t} · <span class="ua">${L.ua}</span>`,`${L.rule}<div class="ex">${L.ex}</div>`,'Got it, next ▶',()=>{X.lvl=it.lvl},4)}
+  const long=it.opts.some(o=>o.h.length>8),off=i=>X.wrong.includes(i);
+  app.innerHTML=`<div class="card"><div class="level">Level ${it.lvl} · ${LEVELS[it.lvl].t}</div>
+    <h2>Question ${X.i+1} of ${list.length}</h2><p>${it.q}</p>
+    <div class="cmp">${it.ex}</div>
+    <div class="opts ${long?'long':''}">${it.opts.map((o,i)=>`<button class="opt ${off(i)?'wrong':''} ${X.solved&&o.ok?'right':''}" data-o="${i}" ${off(i)||X.solved?'disabled data-off="1"':'data-lk'}>${o.h}</button>`).join('')}</div>
+    ${fbHTML(X.fb)}${X.solved?nextBtn(''):''}</div>`;
+  app.querySelectorAll('.opt[data-lk]').forEach(b=>b.onclick=()=>{
+    if(locked())return;const i=+b.dataset.o,o=it.opts[i];
+    if(o.ok){X.solved=true;setOk();X.score[X.i]=X.tries===0?1:0;X.fb={k:'good',h:`✅ <b>${X.tries===0?'Correct!':'Now it is correct.'}</b> ${it.exp}`}}
+    else{X.tries++;X.wrong.push(i);setLock(LOCK_SEC.a);X.fb={k:'bad',h:`❌ <b>Not “${o.h}”.</b> ${o.w?o.w+' ':''}<br>${it.exp}`}}
+    save();render();showFb();
+  });
+  const nx=document.getElementById('nx');
+  if(nx)nx.onclick=()=>{if(okWait())return;X.i++;X.tries=0;X.wrong=[];X.solved=false;X.fb=null;if(X.i>=list.length)S.stage='b';save();render()};
+}
+
+/* ---------- Part B ---------- */
+const toNum=s=>{s=String(s).replace(/[\s, ]/g,'');return /^\d{1,6}$/.test(s)?+s:null};
+function renderB(){
+  const Y=S.b,list=VAR().b;
+  if(!Y.seen)return intro('y','🧩','Part B: Tap and build','Part 2 of 3',
+    `Build number sentences.<br>• <b>Tap</b> a number or a sign: it goes into the next empty box.<br>• Tap a filled box to empty it.<br>• Then tap “Check”.<br>• Full points for the <b>first try</b>, half for the next tries.<br><span class="ua">Торкнись числа або знака, щоб поставити. Торкнись клітинки, щоб прибрати.</span>`,'Start ▶',()=>{Y.seen=true},4);
+  const it=list[Y.i],sd=Y.solved;
+  const slot=(v,id,rd)=>`<button class="slot ${rd?'round':''} ${v!=null?'full':''} ${sd?'good':''}" data-s="${id}" ${sd||v==null?'disabled':''} aria-label="${v!=null?v:'empty box'}">${v!=null?v:''}</button>`;
+  let top='',body='',pool='',ready=false;
+  if(it.k==='digits'){
+    top=`<p>Use <b>single digits</b> <span class="ua">(одноцифрові числа)</span> to complete the number sentence. You can use a digit more than once.</p>`;
+    body=`<div class="ans"><span class="sep">${it.p} × ${it.q} =</span>${[0,1,2,3].map(j=>slot(Y.p[j],j)).join('<span class="sep">×</span>')}</div>`;
+    pool=[1,2,3,4,5,6,7,8,9].map(d=>`<button class="tile" data-t="${d}">${d}</button>`).join('');ready=[0,1,2,3].every(j=>Y.p[j]!=null);
+  }else if(it.k==='ops'){
+    const n=it.nums;top='<p>Use +, −, × or ÷ to complete the number sentence.</p><p class="hint">Example: 2 <b>×</b> 5 <b>−</b> 3 = 7</p>';
+    body=`<div class="ans"><span class="sep">${n[0]}</span>${slot(Y.p[0],0)}<span class="sep">${n[1]}</span>${slot(Y.p[1],1)}<span class="sep">${n[2]} = ${it.r}</span></div>`;
+    pool='+−×÷'.split('').map(d=>`<button class="tile" data-t="${d}">${d}</button>`).join('');ready=Y.p[0]!=null&&Y.p[1]!=null;
+  }else{
+    top=`<p>Use the numbers and signs to make <b>three</b> calculations with <b>different answers</b>.</p><p class="hint">Use each number once in each calculation. You can use the same sign twice. Write the answer after “=”.<br><span class="ua">Кожне число — один раз у кожному прикладі. Відповіді мають бути різні.</span></p>`;
+    body=Y.rows.map((r,j)=>`<div class="ans"><b class="mut">${j+1})</b>${slot(r.n[0],j+'n0',1)}${slot(r.o[0],j+'o0')}${slot(r.n[1],j+'n1',1)}${slot(r.o[1],j+'o1')}${slot(r.n[2],j+'n2',1)}<span class="sep">=</span><input class="in n" data-res="${j}" data-kp inputmode="none" autocomplete="off" aria-label="Answer ${j+1}" value="${esc(r.r)}" ${sd?'disabled':''}></div>`).join('');
+    pool=it.nums.map(d=>`<button class="tile round" data-t="${d}">${d}</button>`).join('')+'+×'.split('').map(d=>`<button class="tile" data-t="${d}">${d}</button>`).join('');ready=true;
+  }
+  app.innerHTML=`<div class="card"><h2>Task ${Y.i+1} of ${list.length}</h2>${top}
+    ${it.k==='make'?'':body}${sd?'':`<div class="pool ${it.k==='make'?'stick':''}">${pool}</div>`}${it.k==='make'?body:''}
+    ${sd?'':`<p class="center"><button class="btn y" id="ck" data-lk ${ready?'':'data-off="1" disabled'}>Check ✓</button></p>`}
+    ${fbHTML(Y.fb)}${sd?nextBtn('y'):''}</div>`;
+  const redo=()=>{if(Y.fb&&!locked())Y.fb=null;save();render()};
+  const empty=(a,n)=>{for(let j=0;j<n;j++)if(a[j]==null)return j;return -1};
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=b.dataset.t;
+    if(it.k==='make'){const op=/[+×]/.test(t);
+      const r=Y.rows.find(r=>op?empty(r.o,2)>=0:(empty(r.n,3)>=0&&!r.n.includes(+t)));if(!r)return;
+      if(op)r.o[empty(r.o,2)]=t;else r.n[empty(r.n,3)]=+t;
+    }else{const j=empty(Y.p,it.k==='digits'?4:2);if(j<0)return;Y.p[j]=it.k==='digits'?+t:t}
+    redo()});
+  app.querySelectorAll('.slot.full').forEach(b=>b.onclick=()=>{const m=/^(\d)([no])(\d)$/.exec(b.dataset.s);
+    if(m)Y.rows[+m[1]][m[2]][+m[3]]=null;else Y.p[+b.dataset.s]=null;redo()});
+  app.querySelectorAll('[data-res]').forEach(e=>e.oninput=()=>{Y.rows[+e.dataset.res].r=e.value;save()});
+  const ck=document.getElementById('ck');
+  if(ck)ck.onclick=()=>{
+    if(locked())return;
+    const [err,soft]=checkB(it,Y),max=it.k==='make'?2:1;
+    if(!err){Y.solved=true;setOk();Y.score[Y.i]=Y.tries===0?max:max/2;Y.fb={k:'good',h:`✅ <b>${Y.tries===0?'Correct!':'Now it is correct!'}</b> ${goodB(it,Y)}`}}
+    else if(soft)Y.fb={k:'bad',soft:1,h:err};
+    else{Y.tries++;setLock(LOCK_SEC.b);Y.fb={k:'bad',h:'❌ '+err}}
+    save();render();showFb();
+  };
+  const nx=document.getElementById('nx');
+  if(nx)nx.onclick=()=>{if(okWait())return;Y.i++;Object.assign(Y,freshB());if(Y.i>=list.length)S.stage='c';save();render()};
+}
+function goodB(it,Y){
+  if(it.k==='digits')return `${it.p} × ${it.q} = ${it.p*it.q} and ${Y.p.join(' × ')} = ${it.p*it.q}.`;
+  if(it.k==='ops')return ev3(it.nums[0],Y.p[0],it.nums[1],Y.p[1],it.nums[2]).t;
+  return 'Three calculations, three different answers.';
+}
+function checkB(it,Y){   // [текст помилки, true = просто не дописано]
+  if(it.k==='digits'){const g=Y.p.reduce((a,b)=>a*b,1),w=it.p*it.q;if(g===w)return [''];
+    return [`<b>Your product is too ${g>w?'big':'small'}.</b> ${Y.p.join(' × ')} = ${g}, but ${it.p} × ${it.q} = ${w}.<br>Use the associative law: change ${it.p} into two single digits (? × ? = ${it.p}), then change ${it.q} into two single digits (? × ? = ${it.q}).`]}
+  if(it.k==='ops'){const n=it.nums,e=ev3(n[0],Y.p[0],n[1],Y.p[1],n[2]);if(isInt(e.v,it.r))return [''];
+    return [`<b>The answer is ${rs(e.v)}, not ${it.r}.</b> ${e.t}<br>Remember: × and ÷ come before + and −. Tap a box to change the sign.`]}
+  const rows=Y.rows;
+  for(let j=0;j<3;j++){const r=rows[j];if([0,1,2].some(i=>r.n[i]==null)||[0,1].some(i=>r.o[i]==null)||toNum(r.r)==null)return [`✏️ Finish calculation ${j+1}: fill every box and write the answer.`,true]}
+  const vals=rows.map(r=>ev3(r.n[0],r.o[0],r.n[1],r.o[1],r.n[2]));
+  for(let j=0;j<3;j++)if(!isInt(vals[j].v,toNum(rows[j].r))){const r=rows[j];return [`<b>Look at calculation ${j+1}:</b> ${r.n[0]} ${r.o[0]} ${r.n[1]} ${r.o[1]} ${r.n[2]} is not ${toNum(r.r)}. ${vals[j].t}`]}
+  for(let j=1;j<3;j++)for(let i=0;i<j;i++)if(vals[i].v.n===vals[j].v.n)return [`<b>Calculations ${i+1} and ${j+1} have the same answer: ${rs(vals[i].v)}.</b> If you only change the order, the answer can stay the same (the commutative law). Change a sign, or multiply a different pair of numbers.`];
+  return [''];
+}
+
+/* ---------- Part C ---------- */
+function renderC(){
+  const P=S.c,list=VAR().c;
+  if(!P.seen)return intro('p','✍️','Part C: Show your working','Part 3 of 3',
+    `Write the missing numbers, line by line.<br>• The next line opens when this line is correct.<br>• There can be <b>more than one</b> correct way.<br>• Write only whole numbers, for example 240.<br>• Full point with <b>no mistakes</b>, half a point with mistakes.<br><span class="ua">Заповнюй рядок за рядком. Наступний рядок відкриється, коли цей правильний.</span>`,'Start ▶',()=>{P.seen=true},4);
+  const it=list[P.i],inf=cInfo(it),is9=it.k==='9';
+  const M=is9&&P.m!=null?methods(it)[P.m]:null;
+  const steps=is9?(M?M.st.map(s=>fixed(s.h,s.w,s.why)):[]):stepsOf(it,P.done);
+  const at=P.done.length,whyNow=is9&&M&&at===steps.length;
+  const line=(st,j)=>{
+    if(j>at)return '';
+    const d=P.done[j],cur=j===at&&!P.solved;
+    const h=st.h.replace(/\{(\d|s)\}/g,(m,z)=>z==='s'
+      ?(d?`<b class="fx">${d.s}</b>`:`<span class="seg">${['+','−'].map(o=>`<button data-sg="${o}" class="${P.sg===o?'on':''}" aria-pressed="${P.sg===o}">${o}</button>`).join('')}</span>`)
+      :(d?`<b class="fx">${d.v[+z]}</b>`:`<input class="in n" data-f="${z}" data-kp inputmode="none" autocomplete="off" aria-label="Missing number ${+z+1}" value="${esc(P.cur[z]||'')}">`));
+    return `<div class="stp ${d?'ok':''} ${cur?'cur':''}">${h}${d?' <span class="tk">✓</span>':''}</div>`};
+  let h=`<div class="card"><h2>Task ${P.i+1} of ${list.length}</h2><div class="task"><b>${inf.t}</b><br>${inf.s}</div>`;
+  if(is9){
+    h+=`<div class="mth">${methods(it).map((m,j)=>`<button data-m="${j}" class="${P.m===j?'on':''}" ${P.done.length||P.solved?'disabled':''}><b>${m.nm}</b><br>${m.h}<br><span class="hint">${m.law}</span></button>`).join('')}</div>`;
+    if(M)h+=`<div class="wk"><div class="stp ok">${M.h}</div>${steps.map(line).join('')}</div>`;
+    if(whyNow)h+=`<h3>Why do you prefer ${M.nm}?</h3><p class="hint">Write one sentence. What is easy in this method? <span class="ua">(Можна українською.)</span> This answer has no points: your teacher will read it.</p>
+      <textarea class="in wide" id="why" rows="2" maxlength="300" placeholder="I prefer this method because …" ${P.solved?'disabled':''}>${esc(P.why)}</textarea>`;
+  }else{
+    if(inf.tree)h+=`<div class="tree"><b>${it.T+it.u} × ${it.m}</b><svg viewBox="0 0 200 30" width="200" height="30" aria-hidden="true"><path d="M95 2 30 28M105 2 170 28" stroke="#ea580c" stroke-width="3" fill="none"/></svg><div><span>tens × ${it.m}</span><span>+</span><span>ones × ${it.m}</span></div></div>`;
+    h+=`<div class="wk">${steps.map(line).join('')}</div>`;
+  }
+  if(!P.solved&&(!is9||M))h+=`<p class="center"><button class="btn p" id="ck" data-lk>Check ✓</button></p>`;
+  h+=fbHTML(P.fb)+(P.solved?nextBtn('p',P.i+1<list.length?'Next ▶':'Finish 🏁'):'')+'</div>';
+  app.innerHTML=h;
+  app.querySelectorAll('[data-f]').forEach(e=>{e.oninput=()=>{P.cur[e.dataset.f]=e.value;save()};e.onkeydown=k=>{if(k.key==='Enter')document.getElementById('ck').click()}});
+  app.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{P.sg=b.dataset.sg;save();app.querySelectorAll('[data-sg]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{P.m=+b.dataset.m;P.cur={};if(!locked())P.fb=null;save();render()});
+  const wy=document.getElementById('why');if(wy)wy.oninput=()=>{P.why=wy.value;save()};
+  const ck=document.getElementById('ck');
+  if(ck)ck.onclick=()=>{
+    if(locked())return;
+    const soft=m=>{P.fb={k:'bad',soft:1,h:'✏️ '+m};save();render();showFb()};
+    if(whyNow){if((P.why.match(/[a-zа-яіїєґ'’]{2,}/gi)||[]).length<3)return soft('Write a sentence: at least 3 words.');S.why9=`${M.nm} (${M.h}): ${P.why.trim()}`;return win()}
+    const st=steps[at],v=[];for(let i=0;i<st.n;i++)v.push(toNum(P.cur[i]||''));
+    if(st.s&&!P.sg)return soft('Choose the sign: + or −.');
+    if(v.some(x=>x==null))return soft('Write a whole number in every box, for example 240.');
+    const e=st.chk(v,P.sg);
+    if(e){P.tries++;setLock(LOCK_SEC.c);P.fb={k:'bad',h:'❌ '+e};save();render();return showFb()}
+    P.done.push({v,s:P.sg});P.cur={};P.sg='';P.fb=null;
+    if(!is9&&P.done.length===steps.length)return win();
+    save();render();const f=app.querySelector('[data-f],#why');if(f)f.focus();
+  };
+  function win(){P.solved=true;setOk();P.score[P.i]=P.tries===0?1:.5;P.fb={k:'good',h:`✅ <b>${P.tries===0?'Correct, no mistakes!':'Now it is correct!'}</b> ${goodC(it,P)}`};
+    if(document.activeElement)document.activeElement.blur();save();render();showFb()}
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{if(okWait())return;P.i++;Object.assign(P,freshC());if(P.i>=list.length)S.stage='done';save();render()};
+}
+function goodC(it,P){
+  if(it.k==='12'){const a=P.done[0].v;if(!(a[0]!==it.x&&a[1]!==it.x))return `The easiest way: ${it.p} × ${it.q} = ${it.p*it.q} first, then × ${it.x}.`;return `${it.p} × ${it.q} = ${it.p*it.q} is easy to multiply by ${it.x}.`}
+  if(it.k==='9')return `${it.N} × ${it.M} = ${it.N*it.M}. All four methods give the same answer.`;
+  return `The answer is ${ansC(it)}.`;
+}
+
+/* ---------- підсумок ---------- */
+const f1=x=>Number.isInteger(x)?String(x):x.toFixed(1);
+function totals(){const sum=a=>a.reduce((s,z)=>s+(z||0),0);const a=sum(S.a.score),b=sum(S.b.score),c=sum(S.c.score);
+  const got=a+b+c,max=MAX.a+MAX.b+MAX.c;return {a,b,c,got,max,grade:Math.max(1,Math.round(got*12/max))}}
+function renderDone(){
+  hdr.hidden=true;const t=totals();
+  app.innerHTML=`<div class="card center"><div style="font-size:64px">🏁</div><h1>Well done, you have finished!</h1>
+    <p style="font-size:24px"><b>${esc(S.name)}</b> · Variant ${S.v}</p>
+    <div class="done-grade">${t.grade}</div><p class="mut">out of 12 · <span class="ua">балів із 12</span></p>
+    <table class="res"><tr><th>Part</th><th>Points</th></tr>
+     <tr><td>A. Choose</td><td>${f1(t.a)} / ${MAX.a}</td></tr>
+     <tr><td>B. Tap and build</td><td>${f1(t.b)} / ${MAX.b}</td></tr>
+     <tr><td>C. Show your working</td><td>${f1(t.c)} / ${MAX.c}</td></tr>
+     <tr><th>Total</th><th>${f1(t.got)} / ${t.max}</th></tr></table>
+    ${S.why9?`<div class="task" style="text-align:left;margin-top:16px"><b>My favourite method</b><br>${esc(S.why9)}</div>`:''}
+    <p class="mut" style="margin-top:18px">Show this screen to your teacher.</p>
+    <button class="btn gray sm" id="rst">${PREVIEW?'↺ Спочатку':'Reset (teacher) 🔑'}</button></div>`;
+  document.getElementById('rst').onclick=teacherReset;
+}
+function askCode(title,ok){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML=`<div class="card" style="max-width:420px;width:100%"><h2>${title}</h2>
+    <input class="in wide" id="tcode" type="password" inputmode="numeric" autocomplete="off" placeholder="Код учителя">
+    <p class="hint" id="terr" style="color:#b91c1c;min-height:1.4em"></p>
+    <p style="display:flex;gap:10px;justify-content:flex-end;margin:0"><button class="btn gray sm" id="tno">Скасувати</button><button class="btn sm" id="tyes">OK</button></p></div>`;
+  document.body.appendChild(d);const inp=d.querySelector('#tcode');inp.focus();
+  const go=()=>{if(inp.value===TEACHER_CODE){d.remove();ok()}else{d.querySelector('#terr').textContent='Неправильний код';inp.select()}};
+  d.querySelector('#tyes').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};d.querySelector('#tno').onclick=()=>d.remove();
+}
+function teacherReset(){
+  if(PREVIEW){S=null;return render()}
+  askCode('Скинути відповіді на цьому пристрої?',()=>{try{localStorage.removeItem(STORE);localStorage.removeItem('m5u17_claim')}catch(e){}if(MY&&NET.ok)netPub(NET_TOP+'/claim/'+DEV,null,true);MY=null;S=null;render()})}
+
+
+
+/* ---------- ключ для вчителя ---------- */
+function renderKey(){
+  app.classList.add('key');hdr.hidden=true;
+  app.innerHTML=`<p><button class="btn gray sm" id="kback">← Назад</button></p><div class="card"><h1>Ключ відповідей · Unit 17 · ${NVAR} варіантів</h1>
+    <div id="dist" class="card" style="background:#eef2ff;box-shadow:none"></div>
+    <p class="mut">Номери завдань — як у Workbook, Exercise 17.1. A: ${MAX.a} б. (лише перша спроба) · B: ${MAX.b} б. (завдання 7 — 2 б.; з наступних спроб — половина) · C: ${MAX.c} б. (з помилками — 0,5). Оцінка = бали · 12 : 33. Завдання 9: пояснення учня не оцінюється, воно видно на його останньому екрані.</p></div>`+
+   VARS.map(V=>`<div class="card"><h2>Варіант ${V.v}</h2>
+    <b>Part A</b><ul>${V.a.map(it=>`<li><b>${it.n}</b> ${it.ex}${it.n.startsWith('10')?' = '+it.q.match(/\d+/g).join(' × ')+'?':''} → <b>${it.opts.find(o=>o.ok).h}</b></li>`).join('')}</ul>
+    <b>Part B</b><ul>${V.b.map(it=>`<li><b>${it.n}</b> ${it.k==='digits'?`${it.p} × ${it.q} = ${it.d.join(' × ')} <span class="mut">(будь-який порядок; інші цифри з добутком ${it.p*it.q} теж правильні)</span>`
+      :it.k==='ops'?`${it.nums[0]} <u>${it.sol[0]}</u> ${it.nums[1]} <u>${it.sol[1]}</u> ${it.nums[2]} = ${it.r}`
+      :(([x,y,z])=>`три різні з: ${x} + ${y} + ${z} = ${x+y+z}; ${x} × ${y} × ${z} = ${x*y*z}; ${x} + ${y} × ${z} = ${x+y*z}; ${y} + ${x} × ${z} = ${y+x*z}; ${z} + ${x} × ${y} = ${z+x*y}`)(it.nums)}</li>`).join('')}</ul>
+    <b>Part C</b> <span class="mut">(зразок; інші правильні способи теж зараховуються)</span><ul>${V.c.map(it=>`<li><b>${it.n}</b> ${it.k==='12'?`${it.p} × ${it.x} × ${it.q}: `:''}${modelC(it)}</li>`).join('')}</ul></div>`).join('');
+  document.getElementById('kback').onclick=()=>{app.classList.remove('key');render()};
+  window.scrollTo({top:0});setupDist();
+}
+function setupDist(){
+  const box=document.getElementById('dist');let busy=false;
+  const draw=()=>{if(!box.isConnected)return NET.on.delete(draw);
+    const list=netClaims().concat(myValid()&&MY.r===NET.round.r?[[DEV,{...MY,at:MY.ts}]]:[]).sort((a,b)=>a[1].v-b[1].v||a[1].at-b[1].at);
+    const taken=new Set(list.map(([,c])=>c.v)),free=VARS.map(x=>x.v).filter(v=>!taken.has(v));
+    box.innerHTML=`<h2>🎲 Роздача варіантів</h2>
+      <p class="mut">${NET.ok?'🟢 Зв’язок є':'⏳ Підключення…'} · Учні отримують випадковий варіант із ще не взятих. Перед новим класом натисніть «Нова роздача» — тоді всі 15 варіантів знову вільні.</p>
+      ${list.length?`<table class="res"><tr><th>Варіант</th><th>Учень</th><th>Час</th></tr>${list.map(([,c])=>`<tr><td><b>${esc(c.v)}</b></td><td>${esc(c.name)}</td><td>${new Date(c.at).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</table>`:'<p>Ще ніхто не отримав варіант.</p>'}
+      <p>Вільні: ${free.length?free.join(', '):'усі роздано (далі варіанти повторюються)'}</p>
+      <button class="btn sm" id="newround" ${NET.ok&&!busy?'':'disabled'}>🔄 Нова роздача (для нового класу)</button>`;
+    const b=document.getElementById('newround');
+    if(b)b.onclick=()=>{busy=true;NET.round={r:Math.random().toString(36).slice(2,10),ts:Math.max(Date.now(),NET.round.ts+1)};   // завжди новіша за попередню
+      netPub(NET_TOP+'/round',NET.round,true);busy=false;draw()};
+  };
+  NET.on.add(draw);draw();
+  netConnect().catch(()=>{box.innerHTML='<h2>🎲 Роздача варіантів</h2><p>Немає зв’язку з сервером — учні отримуватимуть варіант випадково на своєму пристрої.</p>'});
+}
+
+
+/* ===================== таймер блокування ===================== */
+let wasLocked=false;
+function tick(){
+  const L=locked();
+  document.querySelectorAll('[data-lk]').forEach(b=>{b.disabled=L||b.dataset.off==='1'});
+  const pct=(until,total)=>Math.min(100,Math.max(0,100*(1-(until-Date.now())/(total||1))));
+  document.querySelectorAll('[data-lockbar]').forEach(e=>e.style.width=pct(S.lock,S.lockTotal)+'%');
+  const OKW=okWait();
+  document.querySelectorAll('[data-okbar]').forEach(e=>e.style.width=pct(S.okUntil,S.okTotal)+'%');
+  document.querySelectorAll('[data-ok]').forEach(b=>{b.disabled=OKW});
+  if(!OKW)document.querySelectorAll('[data-okmsg]').forEach(e=>e.remove());
+  document.querySelectorAll('[data-lockmsg]').forEach(e=>{if(!L)e.outerHTML='<div class="lockmsg" style="color:#15803d">Now you can try again 👍</div>'});
+  wasLocked=L;
+}
+setInterval(()=>{if(S)tick()},250);
+
+
+
+/* ===================== екранна клавіатура ===================== */
+const kp=document.getElementById('kp');let kpTarget=null;
+document.addEventListener('focusin',e=>{if(e.target.matches('[data-kp]')){kpTarget=e.target;kp.hidden=false;
+  setTimeout(()=>{if(document.activeElement===e.target)e.target.scrollIntoView({block:'center',behavior:'smooth'})},60)}});
+function kpSync(){const a=document.activeElement;if(!a||!a.matches('[data-kp]')){kp.hidden=true;kpTarget=null}}
+document.addEventListener('focusout',()=>setTimeout(kpSync,50));
+kp.addEventListener('pointerdown',e=>e.preventDefault());
+kp.addEventListener('mousedown',e=>e.preventDefault());
+kp.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||!kpTarget)return;const k=b.dataset.k,el=kpTarget;
+  if(k==='OK'){const l=[...app.querySelectorAll('[data-kp]:not([disabled])')],n=l.slice(l.indexOf(el)+1).find(x=>!x.value.trim());
+    if(n)n.focus();else{el.blur();kp.hidden=true}return}
+  let s=el.selectionStart??el.value.length,en=el.selectionEnd??s;
+  if(k==='BS'){if(s===en&&s>0)s--;el.setRangeText('',s,en,'end')}
+  else if(el.value.length<7)el.setRangeText(k,s,en,'end');
+  el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();
+});
+
+/* ===================== запуск ===================== */
+render();
+</script>
+</body>
+</html>

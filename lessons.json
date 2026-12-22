@@ -1,5 +1,5 @@
 {
-  "version": "c7fb3aa632",
+  "version": "f86a9db0f1",
   "classes": [
     {
       "id": "2-klas",
@@ -712,6 +712,19 @@
           "path": "5c-klas/urok-17-2/",
           "slides": 12,
           "label": "Unit 1.7 • Part 2"
+        }
+      ]
+    },
+    {
+      "id": "5m-klas",
+      "name": "5-С • Maths (Cambridge)",
+      "lessons": [
+        {
+          "num": 17,
+          "title": "The laws of arithmetic",
+          "path": "5m-klas/urok-17/",
+          "slides": 0,
+          "label": "Unit 17"
         }
       ]
     },
