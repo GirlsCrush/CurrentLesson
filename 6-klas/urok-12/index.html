@@ -425,11 +425,20 @@ function netPub(t,obj,retain){const s=obj==null?'':JSON.stringify(obj);NET.clis.
 function adoptRound(r,ts){if(r&&ts>NET.round.ts)NET.round={r,ts}}
 let lastAnn=0;
 // повторити свою заявку і відомий номер роздачі (retained на публічних брокерах доходять не завжди)
-function netAnnounce(){lastAnn=Date.now();if(myValid())netPub(NET_TOP+'/claim/'+DEV,MY,true);if(NET.round.ts)netPub(NET_TOP+'/round',NET.round,true)}
-function onMsg(t,m){const raw=m?m.toString():'';let d=null;try{d=raw?JSON.parse(raw):null}catch(e){return}
+// вік заявки рахує сам її планшет, тож годинники різних пристроїв ніде не порівнюються
+// порядковий номер заявки цього планшета: не збивається, навіть якщо годинник перевели назад
+let lastN=0;
+function nextN(){try{lastN=Math.max(lastN,+localStorage.getItem('m6k12_n')||0)}catch(e){}lastN++;try{localStorage.setItem('m6k12_n',lastN)}catch(e){}return lastN}
+const pubClaim=()=>netPub(NET_TOP+'/claim/'+DEV,{...MY,age:Date.now()-MY.ts},true);
+function netAnnounce(){lastAnn=Date.now();if(myValid())pubClaim();if(NET.round.ts)netPub(NET_TOP+'/round',NET.round,true)}
+function onMsg(t,m,pk){const raw=m?m.toString():'';let d=null;try{d=raw?JSON.parse(raw):null}catch(e){return}
   if(t===NET_TOP+'/round'){if(d)adoptRound(d.r,d.ts)}
   else if(t===NET_TOP+'/hello'){if(d&&d.dev!==DEV&&Date.now()-lastAnn>1500){lastAnn=Date.now();setTimeout(netAnnounce,200+Math.random()*800)}return}
-  else{const dev=t.split('/').pop();if(dev===DEV)return;if(d){NET.claims.set(dev,d);adoptRound(d.r,d.rts)}else NET.claims.delete(dev)}
+  else{const dev=t.split('/').pop();if(dev===DEV)return;if(d){
+      // retained могло пролежати на брокері довго: його вік невідомий, тому лише воно оцінюється за часом подання
+      const old=NET.claims.get(dev),kept=!!(pk&&pk.retain);
+      if(old&&(d.rts<old.rts||(d.rts===old.rts&&d.n<old.n)||(kept&&old.live)))return;   // запізніле старе повідомлення
+      d.live=!kept;d.at=kept?d.ts:Date.now()-(d.age||0);NET.claims.set(dev,d);adoptRound(d.r,d.rts)}else NET.claims.delete(dev)}
   NET.on.forEach(f=>f())}
 function netConnect(){
   if(NET.p)return NET.p;
@@ -450,26 +459,27 @@ function netConnect(){
 }
 setInterval(()=>{if(NET.ok)netAnnounce()},15000);
 // чинні заявки інших планшетів: поточна роздача і не старші за 40 хв
-function netClaims(){const now=Date.now();return [...NET.claims.entries()].filter(([d,c])=>c&&c.r===NET.round.r&&now-c.ts<CLAIM_TTL&&c.ts>=(NET.round.ts||0))}
+function netClaims(){const now=Date.now();return [...NET.claims.entries()].filter(([d,c])=>c&&c.r===NET.round.r&&now-c.at<CLAIM_TTL)}
 async function assignVariant(name){
   const local=()=>({v:1+Math.floor(Math.random()*VARS.length),offline:true});
   try{await Promise.race([netConnect(),sleep(8000).then(()=>{throw new Error('timeout')})])}catch(e){return local()}
   await sleep(3000);   // відповіді інших планшетів: хто які варіанти вже має
-  const publish=v=>{MY={v,name,ts:Date.now(),r:NET.round.r,rts:NET.round.ts};try{localStorage.setItem('m6k12_claim',JSON.stringify(MY))}catch(e){}
-    netPub(NET_TOP+'/claim/'+DEV,MY,true);return MY};
+  const publish=(v,ok)=>{MY={n:nextN(),v,name,ts:Date.now(),r:NET.round.r,rts:NET.round.ts,ok};try{localStorage.setItem('m6k12_claim',JSON.stringify(MY))}catch(e){}
+    pubClaim()};
   const excl=new Set();let v=1;
   for(let k=0;k<5;k++){
     const cnt=Array(VARS.length+1).fill(0);netClaims().forEach(([,c])=>cnt[c.v]++);
     let pool=VARS.map(x=>x.v).filter(x=>!excl.has(x));if(!pool.length)pool=VARS.map(x=>x.v);
     const min=Math.min(...pool.map(x=>cnt[x]));pool=pool.filter(x=>cnt[x]===min);   // спершу ще не взяті
     v=pool[Math.floor(Math.random()*pool.length)];
-    const my=publish(v);
+    publish(v,false);   // попередня заявка
     await sleep(1500+Math.random()*1000);
-    const clash=netClaims().find(([d,c])=>c.v===v&&(c.ts<my.ts||(c.ts===my.ts&&d<DEV)));
-    if(!clash||min>0)return {v};
+    // підтверджена заявка важливіша; з двох попередніх лишається та, де менший номер пристрою
+    const clash=netClaims().find(([d,c])=>c.v===v&&(c.ok||d<DEV));
+    if(!clash||min>0){publish(v,true);return {v}}
     excl.add(v);
   }
-  return {v};
+  publish(v,true);return {v};
 }
 
 /* ---------- Агент X ---------- */
@@ -702,15 +712,15 @@ function renderKey(){
 function setupDist(){
   const box=document.getElementById('dist');let busy=false;
   const draw=()=>{if(!box.isConnected)return NET.on.delete(draw);
-    const list=netClaims().concat(myValid()&&MY.r===NET.round.r&&MY.ts>=NET.round.ts?[[DEV,MY]]:[]).sort((a,b)=>a[1].v-b[1].v||a[1].ts-b[1].ts);
+    const list=netClaims().concat(myValid()&&MY.r===NET.round.r?[[DEV,{...MY,at:MY.ts}]]:[]).sort((a,b)=>a[1].v-b[1].v||a[1].at-b[1].at);
     const taken=new Set(list.map(([,c])=>c.v)),free=VARS.map(x=>x.v).filter(v=>!taken.has(v));
     box.innerHTML=`<h2>🎲 Роздача варіантів</h2>
       <p class="mut">${NET.ok?'🟢 Зв’язок є':'⏳ Підключення…'} · Учні отримують випадковий варіант із ще не взятих. Перед новим класом натисніть «Нова роздача» — тоді всі 15 варіантів знову вільні.</p>
-      ${list.length?`<table class="res"><tr><th>Варіант</th><th>Учень</th><th>Час</th></tr>${list.map(([,c])=>`<tr><td><b>${c.v}</b></td><td>${esc(c.name)}</td><td>${new Date(c.ts).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</table>`:'<p>Ще ніхто не отримав варіант.</p>'}
+      ${list.length?`<table class="res"><tr><th>Варіант</th><th>Учень</th><th>Час</th></tr>${list.map(([,c])=>`<tr><td><b>${c.v}</b></td><td>${esc(c.name)}</td><td>${new Date(c.at).toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}</table>`:'<p>Ще ніхто не отримав варіант.</p>'}
       <p>Вільні: ${free.length?free.join(', '):'усі роздано (далі варіанти повторюються)'}</p>
       <button class="btn sm" id="newround" ${NET.ok&&!busy?'':'disabled'}>🔄 Нова роздача (для нового класу)</button>`;
     const b=document.getElementById('newround');
-    if(b)b.onclick=()=>{busy=true;NET.round={r:Math.random().toString(36).slice(2,10),ts:Date.now()};
+    if(b)b.onclick=()=>{busy=true;NET.round={r:Math.random().toString(36).slice(2,10),ts:Math.max(Date.now(),NET.round.ts+1)};   // завжди новіша за попередню
       netPub(NET_TOP+'/round',NET.round,true);busy=false;draw()};
   };
   NET.on.add(draw);draw();
